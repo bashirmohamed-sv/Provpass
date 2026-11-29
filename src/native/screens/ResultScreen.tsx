@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, type Delprov } from '../../core';
-import { countdownText, DELPROV_INFO, resultHeadline, weakestDelprov } from '../../game/copy';
+import { ARCHIVE_NOTE, countdownText, dayLabel, DELPROV_INFO, resultHeadline, weakestDelprov } from '../../game/copy';
 import type { SessionResult } from '../../game/useSession';
 import { ShareButton, useNow } from '../components/daily';
 import { GhostButton, Meter, PrimaryButton, Squares, SquaresLegend, Stars, useStyles } from '../components/ui';
@@ -35,6 +35,25 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
         <PrimaryButton label="Träna en del i taget" onPress={onHome} />
       )}
       <GhostButton label="Klart för idag" onPress={onHome} />
+    </ScrollView>
+  );
+}
+
+/** Resultat för ett gammalt pussel från arkivet. Ingen streak och ingen nedräkning. */
+export function ArchiveResultScreen({ result, onHome }: { result: SessionResult; onHome: () => void }) {
+  const st = useStyles(makeStyles);
+  const a = result.archive!;
+  const d = a.result;
+  return (
+    <ScrollView contentContainerStyle={st.screen}>
+      <Text style={st.eyebrow}>Pussel #{d.number} · {dayLabel(a.dayKey)}</Text>
+      <Text style={st.headline}>{d.correct} av {d.total} rätt</Text>
+      <Squares grid={d.grid} size={34} center />
+      <SquaresLegend />
+      <Text style={st.next}>{ARCHIVE_NOTE}</Text>
+      <ShareButton result={d} />
+      <Text style={st.next}>{formatDuration(d.timeMs)} · +{result.summary.xp} XP</Text>
+      <PrimaryButton label="Till startsidan" onPress={onHome} />
     </ScrollView>
   );
 }

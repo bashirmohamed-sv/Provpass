@@ -213,6 +213,27 @@ await page.clock.setSystemTime(new Date('2026-12-06T08:00:00'));
 await page.reload();
 check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'fyra missade dagar ska bryta streaken');
 
+// ---- 4b. Arkivet: spela ett missat pussel i efterhand. Det räknas inte i streaken ----
+const archiveRows = await page.locator('[data-testid^=archive-2026]').count();
+check(archiveRows === 7, 'arkivet ska visa 7 dagar, visar ' + archiveRows);
+check((await page.getByTestId('archive-2026-11-29').innerText()).includes('7/8'), 'arkivet ska visa resultatet från dag 1');
+check((await page.getByTestId('archive-play-2026-11-29').count()) === 0, 'ett spelat pussel ska inte gå att spela igen');
+await page.getByTestId('archive').scrollIntoViewIfNeeded();
+await shot('25-arkiv');
+await page.getByTestId('archive-play-2026-12-04').click();
+for (let i = 0; i < 8; i++) {
+  await answerCurrent(true);
+  await advance(true);
+}
+await page.getByTestId('result').waitFor();
+check((await page.getByTestId('score').innerText()) === '8 av 8 rätt', 'arkivpusslet ska ge 8 av 8');
+check((await page.getByTestId('archive-note').count()) === 1, 'arkivresultatet ska säga att det inte räknas i streaken');
+await shot('26-arkiv-resultat');
+await page.getByText('Till startsidan').click();
+check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'arkivpussel ska inte påverka streaken');
+check((await page.getByTestId('archive-2026-12-04').innerText()).includes('i efterhand'), 'arkivet ska visa att pusslet spelats i efterhand');
+check((await page.getByTestId('daily-play').count()) === 1, 'dagens pussel ska fortfarande gå att spela');
+
 // ---- 5. Gammal sparning från första prototypen läses in ----
 await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));
 await page.reload();

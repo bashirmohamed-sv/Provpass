@@ -466,3 +466,39 @@ test('tips räknas och sparas', () => {
   assert.equal(parseState(JSON.stringify(s)).tipCounts.nog, 2);
   assert.deepEqual(parseState(JSON.stringify({ ...initialState(), tipCounts: undefined })).tipCounts, {});
 });
+
+// ---------- Arkiv ----------
+import { archiveDays, finishArchive } from './index';
+
+test('arkivet visar upp till 7 tidigare dagar, nyast först, aldrig före lanseringen', () => {
+  assert.deepEqual(archiveDays('2026-11-29'), []);
+  assert.deepEqual(archiveDays('2026-12-01'), ['2026-11-30', '2026-11-29']);
+  const days = archiveDays('2026-12-20');
+  assert.equal(days.length, 7);
+  assert.equal(days[0], '2026-12-19');
+  assert.equal(days[6], '2026-12-13');
+});
+
+test('ett pussel spelat i efterhand ger XP men räknas inte i streaken', () => {
+  const s0 = initialState();
+  const records = [
+    { itemId: 'a', delprov: 'ORD' as const, correct: true, timeMs: 5000, withinPace: true },
+    { itemId: 'b', delprov: 'KVA' as const, correct: false, timeMs: 9000, withinPace: true },
+  ];
+  const summary = { ...summarize('DAILY', records) };
+  const { state, result } = finishArchive(s0, summary, '2026-12-01', records, Date.parse('2026-12-03T10:00:00'));
+  assert.equal(result.number, puzzleNumber('2026-12-01'));
+  assert.equal(result.correct, 1);
+  assert.deepEqual(Object.keys(state.daily), []);
+  assert.ok(state.archive['2026-12-01']);
+  assert.equal(dailyStreak(Object.keys(state.daily), '2026-12-03', state.frozenDays), 0);
+  assert.ok(state.xp > 0);
+  // Spelas samma dag igen behålls första resultatet.
+  const again = finishArchive(state, summary, '2026-12-01', [records[1]], Date.parse('2026-12-03T11:00:00'));
+  assert.equal(again.result.correct, 1);
+});
+
+test('äldre sparning utan arkiv läses in med tomt arkiv', () => {
+  const s = parseState(JSON.stringify({ version: 1, xp: 3 }));
+  assert.deepEqual(s.archive, {});
+});

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   applyAnswer,
   createRng,
+  finishArchive,
   finishDaily,
   finishSession,
   PACE_SECONDS,
@@ -43,6 +44,8 @@ export interface SessionResult extends SessionOutcome {
   player: PlayerState;
   ratingAfter: Record<Delprov, number>;
   daily?: { dayKey: string; result: DailyResult };
+  /** Satt när ett gammalt pussel spelats från arkivet. */
+  archive?: { dayKey: string; result: DailyResult };
 }
 
 /** Avslutar ett träningspass. */
@@ -52,6 +55,11 @@ export function completePractice(o: SessionOutcome, now = Date.now()): SessionRe
 }
 
 /** Avslutar Dagens HP och sparar resultatet för dagen. */
+export function completeArchive(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
+  const { state, result } = finishArchive(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
+  return { ...o, player: state, ratingAfter: state.rating, archive: { dayKey, result } };
+}
+
 export function completeDaily(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
   const { state, result } = finishDaily(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
   return { ...o, player: state, ratingAfter: state.rating, daily: { dayKey, result } };

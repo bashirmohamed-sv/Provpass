@@ -198,3 +198,12 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent-t
 @media (prefers-reduced-motion: reduce) {
   .clock-fill, .sheet, .draw .check-path { transition: none; animation: none; stroke-dashoffset: 0; }
 }
+
+/* Arkiv */
+.archive-list { list-style: none; padding: 0; margin: 8px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.archive-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; min-height: 52px; border-top: 1px solid var(--line); }
+.archive-row:first-child { border-top: 0; }
+.archive-day { font-size: 15px; }
+.archive-done { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.archive-done .squares { gap: 3px; flex-wrap: nowrap; }
+.archive-play { background: transparent; color: var(--accent-text); border: 1.5px solid var(--accent-text); border-radius: 12px; padding: 8px 16px; font-weight: 700; font-size: 15px; min-height: 40px; }

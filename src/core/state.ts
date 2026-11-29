@@ -19,6 +19,7 @@ export function initialState(): PlayerState {
     frozenDays: [],
     freezeNotice: null,
     tipCounts: {},
+    archive: {},
   };
 }
 
@@ -216,6 +217,22 @@ export function masteryLevel(rating: number): { name: string; next: number | nul
 }
 
 /** Säker inläsning av sparat tillstånd; trasig eller gammal data ger ett nytt tillstånd. */
+/**
+ * Avslutar ett gammalt pussel som spelats från arkivet. Ger XP och påverkar nivån som vanligt,
+ * men räknas inte som dagens pussel och påverkar alltså inte streaken.
+ */
+export function finishArchive(
+  state: PlayerState,
+  summary: SessionSummary,
+  dayKey: string,
+  records: AnswerRecord[],
+  now: number,
+): { state: PlayerState; result: DailyResult } {
+  const result = state.archive[dayKey] ?? dailyResult(dayKey, records);
+  const base = finishSession(state, summary, now);
+  return { state: { ...base, archive: { ...state.archive, [dayKey]: result } }, result };
+}
+
 export function parseState(raw: string | null | undefined): PlayerState {
   if (!raw) return initialState();
   try {
@@ -233,6 +250,7 @@ export function parseState(raw: string | null | undefined): PlayerState {
       frozenDays: parsed.frozenDays ?? [],
       freezeNotice: parsed.freezeNotice ?? null,
       tipCounts: { ...(parsed.tipCounts ?? {}) },
+      archive: { ...(parsed.archive ?? {}) },
     } as PlayerState;
   } catch {
     return initialState();

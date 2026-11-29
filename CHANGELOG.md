@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Tidigare pussel
+
+- Längst ned på startsidan finns nu "Tidigare pussel": de senaste sju dagarnas pussel. Har du missat en dag kan du spela den i efterhand.
+- Ett pussel som spelas i efterhand ger XP, men räknas inte i streaken. Det står tydligt på resultatskärmen.
+- Dagar du redan har spelat visar dina rutor och hur många rätt du fick.
+- **Testa:** dagen efter att du har spelat, scrolla ned på startsidan och se gårdagens resultat. Hoppa över en dag och spela den i efterhand.
+
 ## 29 november 2026 – Nytt utseende och tydligare spel
 
 - Nya färger som är lättare att läsa, och ett mörkt läge som följer telefonens inställning.

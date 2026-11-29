@@ -129,3 +129,18 @@ export const NOG_HELP_AUTO_TIMES = 3;
 
 /** Etiketter på svarsalternativ efter svaret, så att rätt och fel inte bara visas med färg. */
 export const ANSWER_LABELS = { correct: 'Rätt svar', yours: 'Ditt svar' };
+
+// ---------- Arkiv ----------
+
+export const ARCHIVE_TITLE = 'Tidigare pussel';
+export const ARCHIVE_INTRO = 'Missade du en dag? Spela den i efterhand. Det ger XP men räknas inte i streaken.';
+export const ARCHIVE_NOTE = 'Spelat i efterhand. Räknas inte i streaken.';
+
+const WEEKDAYS = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
+
+/** "fredag 4 december" för en pusseldag (YYYY-MM-DD). */
+export function dayLabel(dayKey: string): string {
+  const [y, m, d] = dayKey.split('-').map(Number);
+  const wd = new Date(y, m - 1, d).getDay();
+  return `${WEEKDAYS[wd]} ${d} ${MONTHS[m - 1]}`;
+}

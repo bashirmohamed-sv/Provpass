@@ -1,7 +1,7 @@
 // Resultatskärmar och delning i webbversionen.
 import React, { useState } from 'react';
 import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, shareText, type DailyResult, type Delprov } from '../src/core';
-import { countdownText, DELPROV_INFO, resultHeadline, weakestDelprov } from '../src/game/copy';
+import { ARCHIVE_NOTE, countdownText, dayLabel, DELPROV_INFO, resultHeadline, weakestDelprov } from '../src/game/copy';
 import type { SessionResult } from '../src/game/useSession';
 import { Meter, Squares, SquaresLegend, useNow } from './ui';
 
@@ -61,6 +61,24 @@ export function DailyResultScreen({ result, onHome, onPractice }: { result: Sess
         <button className="primary" onClick={onHome}>Träna en del i taget</button>
       )}
       <button className="ghost wide" onClick={onHome}>Klart för idag</button>
+    </main>
+  );
+}
+
+/** Resultat för ett gammalt pussel från arkivet. Ingen streak och ingen nedräkning. */
+export function ArchiveResult({ result, onHome }: { result: SessionResult; onHome: () => void }) {
+  const a = result.archive!;
+  const d = a.result;
+  return (
+    <main className="screen result" data-testid="result">
+      <span className="eyebrow">Pussel #{d.number} · {dayLabel(a.dayKey)}</span>
+      <h2 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h2>
+      <Squares grid={d.grid} size={34} />
+      <SquaresLegend />
+      <p className="center muted" data-testid="archive-note">{ARCHIVE_NOTE}</p>
+      <ShareButton result={d} />
+      <p className="next-line">{formatDuration(d.timeMs)} · +{result.summary.xp} XP</p>
+      <button className="primary" onClick={onHome}>Till startsidan</button>
     </main>
   );
 }

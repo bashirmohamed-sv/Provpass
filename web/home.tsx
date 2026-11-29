@@ -1,6 +1,7 @@
 // Startsidan i webbversionen.
 import React from 'react';
 import {
+  archiveDays,
   dailyStreak,
   formatDuration,
   freezesLeft,
@@ -15,7 +16,10 @@ import {
   type PlayerState,
 } from '../src/core';
 import {
+  ARCHIVE_INTRO,
+  ARCHIVE_TITLE,
   countdownText,
+  dayLabel,
   dailyDifficultyLabel,
   DELPROV_INFO,
   freezeNoticeText,
@@ -26,10 +30,11 @@ import { dailyStarted } from '../src/game/dailyFlow';
 import { ShareButton } from './result';
 import { Meter, Squares, useNow } from './ui';
 
-export function Home({ player, onDaily, onPractice, onDismissNotice }: {
+export function Home({ player, onDaily, onPractice, onArchive, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
   onPractice: (d: Delprov) => void;
+  onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
 }) {
   const now = useNow(30000);
@@ -98,10 +103,41 @@ export function Home({ player, onDaily, onPractice, onDismissNotice }: {
       <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
+      <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
       <p className="footer">
         Prototyp. Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
     </main>
+  );
+}
+
+/** Tidigare dagars pussel. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
+function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
+  const days = archiveDays(dayKey);
+  if (days.length === 0) return null;
+  return (
+    <section className="archive" data-testid="archive">
+      <h2 className="section-title">{ARCHIVE_TITLE}</h2>
+      <p className="section-intro">{ARCHIVE_INTRO}</p>
+      <ul className="archive-list">
+        {days.map((d) => {
+          const played = player.daily[d] ?? player.archive[d];
+          return (
+            <li key={d} className="archive-row" data-testid={`archive-${d}`}>
+              <span className="archive-day">
+                <b>#{puzzleNumber(d)}</b> {dayLabel(d)}
+                {player.archive[d] && !player.daily[d] && <small className="muted"> · i efterhand</small>}
+              </span>
+              {played ? (
+                <span className="archive-done"><Squares grid={played.grid} size={14} /><span className="muted">{played.correct}/{played.total}</span></span>
+              ) : (
+                <button className="archive-play" onClick={() => onArchive(d)} data-testid={`archive-play-${d}`}>Spela</button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

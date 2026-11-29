@@ -171,6 +171,8 @@ export interface PlayerState {
   freezeNotice: string[] | null;
   /** Hur många gånger varje förklaring/tips har visats, t.ex. { pace: 1, nog: 2 }. */
   tipCounts: Record<string, number>;
+  /** Gamla pussel som spelats i efterhand från arkivet. Räknas inte i streaken. */
+  archive: Record<string, DailyResult>;
 }
 
 export interface DailyProgress {

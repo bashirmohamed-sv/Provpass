@@ -27,6 +27,11 @@ export interface DailyStart {
   outcome: SessionOutcome | null;
 }
 
+/** Uppgifterna i ett tidigare dagars pussel (samma som alla fick den dagen). */
+export function archiveItems(dayKey: string): Item[] {
+  return selectDaily(ALL_ITEMS, dayKey);
+}
+
 export function startDaily(player: PlayerState, now = Date.now()): DailyStart {
   const dayKey = puzzleDay(now);
   const items = selectDaily(ALL_ITEMS, dayKey);

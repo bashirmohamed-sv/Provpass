@@ -15,3 +15,9 @@ test('kontrastformeln stämmer med kända värden', () => {
   assert.equal(contrast('#000000', '#FFFFFF').toFixed(1), '21.0');
   assert.equal(contrast('#FFFFFF', '#FFFFFF').toFixed(1), '1.0');
 });
+
+import { dayLabel } from './copy';
+test('datum i arkivet skrivs på svenska', () => {
+  assert.equal(dayLabel('2026-12-04'), 'fredag 4 december');
+  assert.equal(dayLabel('2026-11-29'), 'söndag 29 november');
+});

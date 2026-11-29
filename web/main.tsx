@@ -6,12 +6,13 @@ import { createRoot } from 'react-dom/client';
 import { countTip, parseState, puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { PACE_TIP, sessionTitle } from '../src/game/copy';
+import { archiveItems } from '../src/game/dailyFlow';
 import { applyDailyProgress, mergeTips, startDaily } from '../src/game/dailyFlow';
 import { cssVariables, DARK, LIGHT } from '../src/game/theme';
-import { completeDaily, completePractice, type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
+import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { Home } from './home';
 import { Play } from './play';
-import { DailyResultScreen, PracticeResult } from './result';
+import { ArchiveResult, DailyResultScreen, PracticeResult } from './result';
 import { useNow } from './ui';
 
 // Färgerna kommer från src/game/theme.ts, samma som i appen. Mörkt läge följer telefonens inställning.
@@ -41,7 +42,16 @@ function savePlayer(p: PlayerState) {
 
 // ---------- App ----------
 
-type PlayScreen = { name: 'play'; source: SessionSource; dayKey?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; key: number };
+type PlayScreen = {
+  name: 'play';
+  source: SessionSource;
+  dayKey?: string;
+  /** Satt när ett gammalt pussel spelas från arkivet. */
+  archiveDay?: string;
+  initialRecords?: AnswerRecord[];
+  player?: PlayerState;
+  key: number;
+};
 type Screen = { name: 'home' } | PlayScreen | { name: 'pace-tip'; then: PlayScreen } | { name: 'result'; result: SessionResult };
 
 function App() {
@@ -81,8 +91,12 @@ function App() {
     go({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
   }, [go]);
 
-  const finish = useCallback((outcome: SessionOutcome, dayKey?: string) => {
-    const result = outcome.kind === 'DAILY' && dayKey ? completeDaily(outcome, dayKey) : completePractice(outcome);
+  const finish = useCallback((outcome: SessionOutcome, dayKey?: string, archiveDay?: string) => {
+    const result = archiveDay
+      ? completeArchive(outcome, archiveDay)
+      : outcome.kind === 'DAILY' && dayKey
+        ? completeDaily(outcome, dayKey)
+        : completePractice(outcome);
     // Tips som visats under passet räknades i det sparade tillståndet; behåll dem.
     setPlayer((cur) => ({ ...result.player, tipCounts: mergeTips(result.player.tipCounts, cur.tipCounts) }));
     setScreen({ name: 'result', result });
@@ -98,10 +112,14 @@ function App() {
     go({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
   }, [player, setPlayer, finish, go]);
 
+  const archive = useCallback((day: string) => {
+    go({ name: 'play', source: { kind: 'DAILY', fixed: archiveItems(day) }, archiveDay: day, key: Date.now() });
+  }, [go]);
+
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onPractice={practice} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onPractice={practice} onArchive={archive} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'pace-tip') {
     const start = () => {
@@ -119,7 +137,7 @@ function App() {
     );
   }
   if (screen.name === 'play') {
-    const { dayKey } = screen;
+    const { dayKey, archiveDay } = screen;
     const isDaily = screen.source.kind === 'DAILY' && !!dayKey;
     return (
       <Play
@@ -129,14 +147,15 @@ function App() {
         initialRecords={screen.initialRecords}
         onProgress={isDaily ? (e) => setPlayer((p) => applyDailyProgress(p, dayKey!, e)) : undefined}
         confirmQuit={isDaily}
-        title={isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
-        onFinish={(o) => finish(o, dayKey)}
+        title={archiveDay ? `Pussel #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
+        onFinish={(o) => finish(o, dayKey, archiveDay)}
         onQuit={home}
         onTipShown={tipShown}
       />
     );
   }
   const r = screen.result;
+  if (r.archive) return <ArchiveResult result={r} onHome={home} />;
   return r.daily ? (
     <DailyResultScreen result={r} onHome={home} onPractice={practice} />
   ) : (

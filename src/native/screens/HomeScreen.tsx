@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import {
+  archiveDays,
   dailyStreak,
   formatDuration,
   freezesLeft,
@@ -14,16 +15,17 @@ import {
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { countdownText, dailyDifficultyLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText } from '../../game/copy';
+import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText } from '../../game/copy';
 import { dailyStarted } from '../../game/dailyFlow';
 import { ShareButton, useNow } from '../components/daily';
 import { Meter, Squares, useStyles } from '../components/ui';
 import { radius, space, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
+export function HomeScreen({ player, onDaily, onPractice, onArchive, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
   onPractice: (d: Delprov) => void;
+  onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
 }) {
   const st = useStyles(makeStyles);
@@ -135,10 +137,48 @@ export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
         </View>
       ))}
 
+      <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
+
       <Text style={st.footer}>
         Uppgifterna är skrivna för Provpass. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </Text>
     </ScrollView>
+  );
+}
+
+/** Tidigare dagars pussel. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
+function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
+  const st = useStyles(makeStyles);
+  const days = archiveDays(dayKey);
+  if (days.length === 0) return null;
+  return (
+    <View>
+      <Text style={st.section}>{ARCHIVE_TITLE}</Text>
+      <Text style={st.intro}>{ARCHIVE_INTRO}</Text>
+      <View style={st.archiveList}>
+        {days.map((d, i) => {
+          const played = player.daily[d] ?? player.archive[d];
+          return (
+            <View key={d} style={[st.archiveRow, i > 0 && st.archiveBorder]}>
+              <Text style={st.archiveDay}>
+                <Text style={{ fontWeight: '800' }}>#{puzzleNumber(d)}</Text> {dayLabel(d)}
+                {player.archive[d] && !player.daily[d] ? <Text style={st.statLabel}> · i efterhand</Text> : null}
+              </Text>
+              {played ? (
+                <View style={{ alignItems: 'flex-end', gap: 2 }}>
+                  <Squares grid={played.grid} size={12} />
+                  <Text style={st.statLabel}>{played.correct}/{played.total}</Text>
+                </View>
+              ) : (
+                <Pressable onPress={() => onArchive(d)} style={({ pressed }) => [st.archivePlay, pressed && { opacity: 0.8 }]} accessibilityRole="button" accessibilityLabel={`Spela pussel ${puzzleNumber(d)}, ${dayLabel(d)}`}>
+                  <Text style={st.archivePlayText}>Spela</Text>
+                </Pressable>
+              )}
+            </View>
+          );
+        })}
+      </View>
+    </View>
   );
 }
 
@@ -189,5 +229,11 @@ const makeStyles = (p: Palette) => ({
   gameName: { fontSize: 17, fontWeight: '800' as const, color: p.ink },
   gameHow: { fontSize: 14, color: p.muted, lineHeight: 19 },
   level: { fontSize: 13, fontWeight: '700' as const, color: p.muted, marginTop: space(1) },
+  archiveList: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, marginTop: space(2) },
+  archiveRow: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, gap: space(2), paddingVertical: space(2.5), paddingHorizontal: space(3.5), minHeight: 52 },
+  archiveBorder: { borderTopWidth: 1, borderTopColor: p.line },
+  archiveDay: { fontSize: 15, color: p.ink, flexShrink: 1 },
+  archivePlay: { borderWidth: 1.5, borderColor: p.accentText, borderRadius: 12, paddingVertical: space(2), paddingHorizontal: space(4), minHeight: 40, justifyContent: 'center' as const },
+  archivePlayText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
   footer: { fontSize: 12, color: p.muted, marginTop: space(6), lineHeight: 17 },
 });
