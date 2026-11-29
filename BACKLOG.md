@@ -4,11 +4,10 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 ## Nästa
 
-1. **Mer innehåll i MEK.** Minst 40 nya meningar, varav en tredjedel med två luckor.
-2. **Kartor i DTK.** Egna, enkla kartor ritade med kod (till exempel en påhittad region med siffror per kommun) och 3 frågor per karta.
-3. **HP-prognos.** Visa ett uppskattat normerat resultat 0,0–2,0 med osäkerhetsintervall när spelaren har minst 40 svar per provdel, enligt designdokumentet. Visa den inte innan dess.
-4. **Strategikort.** Korta tips (under 60 sekunder) som låses upp när samma typ av fel har gjorts tre gånger.
-5. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
+1. **Kartor i DTK.** Egna, enkla kartor ritade med kod (till exempel en påhittad region med siffror per kommun) och 3 frågor per karta.
+2. **HP-prognos.** Visa ett uppskattat normerat resultat 0,0–2,0 med osäkerhetsintervall när spelaren har minst 40 svar per provdel, enligt designdokumentet. Visa den inte innan dess.
+3. **Strategikort.** Korta tips (under 60 sekunder) som låses upp när samma typ av fel har gjorts tre gånger.
+4. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
 
 ## Frågor till ägaren
 
@@ -26,5 +25,6 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 - Startnivå: första dagens pussel fungerar som snabbtest, eftersom nivån ändras snabbt de första svaren (K-faktor 64 i `src/core/elo.ts`). "Så funkar det" säger det. Ingen separat snabbtestskärm behövs.
 - Arkiv med de senaste 7 dagarnas pussel (webb och app). Spelas en gång i efterhand, ger XP och påverkar nivån, men räknas inte i streaken (`player.archive`).
 - 6 nya svenska och 6 nya engelska lästexter med 3 frågor var (nu 12 + 12 texter).
+- 42 nya meningar med luckor, varav 14 med två luckor (nu 78).
 - Skydd för gamla dagspussel: nytt innehåll får `since` (första pusseldag), och `npm run content` stoppar om ett pussel som redan har funnits ändras (`scripts/daily-history.json`).
 - Typkontroll av hela koden (även appen) i GitHub Actions. Den körs bara där, eftersom appens paket inte finns i agentens sandlåda: kontrollera att körningen blir grön efter varje ändring.

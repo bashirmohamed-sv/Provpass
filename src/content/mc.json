@@ -612,6 +612,762 @@
     ]
   },
   {
+    "id": "mek-037",
+    "delprov": "MEK",
+    "prompt": "Mötet blev kortare än planerat, ___ flera punkter på dagordningen ströks.",
+    "options": [
+      "eftersom",
+      "trots att",
+      "innan",
+      "om"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Att punkter ströks förklarar varför mötet blev kortare, så det behövs ett orsaksord.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-038",
+    "delprov": "MEK",
+    "prompt": "Resultaten var ___: tre av fyra studier pekade åt samma håll.",
+    "options": [
+      "slumpmässiga",
+      "entydiga",
+      "motsägelsefulla",
+      "obefintliga"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Kolonet förklarar ordet: när nästan alla studier pekar åt samma håll är resultaten entydiga.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-039",
+    "delprov": "MEK",
+    "prompt": "Trots sin ringa ålder uppträdde hon med stor ___ inför publiken.",
+    "options": [
+      "rastlöshet",
+      "blyghet",
+      "osäkerhet",
+      "säkerhet"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "\"Trots sin ringa ålder\" leder till en motsats: man väntar sig nervositet men hon var säker.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-040",
+    "delprov": "MEK",
+    "prompt": "Förslaget var så ___ att det knappt gick att genomföra i praktiken.",
+    "options": [
+      "orealistiskt",
+      "beprövat",
+      "genomtänkt",
+      "blygsamt"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Något som knappt går att genomföra är orealistiskt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-041",
+    "delprov": "MEK",
+    "prompt": "Han brukade ___ sina misstag i stället för att erkänna dem.",
+    "options": [
+      "rätta",
+      "redovisa",
+      "medge",
+      "bortförklara"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "\"I stället för att erkänna\" kräver motsatsen till att erkänna, alltså att bortförklara.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-042",
+    "delprov": "MEK",
+    "prompt": "Befolkningen i glesbygden har ___ i flera decennier, och många skolor har fått stänga.",
+    "options": [
+      "föryngrats",
+      "minskat",
+      "stabiliserats",
+      "ökat"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Att skolor stängs förklaras av att det bor färre människor där.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-043",
+    "delprov": "MEK",
+    "prompt": "Efter den långa torkan var marken så ___ att regnet rann av i stället för att sugas upp.",
+    "options": [
+      "hård",
+      "bördig",
+      "fuktig",
+      "porös"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Vatten rinner av när marken är hård och uttorkad. Fuktig eller porös mark suger upp vatten.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-044",
+    "delprov": "MEK",
+    "prompt": "Kritiken mot boken var ___, men författaren valde att inte bemöta den.",
+    "options": [
+      "svidande",
+      "smickrande",
+      "positiv",
+      "obefintlig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "\"Men … valde att inte bemöta den\" förutsätter kritik som var värd att svara på, alltså hård kritik.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-045",
+    "delprov": "MEK",
+    "prompt": "Det nya läkemedlet ___ symtomen men botar inte sjukdomen.",
+    "options": [
+      "påskyndar",
+      "orsakar",
+      "lindrar",
+      "förvärrar"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "\"Men botar inte\" visar att läkemedlet gör något positivt men begränsat: det lindrar.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-046",
+    "delprov": "MEK",
+    "prompt": "Avtalet är ___ och kan därför inte ändras utan att båda parter godkänner det.",
+    "options": [
+      "ogiltigt",
+      "frivilligt",
+      "bindande",
+      "tillfälligt"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Ett avtal som inte kan ändras ensidigt är bindande.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-047",
+    "delprov": "MEK",
+    "prompt": "Forskaren var ___ i sina slutsatser och påpekade att fler studier behövdes.",
+    "options": [
+      "tvärsäker",
+      "överdriven",
+      "försiktig",
+      "slarvig"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Den som säger att fler studier behövs drar inte för stora slutsatser: hon är försiktig.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-048",
+    "delprov": "MEK",
+    "prompt": "Byggnaden ___ redan på 1700-talet och är därmed en av de äldsta i staden.",
+    "options": [
+      "uppfördes",
+      "revs",
+      "moderniserades",
+      "byggdes om"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Byggnaden är en av de äldsta för att den byggdes tidigt. Att den byggdes om eller moderniserades säger inget om hur gammal den är, och en riven byggnad finns inte kvar.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-049",
+    "delprov": "MEK",
+    "prompt": "Hennes argument var ___, och ingen i panelen lyckades motbevisa dem.",
+    "options": [
+      "övertygande",
+      "irrelevanta",
+      "förvirrade",
+      "svaga"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Argument som ingen kan motbevisa är övertygande.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-050",
+    "delprov": "MEK",
+    "prompt": "Företaget ___ sina anställda att arbeta hemifrån, men de flesta valde ändå att komma till kontoret.",
+    "options": [
+      "uppmuntrade",
+      "förbjöd",
+      "tvingade",
+      "hindrade"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "\"Men … valde ändå\" visar att de anställda hade ett val. Ett förbud eller tvång lämnar inget val, och \"hindrade\" stämmer inte med \"ändå\".",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-051",
+    "delprov": "MEK",
+    "prompt": "Den tidigare så ___ debattören hade blivit märkbart mer eftertänksam med åren.",
+    "options": [
+      "försiktiga",
+      "stridslystna",
+      "ödmjuka",
+      "tystlåtna"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Tidigare så … hade blivit mer eftertänksam\" kräver en motsats till eftertänksam, alltså stridslysten.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-052",
+    "delprov": "MEK",
+    "prompt": "Skillnaden mellan de två metoderna är ___ och saknar betydelse för resultatet.",
+    "options": [
+      "påtaglig",
+      "marginell",
+      "växande",
+      "avgörande"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "En skillnad som saknar betydelse är marginell.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-053",
+    "delprov": "MEK",
+    "prompt": "Planen kritiserades för att vara ___, eftersom den bara tog hänsyn till de närmaste åren.",
+    "options": [
+      "kortsiktig",
+      "långsiktig",
+      "ambitiös",
+      "genomarbetad"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "En plan som bara ser till de närmaste åren är kortsiktig.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-054",
+    "delprov": "MEK",
+    "prompt": "Han är ___ till sin natur och tar sällan initiativ till samtal med främlingar.",
+    "options": [
+      "reserverad",
+      "pratsam",
+      "impulsiv",
+      "utåtriktad"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Den som sällan tar kontakt med främlingar är reserverad.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-055",
+    "delprov": "MEK",
+    "prompt": "Eftersom tågen var kraftigt försenade blev många resenärer ___.",
+    "options": [
+      "otåliga",
+      "avslappnade",
+      "belåtna",
+      "förväntansfulla"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Förseningar leder till otålighet, inte till belåtenhet eller avslappning.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-056",
+    "delprov": "MEK",
+    "prompt": "Vittnet gav en ___ beskrivning av händelsen, med detaljer som polisen senare kunde bekräfta.",
+    "options": [
+      "vag",
+      "motsägelsefull",
+      "påhittad",
+      "noggrann"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Detaljer som går att bekräfta tyder på en noggrann beskrivning.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-057",
+    "delprov": "MEK",
+    "prompt": "Lagförslaget har mötts av ___ motstånd, och regeringen överväger nu att dra tillbaka det.",
+    "options": [
+      "massivt",
+      "svagt",
+      "obetydligt",
+      "tillfälligt"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Regeringen överväger att dra tillbaka förslaget, så motståndet måste ha varit stort.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-058",
+    "delprov": "MEK",
+    "prompt": "Den gamla teorin har numera ___ av en mer heltäckande förklaring.",
+    "options": [
+      "ersatts",
+      "bekräftats",
+      "föregåtts",
+      "inspirerats"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "\"Numera … av en mer heltäckande förklaring\" visar att den gamla teorin inte längre gäller: den har ersatts.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-059",
+    "delprov": "MEK",
+    "prompt": "Att hon fick priset var ingen ___; hon hade länge räknats som favorit.",
+    "options": [
+      "självklarhet",
+      "överraskning",
+      "framgång",
+      "förtjänst"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Den som länge räknats som favorit överraskar inte när hon vinner.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-060",
+    "delprov": "MEK",
+    "prompt": "Diskussionen var ___ och ledde inte fram till några beslut.",
+    "options": [
+      "fruktlös",
+      "givande",
+      "avgörande",
+      "konstruktiv"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "En diskussion utan beslut beskrivs som fruktlös.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-061",
+    "delprov": "MEK",
+    "prompt": "Den lilla förändringen fick ___ följder som ingen hade kunnat förutse.",
+    "options": [
+      "oanade",
+      "förväntade",
+      "obefintliga",
+      "planerade"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Följder som ingen kunnat förutse är oanade.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-062",
+    "delprov": "MEK",
+    "prompt": "Undersökningen ___ den tidigare uppfattningen att problemet var begränsat till storstäderna; det visade sig finnas i hela landet.",
+    "options": [
+      "vederlade",
+      "stärkte",
+      "byggde på",
+      "upprepade"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Problemet fanns i hela landet, så uppfattningen att det bara gällde storstäderna var fel. Undersökningen vederlade den.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-063",
+    "delprov": "MEK",
+    "prompt": "Han talade med sådan ___ att publiken trodde att han själv hade upplevt händelserna.",
+    "options": [
+      "inlevelse",
+      "tvekan",
+      "likgiltighet",
+      "distans"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Att publiken trodde att han varit med tyder på att han berättade med stor inlevelse.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-064",
+    "delprov": "MEK",
+    "prompt": "Beslutet var ___, men det fattades av en enig styrelse.",
+    "options": [
+      "självklart",
+      "enhälligt",
+      "okontroversiellt",
+      "kontroversiellt"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Men … av en enig styrelse\" kräver en motsats till enighet: beslutet var omstritt utanför styrelsen, alltså kontroversiellt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-065",
+    "delprov": "MEK",
+    "prompt": "Medan den förra rapporten var ___, är den nya betydligt mer ___.",
+    "options": [
+      "optimistisk – hoppfull",
+      "dyster – nedslående",
+      "optimistisk – dyster",
+      "positiv – lovande"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"Medan … betydligt mer\" kräver två motsatser. Bara optimistisk och dyster är motsatser.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-066",
+    "delprov": "MEK",
+    "prompt": "Eftersom materialet är både ___ och ___, används det ofta i flygplan.",
+    "options": [
+      "lätt – starkt",
+      "dyrt – tungt",
+      "tungt – starkt",
+      "lätt – skört"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "I flygplan behövs material som väger lite men håller. Lätt och starkt passar.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-067",
+    "delprov": "MEK",
+    "prompt": "Försöket ___, men forskarna ___ inte och gjorde ett nytt försök året därpå.",
+    "options": [
+      "misslyckades – fortsatte",
+      "lyckades – gav upp",
+      "misslyckades – vågade",
+      "misslyckades – gav upp"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Ett nytt försök tyder på att det första misslyckades och att forskarna inte gav upp. Att de inte fortsatte eller inte vågade stämmer inte med att de gjorde ett nytt försök.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-068",
+    "delprov": "MEK",
+    "prompt": "Hennes stil är ___ och ___: varje ord är noga valt och inget är överflödigt.",
+    "options": [
+      "lättsam – vag",
+      "stram – ordrik",
+      "yvig – precis",
+      "stram – precis"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Kolonet förklarar: noga valda ord och inget överflödigt betyder att stilen är stram och precis.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-069",
+    "delprov": "MEK",
+    "prompt": "Han var ___ mot förslaget till en början, men med tiden blev han dess mest ___ förespråkare.",
+    "options": [
+      "skeptisk – tveksamma",
+      "likgiltig – svala",
+      "skeptisk – ivriga",
+      "positiv – ivriga"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"Till en början … men med tiden\" anger en förändring från motstånd till starkt stöd.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-070",
+    "delprov": "MEK",
+    "prompt": "Trots att uppgiften verkade ___, visade den sig vara mycket ___.",
+    "options": [
+      "enkel – krävande",
+      "svår – mödosam",
+      "enkel – lätt",
+      "krävande – svår"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "\"Trots att\" kräver en motsats mellan hur uppgiften verkade och hur den var.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-071",
+    "delprov": "MEK",
+    "prompt": "Bristen på ___ gjorde att projektet ___ flera månader.",
+    "options": [
+      "personal – påskyndades",
+      "problem – försenades",
+      "personal – försenades",
+      "pengar – tidigarelades"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "En brist på något nödvändigt, som personal, leder till förseningar.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-072",
+    "delprov": "MEK",
+    "prompt": "Det som först såg ut som en ___ upptäckt visade sig vid närmare granskning vara ett ___.",
+    "options": [
+      "viktig – framsteg",
+      "banbrytande – mätfel",
+      "banbrytande – genombrott",
+      "obetydlig – mätfel"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Såg ut som … visade sig vara\" anger en besvikelse: en stor upptäckt som egentligen var ett fel.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-073",
+    "delprov": "MEK",
+    "prompt": "Domaren ansåg att straffet var alltför ___ och ___ det därför.",
+    "options": [
+      "strängt – skärpte",
+      "milt – mildrade",
+      "rimligt – ändrade",
+      "milt – skärpte"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Ett straff som är för milt skärps. Ett för strängt straff skulle mildras, inte skärpas.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-074",
+    "delprov": "MEK",
+    "prompt": "I takt med att efterfrågan ___, sjönk också ___ för varan.",
+    "options": [
+      "ökade – priset",
+      "ökade – kostnaden",
+      "minskade – priset",
+      "ökade – kvaliteten"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "\"Sjönk också\" kräver att efterfrågan också sjönk, alltså minskade. När efterfrågan minskar sjunker normalt priset.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-075",
+    "delprov": "MEK",
+    "prompt": "Hon var ___ till sin läggning och föredrog att arbeta ___.",
+    "options": [
+      "sällskaplig – tyst",
+      "utåtriktad – ensam",
+      "inåtvänd – ensam",
+      "inåtvänd – i grupp"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "En inåtvänd person föredrar ofta att arbeta ensam.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-076",
+    "delprov": "MEK",
+    "prompt": "Debatten blev allt mer ___, och till slut fick mötesledaren ___ den.",
+    "options": [
+      "lugn – avsluta",
+      "saklig – avbryta",
+      "hätsk – avbryta",
+      "hätsk – förlänga"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "En debatt som avbryts har spårat ur, alltså blivit hätsk.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-077",
+    "delprov": "MEK",
+    "prompt": "Den ___ ekonomin gjorde att familjen tvingades ___ på allt utom det nödvändigaste.",
+    "options": [
+      "stabila – slösa",
+      "ansträngda – satsa",
+      "ansträngda – spara",
+      "goda – spara"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Med ont om pengar måste man spara på allt som inte är nödvändigt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
+    "id": "mek-078",
+    "delprov": "MEK",
+    "prompt": "Studien är visserligen ___, men resultaten bör ändå tolkas med ___ eftersom urvalet var litet.",
+    "options": [
+      "ointressant – försiktighet",
+      "intressant – försiktighet",
+      "intressant – säkerhet",
+      "banbrytande – entusiasm"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Visserligen … men\" kräver något positivt följt av en reservation. Ett litet urval kräver försiktighet.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2026-11-30"
+  },
+  {
     "id": "las-001",
     "delprov": "LÄS",
     "prompt": "Vad är textens huvudsakliga budskap?",

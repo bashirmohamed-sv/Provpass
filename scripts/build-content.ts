@@ -61,13 +61,13 @@ function shuffled(correct: string, distractors: string[], seed: number) {
   return { options, answer: options.indexOf(correct) };
 }
 
-MEK_ROWS.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation], i) => {
+MEK_ROWS.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation, since], i) => {
   const blanks = (prompt.match(/___/g) ?? []).length;
   for (const o of [correct, d1, d2, d3]) {
     const parts = o.split(' – ').length;
     if (parts !== blanks) fail(`MEK ${i + 1}: alternativet "${o}" har ${parts} delar men meningen har ${blanks} luckor`);
   }
-  addMc('MEK', { prompt, ...shuffled(correct, [d1, d2, d3], 1000 + i), difficulty, explanation, tags: ['mek'] });
+  addMc('MEK', { prompt, ...shuffled(correct, [d1, d2, d3], 1000 + i), difficulty, explanation, tags: ['mek'], ...(since ? { since } : {}) });
 });
 
 const passages: Passage[] = [];

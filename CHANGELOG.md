@@ -2,6 +2,11 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Fler meningar med luckor
+
+- 42 nya uppgifter i Fyll i meningen. Det är mer än dubbelt så många som förut, och 14 av dem har två luckor.
+- **Testa:** träna Fyll i meningen några gånger. Säg till om något svarsalternativ också verkar kunna vara rätt.
+
 ## 29 november 2026 – Fler texter att läsa
 
 - Tolv nya texter med tre frågor var: sex på svenska (läsförståelse) och sex på engelska (engelsk läsförståelse). Det är dubbelt så många som förut.
