@@ -50,3 +50,34 @@ test('kartor: varje kommun har plats för sitt namn och allt ritas inom bilden',
     assert.ok(l.description?.includes('gränsar till'));
   }
 });
+
+import { initialState as freshState, parseState as readState, type AnswerRecord as Rec } from '../core';
+import { ALL_ITEMS } from './content';
+import { applyStrategy, cardFor, STRATEGY_CARDS } from './strategy';
+test('strategikort: tre fel av samma typ låser upp kortet en gång', () => {
+  const ordItems = ALL_ITEMS.filter((i) => i.delprov === 'ORD').slice(0, 4);
+  const rec = (id: string, correct: boolean): Rec => ({ itemId: id, delprov: 'ORD', correct, timeMs: 5000, timedOut: false, at: 0 });
+  const a = applyStrategy(freshState(), [rec(ordItems[0].id, false), rec(ordItems[1].id, true), rec(ordItems[2].id, false)]);
+  assert.equal(a.unlocked.length, 0);
+  assert.equal(a.state.strategy.errors.ord, 2);
+  const b = applyStrategy(a.state, [rec(ordItems[3].id, false)]);
+  assert.deepEqual(b.unlocked.map((c) => c.id), ['ord']);
+  const c = applyStrategy(b.state, [rec(ordItems[0].id, false)]);
+  assert.equal(c.unlocked.length, 0);
+  assert.deepEqual(c.state.strategy.unlocked, ['ord']);
+});
+test('strategikort: ämneskort före delprovets kort, och varje del har ett kort', () => {
+  const karta = ALL_ITEMS.find((i) => i.tags.includes('karta'))!;
+  assert.equal(cardFor(karta)?.id, 'dtk-karta');
+  for (const d of ['ORD', 'KVA', 'MEK', 'XYZ', 'LÄS', 'NOG', 'ELF', 'DTK']) {
+    assert.ok(STRATEGY_CARDS.some((c) => c.delprov === d && !c.tag), d);
+  }
+  // Under en minut att läsa: högst cirka 90 ord.
+  for (const c of STRATEGY_CARDS) assert.ok(c.text.split(/\s+/).length <= 90, c.id);
+  // Varje ämneskort ska ha minst en uppgift.
+  for (const c of STRATEGY_CARDS.filter((x) => x.tag)) assert.ok(ALL_ITEMS.some((i) => i.delprov === c.delprov && i.tags.includes(c.tag!)), c.id);
+});
+test('äldre sparning utan strategikort läses in', () => {
+  const s = readState(JSON.stringify({ version: 1 }));
+  assert.deepEqual(s.strategy, { errors: {}, unlocked: [] });
+});

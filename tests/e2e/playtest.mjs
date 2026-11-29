@@ -143,6 +143,25 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
 
 await page.setViewportSize({ width: 390, height: 844 });
 
+// ---- 1b. Strategikort: tre fel av samma typ låser upp ett kort ----
+check((await page.getByTestId('strategy').count()) === 0, 'inga strategikort ska finnas efter ett fel per del');
+await page.getByTestId('practice-ORD').click();
+{
+  let n = 0;
+  while (!(await page.getByTestId('result').count())) {
+    const correct = n >= 2; // två fel här + ett från första träningen = tre
+    await answerCurrent(correct);
+    await advance(correct);
+    n++;
+  }
+}
+check((await page.getByTestId('strategy-card').count()) === 1, 'ett strategikort ska låsas upp efter tre fel i ordfrågor');
+check((await page.getByTestId('strategy-card').innerText()).includes('Dela upp ordet'), 'fel strategikort');
+await page.getByTestId('strategy-card').scrollIntoViewIfNeeded();
+await shot('12-strategikort');
+await page.getByText('Klart för nu').click();
+check((await page.locator('.strategy-item').count()) === 1, 'startsidan ska visa det upplåsta kortet');
+
 // ---- 2. Dagens HP dag 1: ett fel, delning, låst efter spel ----
 const day1 = await playDaily(3, '20-dagens');
 check((await page.getByTestId('score').innerText()) === '7 av 8 rätt', 'dag 1 ska vara 7/8');

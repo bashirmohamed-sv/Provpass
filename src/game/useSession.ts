@@ -18,6 +18,7 @@ import {
   type SessionKind,
   type SessionSummary,
 } from '../core';
+import { applyStrategy, type StrategyCard } from './strategy';
 
 // Plattformsoberoende spellogik för ett pass. Används av både Expo-appen och webbversionen.
 // Klarar både träning i ett delprov och blandade pass (Dagens HP): provtakten följer
@@ -46,23 +47,28 @@ export interface SessionResult extends SessionOutcome {
   daily?: { dayKey: string; result: DailyResult };
   /** Satt när ett gammalt pussel spelats från arkivet. */
   archive?: { dayKey: string; result: DailyResult };
+  /** Strategikort som låstes upp av det här passet. */
+  newCards: StrategyCard[];
 }
 
 /** Avslutar ett träningspass. */
 export function completePractice(o: SessionOutcome, now = Date.now()): SessionResult {
-  const player = finishSession(o.playerAfterAnswers, o.summary, now);
-  return { ...o, player, ratingAfter: player.rating };
+  const s = applyStrategy(finishSession(o.playerAfterAnswers, o.summary, now), o.records);
+  return { ...o, player: s.state, ratingAfter: s.state.rating, newCards: s.unlocked };
 }
 
 /** Avslutar Dagens HP och sparar resultatet för dagen. */
 export function completeArchive(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
   const { state, result } = finishArchive(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
-  return { ...o, player: state, ratingAfter: state.rating, archive: { dayKey, result } };
+  const s = applyStrategy(state, o.records);
+  return { ...o, player: s.state, ratingAfter: s.state.rating, archive: { dayKey, result }, newCards: s.unlocked };
 }
 
 export function completeDaily(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
   const { state, result } = finishDaily(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
-  return { ...o, player: state, ratingAfter: state.rating, daily: { dayKey, result } };
+  // Fel räknas bara första gången pusslet avslutas (öppnas det igen finns resultatet redan).
+  const s = o.playerAfterAnswers.daily[dayKey] ? { state, unlocked: [] } : applyStrategy(state, o.records);
+  return { ...o, player: s.state, ratingAfter: s.state.rating, daily: { dayKey, result }, newCards: s.unlocked };
 }
 
 /** Händelser som skickas medan passet pågår, så att Dagens HP kan sparas fråga för fråga. */

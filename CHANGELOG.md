@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Strategikort
+
+- När du har svarat fel på samma typ av fråga tre gånger får du ett strategikort: ett kort tips som tar under en minut att läsa. Det finns till exempel för ordfrågor, procent och kartor.
+- Kortet visas på resultatskärmen, och alla kort du har fått finns under "Dina strategikort" på startsidan.
+- **Testa:** svara fel med flit tre gånger i Ordförståelse och se kortet efter passet. Är tipsen begripliga och till hjälp?
+
 ## 29 november 2026 – Kartor
 
 - Diagram och tabeller har nu också kartor: tre påhittade län där varje kommun har ett värde, till exempel antal invånare.

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import {
   archiveDays,
@@ -17,6 +17,7 @@ import {
 } from '../../core';
 import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText } from '../../game/copy';
 import { dailyStarted } from '../../game/dailyFlow';
+import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
 import { Meter, Squares, useStyles } from '../components/ui';
 import { radius, space, type Palette } from '../theme';
@@ -137,12 +138,42 @@ export function HomeScreen({ player, onDaily, onPractice, onArchive, onDismissNo
         </View>
       ))}
 
+      <Strategy player={player} />
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
 
       <Text style={st.footer}>
         Uppgifterna är skrivna för Provpass. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </Text>
     </ScrollView>
+  );
+}
+
+/** Upplåsta strategikort. Tryck på ett kort för att läsa det. */
+function Strategy({ player }: { player: PlayerState }) {
+  const st = useStyles(makeStyles);
+  const [open, setOpen] = useState<string | null>(null);
+  const cards = player.strategy.unlocked.map(cardById).filter((c): c is StrategyCard => !!c);
+  if (cards.length === 0) return null;
+  return (
+    <View>
+      <Text style={st.section}>Dina strategikort</Text>
+      <Text style={st.intro}>Korta tips som låses upp när du har svarat fel på samma typ av fråga tre gånger.</Text>
+      {cards.map((c) => (
+        <Pressable
+          key={c.id}
+          onPress={() => setOpen(open === c.id ? null : c.id)}
+          style={st.strategyItem}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: open === c.id }}
+        >
+          <Text style={st.archiveDay}>
+            <Text style={{ fontWeight: '800' }}>{c.title}</Text>
+            <Text style={st.statLabel}> · {DELPROV_INFO[c.delprov].title}</Text>
+          </Text>
+          {open === c.id && <Text style={[st.howText, { marginTop: space(2) }]}>{c.text}</Text>}
+        </Pressable>
+      ))}
+    </View>
   );
 }
 
@@ -229,6 +260,7 @@ const makeStyles = (p: Palette) => ({
   gameName: { fontSize: 17, fontWeight: '800' as const, color: p.ink },
   gameHow: { fontSize: 14, color: p.muted, lineHeight: 19 },
   level: { fontSize: 13, fontWeight: '700' as const, color: p.muted, marginTop: space(1) },
+  strategyItem: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, padding: space(3.5), marginTop: space(2), minHeight: 48 },
   archiveList: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, marginTop: space(2) },
   archiveRow: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, gap: space(2), paddingVertical: space(2.5), paddingHorizontal: space(3.5), minHeight: 52 },
   archiveBorder: { borderTopWidth: 1, borderTopColor: p.line },

@@ -20,6 +20,7 @@ export function initialState(): PlayerState {
     freezeNotice: null,
     tipCounts: {},
     archive: {},
+    strategy: { errors: {}, unlocked: [] },
   };
 }
 
@@ -251,6 +252,7 @@ export function parseState(raw: string | null | undefined): PlayerState {
       freezeNotice: parsed.freezeNotice ?? null,
       tipCounts: { ...(parsed.tipCounts ?? {}) },
       archive: { ...(parsed.archive ?? {}) },
+      strategy: { errors: { ...(parsed.strategy?.errors ?? {}) }, unlocked: [...(parsed.strategy?.unlocked ?? [])] },
     } as PlayerState;
   } catch {
     return initialState();

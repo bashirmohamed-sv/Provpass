@@ -204,6 +204,8 @@ export interface PlayerState {
   tipCounts: Record<string, number>;
   /** Gamla pussel som spelats i efterhand från arkivet. Räknas inte i streaken. */
   archive: Record<string, DailyResult>;
+  /** Strategikort: antal fel per kort och vilka kort som har låsts upp (i ordning). */
+  strategy: { errors: Record<string, number>; unlocked: string[] };
 }
 
 export interface DailyProgress {

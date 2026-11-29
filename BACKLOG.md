@@ -4,12 +4,11 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 ## Nästa
 
-1. **HP-prognos.** Visa ett uppskattat normerat resultat 0,0–2,0 med osäkerhetsintervall när spelaren har minst 40 svar per provdel, enligt designdokumentet. Visa den inte innan dess.
-2. **Strategikort.** Korta tips (under 60 sekunder) som låses upp när samma typ av fel har gjorts tre gånger.
-3. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
+1. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
 
 ## Frågor till ägaren
 
+- **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 - Ska appen få ett annat namn än "Provpass"? Namnet behöver kontrolleras mot varumärken och appbutikerna.
 - Vilka datum har högskoleproven 2027? Behövs för nedräkning och säsonger.
 
@@ -26,5 +25,6 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 - 6 nya svenska och 6 nya engelska lästexter med 3 frågor var (nu 12 + 12 texter).
 - 42 nya meningar med luckor, varav 14 med två luckor (nu 78).
 - Kartor i DTK: tre påhittade län (`MAPS` i `scripts/gen-dtk.ts`, ritas av `layoutChart`), 3 kodkontrollerade frågor per karta: avläsning, grannar, beräkning. Skärmläsare får kommunernas värden och grannar som text.
+- Strategikort (webb och app): 13 korta tips i `src/game/strategy.ts`. Ett kort låses upp efter tre fel av samma typ (ämneskort om uppgiften har en matchande tagg, annars delprovets kort). Visas på resultatskärmen och under "Dina strategikort" på startsidan. Fel räknas när ett pass är klart (`player.strategy`).
 - Skydd för gamla dagspussel: nytt innehåll får `since` (första pusseldag), och `npm run content` stoppar om ett pussel som redan har funnits ändras (`scripts/daily-history.json`).
 - Typkontroll av hela koden (även appen) i GitHub Actions. Den körs bara där, eftersom appens paket inte finns i agentens sandlåda: kontrollera att körningen blir grön efter varje ändring.

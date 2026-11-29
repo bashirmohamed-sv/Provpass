@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, shareText, type DailyResult, type Delprov } from '../src/core';
 import { ARCHIVE_NOTE, countdownText, dayLabel, DELPROV_INFO, resultHeadline, weakestDelprov } from '../src/game/copy';
+import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
 import { Meter, Squares, SquaresLegend, useNow } from './ui';
 
@@ -55,6 +56,7 @@ export function DailyResultScreen({ result, onHome, onPractice }: { result: Sess
       </div>
       <ShareButton result={d} />
       <p className="next-line">Nytt pussel om {countdownText(nextReleaseAt(now) - now)} · +{result.summary.xp} XP</p>
+      <NewCards cards={result.newCards} />
       {weakest ? (
         <button className="primary" onClick={() => onPractice(weakest)}>Träna {DELPROV_INFO[weakest].title.toLowerCase()}</button>
       ) : (
@@ -78,6 +80,7 @@ export function ArchiveResult({ result, onHome }: { result: SessionResult; onHom
       <p className="center muted" data-testid="archive-note">{ARCHIVE_NOTE}</p>
       <ShareButton result={d} />
       <p className="next-line">{formatDuration(d.timeMs)} · +{result.summary.xp} XP</p>
+      <NewCards cards={result.newCards} />
       <button className="primary" onClick={onHome}>Till startsidan</button>
     </main>
   );
@@ -107,8 +110,26 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
         {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten. Snabbhet ger den tredje stjärnan.</span>}
       </div>
       <p className="next-line">+{s.xp} XP</p>
+      <NewCards cards={result.newCards} />
       <button className="primary" onClick={onAgain}>Spela ett pass till</button>
       <button className="ghost wide" onClick={onHome}>Klart för nu</button>
     </main>
+  );
+}
+
+/** Strategikort som låstes upp i passet. */
+function NewCards({ cards }: { cards: StrategyCard[] }) {
+  if (cards.length === 0) return null;
+  return (
+    <>
+      {cards.map((c) => (
+        <section key={c.id} className="strategy-card" data-testid="strategy-card" aria-label="Nytt strategikort">
+          <span className="eyebrow">Nytt strategikort · {DELPROV_INFO[c.delprov].title}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+          <small className="muted">Det låstes upp eftersom du har svarat fel på liknande frågor några gånger. Du hittar det på startsidan.</small>
+        </section>
+      ))}
+    </>
   );
 }

@@ -207,3 +207,12 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent-t
 .archive-done { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .archive-done .squares { gap: 3px; flex-wrap: nowrap; }
 .archive-play { background: transparent; color: var(--accent-text); border: 1.5px solid var(--accent-text); border-radius: 12px; padding: 8px 16px; font-weight: 700; font-size: 15px; min-height: 40px; }
+
+/* Strategikort */
+.strategy-card { background: var(--accent-soft); border-radius: 16px; padding: 16px; display: grid; gap: 6px; text-align: left; }
+.strategy-card h3 { margin: 0; font-size: 18px; }
+.strategy-card p { margin: 0; font-size: 15px; line-height: 1.5; }
+.strategy-card .eyebrow { text-align: left; }
+.strategy-item { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; }
+.strategy-item summary { padding: 14px; min-height: 48px; cursor: pointer; font-size: 15px; }
+.strategy-item p { margin: 0; padding: 0 14px 14px; font-size: 15px; line-height: 1.5; }

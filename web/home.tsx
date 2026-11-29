@@ -15,6 +15,7 @@ import {
   type Delprov,
   type PlayerState,
 } from '../src/core';
+import { cardById, type StrategyCard } from '../src/game/strategy';
 import {
   ARCHIVE_INTRO,
   ARCHIVE_TITLE,
@@ -103,11 +104,30 @@ export function Home({ player, onDaily, onPractice, onArchive, onDismissNotice }
       <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
+      <Strategy player={player} />
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
       <p className="footer">
         Prototyp. Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
     </main>
+  );
+}
+
+/** Upplåsta strategikort. Visas först när minst ett kort har låsts upp. */
+function Strategy({ player }: { player: PlayerState }) {
+  const cards = player.strategy.unlocked.map(cardById).filter((c): c is StrategyCard => !!c);
+  if (cards.length === 0) return null;
+  return (
+    <section className="strategy" data-testid="strategy">
+      <h2 className="section-title">Dina strategikort</h2>
+      <p className="section-intro">Korta tips som låses upp när du har svarat fel på samma typ av fråga tre gånger.</p>
+      {cards.map((c) => (
+        <details key={c.id} className="strategy-item">
+          <summary><b>{c.title}</b> <span className="muted">· {DELPROV_INFO[c.delprov].title}</span></summary>
+          <p>{c.text}</p>
+        </details>
+      ))}
+    </section>
   );
 }
 
