@@ -11,6 +11,8 @@ export interface PassageSource {
   title: string;
   text: string;
   questions: QRow[];
+  /** Första pusseldag då texten får komma i dagens pussel (se Item.since). Krävs för nya texter. */
+  since?: string;
 }
 
 export const PASSAGES: PassageSource[] = [
@@ -240,6 +242,259 @@ Fermented foods have recently become fashionable, and are often marketed with bo
         'Last paragraph: the products are marketed with "bold health claims", but the evidence is "mixed".'],
       ['Which statement is supported by the text?', 'Many fermented foods contain no living bacteria when eaten.', 'All fermented foods contain beneficial bacteria.', 'Fermentation always increases vitamin content.', 'Refrigerators were invented to replace fermentation.', 2,
         'Last sentence: many, such as most bread and pasteurised products, contain none by the time they are eaten.'],
+    ],
+  },
+  // ---------------- Tillagda 2026-11-29 (since: inte i pussel före 2026-11-30) ----------------
+  {
+    id: 'las-uppskjutande',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Varför vi skjuter upp saker',
+    text: `Nästan alla känner igen det: en uppgift som borde ha gjorts för länge sedan ligger kvar, medan man i stället städar skrivbordet eller läser nyheter. Länge förklarades beteendet med dålig planering eller lathet. Nyare forskning pekar i en annan riktning.
+
+Enligt flera psykologer handlar uppskjutande i första hand om känslor, inte om tid. Uppgiften väcker obehag, kanske för att den är tråkig, svår eller kopplad till risken att misslyckas. Genom att skjuta upp den slipper man obehaget för stunden. Lättnaden är verklig men kortvarig, och när tidsfristen närmar sig blir stressen större än den hade varit från början.
+
+Det förklarar varför goda råd om att skriva listor och göra scheman ofta hjälper så lite. Den som redan vet vad som ska göras, men undviker det, saknar inte information. Mer verksamt verkar det vara att göra början så liten att den knappt väcker något motstånd, till exempel att bara öppna dokumentet och skriva en enda mening.
+
+Forskarna understryker också att självkritik sällan hjälper. I en studie sköt de studenter som hade förlåtit sig själva för att de skjutit upp pluggandet inför en tenta mindre på sina studier inför nästa.`,
+    questions: [
+      ['Hur förklarar nyare forskning enligt texten uppskjutande?', 'Som ett sätt att undvika obehagliga känslor.', 'Som ett resultat av dålig planering.', 'Som ett tecken på att man har för mycket att göra.', 'Som en följd av att man inte vet vad som ska göras.', 2,
+        'Andra stycket: uppskjutande handlar "i första hand om känslor, inte om tid". Man slipper obehaget för stunden.'],
+      ['Varför hjälper listor och scheman ofta lite, enligt texten?', 'Den som skjuter upp vet ofta redan vad som ska göras.', 'De tar för lång tid att skriva.', 'De gör uppgiften tråkigare.', 'De ökar risken att misslyckas.', 3,
+        'Tredje stycket: den som redan vet vad som ska göras men undviker det "saknar inte information".'],
+      ['Vad visade studien med studenterna?', 'Att förlåta sig själv kan minska uppskjutandet nästa gång.', 'Att självkritik får studenter att plugga mer.', 'Att studenter skjuter upp mer inför svåra tentor.', 'Att små steg inte hjälper mot uppskjutande.', 3,
+        'Sista stycket: de som hade förlåtit sig själva sköt upp mindre inför nästa tenta. Självkritik hjälper sällan.'],
+    ],
+  },
+  {
+    id: 'las-tradgrans',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Trädgränsen klättrar',
+    text: `I de svenska fjällen finns en tydlig gräns där skogen slutar och kalfjället tar vid. Ovanför den är somrarna för korta och kalla för att träd ska kunna växa till sig. Men gränsen är inte fast. Jämförelser med fotografier från början av 1900-talet visar att fjällbjörk och tall på många håll har flyttat sig uppåt, ibland flera tiotal meter.
+
+Den troligaste förklaringen är att klimatet har blivit varmare. Förändringen går dock långsammare än temperaturen i sig skulle ge anledning att tro. Ett träd som har etablerat sig behöver många år för att växa upp, och unga plantor betas ofta av renar eller skadas av insekter. Trädgränsen släpar därför efter klimatet.
+
+För fjällandskapet kan förändringen få stora följder. Kalfjällets växter och djur är anpassade till ett öppet landskap och kan trängas undan när buskar och träd breder ut sig. Samtidigt påverkas renskötseln, eftersom betesmarkerna förändras.
+
+Några forskare har därför föreslagit att renbetet kan fungera som en broms. Där renarna betar hårt tycks skogen ha svårare att sprida sig uppåt. Men betet varierar mycket mellan olika områden, och det är osäkert hur stor effekten blir på sikt.`,
+    questions: [
+      ['Vad säger texten om hur snabbt trädgränsen flyttar sig?', 'Den rör sig långsammare än uppvärmningen skulle kunna ge.', 'Den rör sig snabbare än klimatet förändras.', 'Den har stått still sedan början av 1900-talet.', 'Den flyttar sig lika snabbt i alla fjällområden.', 2,
+        'Andra stycket: förändringen går långsammare än temperaturen skulle ge anledning att tro, och trädgränsen "släpar därför efter klimatet".'],
+      ['Varför kan förändringen vara ett problem för kalfjällets arter?', 'De är anpassade till ett öppet landskap.', 'De äts upp av renarna.', 'De klarar inte varmare somrar.', 'De sprids uppåt snabbare än träden.', 1,
+        'Tredje stycket: kalfjällets växter och djur är anpassade till ett öppet landskap och kan trängas undan.'],
+      ['Hur beskriver texten renbetets betydelse?', 'Det kan hålla tillbaka skogen, men effekten är osäker.', 'Det är huvudorsaken till att trädgränsen flyttar sig.', 'Det har ingen påverkan på trädens utbredning.', 'Det har visats stoppa skogen helt i alla områden.', 3,
+        'Sista stycket: renbetet "kan fungera som en broms", men det är "osäkert hur stor effekten blir på sikt".'],
+    ],
+  },
+  {
+    id: 'las-kontor',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Det öppna kontoret',
+    text: `Under de senaste decennierna har många arbetsplatser rivit väggarna mellan kontorsrummen. Tanken med det öppna kontorslandskapet var att kollegor skulle prata mer med varandra, dela idéer och samarbeta lättare. Dessutom blev det billigare, eftersom fler personer fick plats på samma yta.
+
+Flera undersökningar ger dock en mer komplicerad bild. När forskare mätte hur anställda kommunicerade före och efter en flytt till ett öppet kontor, minskade samtalen ansikte mot ansikte i stället för att öka. Många skickade fler mejl och chattmeddelanden till kollegor som satt bara några meter bort. En möjlig förklaring är att den som alltid kan bli hörd av alla blir mer försiktig med vad den säger.
+
+Ljudet är ett annat problem. Det är inte i första hand ljudnivån som stör, utan begripligt tal. Ett samtal som man inte kan låta bli att lyssna på drar uppmärksamhet från det man själv försöker göra.
+
+Många arbetsgivare har svarat med så kallade aktivitetsbaserade kontor, där det finns tysta rum, mötesrum och ytor för samtal. Om lösningen fungerar verkar till stor del bero på att de anställda faktiskt respekterar reglerna för de olika ytorna.`,
+    questions: [
+      ['Vad visade mätningarna av hur anställda kommunicerade?', 'Samtalen ansikte mot ansikte blev färre efter flytten.', 'Samtalen ansikte mot ansikte blev fler efter flytten.', 'De anställda slutade helt att skicka mejl.', 'Kommunikationen var oförändrad efter flytten.', 1,
+        'Andra stycket: samtalen ansikte mot ansikte "minskade i stället för att öka", och fler skickade mejl och chattmeddelanden.'],
+      ['Vad är enligt texten det största problemet med ljudet?', 'Tal som går att förstå tar uppmärksamhet.', 'Den höga ljudnivån i rummet.', 'Ljud från datorer och skrivare.', 'Att det blir för tyst för att koncentrera sig.', 2,
+        'Tredje stycket: det är "inte i första hand ljudnivån som stör, utan begripligt tal".'],
+      ['Vad avgör enligt texten om ett aktivitetsbaserat kontor fungerar?', 'Om de anställda följer reglerna för ytorna.', 'Hur stora de tysta rummen är.', 'Hur många som får plats på samma yta.', 'Om arbetsgivaren sparar pengar på det.', 2,
+        'Sista stycket: det "verkar till stor del bero på att de anställda faktiskt respekterar reglerna för de olika ytorna".'],
+    ],
+  },
+  {
+    id: 'las-sill',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Sillen som formade kusten',
+    text: `Under vissa perioder i historien har enorma mängder sill sökt sig in mot den svenska västkusten. De så kallade sillperioderna kunde vara i flera decennier och sedan plötsligt ta slut. För befolkningen i Bohuslän betydde de skillnaden mellan fattigdom och överflöd.
+
+När sillen kom växte fiskelägen snabbt. Människor flyttade dit från inlandet, och längs kusten byggdes trankokerier där fisken kokades till olja. Oljan användes bland annat som lampbränsle och kunde säljas till städer i hela Europa. Under de bästa åren var trankokerierna så många att lukten sägs ha känts långt ut till havs.
+
+Rikedomen var dock sårbar. När sillen försvann i början av 1800-talet stod många utan försörjning, och kokerierna förföll. Varför fisken uteblev är fortfarande inte helt klarlagt. Förändringar i havsströmmar och vattentemperatur brukar nämnas, men också att det massiva fisket kan ha bidragit.
+
+I dag syns spåren av sillperioderna fortfarande i landskapet. Många av kustens samhällen grundades eller växte under just dessa år, och flera av husen från den tiden används nu som sommarbostäder.`,
+    questions: [
+      ['Vad användes oljan från trankokerierna bland annat till?', 'Som bränsle i lampor.', 'Som föda åt fiskare.', 'Som tätning av båtar.', 'Som medicin mot sjukdomar.', 1,
+        'Andra stycket: oljan användes "bland annat som lampbränsle".'],
+      ['Vad säger texten om varför sillen försvann?', 'Orsaken är inte helt känd, men flera förklaringar har föreslagits.', 'Det massiva fisket var den enda orsaken.', 'Forskarna är överens om att havsströmmarna var orsaken.', 'Sillen flyttade till inlandets sjöar.', 2,
+        'Tredje stycket: det är "fortfarande inte helt klarlagt". Både havsströmmar, vattentemperatur och fisket nämns.'],
+      ['Vilket ord beskriver bäst textens bild av rikedomen under sillperioderna?', 'Bräcklig', 'Bestående', 'Obetydlig', 'Rättvist fördelad', 3,
+        'Tredje stycket: "Rikedomen var dock sårbar." När sillen försvann stod många utan försörjning.'],
+    ],
+  },
+  {
+    id: 'las-blodgivning',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Blod som inte går att tillverka',
+    text: `Trots stora medicinska framsteg finns det fortfarande inget sätt att framställa blod i stor skala. Den som behöver blod vid en operation, en förlossning eller en cancerbehandling är därför beroende av att andra människor har gett av sitt.
+
+Ett problem för blodcentralerna är att blod inte kan sparas hur länge som helst. De röda blodkropparna håller i några veckor, och blodplättarna bara i några dagar. Det räcker alltså inte att många ger blod vid ett enda tillfälle. Behovet måste fyllas på jämnt över året, och det är ofta under sommaren, när många är lediga, som lagren blir som lägst.
+
+Blodcentralerna försöker därför bygga upp en stor grupp återkommande givare. Det visar sig vara lättare att få någon som redan har gett blod att komma tillbaka än att värva nya. Påminnelser i form av sms när lagret av en viss blodgrupp är lågt har visat sig fungera bra.
+
+Forskare arbetar samtidigt med att odla röda blodkroppar från stamceller. Försöken är lovande, men tekniken är ännu mycket dyr, och det dröjer sannolikt länge innan den kan ersätta vanlig blodgivning.`,
+    questions: [
+      ['Varför räcker det inte att många ger blod vid ett tillfälle?', 'Blodet går inte att lagra länge.', 'Blodcentralerna har inte plats för så mycket blod.', 'Det behövs bara blod under sommaren.', 'Nya givare får inte ge blod flera gånger.', 2,
+        'Andra stycket: blod "kan inte sparas hur länge som helst". Därför måste behovet fyllas på jämnt över året.'],
+      ['Vad har enligt texten visat sig vara mest effektivt?', 'Att få tidigare givare att komma tillbaka.', 'Att värva nya givare under sommaren.', 'Att odla blod från stamceller.', 'Att spara blodplättar längre.', 2,
+        'Tredje stycket: det är lättare att få någon som redan har gett blod att komma tillbaka än att värva nya.'],
+      ['Hur beskriver texten forskningen om blod från stamceller?', 'Lovande men långt ifrån att ersätta blodgivning.', 'Redan i bruk på de flesta sjukhus.', 'Misslyckad och nedlagd.', 'Billigare än vanlig blodgivning.', 1,
+        'Sista stycket: försöken är lovande, men tekniken är dyr och det dröjer sannolikt länge innan den kan ersätta blodgivning.'],
+    ],
+  },
+  {
+    id: 'las-ortnamn',
+    lang: 'sv',
+    since: '2026-11-30',
+    title: 'Vad ortnamnen berättar',
+    text: `Ortnamn ser ofta ut som etiketter utan betydelse, men många av dem är tusen år gamla eller mer och bär på information om hur landskapet såg ut och hur människor levde. För forskare som studerar tiden före de skriftliga källorna är namnen därför ett viktigt material.
+
+Vissa namnled är särskilt vanliga. Namn som slutar på -by syftar på en gård eller en by, och namn på -torp betecknar oftast en senare nybyggnad, upprättad på mark som tidigare hade hört till en större gård. Genom att kartlägga var olika namnled förekommer kan man därför få en bild av hur bebyggelsen har spridit sig.
+
+Andra namn beskriver naturen. Ett namn som innehåller ordet för ek kan visa att det en gång växte ekar på en plats där det i dag bara finns åkrar. Namnen kan på så sätt berätta om förändringar som inte har lämnat några andra spår.
+
+Tolkningen är dock inte alltid enkel. Uttalet har förändrats under århundradena, och när namnen så småningom skrevs ned var det ofta av skrivare som inte förstod vad de betydde. Ett namn kan därför ha fått en stavning som leder tankarna helt fel.`,
+    questions: [
+      ['Vad betecknar ett ortnamn på -torp oftast enligt texten?', 'En senare nybyggnad på mark som hört till en större gård.', 'En av de äldsta gårdarna i ett område.', 'En plats där det har växt ekar.', 'En by som har övergetts.', 2,
+        'Andra stycket: namn på -torp betecknar oftast "en senare nybyggnad" på mark som tidigare hört till en större gård.'],
+      ['Varför är ortnamnen särskilt värdefulla för forskare?', 'De kan ge kunskap om tider som saknar skrivna källor.', 'De har alltid stavats på samma sätt.', 'De beskriver exakt när varje by grundades.', 'De är lätta att tolka för alla.', 2,
+        'Första stycket: för forskare som studerar tiden före de skriftliga källorna är namnen ett viktigt material.'],
+      ['Vilket problem med tolkningen tar texten upp?', 'Stavningen kan vara missvisande eftersom skrivarna inte förstod namnen.', 'Det finns för få ortnamn att studera.', 'De flesta ortnamn är bara några hundra år gamla.', 'Namnen beskriver aldrig naturen.', 3,
+        'Sista stycket: skrivarna förstod ofta inte vad namnen betydde, så stavningen kan leda tankarna fel.'],
+    ],
+  },
+  {
+    id: 'elf-nighttrain',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'The return of the night train',
+    text: `For several decades, overnight trains in Europe seemed to be heading for extinction. Cheap flights and faster daytime services drew passengers away, and one route after another was closed because it no longer paid for itself. By the early 2010s, many observers considered the sleeper carriage a relic.
+
+Since then, the picture has changed. Several railway companies have reopened old routes and launched new ones, and some services are fully booked weeks in advance. Part of the explanation is environmental: travellers who want to avoid flying often see the night train as a practical alternative for journeys that would take too long during the day.
+
+Yet the revival rests on fragile economics. A sleeper carriage carries far fewer passengers than an ordinary one, and the train occupies expensive staff and rolling stock for an entire night. Operators also have to pay fees for every country whose tracks they use, and these differ greatly from one network to another. As a result, tickets are often more expensive than a flight on the same route.
+
+Supporters argue that governments should treat night trains as part of climate policy and support them accordingly. Critics reply that the money would reduce emissions more if it were spent on improving ordinary commuter services.`,
+    questions: [
+      ['What is given as one reason for the renewed interest in night trains?', 'Some travellers want an alternative to flying.', 'Night trains have become cheaper than flights.', 'Daytime services have become slower.', 'Sleeper carriages now carry more passengers.', 1,
+        'Second paragraph: travellers who want to avoid flying often see the night train as a practical alternative.'],
+      ['Why are night train tickets often expensive, according to the text?', 'The service is costly to run per passenger.', 'Railway companies want to discourage travel.', 'Demand is too low on most routes.', 'Governments add a climate tax to the tickets.', 2,
+        'Third paragraph: sleeper carriages carry fewer passengers, staff and trains are tied up all night, and track fees are high.'],
+      ['What do the critics mentioned in the last paragraph believe?', 'Public money would do more for the climate if spent on commuter trains.', 'Night trains should be closed down immediately.', 'Night trains already receive too much attention from travellers.', 'Flying is better for the environment than taking the train.', 3,
+        'Last paragraph: critics say the money "would reduce emissions more" if spent on ordinary commuter services.'],
+    ],
+  },
+  {
+    id: 'elf-octopus',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'Masters of disguise',
+    text: `Few animals can change their appearance as quickly as the octopus. In less than a second, it can shift its colour, its pattern and even the texture of its skin, turning from smooth to bumpy to match a rock covered in algae. Divers sometimes swim past an octopus without noticing it at all.
+
+The colour changes are controlled by thousands of tiny sacs of pigment in the skin, each surrounded by muscles. When the muscles contract, the sac is stretched and the colour becomes visible; when they relax, it shrinks to a dot. Because the sacs are connected to the nervous system, the whole display can be changed almost instantly.
+
+What puzzles scientists is that most octopuses appear to be colour-blind. Their eyes contain only one type of light-sensitive cell, which in other animals would make it impossible to tell colours apart. How, then, do they match their surroundings so precisely? One theory is that the skin itself can sense light. Another suggests that the unusual shape of their pupils allows them to detect colour in a way that ordinary eyes cannot.
+
+Neither explanation has yet been confirmed, and it is possible that the answer involves both.`,
+    questions: [
+      ['How are the octopus\'s colour changes produced?', 'Muscles stretch or relax small sacs of pigment.', 'The skin produces new pigment every second.', 'Algae on the skin change colour.', 'Light-sensitive cells in the eyes change colour.', 2,
+        'Second paragraph: pigment sacs surrounded by muscles are stretched or shrink, which shows or hides the colour.'],
+      ['What is the main puzzle described in the text?', 'How an animal that seems colour-blind can match colours so well.', 'Why divers fail to notice octopuses.', 'How quickly the skin can change texture.', 'Why octopuses have so many pigment sacs.', 2,
+        'Third paragraph: most octopuses appear to be colour-blind, so it is unclear how they match their surroundings so precisely.'],
+      ['What does the final paragraph suggest?', 'The two theories may both be partly correct.', 'The skin theory has been proven.', 'Scientists have given up on the question.', 'The pupil theory has been ruled out.', 3,
+        'Last paragraph: neither explanation is confirmed, and the answer may involve both.'],
+    ],
+  },
+  {
+    id: 'elf-museums',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'Should museums be free?',
+    text: `When a country's national museums abolish their entrance fees, the number of visitors usually rises sharply. This is often presented as proof that free admission opens culture to everyone. The details, however, are less straightforward.
+
+Studies of visitor numbers show that much of the increase comes from people who were already frequent museum-goers. Without a fee, they simply visit more often, perhaps dropping in for half an hour instead of planning a whole day. Groups that rarely visited museums before, such as people with lower incomes, increase their visits too, but far less dramatically.
+
+This does not mean that the fee was never a barrier. For a family with several children, the cost of a single visit can be considerable. But researchers point out that many people stay away for other reasons: they feel that museums are not meant for them, or they simply do not know what they would find there. Removing the fee does nothing to change such perceptions.
+
+Some museums have therefore combined free entry with targeted efforts, such as cooperation with schools and local associations. Where this has been done, the mix of visitors appears to have become somewhat broader, although the effect is difficult to measure precisely.`,
+    questions: [
+      ['Where does much of the increase in visitors come from, according to the studies?', 'People who already visited museums often.', 'Families with several children.', 'People who had never visited a museum.', 'Tourists from other countries.', 2,
+        'Second paragraph: much of the increase comes from "people who were already frequent museum-goers".'],
+      ['According to the text, why do some people stay away from museums?', 'They feel museums are not meant for people like them.', 'Museums are only open during working hours.', 'Visits are too short to be worthwhile.', 'Schools no longer organise museum visits.', 2,
+        'Third paragraph: many stay away because they feel museums are not meant for them, or do not know what they would find.'],
+      ['Which statement best reflects the writer\'s view of free admission?', 'It helps, but on its own it does not reach new groups very well.', 'It has no effect at all on visitor numbers.', 'It should be abolished because it mainly benefits tourists.', 'It is the only effective way to broaden the audience.', 4,
+        'The text says visitor numbers rise but mostly among regular visitors, and that targeted efforts are needed to change other barriers.'],
+    ],
+  },
+  {
+    id: 'elf-standardtime',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'When every town had its own time',
+    text: `Until the middle of the nineteenth century, most towns kept their own local time, based on the position of the sun. When the sun was at its highest point, it was noon. Because the sun reaches that point slightly later the further west you go, clocks in a town a hundred kilometres to the west might be several minutes behind.
+
+For most people this hardly mattered. Few travelled far, and a journey by horse took so long that a difference of a few minutes went unnoticed. The railways changed that. A train could cross several towns in an hour, and a timetable that used a different time at every station quickly became confusing and even dangerous, since trains often shared a single track.
+
+Railway companies responded by introducing a common time along their lines, usually the time of the capital or of a major observatory. At first this railway time existed side by side with local time, and some station clocks had two minute hands. Only gradually did governments adopt a single standard time for the whole country.
+
+Not everyone welcomed the change. In some places, people complained that their town had been robbed of its true time and that the clocks no longer agreed with the sun.`,
+    questions: [
+      ['Why did local time differ from town to town?', 'It was based on when the sun was highest in each place.', 'Each town chose its time to suit the railways.', 'Clocks were not accurate enough to agree.', 'Governments set different times in each region.', 1,
+        'First paragraph: local time was based on the position of the sun, which reaches its highest point later further west.'],
+      ['Why did differing local times become a problem with the railways?', 'Timetables became confusing and could cause accidents.', 'Trains could no longer run at night.', 'Travellers refused to buy tickets.', 'Horses could not keep up with the trains.', 2,
+        'Second paragraph: a different time at every station became "confusing and even dangerous", since trains shared single tracks.'],
+      ['What does the detail about station clocks with two minute hands show?', 'Railway time and local time were used at the same time for a while.', 'Station clocks were often broken.', 'Trains ran on two different tracks.', 'Local time had already been abolished.', 3,
+        'Third paragraph: at first railway time "existed side by side with local time", so some clocks showed both.'],
+    ],
+  },
+  {
+    id: 'elf-fungus',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'The farmers of the forest floor',
+    text: `Humans began farming roughly ten thousand years ago. Certain species of ants, however, have been growing their own food for millions of years. The best known are the leaf-cutter ants of Central and South America, which can often be seen carrying pieces of leaf many times their own size.
+
+Contrary to what one might expect, the ants do not eat the leaves. Instead, they carry them into underground chambers, chew them into a pulp and use it to feed a fungus. The fungus grows into a soft mass that serves as the colony's main source of food. The relationship benefits both sides: the ants receive a steady supply of nutrition, and the fungus is fed and protected.
+
+Like human farmers, the ants have to deal with pests. A particular mould can attack the fungus gardens and destroy them. To defend their crop, many of the ants carry bacteria on their bodies that produce substances which keep the mould in check. Researchers have studied these substances in the hope of finding new medicines.
+
+The colonies can become enormous, sometimes containing millions of individuals, and different groups of ants specialise in different tasks, from cutting leaves to tending the gardens and removing waste.`,
+    questions: [
+      ['What do leaf-cutter ants use the leaves for?', 'To feed a fungus that they then eat.', 'As their main source of food.', 'To build walls in their nests.', 'To protect themselves from mould.', 1,
+        'Second paragraph: the ants "do not eat the leaves" but use them to feed a fungus that is the colony\'s main food.'],
+      ['How do many of the ants protect their gardens?', 'With bacteria on their bodies that hold back a harmful mould.', 'By moving the gardens to new chambers.', 'By eating the mould before it spreads.', 'By cutting fewer leaves.', 2,
+        'Third paragraph: the ants carry bacteria that produce substances which keep the mould in check.'],
+      ['Why are researchers interested in the substances produced by the bacteria?', 'They might lead to new medicines.', 'They could help humans grow fungi.', 'They explain how ants carry heavy loads.', 'They make the colonies grow larger.', 2,
+        'Third paragraph: researchers study the substances "in the hope of finding new medicines".'],
+    ],
+  },
+  {
+    id: 'elf-earworms',
+    lang: 'en',
+    since: '2026-11-30',
+    title: 'Tunes that will not leave',
+    text: `Most people have experienced it: a short piece of music starts playing in the mind and refuses to stop, sometimes for hours. Psychologists call the phenomenon involuntary musical imagery, though it is better known as an earworm. Surveys suggest that a large majority of people have one at least once a week.
+
+Earworms are not random. They tend to involve songs that the person has heard recently or often, and they are frequently triggered by something in the surroundings, such as a word that appears in the lyrics. Tunes that are simple, fairly fast and contain an unexpected leap or repetition seem especially likely to stick.
+
+Interestingly, the earworm is usually only a fragment, often just the chorus. One explanation is that the brain tries to complete a piece of music it has not heard to the end, and keeps returning to the part it knows best.
+
+Attempts to get rid of an earworm by trying not to think of it rarely work; in fact, they tend to make it last longer. Researchers have had more success with distractions that occupy the same mental resources, such as solving a moderately difficult puzzle or chewing gum, which seems to interfere with the inner rehearsal of the tune.`,
+    questions: [
+      ['Which kind of tune is most likely to become an earworm, according to the text?', 'A simple, fairly fast tune with something unexpected in it.', 'A long and complex piece of music.', 'A tune the person has never heard before.', 'A slow tune without repetition.', 2,
+        'Second paragraph: simple, fairly fast tunes with an unexpected leap or repetition are especially likely to stick.'],
+      ['How does the text explain that earworms are usually only fragments?', 'The brain keeps returning to the part it knows best.', 'Most songs consist only of a chorus.', 'People only listen to the start of songs.', 'Fragments are easier to forget.', 3,
+        'Third paragraph: the brain tries to complete music it has not heard to the end and returns to the part it knows best.'],
+      ['What does the text say about trying not to think about an earworm?', 'It tends to make the earworm last longer.', 'It is the most effective method.', 'It works better than chewing gum.', 'It works only for short tunes.', 2,
+        'Last paragraph: trying not to think of it rarely works and tends to make it last longer.'],
     ],
   },
 ];

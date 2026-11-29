@@ -502,3 +502,19 @@ test('äldre sparning utan arkiv läses in med tomt arkiv', () => {
   const s = parseState(JSON.stringify({ version: 1, xp: 3 }));
   assert.deepEqual(s.archive, {});
 });
+
+test('nytt innehåll med startdatum ändrar inte pussel som redan har funnits', () => {
+  const extra: Item[] = ALL.filter((i) => i.delprov === 'LÄS' || i.delprov === 'ORD').map((i) => ({
+    ...i,
+    id: `${i.id}-ny`,
+    ...(i.delprov === 'LÄS' ? { passageId: `${(i as McItem).passageId}-ny` } : {}),
+    since: '2026-12-10',
+  })) as Item[];
+  const bigger = [...ALL, ...extra];
+  for (const day of ['2026-11-29', '2026-12-03', '2026-12-09']) {
+    assert.deepEqual(selectDaily(bigger, day).map((i) => i.id), selectDaily(ALL, day).map((i) => i.id), day);
+  }
+  // Från startdatumet får det nya innehållet väljas.
+  const later = Array.from({ length: 30 }, (_, k) => selectDaily(bigger, addDays('2026-12-10', k))).flat();
+  assert.ok(later.some((i) => i.id.endsWith('-ny')));
+});

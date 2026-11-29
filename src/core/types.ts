@@ -22,6 +22,11 @@ export type Difficulty = 1 | 2 | 3 | 4 | 5;
 
 export interface OrdItem {
   id: string;
+  /**
+   * Första pusseldag (YYYY-MM-DD) då uppgiften får väljas till dagens pussel. Sätts på nytt
+   * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
+   */
+  since?: string;
   delprov: 'ORD';
   /** Ordet som ska förklaras, t.ex. "flegmatisk". */
   word: string;
@@ -47,6 +52,11 @@ export const KVA_OPTIONS: Record<KvaAnswer, string> = {
 
 export interface KvaItem {
   id: string;
+  /**
+   * Första pusseldag (YYYY-MM-DD) då uppgiften får väljas till dagens pussel. Sätts på nytt
+   * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
+   */
+  since?: string;
   delprov: 'KVA';
   /** Given information, t.ex. "x > 0". Kan vara tom. */
   premise: string;
@@ -78,6 +88,11 @@ export type ChartSpec =
 
 export interface McItem {
   id: string;
+  /**
+   * Första pusseldag (YYYY-MM-DD) då uppgiften får väljas till dagens pussel. Sätts på nytt
+   * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
+   */
+  since?: string;
   delprov: McDelprov;
   /** Själva frågan. I MEK markeras luckor med ___. */
   prompt: string;

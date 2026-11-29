@@ -84,19 +84,22 @@ export function selectDaily(items: readonly Item[], dayKey: string): Item[] {
   if (cached) return cached;
 
   // Enheter per delprov: en enskild uppgift, eller en text/ett diagram med sina frågor.
-  const units = new Map<Delprov, { key: string; items: Item[] }[]>();
+  type Unit = { key: string; items: Item[]; since: string };
+  const units = new Map<Delprov, Unit[]>();
   for (const d of DAILY_ORDER) units.set(d, []);
-  const unitIndex = new Map<string, { key: string; items: Item[] }>();
+  const unitIndex = new Map<string, Unit>();
   for (const item of [...items].sort((a, b) => a.id.localeCompare(b.id))) {
     if (!units.has(item.delprov)) continue;
     const key = groupOf(item) ?? item.id;
     let unit = unitIndex.get(key);
     if (!unit) {
-      unit = { key, items: [] };
+      unit = { key, items: [], since: '' };
       unitIndex.set(key, unit);
       units.get(item.delprov)!.push(unit);
     }
     unit.items.push(item);
+    // En text/ett diagram får användas först när alla dess frågor får det.
+    if (item.since && item.since > unit.since) unit.since = item.since;
   }
 
   const lastUsed = new Map<string, number>();
@@ -110,13 +113,14 @@ export function selectDaily(items: readonly Item[], dayKey: string): Item[] {
     const inBand = (i: Item) => i.difficulty >= lo && i.difficulty <= hi;
     result = [];
     for (const d of DAILY_ORDER) {
-      const list = units.get(d)!;
+      // Innehåll som lagts till senare finns inte med för dagar före sitt startdatum.
+      const list = units.get(d)!.filter((u) => u.since <= key);
       if (list.length === 0) continue;
       const fresh = list.filter((u) => {
         const used = lastUsed.get(u.key);
         return used === undefined || n - used >= DAILY_COOLDOWN_DAYS;
       });
-      let unit: { key: string; items: Item[] } | undefined;
+      let unit: Unit | undefined;
       const bandFresh = shuffle(fresh.filter((u) => u.items.some(inBand)), rng);
       if (bandFresh.length) unit = bandFresh[0];
       else if (fresh.length) {

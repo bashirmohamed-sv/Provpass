@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Fler texter att läsa
+
+- Tolv nya texter med tre frågor var: sex på svenska (läsförståelse) och sex på engelska (engelsk läsförståelse). Det är dubbelt så många som förut.
+- Ämnena är till exempel varför vi skjuter upp saker, fjällens trädgräns, öppna kontor, nattåg och bläckfiskar.
+- De nya texterna kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna läsförståelse och engelsk läsförståelse några gånger. Säg till om en fråga känns orättvis eller om flera svar verkar rätt.
+
 ## 29 november 2026 – Tidigare pussel
 
 - Längst ned på startsidan finns nu "Tidigare pussel": de senaste sju dagarnas pussel. Har du missat en dag kan du spela den i efterhand.

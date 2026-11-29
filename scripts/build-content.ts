@@ -1,8 +1,9 @@
 // Bygger och validerar allt innehåll: npm run content
 // Avbryter med felkod om någon uppgift inte klarar kontrollerna.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LAUNCH_DAY, addDays, puzzleDay, selectDaily } from '../src/core/daily';
 import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
 import { CHARTS, generateDtk } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
@@ -77,7 +78,7 @@ PASSAGES.forEach((p, pi) => {
   const words = p.text.split(/\s+/).length;
   if (words < 120 || words > 320) fail(`${p.id}: texten har ${words} ord (ska vara 120–320 för mobil)`);
   p.questions.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation], qi) => {
-    addMc(delprov, { prompt, ...shuffled(correct, [d1, d2, d3], 2000 + pi * 10 + qi), difficulty, explanation, tags: [delprov.toLowerCase()], passageId: p.id });
+    addMc(delprov, { prompt, ...shuffled(correct, [d1, d2, d3], 2000 + pi * 10 + qi), difficulty, explanation, tags: [delprov.toLowerCase()], passageId: p.id, ...(p.since ? { since: p.since } : {}) });
   });
 });
 
@@ -140,6 +141,27 @@ if (errors.length) {
   console.error(`\n${errors.length} fel:\n- ` + errors.join('\n- '));
   process.exit(1);
 }
+
+// ---------- Pussel som redan har funnits får aldrig ändras ----------
+// scripts/daily-history.json sparar uppgifterna i varje dagspussel fram till i dag.
+// Ändras ett gammalt pussel har nytt innehåll lagts till utan startdatum (since).
+const historyFile = join(root, 'scripts', 'daily-history.json');
+const history: Record<string, string[]> = existsSync(historyFile) ? JSON.parse(readFileSync(historyFile, 'utf8')) : {};
+const allItems = [...ord, ...kva, ...mc];
+const today = puzzleDay(Date.now());
+for (let day = LAUNCH_DAY; day <= today; day = addDays(day, 1)) {
+  const ids = selectDaily(allItems, day).map((i) => i.id);
+  const before = history[day];
+  if (before && before.join() !== ids.join()) {
+    fail(`Dagens pussel ${day} har ändrats (${before.join(' ')} → ${ids.join(' ')}). Nytt innehåll måste ha since = en dag efter ${today}.`);
+  }
+  history[day] = before ?? ids;
+}
+if (errors.length) {
+  console.error(`\n${errors.length} fel:\n- ` + errors.join('\n- '));
+  process.exit(1);
+}
+writeFileSync(historyFile, JSON.stringify(history, null, 2) + '\n');
 
 const out = join(root, 'src', 'content');
 mkdirSync(out, { recursive: true });

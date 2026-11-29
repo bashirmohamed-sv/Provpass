@@ -1260,6 +1260,690 @@
     "passageId": "elf-ferment"
   },
   {
+    "id": "las-019",
+    "delprov": "LÄS",
+    "prompt": "Hur förklarar nyare forskning enligt texten uppskjutande?",
+    "options": [
+      "Som ett sätt att undvika obehagliga känslor.",
+      "Som ett resultat av dålig planering.",
+      "Som ett tecken på att man har för mycket att göra.",
+      "Som en följd av att man inte vet vad som ska göras."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: uppskjutande handlar \"i första hand om känslor, inte om tid\". Man slipper obehaget för stunden.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-uppskjutande",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-020",
+    "delprov": "LÄS",
+    "prompt": "Varför hjälper listor och scheman ofta lite, enligt texten?",
+    "options": [
+      "De gör uppgiften tråkigare.",
+      "De ökar risken att misslyckas.",
+      "Den som skjuter upp vet ofta redan vad som ska göras.",
+      "De tar för lång tid att skriva."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: den som redan vet vad som ska göras men undviker det \"saknar inte information\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-uppskjutande",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-021",
+    "delprov": "LÄS",
+    "prompt": "Vad visade studien med studenterna?",
+    "options": [
+      "Att små steg inte hjälper mot uppskjutande.",
+      "Att förlåta sig själv kan minska uppskjutandet nästa gång.",
+      "Att studenter skjuter upp mer inför svåra tentor.",
+      "Att självkritik får studenter att plugga mer."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Sista stycket: de som hade förlåtit sig själva sköt upp mindre inför nästa tenta. Självkritik hjälper sällan.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-uppskjutande",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-022",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om hur snabbt trädgränsen flyttar sig?",
+    "options": [
+      "Den rör sig långsammare än uppvärmningen skulle kunna ge.",
+      "Den rör sig snabbare än klimatet förändras.",
+      "Den flyttar sig lika snabbt i alla fjällområden.",
+      "Den har stått still sedan början av 1900-talet."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: förändringen går långsammare än temperaturen skulle ge anledning att tro, och trädgränsen \"släpar därför efter klimatet\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tradgrans",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-023",
+    "delprov": "LÄS",
+    "prompt": "Varför kan förändringen vara ett problem för kalfjällets arter?",
+    "options": [
+      "De klarar inte varmare somrar.",
+      "De sprids uppåt snabbare än träden.",
+      "De äts upp av renarna.",
+      "De är anpassade till ett öppet landskap."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Tredje stycket: kalfjällets växter och djur är anpassade till ett öppet landskap och kan trängas undan.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tradgrans",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-024",
+    "delprov": "LÄS",
+    "prompt": "Hur beskriver texten renbetets betydelse?",
+    "options": [
+      "Det kan hålla tillbaka skogen, men effekten är osäker.",
+      "Det är huvudorsaken till att trädgränsen flyttar sig.",
+      "Det har visats stoppa skogen helt i alla områden.",
+      "Det har ingen påverkan på trädens utbredning."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sista stycket: renbetet \"kan fungera som en broms\", men det är \"osäkert hur stor effekten blir på sikt\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tradgrans",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-025",
+    "delprov": "LÄS",
+    "prompt": "Vad visade mätningarna av hur anställda kommunicerade?",
+    "options": [
+      "Samtalen ansikte mot ansikte blev färre efter flytten.",
+      "De anställda slutade helt att skicka mejl.",
+      "Kommunikationen var oförändrad efter flytten.",
+      "Samtalen ansikte mot ansikte blev fler efter flytten."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: samtalen ansikte mot ansikte \"minskade i stället för att öka\", och fler skickade mejl och chattmeddelanden.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kontor",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-026",
+    "delprov": "LÄS",
+    "prompt": "Vad är enligt texten det största problemet med ljudet?",
+    "options": [
+      "Att det blir för tyst för att koncentrera sig.",
+      "Den höga ljudnivån i rummet.",
+      "Ljud från datorer och skrivare.",
+      "Tal som går att förstå tar uppmärksamhet."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: det är \"inte i första hand ljudnivån som stör, utan begripligt tal\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kontor",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-027",
+    "delprov": "LÄS",
+    "prompt": "Vad avgör enligt texten om ett aktivitetsbaserat kontor fungerar?",
+    "options": [
+      "Hur många som får plats på samma yta.",
+      "Om arbetsgivaren sparar pengar på det.",
+      "Hur stora de tysta rummen är.",
+      "Om de anställda följer reglerna för ytorna."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Sista stycket: det \"verkar till stor del bero på att de anställda faktiskt respekterar reglerna för de olika ytorna\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kontor",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-028",
+    "delprov": "LÄS",
+    "prompt": "Vad användes oljan från trankokerierna bland annat till?",
+    "options": [
+      "Som tätning av båtar.",
+      "Som bränsle i lampor.",
+      "Som medicin mot sjukdomar.",
+      "Som föda åt fiskare."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Andra stycket: oljan användes \"bland annat som lampbränsle\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-sill",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-029",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om varför sillen försvann?",
+    "options": [
+      "Det massiva fisket var den enda orsaken.",
+      "Forskarna är överens om att havsströmmarna var orsaken.",
+      "Sillen flyttade till inlandets sjöar.",
+      "Orsaken är inte helt känd, men flera förklaringar har föreslagits."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: det är \"fortfarande inte helt klarlagt\". Både havsströmmar, vattentemperatur och fisket nämns.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-sill",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-030",
+    "delprov": "LÄS",
+    "prompt": "Vilket ord beskriver bäst textens bild av rikedomen under sillperioderna?",
+    "options": [
+      "Bräcklig",
+      "Bestående",
+      "Obetydlig",
+      "Rättvist fördelad"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: \"Rikedomen var dock sårbar.\" När sillen försvann stod många utan försörjning.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-sill",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-031",
+    "delprov": "LÄS",
+    "prompt": "Varför räcker det inte att många ger blod vid ett tillfälle?",
+    "options": [
+      "Det behövs bara blod under sommaren.",
+      "Blodcentralerna har inte plats för så mycket blod.",
+      "Blodet går inte att lagra länge.",
+      "Nya givare får inte ge blod flera gånger."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: blod \"kan inte sparas hur länge som helst\". Därför måste behovet fyllas på jämnt över året.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-blodgivning",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-032",
+    "delprov": "LÄS",
+    "prompt": "Vad har enligt texten visat sig vara mest effektivt?",
+    "options": [
+      "Att få tidigare givare att komma tillbaka.",
+      "Att spara blodplättar längre.",
+      "Att värva nya givare under sommaren.",
+      "Att odla blod från stamceller."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: det är lättare att få någon som redan har gett blod att komma tillbaka än att värva nya.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-blodgivning",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-033",
+    "delprov": "LÄS",
+    "prompt": "Hur beskriver texten forskningen om blod från stamceller?",
+    "options": [
+      "Redan i bruk på de flesta sjukhus.",
+      "Lovande men långt ifrån att ersätta blodgivning.",
+      "Billigare än vanlig blodgivning.",
+      "Misslyckad och nedlagd."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Sista stycket: försöken är lovande, men tekniken är dyr och det dröjer sannolikt länge innan den kan ersätta blodgivning.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-blodgivning",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-034",
+    "delprov": "LÄS",
+    "prompt": "Vad betecknar ett ortnamn på -torp oftast enligt texten?",
+    "options": [
+      "En by som har övergetts.",
+      "En plats där det har växt ekar.",
+      "En senare nybyggnad på mark som hört till en större gård.",
+      "En av de äldsta gårdarna i ett område."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: namn på -torp betecknar oftast \"en senare nybyggnad\" på mark som tidigare hört till en större gård.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ortnamn",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-035",
+    "delprov": "LÄS",
+    "prompt": "Varför är ortnamnen särskilt värdefulla för forskare?",
+    "options": [
+      "De kan ge kunskap om tider som saknar skrivna källor.",
+      "De beskriver exakt när varje by grundades.",
+      "De har alltid stavats på samma sätt.",
+      "De är lätta att tolka för alla."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Första stycket: för forskare som studerar tiden före de skriftliga källorna är namnen ett viktigt material.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ortnamn",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "las-036",
+    "delprov": "LÄS",
+    "prompt": "Vilket problem med tolkningen tar texten upp?",
+    "options": [
+      "De flesta ortnamn är bara några hundra år gamla.",
+      "Det finns för få ortnamn att studera.",
+      "Namnen beskriver aldrig naturen.",
+      "Stavningen kan vara missvisande eftersom skrivarna inte förstod namnen."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: skrivarna förstod ofta inte vad namnen betydde, så stavningen kan leda tankarna fel.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ortnamn",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-019",
+    "delprov": "ELF",
+    "prompt": "What is given as one reason for the renewed interest in night trains?",
+    "options": [
+      "Daytime services have become slower.",
+      "Some travellers want an alternative to flying.",
+      "Night trains have become cheaper than flights.",
+      "Sleeper carriages now carry more passengers."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Second paragraph: travellers who want to avoid flying often see the night train as a practical alternative.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-nighttrain",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-020",
+    "delprov": "ELF",
+    "prompt": "Why are night train tickets often expensive, according to the text?",
+    "options": [
+      "Demand is too low on most routes.",
+      "The service is costly to run per passenger.",
+      "Railway companies want to discourage travel.",
+      "Governments add a climate tax to the tickets."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: sleeper carriages carry fewer passengers, staff and trains are tied up all night, and track fees are high.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-nighttrain",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-021",
+    "delprov": "ELF",
+    "prompt": "What do the critics mentioned in the last paragraph believe?",
+    "options": [
+      "Public money would do more for the climate if spent on commuter trains.",
+      "Night trains already receive too much attention from travellers.",
+      "Night trains should be closed down immediately.",
+      "Flying is better for the environment than taking the train."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Last paragraph: critics say the money \"would reduce emissions more\" if spent on ordinary commuter services.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-nighttrain",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-022",
+    "delprov": "ELF",
+    "prompt": "How are the octopus's colour changes produced?",
+    "options": [
+      "Light-sensitive cells in the eyes change colour.",
+      "Muscles stretch or relax small sacs of pigment.",
+      "Algae on the skin change colour.",
+      "The skin produces new pigment every second."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: pigment sacs surrounded by muscles are stretched or shrink, which shows or hides the colour.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-octopus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-023",
+    "delprov": "ELF",
+    "prompt": "What is the main puzzle described in the text?",
+    "options": [
+      "Why divers fail to notice octopuses.",
+      "Why octopuses have so many pigment sacs.",
+      "How quickly the skin can change texture.",
+      "How an animal that seems colour-blind can match colours so well."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Third paragraph: most octopuses appear to be colour-blind, so it is unclear how they match their surroundings so precisely.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-octopus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-024",
+    "delprov": "ELF",
+    "prompt": "What does the final paragraph suggest?",
+    "options": [
+      "The pupil theory has been ruled out.",
+      "The two theories may both be partly correct.",
+      "The skin theory has been proven.",
+      "Scientists have given up on the question."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Last paragraph: neither explanation is confirmed, and the answer may involve both.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-octopus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-025",
+    "delprov": "ELF",
+    "prompt": "Where does much of the increase in visitors come from, according to the studies?",
+    "options": [
+      "Tourists from other countries.",
+      "People who already visited museums often.",
+      "People who had never visited a museum.",
+      "Families with several children."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: much of the increase comes from \"people who were already frequent museum-goers\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-museums",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-026",
+    "delprov": "ELF",
+    "prompt": "According to the text, why do some people stay away from museums?",
+    "options": [
+      "Schools no longer organise museum visits.",
+      "Visits are too short to be worthwhile.",
+      "Museums are only open during working hours.",
+      "They feel museums are not meant for people like them."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Third paragraph: many stay away because they feel museums are not meant for them, or do not know what they would find.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-museums",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-027",
+    "delprov": "ELF",
+    "prompt": "Which statement best reflects the writer's view of free admission?",
+    "options": [
+      "It has no effect at all on visitor numbers.",
+      "It helps, but on its own it does not reach new groups very well.",
+      "It should be abolished because it mainly benefits tourists.",
+      "It is the only effective way to broaden the audience."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "The text says visitor numbers rise but mostly among regular visitors, and that targeted efforts are needed to change other barriers.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-museums",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-028",
+    "delprov": "ELF",
+    "prompt": "Why did local time differ from town to town?",
+    "options": [
+      "Each town chose its time to suit the railways.",
+      "Governments set different times in each region.",
+      "Clocks were not accurate enough to agree.",
+      "It was based on when the sun was highest in each place."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "First paragraph: local time was based on the position of the sun, which reaches its highest point later further west.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-standardtime",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-029",
+    "delprov": "ELF",
+    "prompt": "Why did differing local times become a problem with the railways?",
+    "options": [
+      "Horses could not keep up with the trains.",
+      "Timetables became confusing and could cause accidents.",
+      "Trains could no longer run at night.",
+      "Travellers refused to buy tickets."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: a different time at every station became \"confusing and even dangerous\", since trains shared single tracks.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-standardtime",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-030",
+    "delprov": "ELF",
+    "prompt": "What does the detail about station clocks with two minute hands show?",
+    "options": [
+      "Local time had already been abolished.",
+      "Station clocks were often broken.",
+      "Railway time and local time were used at the same time for a while.",
+      "Trains ran on two different tracks."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Third paragraph: at first railway time \"existed side by side with local time\", so some clocks showed both.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-standardtime",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-031",
+    "delprov": "ELF",
+    "prompt": "What do leaf-cutter ants use the leaves for?",
+    "options": [
+      "To feed a fungus that they then eat.",
+      "As their main source of food.",
+      "To protect themselves from mould.",
+      "To build walls in their nests."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the ants \"do not eat the leaves\" but use them to feed a fungus that is the colony's main food.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fungus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-032",
+    "delprov": "ELF",
+    "prompt": "How do many of the ants protect their gardens?",
+    "options": [
+      "By eating the mould before it spreads.",
+      "By cutting fewer leaves.",
+      "With bacteria on their bodies that hold back a harmful mould.",
+      "By moving the gardens to new chambers."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Third paragraph: the ants carry bacteria that produce substances which keep the mould in check.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fungus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-033",
+    "delprov": "ELF",
+    "prompt": "Why are researchers interested in the substances produced by the bacteria?",
+    "options": [
+      "They might lead to new medicines.",
+      "They could help humans grow fungi.",
+      "They make the colonies grow larger.",
+      "They explain how ants carry heavy loads."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: researchers study the substances \"in the hope of finding new medicines\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fungus",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-034",
+    "delprov": "ELF",
+    "prompt": "Which kind of tune is most likely to become an earworm, according to the text?",
+    "options": [
+      "A long and complex piece of music.",
+      "A simple, fairly fast tune with something unexpected in it.",
+      "A tune the person has never heard before.",
+      "A slow tune without repetition."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: simple, fairly fast tunes with an unexpected leap or repetition are especially likely to stick.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-earworms",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-035",
+    "delprov": "ELF",
+    "prompt": "How does the text explain that earworms are usually only fragments?",
+    "options": [
+      "The brain keeps returning to the part it knows best.",
+      "Most songs consist only of a chorus.",
+      "People only listen to the start of songs.",
+      "Fragments are easier to forget."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Third paragraph: the brain tries to complete music it has not heard to the end and returns to the part it knows best.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-earworms",
+    "since": "2026-11-30"
+  },
+  {
+    "id": "elf-036",
+    "delprov": "ELF",
+    "prompt": "What does the text say about trying not to think about an earworm?",
+    "options": [
+      "It tends to make the earworm last longer.",
+      "It works only for short tunes.",
+      "It is the most effective method.",
+      "It works better than chewing gum."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Last paragraph: trying not to think of it rarely works and tends to make it last longer.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-earworms",
+    "since": "2026-11-30"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",

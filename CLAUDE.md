@@ -39,6 +39,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 - Varje uppgift ska ha exakt ett rätt svar. Matematik och logik ska kontrolleras av kod i generatorn, inte bara skrivas för hand.
 - Textuppgifter (ORD, MEK, LÄS, ELF) skrivs i `scripts/*-source.ts`. Läs igenom varje distraktor: kan den försvaras som rätt svar? Byt i så fall.
 - Data i diagram är påhittad och märks "Fiktiva data".
+- **Nytt innehåll får aldrig ändra gamla dagspussel.** Ge nya uppgifter, texter och diagram `since` = dagen efter i dag (YYYY-MM-DD), och lägg dem sist i källfilen så att gamla id:n inte flyttas. `npm run content` stoppar om ett gammalt pussel ändras.
 
 ## Regler för spelet
 
