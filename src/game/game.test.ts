@@ -81,3 +81,10 @@ test('äldre sparning utan strategikort läses in', () => {
   const s = readState(JSON.stringify({ version: 1 }));
   assert.deepEqual(s.strategy, { errors: {}, unlocked: [] });
 });
+
+import { resultHeadline } from './copy';
+test('resultatrubriken säger bara fullträff när allt var rätt', () => {
+  const base = { stars: 3 as const, total: 10, xp: 0, bestCombo: 0, allWithinPace: true };
+  assert.match(resultHeadline({ ...base, correct: 10 } as never), /Fullträff/);
+  assert.doesNotMatch(resultHeadline({ ...base, correct: 8 } as never), /Fullträff/);
+});

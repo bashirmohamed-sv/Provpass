@@ -24,7 +24,8 @@ export function sessionTitle(kind: SessionKind): string {
 }
 
 export function resultHeadline(s: SessionSummary): string {
-  if (s.stars === 3) return 'Fullträff! Rätt och i provtakt.';
+  // "Fullträff" bara när allt var rätt; tre stjärnor kan ges även med något fel.
+  if (s.stars === 3) return s.correct === s.total ? 'Fullträff! Allt rätt och i provtakt.' : 'Riktigt starkt, och i provtakt.';
   if (s.stars === 2) return 'Starkt pass.';
   if (s.stars === 1) return 'Bra jobbat. Du blir bättre för varje pass.';
   return 'Tufft pass, men det är så man lär sig.';
