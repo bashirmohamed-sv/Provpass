@@ -12,11 +12,14 @@ import {
   parseState,
   puzzleDay,
   puzzleNumber,
-  selectDaily,
+
   shareText,
   KVANT,
   NOG_OPTIONS,
   VERBAL,
+  freezesLeft,
+  refreshForDay,
+  type AnswerRecord,
   type ChartSpec,
   type DailyResult,
   type Delprov,
@@ -27,23 +30,28 @@ import {
   type PlayerState,
 } from '../src/core';
 import { layoutChart } from '../src/game/chartLayout';
-import { ALL_ITEMS, CHARTS, itemsFor, PASSAGES } from '../src/game/content';
+import { CHARTS, itemsFor, PASSAGES } from '../src/game/content';
 import {
   countdownText,
   dailyDifficultyLabel,
   DELPROV_INFO,
+  freezeNoticeText,
+  pausedText,
+  pauseText,
   GRID_LEGEND,
   ratingDeltaText,
   resultHeadline,
   sessionTitle,
   weakestDelprov,
 } from '../src/game/copy';
+import { applyDailyProgress, dailyStarted, startDaily } from '../src/game/dailyFlow';
 import {
   completeDaily,
   completePractice,
   useSession,
   type Session,
   type SessionOutcome,
+  type SessionProgress,
   type SessionResult,
   type SessionSource,
 } from '../src/game/useSession';
@@ -90,41 +98,72 @@ function useNow(intervalMs: number) {
 
 type Screen =
   | { name: 'home' }
-  | { name: 'play'; source: SessionSource; dayKey?: string; key: number }
+  | { name: 'play'; source: SessionSource; dayKey?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; key: number }
   | { name: 'result'; result: SessionResult };
 
 function App() {
-  const [player, setPlayer] = useState<PlayerState>(loadPlayer);
+  const [player, setPlayerState] = useState<PlayerState>(() => {
+    const p = refreshForDay(loadPlayer(), puzzleDay(Date.now()));
+    savePlayer(p);
+    return p;
+  });
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
+
+  // Allt som ändrar spelaren sparas direkt.
+  const setPlayer = useCallback((update: (p: PlayerState) => PlayerState) => {
+    setPlayerState((prev) => {
+      const next = update(prev);
+      savePlayer(next);
+      return next;
+    });
+  }, []);
+
+  // Ny pusseldag medan appen är öppen: rensa gammalt och använd ev. streakfrys.
+  const now = useNow(60000);
+  const dayKeyNow = puzzleDay(now);
+  useEffect(() => {
+    setPlayer((p) => refreshForDay(p, dayKeyNow));
+  }, [dayKeyNow, setPlayer]);
 
   const home = useCallback(() => setScreen({ name: 'home' }), []);
   const practice = useCallback((d: Delprov) => {
     setScreen({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
   }, []);
-  const daily = useCallback(() => {
-    const dayKey = puzzleDay(Date.now());
-    setScreen({ name: 'play', source: { kind: 'DAILY', fixed: selectDaily(ALL_ITEMS, dayKey) }, dayKey, key: Date.now() });
-  }, []);
 
   const finish = useCallback(
     (outcome: SessionOutcome, dayKey?: string) => {
       const result = outcome.kind === 'DAILY' && dayKey ? completeDaily(outcome, dayKey) : completePractice(outcome);
-      setPlayer(result.player);
-      savePlayer(result.player);
+      setPlayer(() => result.player);
       setScreen({ name: 'result', result });
     },
-    [],
+    [setPlayer],
   );
 
-  if (screen.name === 'home') return <Home player={player} onDaily={daily} onPractice={practice} />;
+  const daily = useCallback(() => {
+    const start = startDaily(player);
+    setPlayer(() => start.player);
+    if (start.outcome) {
+      finish(start.outcome, start.dayKey);
+      return;
+    }
+    setScreen({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
+  }, [player, setPlayer, finish]);
+
+  if (screen.name === 'home') {
+    return <Home player={player} onDaily={daily} onPractice={practice} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+  }
   if (screen.name === 'play') {
     const { dayKey } = screen;
+    const isDaily = screen.source.kind === 'DAILY' && !!dayKey;
     return (
       <Play
         key={screen.key}
         source={screen.source}
-        player={player}
-        title={screen.source.kind === 'DAILY' && dayKey ? `Dagens HP #${puzzleNumber(dayKey)}` : sessionTitle(screen.source.kind)}
+        player={screen.player ?? player}
+        initialRecords={screen.initialRecords}
+        onProgress={isDaily ? (e) => setPlayer((p) => applyDailyProgress(p, dayKey!, e)) : undefined}
+        confirmQuit={isDaily}
+        title={isDaily ? `Dagens HP #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
         onFinish={(o) => finish(o, dayKey)}
         onQuit={home}
       />
@@ -140,16 +179,30 @@ function App() {
 
 // ---------- Startsidan ----------
 
-function Home({ player, onDaily, onPractice }: { player: PlayerState; onDaily: () => void; onPractice: (d: Delprov) => void }) {
+function Home({ player, onDaily, onPractice, onDismissNotice }: {
+  player: PlayerState;
+  onDaily: () => void;
+  onPractice: (d: Delprov) => void;
+  onDismissNotice: () => void;
+}) {
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
   const today = player.daily[dayKey];
-  const days = dailyStreak(Object.keys(player.daily), dayKey);
+  const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
+  const started = dailyStarted(player, dayKey);
+  const freezes = freezesLeft(player, dayKey);
 
   return (
     <main className="screen">
       <h1 className="brand">Provpass</h1>
       <p className="sub">Träna inför högskoleprovet, fem minuter i taget.</p>
+
+      {player.freezeNotice && player.freezeNotice.length > 0 && (
+        <div className="notice" role="status" data-testid="freeze-notice">
+          <p>{freezeNoticeText(player.freezeNotice, freezes)}</p>
+          <button className="ghost" onClick={onDismissNotice}>OK</button>
+        </div>
+      )}
 
       <section className={today ? 'daily done' : 'daily'} data-testid="daily-card">
         <div className="daily-head">
@@ -165,11 +218,21 @@ function Home({ player, onDaily, onPractice }: { player: PlayerState; onDaily: (
           </>
         ) : (
           <>
-            <p className="daily-info">{dailyDifficultyLabel(dayKey)} · 8 uppgifter, en från varje del av provet · cirka 10 minuter</p>
-            <p className="daily-info muted-light">Samma pussel för alla i dag. Jämför med dina vänner.</p>
-            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Spela dagens pussel</button>
+            {started !== null ? (
+              <>
+                <p className="daily-info" data-testid="daily-paused">{pausedText(started)}</p>
+                <button className="daily-play" onClick={onDaily} data-testid="daily-play">Fortsätt dagens pussel</button>
+              </>
+            ) : (
+              <>
+                <p className="daily-info">{dailyDifficultyLabel(dayKey)} · 8 uppgifter, en från varje del av provet · cirka 10 minuter</p>
+                <p className="daily-info muted-light">Samma pussel för alla i dag. Jämför med dina vänner.</p>
+                <button className="daily-play" onClick={onDaily} data-testid="daily-play">Spela dagens pussel</button>
+              </>
+            )}
           </>
         )}
+        <p className="freezes" data-testid="freezes">Streakfrysar kvar den här månaden: {freezes}</p>
       </section>
 
       <div className="stats">
@@ -245,15 +308,21 @@ function ShareButton({ result }: { result: DailyResult }) {
 
 // ---------- Spelskärmen ----------
 
-function Play({ source, player, title, onFinish, onQuit }: {
+function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
   onFinish: (o: SessionOutcome) => void;
   onQuit: () => void;
+  initialRecords?: AnswerRecord[];
+  onProgress?: (e: SessionProgress) => void;
+  /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  confirmQuit?: boolean;
 }) {
-  const s = useSession({ source, player, onFinish });
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress });
   const answered = s.phase === 'feedback';
+  const [asking, setAsking] = useState(false);
+  const quit = () => (confirmQuit ? setAsking(true) : onQuit());
 
   useEffect(() => {
     if (!answered) return;
@@ -279,7 +348,7 @@ function Play({ source, player, title, onFinish, onQuit }: {
   return (
     <main className="screen">
       <div className="topbar">
-        <button className="ghost" onClick={onQuit}>Avsluta</button>
+        <button className="ghost" onClick={quit} data-testid="quit">{confirmQuit ? 'Pausa' : 'Avsluta'}</button>
         <span className="topbar-title">{title}</span>
         <span className="combo">{showCombo ? <b className="accent">×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</b> : null}</span>
       </div>
@@ -303,6 +372,16 @@ function Play({ source, player, title, onFinish, onQuit }: {
           </b>
           <p>{s.item.explanation}</p>
           {!s.lastCorrect && <button className="primary" onClick={s.next} data-testid="next">Fortsätt</button>}
+        </div>
+      )}
+      {asking && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-title" data-testid="pause-dialog">
+          <div className="modal">
+            <h2 id="pause-title">Pausa dagens pussel?</h2>
+            <p>{pauseText(answered)}</p>
+            <button className="primary" onClick={() => setAsking(false)} autoFocus>Fortsätt spela</button>
+            <button className="ghost" onClick={onQuit} data-testid="confirm-pause">Pausa</button>
+          </div>
         </div>
       )}
     </main>
@@ -562,7 +641,7 @@ function DailyResultScreen({ result, onHome, onPractice }: { result: SessionResu
   const now = useNow(30000);
   const d = result.daily!.result;
   const weakest = weakestDelprov(result.records);
-  const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey);
+  const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey, result.player.frozenDays);
   return (
     <main className="screen result" data-testid="result">
       <span className="tag center">DAGENS HP #{d.number}</span>

@@ -345,3 +345,91 @@ test('gammalt sparat tillstånd utan daily läses in', () => {
   assert.equal(s.xp, 42);
   assert.deepEqual(s.daily, {});
 });
+
+// ---------- Påbörjat Dagens HP och streakfrysar ----------
+import { freezesLeft, markDailyOpen, recordDailyAnswer, refreshForDay, resumeDaily } from './index';
+
+const dayItems = (): Item[] => selectDaily(ALL, '2026-12-01');
+const rec2 = (item: Item, correct: boolean): AnswerRecord => ({ itemId: item.id, delprov: item.delprov, correct, timeMs: 4000, timedOut: false, at: NOW });
+
+test('påbörjat Dagens HP: svar sparas och man fortsätter där man slutade', () => {
+  const items = dayItems();
+  let s = markDailyOpen(initialState(), '2026-12-01', items[0].id);
+  s = recordDailyAnswer(applyAnswer(s, items[0], rec2(items[0], true)), '2026-12-01', rec2(items[0], true));
+  s = markDailyOpen(s, '2026-12-01', items[1].id);
+  s = recordDailyAnswer(applyAnswer(s, items[1], rec2(items[1], true)), '2026-12-01', rec2(items[1], true));
+  const r = resumeDaily(parseState(JSON.stringify(s)), '2026-12-01', items, NOW);
+  assert.equal(r.records.length, 2);
+  assert.ok(r.records.every((x) => x.correct));
+});
+
+test('påbörjat Dagens HP: en obesvarad, visad fråga räknas som fel', () => {
+  const items = dayItems();
+  let s = markDailyOpen(initialState(), '2026-12-01', items[0].id);
+  s = recordDailyAnswer(applyAnswer(s, items[0], rec2(items[0], true)), '2026-12-01', rec2(items[0], true));
+  s = markDailyOpen(s, '2026-12-01', items[1].id);
+  const r = resumeDaily(s, '2026-12-01', items, NOW);
+  assert.equal(r.records.length, 2);
+  assert.equal(r.records[1].itemId, items[1].id);
+  assert.equal(r.records[1].correct, false);
+  // Att återuppta igen ska inte lägga till fler fel.
+  const again = resumeDaily(r.state, '2026-12-01', items, NOW);
+  assert.equal(again.records.length, 2);
+});
+
+test('påbörjat Dagens HP från en tidigare dag rensas', () => {
+  const items = dayItems();
+  const s = markDailyOpen(initialState(), '2026-12-01', items[0].id);
+  assert.equal(refreshForDay(s, '2026-12-02').dailyProgress, null);
+  assert.deepEqual(resumeDaily(s, '2026-12-02', items, NOW).records, []);
+});
+
+test('finishDaily rensar påbörjat pussel', () => {
+  const items = dayItems();
+  const s = markDailyOpen(initialState(), '2026-12-01', items[0].id);
+  const recs = [rec2(items[0], true)];
+  assert.equal(finishDaily(s, summarize('DAILY', recs), '2026-12-01', recs, NOW).state.dailyProgress, null);
+});
+
+const withDays = (days: string[], frozen: string[] = []) => {
+  const s = initialState();
+  for (const d of days) s.daily[d] = { number: 1, correct: 8, total: 8, timeMs: 1000, grid: 'GGGGGGGG' };
+  s.frozenDays = frozen;
+  return s;
+};
+
+test('streakfrys räddar en missad dag och visar besked', () => {
+  const s = refreshForDay(withDays(['2026-12-01', '2026-12-02']), '2026-12-04');
+  assert.deepEqual(s.frozenDays, ['2026-12-03']);
+  assert.deepEqual(s.freezeNotice, ['2026-12-03']);
+  assert.equal(dailyStreak(Object.keys(s.daily), '2026-12-04', s.frozenDays), 2);
+  assert.equal(freezesLeft(s, '2026-12-04'), 1);
+  // Körs igen samma dag: ingen ny frys.
+  assert.deepEqual(refreshForDay(s, '2026-12-04').frozenDays, ['2026-12-03']);
+});
+
+test('streakfrys: två missade dagar går, tre gör det inte (och då sparas frysarna)', () => {
+  assert.equal(refreshForDay(withDays(['2026-12-01']), '2026-12-04').frozenDays.length, 2);
+  const broken = refreshForDay(withDays(['2026-12-01']), '2026-12-05');
+  assert.equal(broken.frozenDays.length, 0);
+  assert.equal(dailyStreak(Object.keys(broken.daily), '2026-12-05', broken.frozenDays), 0);
+});
+
+test('streakfrys: högst två per kalendermånad, nya frysar nästa månad', () => {
+  const s = refreshForDay(withDays(['2026-12-10'], ['2026-12-03', '2026-12-05']), '2026-12-12');
+  assert.equal(s.frozenDays.length, 2, 'decembers frysar är slut');
+  const jan = refreshForDay(withDays(['2026-12-31']), '2027-01-02');
+  assert.deepEqual(jan.frozenDays, ['2027-01-01']);
+});
+
+test('streakfrys används inte när man inte har någon streak', () => {
+  assert.equal(refreshForDay(initialState(), '2026-12-04').frozenDays.length, 0);
+});
+
+test('gammal sparning utan frysar och påbörjat pussel läses in', () => {
+  const old = JSON.stringify({ version: 1, rating: { ORD: 1000 }, answered: {}, lastSeen: {}, reviews: {}, xp: 3, playedDays: [], bestCombo: 0, daily: {} });
+  const s = parseState(old);
+  assert.equal(s.dailyProgress, null);
+  assert.deepEqual(s.frozenDays, []);
+  assert.equal(s.freezeNotice, null);
+});

@@ -15,7 +15,7 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
   const now = useNow(30000);
   const d = result.daily!.result;
   const weakest = weakestDelprov(result.records);
-  const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey);
+  const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey, result.player.frozenDays);
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       <Text style={styles.tag}>DAGENS HP #{d.number}</Text>

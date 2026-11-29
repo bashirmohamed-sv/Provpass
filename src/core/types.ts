@@ -163,4 +163,18 @@ export interface PlayerState {
   bestCombo: number;
   /** Slutförda Dagens HP, nyckel = pusseldag (YYYY-MM-DD). */
   daily: Record<string, DailyResult>;
+  /** Påbörjat men inte avslutat Dagens HP. Sparas efter varje fråga så att det inte går att börja om. */
+  dailyProgress: DailyProgress | null;
+  /** Pusseldagar som räddats av en streakfrys. */
+  frozenDays: string[];
+  /** Dagar som just räddats av en frys och som spelaren inte har fått besked om än. */
+  freezeNotice: string[] | null;
+}
+
+export interface DailyProgress {
+  dayKey: string;
+  /** Svar hittills, i ordning. */
+  records: AnswerRecord[];
+  /** Frågan som visas just nu. Om spelaren lämnar den obesvarad räknas den som fel. */
+  openItemId: string | null;
 }

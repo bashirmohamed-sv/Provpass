@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { Animated, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { comboMultiplier, KVA_OPTIONS, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
-import { DELPROV_INFO } from '../../game/copy';
-import { useSession, type Session, type SessionOutcome, type SessionSource } from '../../game/useSession';
+import { Alert, Animated, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
+import { DELPROV_INFO, pauseText } from '../../game/copy';
+import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { McQuestion } from '../components/McQuestion';
 import { GhostButton, PrimaryButton, TimerBar } from '../components/ui';
 import { feedback } from '../feedback';
@@ -11,15 +11,26 @@ import { colors, radius, space } from '../theme';
 // Ett pass: träning i ett delprov eller Dagens HP (blandat). Varje uppgift visas
 // med sitt minispels mekanik: Ordblixt för ORD, Vågen för KVA.
 
-export function PlayScreen({ source, player, title, onFinish, onQuit }: {
+export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
   onFinish: (o: SessionOutcome) => void;
   onQuit: () => void;
+  initialRecords?: AnswerRecord[];
+  onProgress?: (e: SessionProgress) => void;
+  /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  confirmQuit?: boolean;
 }) {
-  const s = useSession({ source, player, onFinish });
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress });
   const answered = s.phase === 'feedback';
+  const quit = () => {
+    if (!confirmQuit) return onQuit();
+    Alert.alert('Pausa dagens pussel?', pauseText(answered), [
+      { text: 'Fortsätt spela', style: 'cancel' },
+      { text: 'Pausa', onPress: onQuit },
+    ]);
+  };
 
   useEffect(() => {
     if (!answered) return;
@@ -37,7 +48,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit }: {
   return (
     <View style={styles.screen}>
       <View style={styles.top}>
-        <GhostButton label="Avsluta" onPress={onQuit} />
+        <GhostButton label={confirmQuit ? 'Pausa' : 'Avsluta'} onPress={quit} />
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.combo}>{showCombo ? `×${comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}` : ''}</Text>
       </View>

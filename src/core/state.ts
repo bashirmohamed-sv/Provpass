@@ -1,8 +1,8 @@
 import { itemRating, outcome, START_RATING, updateRating } from './elo';
 import { withinPace, type SessionSummary } from './scoring';
-import { dailyResult, type DailyResult } from './daily';
+import { addDays, dailyResult, type DailyResult } from './daily';
 import { onCorrect, onWrong } from './srs';
-import { perDelprov, type AnswerRecord, type Item, type PlayerState } from './types';
+import { PACE_SECONDS, perDelprov, type AnswerRecord, type Item, type PlayerState } from './types';
 
 export function initialState(): PlayerState {
   return {
@@ -15,6 +15,9 @@ export function initialState(): PlayerState {
     playedDays: [],
     bestCombo: 0,
     daily: {},
+    dailyProgress: null,
+    frozenDays: [],
+    freezeNotice: null,
   };
 }
 
@@ -71,7 +74,77 @@ export function finishDaily(
   const existing = state.daily[dayKey];
   const result = existing ?? dailyResult(dayKey, records);
   const base = finishSession(state, summary, now);
-  return { state: { ...base, daily: { ...state.daily, [dayKey]: result } }, result };
+  return { state: { ...base, daily: { ...state.daily, [dayKey]: result }, dailyProgress: null }, result };
+}
+
+// ---------- Påbörjat Dagens HP ----------
+// Framstegen sparas efter varje fråga. Den som avbryter kan fortsätta där hen slutade
+// samma pusseldag, men kan inte börja om och få samma uppgifter igen.
+
+/** Markerar att en fråga i Dagens HP visas. */
+export function markDailyOpen(state: PlayerState, dayKey: string, itemId: string): PlayerState {
+  const prev = state.dailyProgress?.dayKey === dayKey ? state.dailyProgress : { dayKey, records: [], openItemId: null };
+  return { ...state, dailyProgress: { ...prev, openItemId: itemId } };
+}
+
+/** Sparar ett svar i Dagens HP. state ska redan ha svaret inräknat (applyAnswer). */
+export function recordDailyAnswer(state: PlayerState, dayKey: string, record: AnswerRecord): PlayerState {
+  const prev = state.dailyProgress?.dayKey === dayKey ? state.dailyProgress.records : [];
+  return { ...state, dailyProgress: { dayKey, records: [...prev, record], openItemId: null } };
+}
+
+/**
+ * Återupptar dagens pussel. En fråga som visades men lämnades obesvarad räknas som fel,
+ * så att man inte kan titta på en fråga, avbryta och tänka i lugn och ro.
+ */
+export function resumeDaily(state: PlayerState, dayKey: string, items: readonly Item[], now: number): { state: PlayerState; records: AnswerRecord[] } {
+  const p = state.dailyProgress;
+  if (!p || p.dayKey !== dayKey) return { state: { ...state, dailyProgress: null }, records: [] };
+  let next = state;
+  const records = [...p.records];
+  const open = p.openItemId ? items.find((i) => i.id === p.openItemId) : undefined;
+  if (open && !records.some((r) => r.itemId === open.id)) {
+    const missed: AnswerRecord = { itemId: open.id, delprov: open.delprov, correct: false, timeMs: PACE_SECONDS[open.delprov] * 1000, timedOut: true, at: now };
+    next = applyAnswer(next, open, missed);
+    records.push(missed);
+  }
+  return { state: { ...next, dailyProgress: { dayKey, records, openItemId: null } }, records };
+}
+
+// ---------- Streakfrysar ----------
+
+export const FREEZES_PER_MONTH = 2;
+
+export function freezesLeft(state: PlayerState, dayKey: string): number {
+  const month = dayKey.slice(0, 7);
+  return Math.max(0, FREEZES_PER_MONTH - state.frozenDays.filter((d) => d.startsWith(month)).length);
+}
+
+/**
+ * Körs när en ny pusseldag börjar. Rensar gamla, oavslutade pussel och använder
+ * streakfrysar för missade dagar, om det finns en streak att rädda och frysar räcker
+ * för alla missade dagar. Annars används inga frysar (de sparas till senare).
+ */
+export function refreshForDay(state: PlayerState, todayKey: string): PlayerState {
+  let next = state;
+  if (next.dailyProgress && next.dailyProgress.dayKey !== todayKey) next = { ...next, dailyProgress: null };
+
+  const covered = new Set([...Object.keys(next.daily), ...next.frozenDays]);
+  const yesterday = addDays(todayKey, -1);
+  if (covered.has(yesterday)) return next;
+  const earlier = [...covered].filter((d) => d < todayKey).sort();
+  const last = earlier[earlier.length - 1];
+  if (!last || !next.daily[last] && !next.frozenDays.includes(last)) return next;
+
+  const missing: string[] = [];
+  for (let d = addDays(last, 1); d < todayKey; d = addDays(d, 1)) missing.push(d);
+  const perMonth = new Map<string, number>();
+  for (const d of missing) perMonth.set(d.slice(0, 7), (perMonth.get(d.slice(0, 7)) ?? 0) + 1);
+  for (const [month, n] of perMonth) {
+    const used = next.frozenDays.filter((d) => d.startsWith(month)).length;
+    if (used + n > FREEZES_PER_MONTH) return next;
+  }
+  return { ...next, frozenDays: [...next.frozenDays, ...missing], freezeNotice: [...(next.freezeNotice ?? []), ...missing] };
 }
 
 /** Antal dagar i rad, räknat bakåt från i dag eller i går (streaken bryts inte förrän dagen är slut). */
@@ -123,6 +196,9 @@ export function parseState(raw: string | null | undefined): PlayerState {
       rating: { ...base.rating, ...(parsed.rating ?? {}) },
       answered: { ...base.answered, ...(parsed.answered ?? {}) },
       daily: { ...base.daily, ...(parsed.daily ?? {}) },
+      dailyProgress: parsed.dailyProgress ?? null,
+      frozenDays: parsed.frozenDays ?? [],
+      freezeNotice: parsed.freezeNotice ?? null,
     } as PlayerState;
   } catch {
     return initialState();

@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Pausa dagens pussel och streakfrysar
+
+- Dagens HP går att pausa. Knappen uppe till vänster heter nu "Pausa" och frågar först om du är säker. Svaren sparas och du fortsätter där du slutade, fram till kl. 06.
+- Det går inte längre att börja om dagens pussel för att få samma frågor igen. Om du pausar mitt i en fråga räknas just den frågan som fel, eftersom du redan har sett den. Det gäller även om du stänger appen.
+- Streakfrysar: du har 2 per månad. Missar du en dag används en frys automatiskt, så att streaken lever kvar. Du får ett besked på startsidan när det har hänt. Startsidan visar hur många frysar du har kvar.
+- **Testa:** börja dagens pussel, pausa efter några frågor, stäng och öppna länken igen och fortsätt. Hoppa gärna över en dag och se att streaken räddas.
+
 ## 29 november 2026 – Alla åtta delar och tydligare namn
 
 - Alla åtta delar av högskoleprovet finns nu: ordförståelse, läsförståelse, meningar med luckor, engelsk läsförståelse, matteproblem, jämför storlekar, räcker informationen? och diagram och tabeller.

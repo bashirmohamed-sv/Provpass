@@ -57,15 +57,23 @@ export function completeDaily(o: SessionOutcome, dayKey: string, now = Date.now(
   return { ...o, player: state, ratingAfter: state.rating, daily: { dayKey, result } };
 }
 
+/** Händelser som skickas medan passet pågår, så att Dagens HP kan sparas fråga för fråga. */
+export type SessionProgress =
+  | { type: 'open'; item: Item }
+  | { type: 'answer'; item: Item; record: AnswerRecord; player: PlayerState };
+
 export interface UseSessionOptions {
   source: SessionSource;
   player: PlayerState;
   onFinish: (outcome: SessionOutcome) => void;
+  /** Svar som redan har getts (när ett pausat Dagens HP återupptas). Passet fortsätter efter dem. */
+  initialRecords?: AnswerRecord[];
+  onProgress?: (event: SessionProgress) => void;
   /** Frö för urval och blandning. Standard: tiden när passet startar. */
   seed?: number;
 }
 
-export function useSession({ source, player, onFinish, seed: seedOpt }: UseSessionOptions) {
+export function useSession({ source, player, onFinish, seed: seedOpt, initialRecords, onProgress }: UseSessionOptions) {
   const [seed] = useState(() => seedOpt ?? Date.now());
   const [startPlayer] = useState(player);
   const [items] = useState<readonly Item[]>(() =>
@@ -74,9 +82,11 @@ export function useSession({ source, player, onFinish, seed: seedOpt }: UseSessi
       : selectItems(source.pool, startPlayer, source.kind, Date.now(), createRng(seed)),
   );
 
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => initialRecords?.length ?? 0);
   const [phase, setPhase] = useState<Phase>('question');
-  const [records, setRecords] = useState<AnswerRecord[]>([]);
+  const [records, setRecords] = useState<AnswerRecord[]>(() => initialRecords ?? []);
+  const progressRef = useRef(onProgress);
+  progressRef.current = onProgress;
   const [lastChoice, setLastChoice] = useState<Choice | null>(null);
 
   const item = items[index] as Item | undefined;
@@ -112,6 +122,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt }: UseSessi
         at: now,
       };
       playerRef.current = applyAnswer(playerRef.current, item, record);
+      progressRef.current?.({ type: 'answer', item, record, player: playerRef.current });
       setRecords((r) => [...r, record]);
       setLastChoice(choice);
       setPhase('feedback');
@@ -142,6 +153,11 @@ export function useSession({ source, player, onFinish, seed: seedOpt }: UseSessi
     startedAt.current = Date.now();
     answering.current = false;
   }, [phase, index, items, records, onFinish, startPlayer, source.kind]);
+
+  // Meddela när en ny fråga visas (en gång per fråga).
+  useEffect(() => {
+    if (item) progressRef.current?.({ type: 'open', item });
+  }, [item]);
 
   // Klockan: provtakten räknas ned. När tiden är slut räknas svaret som fel.
   useEffect(() => {

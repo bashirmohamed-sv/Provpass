@@ -62,3 +62,30 @@ export function weakestDelprov(records: { delprov: Delprov; correct: boolean }[]
 }
 
 export const GRID_LEGEND = 'Grön = rätt i provtakt · Gul = rätt men långsamt · Grå = fel';
+
+const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
+
+function dayName(dayKey: string): string {
+  const [, m, d] = dayKey.split('-').map(Number);
+  return `${d} ${MONTHS[m - 1]}`;
+}
+
+/** Besked när en streakfrys har räddat streaken. */
+export function freezeNoticeText(days: string[], left: number): string {
+  const missed = days.length === 1
+    ? `Du missade pusslet ${dayName(days[0])}, men en streakfrys räddade din streak.`
+    : `Du missade pusslen ${days.map(dayName).join(' och ')}, men ${days.length} streakfrysar räddade din streak.`;
+  return `${missed} Frysar kvar den här månaden: ${left}.`;
+}
+
+/** Text på startsidan när dagens pussel är pausat. */
+export function pausedText(answered: number): string {
+  return `Pausat: ${answered} av 8 besvarade. Du kan fortsätta fram till kl. 06.`;
+}
+
+/** Text i rutan som visas när man pausar Dagens HP. */
+export function pauseText(betweenQuestions: boolean): string {
+  return betweenQuestions
+    ? 'Dina svar är sparade. Du kan fortsätta där du slutade fram till kl. 06.'
+    : 'Dina svar är sparade och du kan fortsätta fram till kl. 06. Frågan du är på nu räknas som fel, eftersom du redan har sett den.';
+}

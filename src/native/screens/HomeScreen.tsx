@@ -1,24 +1,35 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { dailyStreak, formatDuration, KVANT, masteryLevel, nextReleaseAt, puzzleDay, puzzleNumber, VERBAL, type Delprov, type PlayerState } from '../../core';
-import { countdownText, dailyDifficultyLabel, DELPROV_INFO } from '../../game/copy';
+import { dailyStreak, formatDuration, freezesLeft, KVANT, masteryLevel, nextReleaseAt, puzzleDay, puzzleNumber, VERBAL, type Delprov, type PlayerState } from '../../core';
+import { countdownText, dailyDifficultyLabel, DELPROV_INFO, freezeNoticeText, pausedText } from '../../game/copy';
+import { dailyStarted } from '../../game/dailyFlow';
 import { ShareButton, Squares, useNow } from '../components/daily';
 import { colors, radius, space } from '../theme';
 
-export function HomeScreen({ player, onDaily, onPractice }: {
+export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
   onPractice: (d: Delprov) => void;
+  onDismissNotice: () => void;
 }) {
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
   const today = player.daily[dayKey];
-  const days = dailyStreak(Object.keys(player.daily), dayKey);
+  const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
+  const started = dailyStarted(player, dayKey);
+  const freezes = freezesLeft(player, dayKey);
 
   return (
     <ScrollView contentContainerStyle={styles.screen}>
       <Text style={styles.brand}>Provpass</Text>
       <Text style={styles.sub}>Träna inför högskoleprovet, fem minuter i taget.</Text>
+
+      {player.freezeNotice && player.freezeNotice.length > 0 && (
+        <View style={styles.notice}>
+          <Text style={styles.noticeText}>{freezeNoticeText(player.freezeNotice, freezes)}</Text>
+          <Pressable onPress={onDismissNotice} accessibilityRole="button"><Text style={styles.noticeOk}>OK</Text></Pressable>
+        </View>
+      )}
 
       <View style={[styles.daily, today && { backgroundColor: colors.ink }]}>
         <View style={styles.dailyHead}>
@@ -34,13 +45,20 @@ export function HomeScreen({ player, onDaily, onPractice }: {
           </>
         ) : (
           <>
-            <Text style={styles.dailyInfo}>{dailyDifficultyLabel(dayKey)} · 8 uppgifter, en från varje del av provet · cirka 10 minuter</Text>
-            <Text style={[styles.dailyInfo, { opacity: 0.8 }]}>Samma pussel för alla i dag. Jämför med dina vänner.</Text>
+            {started !== null ? (
+              <Text style={styles.dailyInfo}>{pausedText(started)}</Text>
+            ) : (
+              <>
+                <Text style={styles.dailyInfo}>{dailyDifficultyLabel(dayKey)} · 8 uppgifter, en från varje del av provet · cirka 10 minuter</Text>
+                <Text style={[styles.dailyInfo, { opacity: 0.8 }]}>Samma pussel för alla i dag. Jämför med dina vänner.</Text>
+              </>
+            )}
             <Pressable onPress={onDaily} style={styles.dailyPlay} accessibilityRole="button">
-              <Text style={styles.dailyPlayText}>Spela dagens pussel</Text>
+              <Text style={styles.dailyPlayText}>{started !== null ? 'Fortsätt dagens pussel' : 'Spela dagens pussel'}</Text>
             </Pressable>
           </>
         )}
+        <Text style={styles.freezes}>Streakfrysar kvar den här månaden: {freezes}</Text>
       </View>
 
       <View style={styles.stats}>
@@ -100,6 +118,10 @@ const styles = StyleSheet.create({
   dailyPlayText: { color: colors.accent, fontWeight: '800', fontSize: 17 },
   dailyScore: { color: '#fff', fontWeight: '700', marginTop: space(1) },
   dailyNext: { color: '#fff', opacity: 0.85, fontSize: 14 },
+  notice: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.accentSoft, borderRadius: radius.md, padding: space(3), marginBottom: space(3) },
+  noticeText: { flex: 1, fontSize: 14, color: colors.ink, lineHeight: 20 },
+  noticeOk: { color: colors.accent, fontWeight: '700', fontSize: 15, padding: space(1) },
+  freezes: { color: '#fff', opacity: 0.8, fontSize: 12, marginTop: space(1) },
   stats: { flexDirection: 'row', gap: space(3), marginBottom: space(2) },
   stat: { flex: 1, backgroundColor: colors.card, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: colors.line },
   statValue: { fontSize: 22, fontWeight: '800', color: colors.ink },

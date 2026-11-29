@@ -126,16 +126,46 @@ await page.clock.setSystemTime(new Date('2026-11-30T07:00:00'));
 await page.reload();
 const card2 = await page.getByTestId('daily-card').innerText();
 check(card2.includes('#2') && card2.includes('Måndag: lätt'), 'dag 2 ska vara en lätt måndag');
-const day2 = await playDaily(-1);
+// Dag 2: svara på två frågor, pausa mitt i den tredje, ladda om sidan och fortsätt.
+await page.getByTestId('daily-play').click();
+const day2 = [];
+for (let i = 0; i < 2; i++) {
+  day2.push(await answerCurrent(true));
+  await advance(true);
+}
+await page.getByTestId('quit').click();
+await page.getByTestId('pause-dialog').waitFor();
+await shot('22-pausa');
+await page.getByTestId('confirm-pause').click();
+check((await page.getByTestId('daily-paused').innerText()).includes('2 av 8'), 'pausat pussel ska visa 2 av 8');
+await shot('23-pausat');
+await page.reload();
+check((await page.getByTestId('daily-play').innerText()) === 'Fortsätt dagens pussel', 'pausat pussel ska gå att fortsätta efter omladdning');
+await page.getByTestId('daily-play').click();
+const progressText = await page.locator('.progress span').first().innerText();
+check(progressText.startsWith('4 / 8'), 'efter paus ska spelet fortsätta på fråga 4, inte ' + progressText);
+for (let i = 3; i < 8; i++) {
+  day2.push(await answerCurrent(true));
+  await advance(true);
+}
+await page.getByTestId('result').waitFor();
 check(!day2.some((p) => day1.some((q) => q.id === p.id)), 'dag 2 upprepar uppgifter från dag 1');
+check((await page.getByTestId('score').innerText()) === '7 av 8 rätt', 'frågan som lämnades vid pausen ska räknas som fel');
 check((await page.getByTestId('result-streak').innerText()) === '2', 'streak ska vara 2');
-check((await page.getByTestId('score').innerText()) === '8 av 8 rätt', 'dag 2 ska vara 8/8');
 
-// ---- 4. En missad dag bryter streaken ----
+// ---- 4. En missad dag räddas av en streakfrys, fler missade dagar bryter streaken ----
 await page.getByText('Klart för idag').click();
 await page.clock.setSystemTime(new Date('2026-12-02T08:00:00'));
 await page.reload();
-check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'streak ska brytas efter missad dag');
+check((await page.getByTestId('streak').innerText()).startsWith('2 dagar'), 'streakfrysen ska rädda streaken');
+check((await page.getByTestId('freeze-notice').innerText()).includes('1 december'), 'besked om streakfrys saknas');
+check((await page.getByTestId('freezes').innerText()).endsWith('1'), 'en frys ska finnas kvar i december');
+await shot('24-streakfrys');
+await page.getByTestId('freeze-notice').getByText('OK').click();
+check((await page.getByTestId('freeze-notice').count()) === 0, 'beskedet ska försvinna');
+await page.clock.setSystemTime(new Date('2026-12-06T08:00:00'));
+await page.reload();
+check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'fyra missade dagar ska bryta streaken');
 
 // ---- 5. Gammal sparning från första prototypen läses in ----
 await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));

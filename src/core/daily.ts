@@ -177,13 +177,17 @@ export function shareText(r: DailyResult): string {
   return `Provpass #${r.number} · ${r.correct}/${r.total} · ${formatDuration(r.timeMs)}\n${squares}\nDagens HP – träna inför högskoleprovet`;
 }
 
-/** Dagar i rad med slutfört Dagens HP. Streaken bryts inte förrän dagens pussel har gått ut. */
-export function dailyStreak(completedDays: readonly string[], todayKey: string): number {
+/**
+ * Dagar i rad med slutfört Dagens HP. Streaken bryts inte förrän dagens pussel har gått ut.
+ * Dagar som räddats av en streakfrys håller streaken vid liv men räknas inte som spelade.
+ */
+export function dailyStreak(completedDays: readonly string[], todayKey: string, frozenDays: readonly string[] = []): number {
   const days = new Set(completedDays);
+  const frozen = new Set(frozenDays);
   let cursor = days.has(todayKey) ? todayKey : addDays(todayKey, -1);
   let count = 0;
-  while (days.has(cursor)) {
-    count++;
+  while (days.has(cursor) || frozen.has(cursor)) {
+    if (days.has(cursor)) count++;
     cursor = addDays(cursor, -1);
   }
   return count;
