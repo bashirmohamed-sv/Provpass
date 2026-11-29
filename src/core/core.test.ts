@@ -481,9 +481,9 @@ test('arkivet visar upp till 7 tidigare dagar, nyast först, aldrig före lanser
 
 test('ett pussel spelat i efterhand ger XP men räknas inte i streaken', () => {
   const s0 = initialState();
-  const records = [
-    { itemId: 'a', delprov: 'ORD' as const, correct: true, timeMs: 5000, withinPace: true },
-    { itemId: 'b', delprov: 'KVA' as const, correct: false, timeMs: 9000, withinPace: true },
+  const records: AnswerRecord[] = [
+    { itemId: 'a', delprov: 'ORD', correct: true, timeMs: 5000, timedOut: false, at: 0 },
+    { itemId: 'b', delprov: 'KVA', correct: false, timeMs: 9000, timedOut: false, at: 0 },
   ];
   const summary = { ...summarize('DAILY', records) };
   const { state, result } = finishArchive(s0, summary, '2026-12-01', records, Date.parse('2026-12-03T10:00:00'));
