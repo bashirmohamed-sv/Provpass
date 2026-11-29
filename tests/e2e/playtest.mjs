@@ -27,8 +27,37 @@ page.on('pageerror', (e) => errors.push(String(e)));
 page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 const shot = (name, full = false) => page.screenshot({ path: join(shots, `${name}.png`), fullPage: full });
 
+/**
+ * Tillgänglighetskontroll av skärmen som visas (WCAG 2.2 AA, det som går att mäta automatiskt):
+ * alla knappar och länkar har ett namn, allt man trycker på är minst 24 × 24 px (2.5.8),
+ * bilder har en beskrivning och inget hamnar utanför skärmen i sidled (1.4.10).
+ */
+async function a11y(where) {
+  const problems = await page.evaluate(() => {
+    const out = [];
+    const visible = (el) => {
+      const r = el.getBoundingClientRect();
+      const st = getComputedStyle(el);
+      return r.width > 0 && r.height > 0 && st.visibility !== 'hidden' && st.display !== 'none';
+    };
+    const nameOf = (el) => (el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') && document.getElementById(el.getAttribute('aria-labelledby'))?.textContent) || el.textContent || '').trim();
+    for (const el of document.querySelectorAll('button, a[href], summary, [role=button], textarea, input')) {
+      if (!visible(el)) continue;
+      const label = nameOf(el) || (el.tagName === 'TEXTAREA' ? 'text' : '');
+      if (!label) out.push(`${el.tagName.toLowerCase()} utan namn`);
+      const r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 24) out.push(`för litet mål (${Math.round(r.width)}×${Math.round(r.height)}): "${label.slice(0, 30)}"`);
+    }
+    for (const el of document.querySelectorAll('svg[role=img]')) if (!nameOf(el)) out.push('bild utan beskrivning');
+    if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`sidan är bredare än skärmen (${document.documentElement.scrollWidth} > ${window.innerWidth})`);
+    return out;
+  });
+  check(problems.length === 0, `tillgänglighet (${where}): ${problems.join('; ')}`);
+}
+
 await page.goto('file://' + join(root, 'dist', 'provpass.html'));
 await shot('01-start', true);
+await a11y('startsidan');
 
 let paceTipSeen = 0;
 let nogHelpSeen = 0;
@@ -123,6 +152,7 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
   let n = 0;
   while (!(await page.getByTestId('result').count())) {
     const correct = n !== 0;
+    if (n === 1) await a11y(`fråga ${d}`);
     const r = await answerCurrent(correct, n === 1 ? `10-traning-${d}` : null);
     check(r.d === d, `fel delprov i ${d}-pass: ${r.d}`);
     if (n === 0) {
@@ -135,6 +165,7 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
     n++;
     check(n <= 15, 'för många frågor i ' + d);
   }
+  await a11y(`resultat ${d}`);
   const score = await page.getByTestId('score').innerText();
   console.log(`Träning ${d.padEnd(4)} ${score}`);
   check(score === `${n - 1}/${n}`, `${d}: fel resultat ${score}`);
@@ -171,6 +202,7 @@ const clip = await page.evaluate(() => navigator.clipboard.readText());
 check(clip.startsWith('Provpass #1 · 7/8 · '), 'fel delningstext: ' + clip);
 check(!day1.some((p) => clip.includes(p.id)), 'delningstexten avslöjar uppgifter');
 await shot('21-dagens-resultat');
+await a11y('dagens resultat');
 // Resultatrutorna ska gå att skilja åt utan färg: jämför de tre rutorna i gråskala.
 await page.addStyleTag({ content: 'html { filter: grayscale(1); }' });
 await shot('21b-dagens-resultat-graskala');
@@ -238,6 +270,7 @@ check(archiveRows === 7, 'arkivet ska visa 7 dagar, visar ' + archiveRows);
 check((await page.getByTestId('archive-2026-11-29').innerText()).includes('7/8'), 'arkivet ska visa resultatet från dag 1');
 check((await page.getByTestId('archive-play-2026-11-29').count()) === 0, 'ett spelat pussel ska inte gå att spela igen');
 await page.getByTestId('archive').scrollIntoViewIfNeeded();
+await a11y('startsidan med arkiv');
 await shot('25-arkiv');
 await page.getByTestId('archive-play-2026-12-04').click();
 for (let i = 0; i < 8; i++) {
@@ -252,6 +285,22 @@ await page.getByText('Till startsidan').click();
 check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'arkivpussel ska inte påverka streaken');
 check((await page.getByTestId('archive-2026-12-04').innerText()).includes('i efterhand'), 'arkivet ska visa att pusslet spelats i efterhand');
 check((await page.getByTestId('daily-play').count()) === 1, 'dagens pussel ska fortfarande gå att spela');
+
+// ---- 4c. Dubbel textstorlek (WCAG 1.4.4): inget ska hamna utanför skärmen ----
+const bigText = await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+await a11y('startsidan, dubbel text');
+await shot('30-dubbel-text-start');
+for (const d of ['KVA', 'DTK', 'LÄS']) {
+  await page.getByTestId('practice-' + d).click();
+  await clearOverlays();
+  await answerCurrent(false);
+  await page.getByTestId('feedback').waitFor();
+  await page.waitForTimeout(400); // panelen glider in
+  await a11y(`fråga ${d}, dubbel text`);
+  await shot(`31-dubbel-text-${d}`);
+  await page.getByText('Avsluta').click();
+}
+await bigText.evaluate((el) => el.remove());
 
 // ---- 5. Gammal sparning från första prototypen läses in ----
 await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));

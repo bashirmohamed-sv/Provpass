@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Lättare att använda för fler
+
+- Spelet följer nu telefonens och webbläsarens inställning för textstorlek. Med mycket stor text radbryts allt i stället för att hamna utanför skärmen.
+- Engelsk text är märkt som engelska, så att uppläsning för den som ser dåligt sker med engelskt uttal.
+- Den som använder tangentbord ser tydligt vilken knapp som är vald.
+- **Testa:** öka textstorleken i telefonens inställningar och öppna testlänken. Går allt att läsa och trycka på?
+
 ## 29 november 2026 – Strategikort
 
 - När du har svarat fel på samma typ av fråga tre gånger får du ett strategikort: ett kort tips som tar under en minut att läsa. Det finns till exempel för ordfrågor, procent och kartor.

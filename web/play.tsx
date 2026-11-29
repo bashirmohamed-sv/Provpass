@@ -157,12 +157,12 @@ function optionState(i: number, correct: number | string, chosen: number | strin
 }
 
 /** Svarsalternativ. Efter svaret visas ✓/✗ och etiketter, inte bara färg. */
-function Option({ letter, text, state, onClick, testId }: { letter: string; text: string; state: OptionState; onClick: () => void; testId: string }) {
+function Option({ letter, text, state, onClick, testId, lang }: { letter: string; text: string; state: OptionState; onClick: () => void; testId: string; /** Språk för texten, t.ex. 'en' i engelska frågor. */ lang?: string }) {
   const label = state === 'right' ? ANSWER_LABELS.correct : state === 'yours-right' || state === 'yours-wrong' ? ANSWER_LABELS.yours : null;
   return (
     <button className={`option ${state}`} disabled={state !== 'idle'} onClick={onClick} data-testid={testId}>
       <span className="letter">{letter}</span>
-      <span className="option-text">{text}</span>
+      <span className="option-text" lang={lang}>{text}</span>
       {label && (
         <span className="option-mark">
           <Icon name={state === 'yours-wrong' ? 'cross' : 'check'} size={16} />
@@ -332,7 +332,7 @@ function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem;
       )}
       {chart && <ChartView chart={chart} />}
       <div className="mc-prompt" data-testid="mc-prompt" ref={promptRef}>
-        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <p>{item.prompt}</p>}
+        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <p lang={passage?.lang}>{item.prompt}</p>}
         {item.statements && (
           <ol className="statements">
             <li><b>(1)</b> {item.statements[0]}</li>
@@ -348,7 +348,7 @@ function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem;
       </div>
       <div className="options">
         {labels.map((opt, i) => (
-          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} />
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} lang={passage?.lang} />
         ))}
       </div>
       {passage && !promptVisible && !answered && (

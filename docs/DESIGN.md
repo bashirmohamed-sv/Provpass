@@ -33,3 +33,11 @@ Alla par är uppmätta mot WCAG 2.2: minst 4,5:1 för text och 3:1 för grafik.
 | Diagramserier | `#2B55E0`, `#C2410C`, `#15803D` | Serie 1–3 | 6,04 / 5,18 / 5,02:1 mot vitt |
 
 Rätt-fyllningen och Långsamt är nästan lika ljusa. De skiljs åt med form och symbol, inte med ljushet.
+
+## Tillgänglighet (WCAG 2.2 AA)
+
+- Textstorlekar anges i rem på webben, så att användarens inställning följs. Inget får hamna utanför skärmen med dubbel text (testas i speltestet).
+- Allt man trycker på är minst 44 px högt där det går, och aldrig under 24 × 24 px (testas).
+- Alla knappar har ett namn, och diagram och kartor har en beskrivning för skärmläsare (testas).
+- Engelsk text märks som engelska (`lang` på webben, `accessibilityLanguage` i appen).
+- Fokusmarkering syns på allt som går att välja med tangentbord.

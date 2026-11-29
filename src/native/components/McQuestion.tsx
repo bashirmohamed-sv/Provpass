@@ -50,16 +50,16 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
       {passage && (
         // Texten ligger i sidans flöde: ingen scroll i scrollen.
         <View style={st.passage}>
-          <Text style={st.passageTitle}>{passage.title}</Text>
+          <Text accessibilityLanguage={passage.lang} style={st.passageTitle}>{passage.title}</Text>
           {passage.text.split(/\n\s*\n/).map((para, i) => (
-            <Text key={i} style={st.passageText}>{para}</Text>
+            <Text key={i} accessibilityLanguage={passage.lang} style={st.passageText}>{para}</Text>
           ))}
         </View>
       )}
       {chart && <ChartView chart={chart} />}
 
       <View style={{ marginVertical: space(3) }} onLayout={(e) => onPromptY(e.nativeEvent.layout.y)}>
-        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <Text style={st.prompt}>{item.prompt}</Text>}
+        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <Text accessibilityLanguage={passage?.lang} style={st.prompt}>{item.prompt}</Text>}
         {item.statements && (
           <View style={{ gap: space(1.5), marginTop: space(2) }}>
             <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(1) </Text>{item.statements[0]}</Text>
@@ -78,7 +78,7 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
 
       <View style={{ gap: space(2) }} onLayout={(e) => onOptionsBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         {labels.map((opt, i) => (
-          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} />
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} lang={passage?.lang} />
         ))}
       </View>
 

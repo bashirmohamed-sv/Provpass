@@ -24,7 +24,7 @@ export function markLabel(state: OptionState): string | null {
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
-export function Option({ letter, text, state, onPress, big = false }: { letter: string; text: string; state: OptionState; onPress: () => void; big?: boolean }) {
+export function Option({ letter, text, state, onPress, big = false, lang }: { letter: string; text: string; state: OptionState; onPress: () => void; big?: boolean; /** Språk för texten (skärmläsarens uttal), t.ex. 'en'. */ lang?: string }) {
   const p = usePalette();
   const good = state === 'right' || state === 'yours-right';
   const bad = state === 'yours-wrong';
@@ -45,7 +45,7 @@ export function Option({ letter, text, state, onPress, big = false }: { letter: 
       accessibilityLabel={`${letter}: ${text}${label ? `. ${label}` : ''}`}
     >
       <Text style={{ width: 22, fontWeight: '700', color: p.muted }}>{letter}</Text>
-      <Text style={{ fontSize: big ? 17 : 16, color: p.ink, flexShrink: 1, flexGrow: 1 }}>{text}</Text>
+      <Text accessibilityLanguage={lang} style={{ fontSize: big ? 17 : 16, color: p.ink, flexShrink: 1, flexGrow: 1 }}>{text}</Text>
       {label && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
           <Icon name={bad ? 'cross' : 'check'} size={15} color={markColor} />
