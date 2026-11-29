@@ -4,15 +4,13 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 ## Nästa
 
-1. **Introduktion, del 2.** Enligt designdokumentet: en lätt uppgift direkt för en ny spelare och ett kort snabbtest som ger startnivå i varje del. (Första delen, rutan "Så funkar det", är klar.)
-2. **Bock som ritas upp i appen.** Webben ritar upp bocken vid rätt svar och stänger av rörelsen vid "minska rörelse". Gör samma sak i appen (`AccessibilityInfo.isReduceMotionEnabled`).
-3. **Arkiv med de senaste 7 dagarnas pussel.** Ska kunna spelas i efterhand men inte räknas i streaken.
-4. **Mer innehåll i LÄS och ELF.** Minst 6 nya svenska och 6 nya engelska texter med 3 frågor var. Följ reglerna i `CLAUDE.md`.
-5. **Mer innehåll i MEK.** Minst 40 nya meningar, varav en tredjedel med två luckor.
-6. **Kartor i DTK.** Egna, enkla kartor ritade med kod (till exempel en påhittad region med siffror per kommun) och 3 frågor per karta.
-7. **HP-prognos.** Visa ett uppskattat normerat resultat 0,0–2,0 med osäkerhetsintervall när spelaren har minst 40 svar per provdel, enligt designdokumentet. Visa den inte innan dess.
-8. **Strategikort.** Korta tips (under 60 sekunder) som låses upp när samma typ av fel har gjorts tre gånger.
-9. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
+1. **Arkiv med de senaste 7 dagarnas pussel.** Ska kunna spelas i efterhand men inte räknas i streaken.
+2. **Mer innehåll i LÄS och ELF.** Minst 6 nya svenska och 6 nya engelska texter med 3 frågor var. Följ reglerna i `CLAUDE.md`.
+3. **Mer innehåll i MEK.** Minst 40 nya meningar, varav en tredjedel med två luckor.
+4. **Kartor i DTK.** Egna, enkla kartor ritade med kod (till exempel en påhittad region med siffror per kommun) och 3 frågor per karta.
+5. **HP-prognos.** Visa ett uppskattat normerat resultat 0,0–2,0 med osäkerhetsintervall när spelaren har minst 40 svar per provdel, enligt designdokumentet. Visa den inte innan dess.
+6. **Strategikort.** Korta tips (under 60 sekunder) som låses upp när samma typ av fel har gjorts tre gånger.
+7. **Tillgänglighet.** Skärmläsare, textstorlek och fokusmarkering enligt WCAG 2.2 AA.
 
 ## Frågor till ägaren
 
@@ -26,5 +24,6 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 - Alla åtta delprov, begripliga namn på delarna, diagram och texter.
 - Dagens HP går att pausa och fortsätta men inte börja om. En fråga som lämnas obesvarad räknas som fel.
 - Streakfrysar: 2 per månad, används automatiskt vid missad dag.
-- Designgranskningen (29 november 2026), i både webb och app: ny färgpalett med kontrasttest, mörkt läge, klocka skild från förlopp, förklaring av klockan första gången, feedbackpanel med Nästa, ✓/✗ och "Ditt svar"/"Rätt svar", resultatrutor med former (testas i gråskala), Jämför storlekar som styrkors, "Så funkar det" för nya spelare, enklare resultatskärm med nivåmätare, hjälp för Räcker informationen?, läsning utan dubbelscroll, kompakta träningskort med förslag, större diagramtext, delning via telefonens meny.
+- Designgranskningen (29 november 2026), i både webb och app: ny färgpalett med kontrasttest, mörkt läge, klocka skild från förlopp, förklaring av klockan första gången, feedbackpanel med Nästa, ✓/✗ och "Ditt svar"/"Rätt svar", resultatrutor med former (testas i gråskala), Jämför storlekar som styrkors, "Så funkar det" för nya spelare, enklare resultatskärm med nivåmätare, hjälp för Räcker informationen?, läsning utan dubbelscroll, kompakta träningskort med förslag, större diagramtext, delning via telefonens meny. Bocken ritas upp vid rätt svar (av vid "minska rörelse").
+- Startnivå: första dagens pussel fungerar som snabbtest, eftersom nivån ändras snabbt de första svaren (K-faktor 64 i `src/core/elo.ts`). "Så funkar det" säger det. Ingen separat snabbtestskärm behövs.
 - Typkontroll av hela koden (även appen) i GitHub Actions. Den körs bara där, eftersom appens paket inte finns i agentens sandlåda: kontrollera att körningen blir grön efter varje ändring.

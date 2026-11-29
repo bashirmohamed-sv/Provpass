@@ -101,7 +101,7 @@ export const PACE_TIP = {
 
 /** "Så funkar det" på startsidan tills första Dagens HP är spelat. */
 export const HOW_IT_WORKS = [
-  'Spela dagens pussel: 8 frågor, en från varje del av högskoleprovet.',
+  'Spela dagens pussel: 8 frågor, en från varje del av högskoleprovet. Det ger också din startnivå i varje del.',
   'Träna sedan den del du tycker är svårast, fem minuter i taget.',
   'Spela varje dag så växer din streak och din nivå i varje del.',
 ];

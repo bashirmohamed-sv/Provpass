@@ -1,6 +1,6 @@
 // Återanvändbara delar för appen. Rätt och fel visas alltid med ikon, aldrig bara med färg.
-import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { gridFor, type GridCell } from '../../core';
 import type { Session } from '../../game/useSession';
@@ -35,6 +35,37 @@ export function Icon({ name, size = 18, color }: { name: 'check' | 'cross' | 'cl
           <Path d="M12 7.5V12l3 2" strokeWidth={2.5} />
         </>
       )}
+    </Svg>
+  );
+}
+
+const AnimatedPath = Animated.createAnimatedComponent(Path);
+
+/** Sant om telefonen är inställd på "minska rörelse". */
+export function useReduceMotion(): boolean {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduce).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
+    return () => sub.remove();
+  }, []);
+  return reduce;
+}
+
+/** Bock som ritas upp vid rätt svar. Visas direkt om rörelse är avstängd. */
+export function DrawCheck({ size = 22, color }: { size?: number; color: string }) {
+  const reduce = useReduceMotion();
+  const offset = useRef(new Animated.Value(24)).current;
+  useEffect(() => {
+    if (reduce) {
+      offset.setValue(0);
+      return;
+    }
+    Animated.timing(offset, { toValue: 0, duration: 350, delay: 50, easing: Easing.out(Easing.quad), useNativeDriver: false }).start();
+  }, [reduce, offset]);
+  return (
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+      <AnimatedPath d="M5 12.5l4.5 4.5L19 7.5" strokeDasharray={24} strokeDashoffset={offset} />
     </Svg>
   );
 }

@@ -5,7 +5,7 @@ import { DELPROV_INFO, pauseText } from '../../game/copy';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { McQuestion } from '../components/McQuestion';
 import { LETTERS, markLabel, Option, optionState } from '../components/Option';
-import { Clock, GhostButton, Icon, PrimaryButton, ProgressDots, useStyles } from '../components/ui';
+import { Clock, DrawCheck, GhostButton, Icon, PrimaryButton, ProgressDots, useStyles } from '../components/ui';
 import { feedback } from '../feedback';
 import { radius, space, usePalette, type Palette } from '../theme';
 
@@ -146,7 +146,7 @@ function FeedbackSheet({ s }: { s: Session }) {
   return (
     <View style={[st.sheet, { borderTopColor: color }]} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
-        <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} color={color} />
+        {s.lastCorrect ? <DrawCheck size={22} color={color} /> : <Icon name="cross" size={22} color={color} />}
         <Text style={[st.verdict, { color }]}>{s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}</Text>
       </View>
       {item.delprov === 'KVA' && <Text style={st.answerLine}>Rätt svar: {KVA_OPTIONS[item.answer]}.</Text>}
