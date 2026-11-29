@@ -1,4 +1,5 @@
 import type { ChartSpec } from '../core';
+import { LIGHT, type Palette } from './theme';
 
 // Ritar stapel- och linjediagram som enkla former (rektanglar, linjer, text).
 // Webben ritar formerna som SVG och appen med react-native-svg, så diagrammen
@@ -11,10 +12,8 @@ export type Shape =
   | { t: 'circle'; cx: number; cy: number; r: number; fill: string }
   | { t: 'text'; x: number; y: number; text: string; size: number; fill: string; anchor: 'start' | 'middle' | 'end'; bold?: boolean };
 
-export const SERIES_COLORS = ['#2F5BEA', '#E07A1F', '#2EAD62'];
-const INK = '#1C1B1A';
-const MUTED = '#6B6760';
-const GRID = '#E4E0D8';
+/** Minsta textstorlek i diagram (designregel: minst 12 px). Diagrammet ritas i ungefär naturlig storlek på mobil. */
+export const CHART_FONT = 12;
 
 export interface Layout {
   width: number;
@@ -35,8 +34,12 @@ export function formatNumber(v: number): string {
   return v < 0 ? '−' + s.slice(1) : s;
 }
 
-export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, width = 340, height = 240): Layout {
+export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, palette: Palette = LIGHT, width = 340, height = 260): Layout {
   const shapes: Shape[] = [];
+  const INK = palette.ink;
+  const MUTED = palette.muted;
+  const GRID = palette.line;
+  const SERIES_COLORS = palette.series;
   const all = c.series.flatMap((s) => s.values);
   const rawMin = Math.min(0, ...all);
   const rawMax = Math.max(...all);
@@ -44,10 +47,10 @@ export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, width = 34
   const min = Math.floor(rawMin / step) * step;
   const max = Math.ceil(rawMax / step) * step + (c.kind === 'bar' ? step * 0.25 : step * 0.15);
 
-  const left = 34;
+  const left = 38;
   const right = 8;
   const top = 14;
-  const bottom = 26;
+  const bottom = 28;
   const plotW = width - left - right;
   const plotH = height - top - bottom;
   const y = (v: number) => top + plotH - ((v - min) / (max - min)) * plotH;
@@ -56,14 +59,14 @@ export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, width = 34
   for (let v = min; v <= max + 1e-9; v += step) {
     const yy = y(v);
     shapes.push({ t: 'line', x1: left, y1: yy, x2: width - right, y2: yy, stroke: v === 0 ? MUTED : GRID, width: v === 0 ? 1 : 0.8 });
-    shapes.push({ t: 'text', x: left - 5, y: yy + 3.5, text: formatNumber(v), size: 10, fill: MUTED, anchor: 'end' });
+    shapes.push({ t: 'text', x: left - 5, y: yy + 4, text: formatNumber(v), size: CHART_FONT, fill: MUTED, anchor: 'end' });
   }
 
   const n = c.categories.length;
   const band = plotW / n;
   const cx = (i: number) => left + band * i + band / 2;
   c.categories.forEach((cat, i) => {
-    shapes.push({ t: 'text', x: cx(i), y: height - 8, text: cat, size: 10.5, fill: INK, anchor: 'middle' });
+    shapes.push({ t: 'text', x: cx(i), y: height - 8, text: cat, size: CHART_FONT, fill: INK, anchor: 'middle' });
   });
 
   if (c.kind === 'bar') {
@@ -76,7 +79,7 @@ export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, width = 34
         const y0 = y(Math.max(0, v));
         const h = Math.abs(y(v) - y(0));
         shapes.push({ t: 'rect', x: x + 1, y: y0, w: barW - 2, h, fill: SERIES_COLORS[si] });
-        shapes.push({ t: 'text', x: x + barW / 2, y: (v >= 0 ? y0 : y0 + h) + (v >= 0 ? -3 : 11), text: formatNumber(v), size: k > 1 ? 9 : 10, fill: INK, anchor: 'middle', bold: true });
+        shapes.push({ t: 'text', x: x + barW / 2, y: (v >= 0 ? y0 : y0 + h) + (v >= 0 ? -4 : 14), text: formatNumber(v), size: CHART_FONT, fill: INK, anchor: 'middle', bold: true });
       });
     });
   } else {
@@ -91,12 +94,12 @@ export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, width = 34
       const order = c.series.map((s, si) => ({ si, v: s.values[i] })).sort((a, b) => b.v - a.v);
       order.forEach(({ si, v }, rank) => {
         const py = y(v);
-        let dy = -7;
+        let dy = -8;
         let dx = 0;
-        if (order.length > 1 && rank === order.length - 1) dy = 13;
-        else if (rank > 0) { dx = 0; dy = 13; }
-        if (order.length === 3 && rank === 1) { dy = 4; dx = 13; }
-        shapes.push({ t: 'text', x: cx(i) + dx, y: py + dy, text: formatNumber(v), size: 9, fill: SERIES_COLORS[si], anchor: order.length === 3 && rank === 1 ? 'start' : 'middle', bold: true });
+        if (order.length > 1 && rank === order.length - 1) dy = 17;
+        else if (rank > 0) { dx = 0; dy = 17; }
+        if (order.length === 3 && rank === 1) { dy = 4; dx = 7; }
+        shapes.push({ t: 'text', x: cx(i) + dx, y: py + dy, text: formatNumber(v), size: CHART_FONT, fill: SERIES_COLORS[si], anchor: order.length === 3 && rank === 1 ? 'start' : 'middle', bold: true });
       });
     }
   }

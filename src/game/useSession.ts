@@ -159,16 +159,27 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     if (item) progressRef.current?.({ type: 'open', item });
   }, [item]);
 
+  // Paus (dialog eller förklaring öppen): klockan står still och fortsätter där den var.
+  const [paused, setPaused] = useState(false);
+  const pausedAt = useRef<number | null>(null);
+  useEffect(() => {
+    if (paused) pausedAt.current = Date.now();
+    else if (pausedAt.current !== null) {
+      startedAt.current += Date.now() - pausedAt.current;
+      pausedAt.current = null;
+    }
+  }, [paused]);
+
   // Klockan: provtakten räknas ned. När tiden är slut räknas svaret som fel.
   useEffect(() => {
-    if (phase !== 'question' || !item) return;
+    if (phase !== 'question' || !item || paused) return;
     const id = setInterval(() => {
       const left = paceMs - (Date.now() - startedAt.current);
       setRemainingMs(Math.max(0, left));
       if (left <= 0) answer(null);
     }, 100);
     return () => clearInterval(id);
-  }, [phase, item, paceMs, answer]);
+  }, [phase, item, paceMs, answer, paused]);
 
   const last = records[records.length - 1];
   let combo = 0;
@@ -191,6 +202,8 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     combo,
     correctCount: records.filter((r) => r.correct).length,
     records,
+    paused,
+    setPaused,
   };
 }
 

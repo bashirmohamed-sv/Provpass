@@ -89,3 +89,43 @@ export function pauseText(betweenQuestions: boolean): string {
     ? 'Dina svar är sparade. Du kan fortsätta där du slutade fram till kl. 06.'
     : 'Dina svar är sparade och du kan fortsätta fram till kl. 06. Frågan du är på nu räknas som fel, eftersom du redan har sett den.';
 }
+
+// ---------- Förklaringar för nya spelare ----------
+
+/** Visas innan första frågan någonsin: vad klockan betyder. */
+export const PACE_TIP = {
+  title: 'Klockan visar provtakten',
+  body: 'Varje fråga har lika lång tid som på det riktiga provet, till exempel 18 sekunder för ett ord och en minut för ett mattetal. När tiden är slut räknas frågan som fel. Hinner du inte? Gissa – det kostar inget.',
+  button: 'Jag förstår, starta',
+};
+
+/** "Så funkar det" på startsidan tills första Dagens HP är spelat. */
+export const HOW_IT_WORKS = [
+  'Spela dagens pussel: 8 frågor, en från varje del av högskoleprovet.',
+  'Träna sedan den del du tycker är svårast, fem minuter i taget.',
+  'Spela varje dag så växer din streak och din nivå i varje del.',
+];
+
+/** Förklaring av NOG-alternativen med ett löst exempel. Visas automatiskt de tre första gångerna. */
+export const NOG_HELP = {
+  title: 'Så funkar "Räcker informationen?"',
+  intro: 'Du ska inte räkna ut svaret. Du ska avgöra vilken information som behövs för att kunna räkna ut det.',
+  example: [
+    'Fråga: Hur gammal är Anna?',
+    '(1) Anna är 4 år äldre än Bo.',
+    '(2) Bo är 30 år.',
+  ],
+  solution: '(1) ensamt räcker inte: vi vet inte Bos ålder. (2) ensamt räcker inte: det säger inget om Anna. Tillsammans räcker de: Anna är 34. Svaret är alltså C, "i (1) tillsammans med (2)".',
+  options: [
+    'A – bara (1) behövs',
+    'B – bara (2) behövs',
+    'C – båda behövs tillsammans',
+    'D – vilket som helst av dem räcker ensamt',
+    'E – inte ens båda räcker',
+  ],
+  button: 'Jag förstår',
+};
+export const NOG_HELP_AUTO_TIMES = 3;
+
+/** Etiketter på svarsalternativ efter svaret, så att rätt och fel inte bara visas med färg. */
+export const ANSWER_LABELS = { correct: 'Rätt svar', yours: 'Ditt svar' };

@@ -433,3 +433,31 @@ test('gammal sparning utan frysar och påbörjat pussel läses in', () => {
   assert.deepEqual(s.frozenDays, []);
   assert.equal(s.freezeNotice, null);
 });
+
+// ---------- Nivåmätare, förslag och tips ----------
+import { countTip, masteryProgress, suggestDelprov } from './index';
+
+test('nivåmätaren går från 0 till 1 inom en nivå', () => {
+  assert.deepEqual(masteryProgress(850), { name: 'Nybörjare', nextName: 'Brons', progress: 0 });
+  assert.equal(masteryProgress(1100).name, 'Brons');
+  assert.equal(masteryProgress(1100).progress, 0.5);
+  assert.equal(masteryProgress(2000).nextName, null);
+  assert.equal(masteryProgress(500).progress, 0);
+});
+
+test('föreslagen del: inget för ny spelare, sedan otränad del, sedan svagaste', () => {
+  const s = initialState();
+  assert.equal(suggestDelprov(s), null);
+  s.answered.ORD = 10;
+  assert.equal(suggestDelprov(s), 'LÄS');
+  for (const d of DELPROV) s.answered[d] = 5;
+  s.rating.NOG = 900;
+  assert.equal(suggestDelprov(s), 'NOG');
+});
+
+test('tips räknas och sparas', () => {
+  let s = countTip(initialState(), 'nog');
+  s = countTip(s, 'nog');
+  assert.equal(parseState(JSON.stringify(s)).tipCounts.nog, 2);
+  assert.deepEqual(parseState(JSON.stringify({ ...initialState(), tipCounts: undefined })).tipCounts, {});
+});

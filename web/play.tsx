@@ -1,0 +1,412 @@
+// Spelskärmen i webbversionen: alla frågetyper, klocka, förlopp och feedbackpanel.
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  comboMultiplier,
+  gridFor,
+  KVA_OPTIONS,
+  NOG_OPTIONS,
+  type AnswerRecord,
+  type KvaAnswer,
+  type KvaItem,
+  type McItem,
+  type OrdItem,
+  type PlayerState,
+} from '../src/core';
+import { CHARTS, PASSAGES } from '../src/game/content';
+import { ANSWER_LABELS, DELPROV_INFO, NOG_HELP, NOG_HELP_AUTO_TIMES, pauseText } from '../src/game/copy';
+import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../src/game/useSession';
+import { ChartView } from './chart';
+import { Cell, Icon, vibrate } from './ui';
+
+/** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
+const ORD_AUTO_NEXT_MS = 2500;
+
+export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown }: {
+  source: SessionSource;
+  player: PlayerState;
+  title: string;
+  onFinish: (o: SessionOutcome) => void;
+  onQuit: () => void;
+  initialRecords?: AnswerRecord[];
+  onProgress?: (e: SessionProgress) => void;
+  /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  confirmQuit?: boolean;
+  onTipShown: (tip: string) => void;
+}) {
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress });
+  const answered = s.phase === 'feedback';
+  const [asking, setAsking] = useState(false);
+  const quit = () => {
+    if (!confirmQuit) return onQuit();
+    s.setPaused(true);
+    setAsking(true);
+  };
+
+  useEffect(() => {
+    if (!answered) return;
+    vibrate(s.lastCorrect ? 15 : [30, 40, 30]);
+    if (s.lastCorrect && s.item?.delprov === 'ORD') {
+      const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
+      return () => clearTimeout(t);
+    }
+  }, [answered, s.lastCorrect, s.next, s.item]);
+
+  // Efter svaret: scrolla så att alternativen (med "Ditt svar" och "Rätt svar") syns ovanför panelen.
+  useEffect(() => {
+    if (!answered) return;
+    const id = requestAnimationFrame(() => {
+      const sheet = document.querySelector('.sheet') as HTMLElement | null;
+      const marked = document.querySelector('.option.right, .option.yours-right, .option.yours-wrong, .dpad') as HTMLElement | null;
+      const opts = document.querySelector('.options, .dpad') as HTMLElement | null;
+      if (!sheet || !opts) return;
+      const room = window.innerHeight - sheet.offsetHeight - 12;
+      const box = opts.getBoundingClientRect();
+      // Får alla alternativ plats visas alla, annars i första hand de markerade.
+      const target = box.height <= room ? box : (marked ?? opts).getBoundingClientRect();
+      const delta = target.bottom - room;
+      if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [answered]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (answered && e.key === 'Enter') s.next();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [answered, s.next]);
+
+  if (!s.item) return null;
+  const showCombo = s.combo >= 2 && s.item.delprov === 'ORD';
+  return (
+    <main className={answered ? 'screen with-sheet' : 'screen'}>
+      <div className="topbar">
+        <button className="ghost" onClick={quit} data-testid="quit">{confirmQuit ? 'Pausa' : 'Avsluta'}</button>
+        <span className="topbar-title">{title}</span>
+        <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
+      </div>
+      <ProgressDots s={s} />
+      <div className="progress">
+        <span data-testid="progress-label">{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</span>
+        {showCombo && <b className="accent-text">Kombo ×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</b>}
+      </div>
+      {s.item.delprov === 'ORD' ? (
+        <OrdQuestion s={s} item={s.item} />
+      ) : s.item.delprov === 'KVA' ? (
+        <KvaQuestion s={s} item={s.item} />
+      ) : (
+        <McQuestion s={s} item={s.item} player={player} onTipShown={onTipShown} />
+      )}
+      {answered && <FeedbackSheet s={s} />}
+      {asking && (
+        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-title" data-testid="pause-dialog">
+          <div className="modal">
+            <h2 id="pause-title">Pausa dagens pussel?</h2>
+            <p>{pauseText(answered)}</p>
+            <button className="primary" onClick={() => { setAsking(false); s.setPaused(false); }} autoFocus>Fortsätt spela</button>
+            <button className="ghost wide" onClick={onQuit} data-testid="confirm-pause">Pausa</button>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
+
+/** Klocka med sekunder. Den visar provtakten, inte hur långt man har kommit i passet. */
+function Clock({ remainingMs, paceMs, stopped }: { remainingMs: number; paceMs: number; stopped: boolean }) {
+  const secs = Math.ceil(remainingMs / 1000);
+  const share = Math.max(0, Math.min(1, remainingMs / paceMs));
+  const warn = !stopped && (secs <= 5 || share < 0.2);
+  const r = 9;
+  const circ = 2 * Math.PI * r;
+  return (
+    <span className={warn ? 'clock warn' : 'clock'} data-testid="clock" aria-label={`Provtakt: ${secs} sekunder kvar`}>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <circle cx="11" cy="11" r={r} className="clock-track" />
+        <circle cx="11" cy="11" r={r} className="clock-fill" strokeDasharray={circ} strokeDashoffset={circ * (1 - share)} transform="rotate(-90 11 11)" />
+      </svg>
+      <span className="clock-text">
+        <b data-testid="clock-seconds">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</b>
+        <small>Provtakt</small>
+      </span>
+    </span>
+  );
+}
+
+/** En punkt per fråga i passet: besvarade visar resultat, den aktuella har en ring. */
+function ProgressDots({ s }: { s: Session }) {
+  const done = gridFor(s.records);
+  return (
+    <div className="dots" aria-hidden="true">
+      {Array.from({ length: s.total }, (_, i) => (
+        <Cell key={i} cell={i < done.length ? done[i] : i === s.index ? 'current' : 'future'} size={18} />
+      ))}
+    </div>
+  );
+}
+
+type OptionState = 'idle' | 'right' | 'yours-right' | 'yours-wrong' | 'other';
+
+function optionState(i: number, correct: number | string, chosen: number | string | null, answered: boolean, value: number | string = i): OptionState {
+  if (!answered) return 'idle';
+  if (value === correct && value === chosen) return 'yours-right';
+  if (value === correct) return 'right';
+  if (value === chosen) return 'yours-wrong';
+  return 'other';
+}
+
+/** Svarsalternativ. Efter svaret visas ✓/✗ och etiketter, inte bara färg. */
+function Option({ letter, text, state, onClick, testId }: { letter: string; text: string; state: OptionState; onClick: () => void; testId: string }) {
+  const label = state === 'right' ? ANSWER_LABELS.correct : state === 'yours-right' || state === 'yours-wrong' ? ANSWER_LABELS.yours : null;
+  return (
+    <button className={`option ${state}`} disabled={state !== 'idle'} onClick={onClick} data-testid={testId}>
+      <span className="letter">{letter}</span>
+      <span className="option-text">{text}</span>
+      {label && (
+        <span className="option-mark">
+          <Icon name={state === 'yours-wrong' ? 'cross' : 'check'} size={16} />
+          {label}
+        </span>
+      )}
+    </button>
+  );
+}
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+function useOptionKeys(s: Session, count: number) {
+  const answered = s.phase === 'feedback';
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (answered || e.key.length !== 1 || s.paused) return;
+      const i = '12345'.indexOf(e.key) >= 0 ? '12345'.indexOf(e.key) : 'abcde'.indexOf(e.key.toLowerCase());
+      if (i >= 0 && i < count) s.answer(i);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [answered, s.answer, count, s.paused]);
+}
+
+function OrdQuestion({ s, item }: { s: Session; item: OrdItem }) {
+  const pres = s.presentation!;
+  const answered = s.phase === 'feedback';
+  useOptionKeys(s, 5);
+  return (
+    <>
+      <div className="word-box">
+        <span className="muted">Vilket alternativ betyder ungefär samma sak?</span>
+        <h2 className="word" data-testid="word">{item.word}</h2>
+      </div>
+      <div className="options">
+        {pres.options.map((opt, i) => (
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, pres.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+const SWIPE_PX = 70;
+/** Knapparna placeras som svepriktningarna, så att placeringen lär ut gesten. */
+const DPAD: Array<{ a: KvaAnswer; label: string; arrow: string; area: string }> = [
+  { a: 'C', label: 'Lika', arrow: '↑', area: 'up' },
+  { a: 'A', label: 'I större', arrow: '←', area: 'left' },
+  { a: 'B', label: 'II större', arrow: '→', area: 'right' },
+  { a: 'D', label: 'Kan ej avgöras', arrow: '↓', area: 'down' },
+];
+
+function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
+  const answered = s.phase === 'feedback';
+  const [drag, setDrag] = useState({ x: 0, y: 0 });
+  const startRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const map: Record<string, KvaAnswer> = { ArrowLeft: 'A', ArrowRight: 'B', ArrowUp: 'C', ArrowDown: 'D' };
+    const onKey = (e: KeyboardEvent) => {
+      if (!answered && !s.paused && map[e.key]) {
+        e.preventDefault();
+        s.answer(map[e.key]);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [answered, s.answer, s.paused]);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (answered) return;
+    startRef.current = { x: e.clientX, y: e.clientY };
+    (e.target as Element).setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!startRef.current) return;
+    setDrag({ x: e.clientX - startRef.current.x, y: e.clientY - startRef.current.y });
+  };
+  const onPointerUp = () => {
+    if (!startRef.current) return;
+    const { x, y } = drag;
+    startRef.current = null;
+    setDrag({ x: 0, y: 0 });
+    if (Math.abs(x) > Math.abs(y) && Math.abs(x) > SWIPE_PX) s.answer(x < 0 ? 'A' : 'B');
+    else if (Math.abs(y) > SWIPE_PX) s.answer(y < 0 ? 'C' : 'D');
+  };
+  const lean: KvaAnswer | null = Math.abs(drag.x) > Math.abs(drag.y)
+    ? drag.x < -SWIPE_PX / 2 ? 'A' : drag.x > SWIPE_PX / 2 ? 'B' : null
+    : drag.y < -SWIPE_PX / 2 ? 'C' : drag.y > SWIPE_PX / 2 ? 'D' : null;
+
+  return (
+    <>
+      <p className="instruction">Svep kortet eller tryck på en knapp.</p>
+      <div
+        className="card"
+        data-testid="card"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        style={{ transform: `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 25}deg)` }}
+      >
+        {item.premise && <p className="premise">{item.premise}</p>}
+        <span className="qlabel">I</span>
+        <span className="quantity" data-testid="q1">{item.quantityI}</span>
+        <hr />
+        <span className="qlabel">II</span>
+        <span className="quantity" data-testid="q2">{item.quantityII}</span>
+      </div>
+      <div className="dpad">
+        {DPAD.map((d) => {
+          const st = optionState(0, item.answer, s.lastChoice, answered, d.a);
+          const label = st === 'right' ? ANSWER_LABELS.correct : st === 'yours-right' || st === 'yours-wrong' ? ANSWER_LABELS.yours : null;
+          return (
+            <button key={d.a} className={`dpad-btn ${d.area} state-${st} ${lean === d.a ? 'lean' : ''}`} disabled={answered} onClick={() => s.answer(d.a)} aria-label={KVA_OPTIONS[d.a]} data-testid={`kva-${d.a}`}>
+              <span className="arrow" aria-hidden="true">{d.arrow}</span>
+              <span>{d.label}</span>
+              {label && <span className="option-mark small"><Icon name={st === 'yours-wrong' ? 'cross' : 'check'} size={14} />{label}</span>}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem; player: PlayerState; onTipShown: (tip: string) => void }) {
+  const answered = s.phase === 'feedback';
+  const passage = item.passageId ? PASSAGES.get(item.passageId) : undefined;
+  const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
+  const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
+  useOptionKeys(s, labels.length);
+
+  // NOG-hjälpen öppnas av sig själv de första gångerna. Klockan står still medan den är öppen.
+  const [help, setHelp] = useState(false);
+  const autoShown = useRef(false);
+  useEffect(() => {
+    if (item.delprov === 'NOG' && !autoShown.current && (player.tipCounts.nog ?? 0) < NOG_HELP_AUTO_TIMES) {
+      autoShown.current = true;
+      setHelp(true);
+      onTipShown('nog');
+    }
+  }, [item.delprov, player.tipCounts.nog, onTipShown]);
+  useEffect(() => {
+    s.setPaused(help);
+  }, [help]);
+
+  // Läsuppgifter: texten ligger i sidan. En knapp hjälper till att hoppa till frågan.
+  const promptRef = useRef<HTMLDivElement>(null);
+  const [promptVisible, setPromptVisible] = useState(true);
+  useEffect(() => {
+    if (!passage || !promptRef.current || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setPromptVisible(e.isIntersecting), { threshold: 0.1 });
+    io.observe(promptRef.current);
+    return () => io.disconnect();
+  }, [passage]);
+
+  return (
+    <>
+      <p className="instruction">{DELPROV_INFO[item.delprov].how}</p>
+      {passage && (
+        <article className="passage" lang={passage.lang} data-testid="passage">
+          <h3>{passage.title}</h3>
+          {passage.text.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}
+        </article>
+      )}
+      {chart && <ChartView chart={chart} />}
+      <div className="mc-prompt" data-testid="mc-prompt" ref={promptRef}>
+        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <p>{item.prompt}</p>}
+        {item.statements && (
+          <ol className="statements">
+            <li><b>(1)</b> {item.statements[0]}</li>
+            <li><b>(2)</b> {item.statements[1]}</li>
+          </ol>
+        )}
+        {item.delprov === 'NOG' && (
+          <p className="nog-help">
+            Tillräcklig information för lösningen erhålls
+            <button className="link" onClick={() => setHelp(true)} data-testid="nog-help-open">Hur funkar det?</button>
+          </p>
+        )}
+      </div>
+      <div className="options">
+        {labels.map((opt, i) => (
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} />
+        ))}
+      </div>
+      {passage && !promptVisible && !answered && (
+        <button className="jump" onClick={() => promptRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="jump-to-question">Till frågan ↓</button>
+      )}
+      {help && <NogHelp onClose={() => setHelp(false)} />}
+    </>
+  );
+}
+
+function NogHelp({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nog-help-title" data-testid="nog-help">
+      <div className="modal">
+        <h2 id="nog-help-title">{NOG_HELP.title}</h2>
+        <p>{NOG_HELP.intro}</p>
+        <div className="example">
+          {NOG_HELP.example.map((l) => <p key={l}>{l}</p>)}
+        </div>
+        <p>{NOG_HELP.solution}</p>
+        <ul className="nog-options">
+          {NOG_HELP.options.map((o) => <li key={o}>{o}</li>)}
+        </ul>
+        <button className="primary" onClick={onClose} autoFocus data-testid="nog-help-close">{NOG_HELP.button}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Mening med luckor. Efter svaret fylls luckorna med rätt ord. */
+function MekSentence({ prompt, fill }: { prompt: string; fill: string | null }) {
+  const parts = prompt.split('___');
+  const words = fill ? fill.split(' – ') : [];
+  return (
+    <p className="mek">
+      {parts.map((p, i) => (
+        <React.Fragment key={i}>
+          {p}
+          {i < parts.length - 1 && <span className={fill ? 'blank filled' : 'blank'}>{fill ? words[i] : ' '.repeat(8)}</span>}
+        </React.Fragment>
+      ))}
+    </p>
+  );
+}
+
+/** Panel längst ned efter svaret: rätt/fel med ikon, förklaring och "Nästa". */
+function FeedbackSheet({ s }: { s: Session }) {
+  const item = s.item!;
+  const isLast = s.index + 1 >= s.total;
+  return (
+    <section className={s.lastCorrect ? 'sheet good' : 'sheet bad'} data-testid="feedback" aria-live="polite">
+      <b className="verdict">
+        <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} className={s.lastCorrect ? 'draw' : undefined} />
+        {s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}
+      </b>
+      {item.delprov === 'KVA' && <p className="answer-line">Rätt svar: {KVA_OPTIONS[item.answer]}.</p>}
+      <p>{item.explanation}</p>
+      <button className="primary" onClick={s.next} data-testid="next" autoFocus>{isLast ? 'Se resultatet' : 'Nästa'}</button>
+    </section>
+  );
+}

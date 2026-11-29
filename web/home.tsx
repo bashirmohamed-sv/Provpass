@@ -1,0 +1,141 @@
+// Startsidan i webbversionen.
+import React from 'react';
+import {
+  dailyStreak,
+  formatDuration,
+  freezesLeft,
+  KVANT,
+  masteryProgress,
+  nextReleaseAt,
+  puzzleDay,
+  puzzleNumber,
+  suggestDelprov,
+  VERBAL,
+  type Delprov,
+  type PlayerState,
+} from '../src/core';
+import {
+  countdownText,
+  dailyDifficultyLabel,
+  DELPROV_INFO,
+  freezeNoticeText,
+  HOW_IT_WORKS,
+  pausedText,
+} from '../src/game/copy';
+import { dailyStarted } from '../src/game/dailyFlow';
+import { ShareButton } from './result';
+import { Meter, Squares, useNow } from './ui';
+
+export function Home({ player, onDaily, onPractice, onDismissNotice }: {
+  player: PlayerState;
+  onDaily: () => void;
+  onPractice: (d: Delprov) => void;
+  onDismissNotice: () => void;
+}) {
+  const now = useNow(30000);
+  const dayKey = puzzleDay(now);
+  const today = player.daily[dayKey];
+  const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
+  const started = dailyStarted(player, dayKey);
+  const freezes = freezesLeft(player, dayKey);
+  // Ny spelare: inga nollor, inget streak-piller, utan en kort förklaring.
+  const isNew = Object.keys(player.daily).length === 0 && player.xp === 0;
+  const suggested = suggestDelprov(player);
+
+  return (
+    <main className="screen">
+      <h1 className="brand">Provpass</h1>
+      <p className="sub">Träna inför högskoleprovet, fem minuter i taget.</p>
+
+      {player.freezeNotice && player.freezeNotice.length > 0 && (
+        <div className="notice" role="status" data-testid="freeze-notice">
+          <p>{freezeNoticeText(player.freezeNotice, freezes)}</p>
+          <button className="ghost" onClick={onDismissNotice}>OK</button>
+        </div>
+      )}
+
+      <section className={today ? 'daily done' : 'daily'} data-testid="daily-card">
+        <div className="daily-head">
+          <h2 className="daily-title">Dagens pussel <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
+          {!isNew && <span className="streak" data-testid="streak">{days} {days === 1 ? 'dag' : 'dagar'} i rad</span>}
+        </div>
+        {today ? (
+          <>
+            <Squares grid={today.grid} />
+            <p className="daily-score">{today.correct} av {today.total} rätt · {formatDuration(today.timeMs)}</p>
+            <ShareButton result={today} onDark />
+            <p className="daily-next">Klart för idag. Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</p>
+          </>
+        ) : started !== null ? (
+          <>
+            <p className="daily-info" data-testid="daily-paused">{pausedText(started)}</p>
+            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Fortsätt dagens pussel</button>
+          </>
+        ) : (
+          <>
+            <p className="daily-info">8 frågor, en från varje del av högskoleprovet. Samma för alla i dag.</p>
+            <p className="daily-info soft">{dailyDifficultyLabel(dayKey)} · cirka 10 minuter</p>
+            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Spela dagens pussel</button>
+          </>
+        )}
+        {!isNew && <p className="freezes soft" data-testid="freezes">Streakfrysar kvar den här månaden: {freezes}</p>}
+      </section>
+
+      {isNew ? (
+        <section className="how" data-testid="how-it-works">
+          <h2>Så funkar det</h2>
+          <ol>{HOW_IT_WORKS.map((t) => <li key={t}>{t}</li>)}</ol>
+        </section>
+      ) : (
+        <div className="stats">
+          <div className="stat"><b>{days}</b><span>{days === 1 ? 'dag i rad' : 'dagar i rad'}</span></div>
+          <div className="stat"><b>{Object.keys(player.daily).length}</b><span>dagspussel</span></div>
+          <div className="stat"><b>{player.xp}</b><span>XP</span></div>
+        </div>
+      )}
+
+      <h2 className="section-title">Träna en del i taget</h2>
+      <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>
+      <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
+      <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
+      <p className="footer">
+        Prototyp. Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+      </p>
+    </main>
+  );
+}
+
+function DelprovGroup({ title, list, player, suggested, onPractice }: {
+  title: string;
+  list: readonly Delprov[];
+  player: PlayerState;
+  suggested: Delprov | null;
+  onPractice: (d: Delprov) => void;
+}) {
+  return (
+    <section className="group">
+      <h3 className="group-title">{title}</h3>
+      <div className="cards">
+        {list.map((d) => {
+          const info = DELPROV_INFO[d];
+          const m = masteryProgress(player.rating[d]);
+          return (
+            <button key={d} className={d === suggested ? 'game suggested' : 'game'} onClick={() => onPractice(d)} data-testid={`practice-${d}`}>
+              {d === suggested && <span className="badge">Föreslås i dag</span>}
+              <span className="game-name">{info.title}</span>
+              <span className="game-how">{info.how}</span>
+              {player.answered[d] === 0 ? (
+                <span className="game-level muted">Inte tränat än</span>
+              ) : (
+                <span className="game-level">
+                  <span>{m.name}</span>
+                  <Meter value={m.progress} label={`${info.title}: ${m.name}`} />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

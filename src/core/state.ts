@@ -2,7 +2,7 @@ import { itemRating, outcome, START_RATING, updateRating } from './elo';
 import { withinPace, type SessionSummary } from './scoring';
 import { addDays, dailyResult, type DailyResult } from './daily';
 import { onCorrect, onWrong } from './srs';
-import { PACE_SECONDS, perDelprov, type AnswerRecord, type Item, type PlayerState } from './types';
+import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type PlayerState } from './types';
 
 export function initialState(): PlayerState {
   return {
@@ -18,6 +18,7 @@ export function initialState(): PlayerState {
     dailyProgress: null,
     frozenDays: [],
     freezeNotice: null,
+    tipCounts: {},
   };
 }
 
@@ -161,16 +162,48 @@ export function streak(playedDays: string[], now: number): number {
   return count;
 }
 
+const LEVELS: Array<[string, number]> = [
+  ['Nybörjare', 0],
+  ['Brons', 1050],
+  ['Silver', 1150],
+  ['Guld', 1250],
+  ['Platina', 1350],
+  ['Diamant', 1450],
+];
+
+/**
+ * Nivå och hur långt det är kvar till nästa, för en nivåmätare.
+ * progress är 0–1 inom den nuvarande nivån. Nybörjare räknas från 850.
+ */
+export function masteryProgress(rating: number): { name: string; nextName: string | null; progress: number } {
+  let i = 0;
+  while (i + 1 < LEVELS.length && rating >= LEVELS[i + 1][1]) i++;
+  const from = i === 0 ? 850 : LEVELS[i][1];
+  const to = i + 1 < LEVELS.length ? LEVELS[i + 1][1] : null;
+  const progress = to === null ? 1 : Math.max(0, Math.min(1, (rating - from) / (to - from)));
+  return { name: LEVELS[i][0], nextName: i + 1 < LEVELS.length ? LEVELS[i + 1][0] : null, progress };
+}
+
+/**
+ * Vilken del som föreslås för träning i dag: först en del som aldrig har tränats,
+ * annars den med lägst förmåga. null för en helt ny spelare.
+ */
+export function suggestDelprov(state: PlayerState): Delprov | null {
+  const total = DELPROV.reduce((s, d) => s + state.answered[d], 0);
+  if (total === 0) return null;
+  const untried = DELPROV.find((d) => state.answered[d] === 0);
+  if (untried) return untried;
+  return [...DELPROV].sort((a, b) => state.rating[a] - state.rating[b])[0];
+}
+
+/** Ökar räknaren för ett tips. Används för förklaringar som bara visas de första gångerna. */
+export function countTip(state: PlayerState, tip: string): PlayerState {
+  return { ...state, tipCounts: { ...state.tipCounts, [tip]: (state.tipCounts[tip] ?? 0) + 1 } };
+}
+
 /** Enkel nivåvisning från förmågan, som en föraning om delprovsmästerskapen. */
 export function masteryLevel(rating: number): { name: string; next: number | null } {
-  const levels: Array<[string, number]> = [
-    ['Nybörjare', 0],
-    ['Brons', 1050],
-    ['Silver', 1150],
-    ['Guld', 1250],
-    ['Platina', 1350],
-    ['Diamant', 1450],
-  ];
+  const levels = LEVELS;
   let name = levels[0][0];
   let next: number | null = levels[1][1];
   for (let i = 0; i < levels.length; i++) {
@@ -199,6 +232,7 @@ export function parseState(raw: string | null | undefined): PlayerState {
       dailyProgress: parsed.dailyProgress ?? null,
       frozenDays: parsed.frozenDays ?? [],
       freezeNotice: parsed.freezeNotice ?? null,
+      tipCounts: { ...(parsed.tipCounts ?? {}) },
     } as PlayerState;
   } catch {
     return initialState();

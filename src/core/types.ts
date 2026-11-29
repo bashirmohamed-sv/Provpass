@@ -169,6 +169,8 @@ export interface PlayerState {
   frozenDays: string[];
   /** Dagar som just räddats av en frys och som spelaren inte har fått besked om än. */
   freezeNotice: string[] | null;
+  /** Hur många gånger varje förklaring/tips har visats, t.ex. { pace: 1, nog: 2 }. */
+  tipCounts: Record<string, number>;
 }
 
 export interface DailyProgress {

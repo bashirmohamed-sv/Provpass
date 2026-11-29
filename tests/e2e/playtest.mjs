@@ -30,8 +30,28 @@ const shot = (name, full = false) => page.screenshot({ path: join(shots, `${name
 await page.goto('file://' + join(root, 'dist', 'provpass.html'));
 await shot('01-start', true);
 
+let paceTipSeen = 0;
+let nogHelpSeen = 0;
+/** Stänger förklaringar som visas de första gångerna (klockan och NOG). */
+async function clearOverlays() {
+  if (await page.getByTestId('pace-tip').count()) {
+    paceTipSeen++;
+    await shot('02-forklaring-klockan');
+    await page.getByTestId('pace-tip-ok').click();
+  }
+  await page.locator('[data-testid=word], [data-testid=card], [data-testid=mc-prompt]').first().waitFor();
+  await page.waitForTimeout(150); // NOG-hjälpen öppnas direkt efter att frågan visats
+  if (await page.getByTestId('nog-help').count()) {
+    nogHelpSeen++;
+    if (nogHelpSeen === 1) await shot('03-nog-hjalp', true);
+    await page.getByTestId('nog-help-close').click();
+  }
+}
+
 /** Svarar på aktuell fråga, rätt eller fel. Returnerar frågans delprov och använda uppgifts-id. */
 async function answerCurrent(correct, shotName) {
+  await clearOverlays();
+  check(/^\d:\d\d$/.test(await page.getByTestId('clock-seconds').innerText()), 'klockan ska visa minuter och sekunder');
   if (await page.getByTestId('word').count()) {
     const it = ordBy[await page.getByTestId('word').innerText()];
     check(it, 'okänt ORD-ord');
@@ -69,8 +89,10 @@ async function answerCurrent(correct, shotName) {
 
 async function advance(correct) {
   await page.getByTestId('feedback').waitFor();
-  if (!correct) await page.getByTestId('next').click();
-  else await page.waitForFunction(() => !document.querySelector('[data-testid=feedback]'), null, { timeout: 5000 }).catch(() => {});
+  const text = await page.getByTestId('feedback').innerText();
+  check(correct ? text.includes('Rätt!') : !text.includes('Rätt!'), 'fel besked i feedbackpanelen: ' + text.slice(0, 40));
+  if (!correct) check((await page.getByText('Ditt svar').count()) > 0 && (await page.getByText('Rätt svar').count()) > 0, 'etiketterna Ditt svar och Rätt svar saknas');
+  await page.getByTestId('next').click();
 }
 
 async function playDaily(wrongAt, shotPrefix) {
@@ -94,6 +116,7 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
     const correct = n !== 0;
     const r = await answerCurrent(correct, n === 1 ? `10-traning-${d}` : null);
     check(r.d === d, `fel delprov i ${d}-pass: ${r.d}`);
+    if (n === 0) await shot(`11-fel-${d}`, true);
     await advance(correct);
     n++;
     check(n <= 15, 'för många frågor i ' + d);
@@ -142,8 +165,8 @@ await shot('23-pausat');
 await page.reload();
 check((await page.getByTestId('daily-play').innerText()) === 'Fortsätt dagens pussel', 'pausat pussel ska gå att fortsätta efter omladdning');
 await page.getByTestId('daily-play').click();
-const progressText = await page.locator('.progress span').first().innerText();
-check(progressText.startsWith('4 / 8'), 'efter paus ska spelet fortsätta på fråga 4, inte ' + progressText);
+const progressText = await page.getByTestId('progress-label').innerText();
+check(progressText.startsWith('4 av 8'), 'efter paus ska spelet fortsätta på fråga 4, inte ' + progressText);
 for (let i = 3; i < 8; i++) {
   day2.push(await answerCurrent(true));
   await advance(true);
@@ -171,9 +194,14 @@ check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'fyr
 await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));
 await page.reload();
 await page.getByTestId('practice-NOG').click();
+// En gammal sparning har inga räknade tips: förklaringen av klockan visas igen, och sedan NOG-hjälpen.
+await page.getByTestId('pace-tip-ok').click();
+await page.getByTestId('nog-help-close').click();
 await page.getByTestId('mc-prompt').waitFor();
 await page.getByText('Avsluta').click();
 
+check(paceTipSeen === 1, `förklaringen av klockan ska visas exakt en gång, visades ${paceTipSeen}`);
+check(nogHelpSeen === 3, `NOG-hjälpen ska visas automatiskt tre gånger, visades ${nogHelpSeen}`);
 check(errors.length === 0, 'konsolfel: ' + errors.join(' | '));
 console.log('SPELTEST OK');
 await browser.close();

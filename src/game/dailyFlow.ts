@@ -47,7 +47,14 @@ export function startDaily(player: PlayerState, now = Date.now()): DailyStart {
 export function applyDailyProgress(current: PlayerState, dayKey: string, event: SessionProgress): PlayerState {
   if (event.type === 'open') return markDailyOpen(current, dayKey, event.item.id);
   // event.player har svaret inräknat; framstegen hämtas från det senast sparade tillståndet.
-  return recordDailyAnswer({ ...event.player, dailyProgress: current.dailyProgress }, dayKey, event.record);
+  return recordDailyAnswer({ ...event.player, dailyProgress: current.dailyProgress, tipCounts: mergeTips(event.player.tipCounts, current.tipCounts) }, dayKey, event.record);
+}
+
+/** Slår ihop två räknare för tips och behåller det högsta värdet för varje tips. */
+export function mergeTips(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
+  const out = { ...a };
+  for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
+  return out;
 }
 
 /** Hur långt spelaren har kommit i dagens pussel, eller null om det inte är påbörjat. */
