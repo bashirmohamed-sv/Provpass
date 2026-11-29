@@ -459,5 +459,166 @@
         ]
       }
     ]
+  },
+  {
+    "id": "dtk-karta-folk",
+    "kind": "map",
+    "title": "Invånare per kommun i Sjövik län",
+    "unit": "tusental invånare",
+    "source": "Fiktiva data",
+    "grid": [
+      "..NNNAA",
+      ".NNNAAA",
+      "VVVDDDA",
+      "VVVDDDH",
+      ".LLLHHH",
+      "..LLHH."
+    ],
+    "regions": [
+      {
+        "key": "N",
+        "name": "Norrå",
+        "value": 12
+      },
+      {
+        "key": "A",
+        "name": "Åsen",
+        "value": 8
+      },
+      {
+        "key": "V",
+        "name": "Viken",
+        "value": 31
+      },
+      {
+        "key": "D",
+        "name": "Dalen",
+        "value": 17
+      },
+      {
+        "key": "H",
+        "name": "Holma",
+        "value": 5
+      },
+      {
+        "key": "L",
+        "name": "Lunden",
+        "value": 22
+      }
+    ],
+    "classes": [
+      10,
+      20,
+      30
+    ]
+  },
+  {
+    "id": "dtk-karta-bostader",
+    "kind": "map",
+    "title": "Nybyggda bostäder per kommun under ett år",
+    "unit": "antal bostäder",
+    "source": "Fiktiva data",
+    "grid": [
+      "BBB.KKK",
+      "BBBKKKK",
+      "MMMTTKK",
+      "MMMTTTU",
+      ".MEETTU",
+      "..EEEUU"
+    ],
+    "regions": [
+      {
+        "key": "B",
+        "name": "Bergö",
+        "value": 140
+      },
+      {
+        "key": "K",
+        "name": "Kroka",
+        "value": 95
+      },
+      {
+        "key": "M",
+        "name": "Mossen",
+        "value": 60
+      },
+      {
+        "key": "T",
+        "name": "Torpa",
+        "value": 210
+      },
+      {
+        "key": "U",
+        "name": "Ulvö",
+        "value": 35
+      },
+      {
+        "key": "E",
+        "name": "Ekö",
+        "value": 80
+      }
+    ],
+    "classes": [
+      50,
+      100,
+      150
+    ]
+  },
+  {
+    "id": "dtk-karta-skog",
+    "kind": "map",
+    "title": "Andel av marken som är skog, per kommun",
+    "unit": "procent",
+    "source": "Fiktiva data",
+    "grid": [
+      "FFGGG..",
+      "FFGGGHH",
+      "IIIJHHH",
+      "IIJJJKK",
+      ".IJJKKK",
+      "..LLKK."
+    ],
+    "regions": [
+      {
+        "key": "F",
+        "name": "Forsa",
+        "value": 72
+      },
+      {
+        "key": "G",
+        "name": "Glimma",
+        "value": 64
+      },
+      {
+        "key": "H",
+        "name": "Hedby",
+        "value": 45
+      },
+      {
+        "key": "I",
+        "name": "Ibro",
+        "value": 58
+      },
+      {
+        "key": "J",
+        "name": "Järvsta",
+        "value": 81
+      },
+      {
+        "key": "K",
+        "name": "Kärrby",
+        "value": 37
+      },
+      {
+        "key": "L",
+        "name": "Lövsta",
+        "value": 52
+      }
+    ],
+    "classes": [
+      40,
+      55,
+      70
+    ]
   }
 ]

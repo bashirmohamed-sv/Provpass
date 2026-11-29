@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAUNCH_DAY, addDays, puzzleDay, selectDaily } from '../src/core/daily';
 import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
-import { CHARTS, generateDtk } from './gen-dtk';
+import { CHARTS, generateDtk, generateMapItems, MAPS } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog } from './gen-nog';
 import { generateXyz } from './gen-xyz';
@@ -95,8 +95,9 @@ for (const d of generateNog()) {
   addMc('NOG', item);
 }
 
-const charts: ChartSpec[] = CHARTS;
-for (const d of generateDtk()) {
+const charts: ChartSpec[] = [...CHARTS, ...MAPS];
+// Kartorna läggs sist så att de äldre uppgifternas id:n inte ändras.
+for (const d of [...generateDtk(), ...generateMapItems()]) {
   if (!d.check()) fail(`DTK: kontrollen misslyckades för "${d.prompt}"`);
   const { check: _c, ...item } = d;
   addMc('DTK', item);

@@ -84,7 +84,23 @@ export interface Passage {
 export type ChartSpec =
   | { id: string; kind: 'bar'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
   | { id: string; kind: 'line'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
-  | { id: string; kind: 'table'; title: string; unit: string; source?: string; columns: string[]; rows: { label: string; values: number[] }[] };
+  | { id: string; kind: 'table'; title: string; unit: string; source?: string; columns: string[]; rows: { label: string; values: number[] }[] }
+  | MapSpec;
+
+/**
+ * Påhittad karta. grid är rader med en bokstav per ruta (regionens nyckel), '.' = utanför (hav).
+ * classes är gränserna för färgklasserna, t.ex. [10, 20, 30] ger "under 10", "10–19", "20–29", "30 eller mer".
+ */
+export interface MapSpec {
+  id: string;
+  kind: 'map';
+  title: string;
+  unit: string;
+  source?: string;
+  grid: string[];
+  regions: { key: string; name: string; value: number }[];
+  classes: number[];
+}
 
 export interface McItem {
   id: string;

@@ -6,3 +6,4 @@ export * from './session';
 export * from './scoring';
 export * from './state';
 export * from './daily';
+export * from './maps';

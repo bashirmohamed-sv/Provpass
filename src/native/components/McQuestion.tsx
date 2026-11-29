@@ -170,10 +170,10 @@ function ChartSvg({ chart }: { chart: Exclude<ChartSpec, { kind: 'table' }> }) {
   const l = layoutChart(chart, p);
   return (
     <View>
-      <Svg width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
+      <Svg accessibilityLabel={l.description ? `${chart.title}. ${l.description}` : chart.title} width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
         {l.shapes.map((sh, i) => {
           switch (sh.t) {
-            case 'rect': return <Rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={2} />;
+            case 'rect': return <Rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={sh.rx ?? 2} />;
             case 'line': return <Line key={i} x1={sh.x1} y1={sh.y1} x2={sh.x2} y2={sh.y2} stroke={sh.stroke} strokeWidth={sh.width} />;
             case 'path': return <Polyline key={i} points={sh.points.map((pt) => pt.join(',')).join(' ')} fill="none" stroke={sh.stroke} strokeWidth={sh.width} strokeLinejoin="round" />;
             case 'circle': return <Circle key={i} cx={sh.cx} cy={sh.cy} r={sh.r} fill={sh.fill} />;
@@ -222,6 +222,6 @@ const makeStyles = (p: Palette) => ({
   rowHead: { width: 130, textAlign: 'left' as const },
   legend: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, gap: space(3), marginTop: space(1) },
   legendItem: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: 5 },
-  swatch: { width: 12, height: 12, borderRadius: 3 },
+  swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1, borderColor: p.border },
   legendText: { fontSize: 13, color: p.ink },
 });

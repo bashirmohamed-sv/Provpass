@@ -1,4 +1,5 @@
-import type { ChartSpec, Difficulty, McItem } from '../src/core/types';
+import { mapRegions } from '../src/core/maps';
+import type { ChartSpec, Difficulty, MapSpec, McItem } from '../src/core/types';
 import { createRng, fmt, shuffle, type Rng } from './gen-helpers';
 
 // DTK – diagram och tabeller. All data är påhittad och märks så i appen.
@@ -237,6 +238,124 @@ export function generateDtk(): Draft[] {
           check: () => Math.abs(vals.reduce((x, y) => x + y, 0) / (isLine ? vals.length : 1) - value) < 1e-9,
         });
       }
+    }
+  }
+  return out;
+}
+
+// ---------- Kartor (tillagda 2026-11-29) ----------
+// Påhittade län med kommuner som rutor. "Gränsar till" = delar minst en rutkant
+// (räknas av mapRegions i src/core/maps.ts, samma som när kartan ritas).
+
+/** Första pusseldag då kartfrågorna får komma i dagens pussel. */
+export const MAPS_SINCE = '2026-11-30';
+
+export const MAPS: MapSpec[] = [
+  {
+    id: 'dtk-karta-folk', kind: 'map', title: 'Invånare per kommun i Sjövik län', unit: 'tusental invånare', source: SOURCE,
+    grid: ['..NNNAA', '.NNNAAA', 'VVVDDDA', 'VVVDDDH', '.LLLHHH', '..LLHH.'],
+    regions: [
+      { key: 'N', name: 'Norrå', value: 12 }, { key: 'A', name: 'Åsen', value: 8 }, { key: 'V', name: 'Viken', value: 31 },
+      { key: 'D', name: 'Dalen', value: 17 }, { key: 'H', name: 'Holma', value: 5 }, { key: 'L', name: 'Lunden', value: 22 },
+    ],
+    classes: [10, 20, 30],
+  },
+  {
+    id: 'dtk-karta-bostader', kind: 'map', title: 'Nybyggda bostäder per kommun under ett år', unit: 'antal bostäder', source: SOURCE,
+    grid: ['BBB.KKK', 'BBBKKKK', 'MMMTTKK', 'MMMTTTU', '.MEETTU', '..EEEUU'],
+    regions: [
+      { key: 'B', name: 'Bergö', value: 140 }, { key: 'K', name: 'Kroka', value: 95 }, { key: 'M', name: 'Mossen', value: 60 },
+      { key: 'T', name: 'Torpa', value: 210 }, { key: 'U', name: 'Ulvö', value: 35 }, { key: 'E', name: 'Ekö', value: 80 },
+    ],
+    classes: [50, 100, 150],
+  },
+  {
+    id: 'dtk-karta-skog', kind: 'map', title: 'Andel av marken som är skog, per kommun', unit: 'procent', source: SOURCE,
+    grid: ['FFGGG..', 'FFGGGHH', 'IIIJHHH', 'IIJJJKK', '.IJJKKK', '..LLKK.'],
+    regions: [
+      { key: 'F', name: 'Forsa', value: 72 }, { key: 'G', name: 'Glimma', value: 64 }, { key: 'H', name: 'Hedby', value: 45 },
+      { key: 'I', name: 'Ibro', value: 58 }, { key: 'J', name: 'Järvsta', value: 81 }, { key: 'K', name: 'Kärrby', value: 37 },
+      { key: 'L', name: 'Lövsta', value: 52 },
+    ],
+    classes: [40, 55, 70],
+  },
+];
+
+const listNames = (names: string[]) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} och ${names[names.length - 1]}`);
+
+/** Tre frågor per karta: avläsning, grannar och en beräkning. */
+export function generateMapItems(): Draft[] {
+  const rng = createRng(4242);
+  const out: Draft[] = [];
+  for (const m of MAPS) {
+    const regs = mapRegions(m);
+    const name = (k: string) => regs.find((r) => r.key === k)!.name;
+    const value = (k: string) => regs.find((r) => r.key === k)!.value;
+    const names = regs.map((r) => r.name);
+    const base = { chartId: m.id, since: MAPS_SINCE };
+
+    // 1. Högsta eller lägsta värdet.
+    {
+      const lowest = m.id === 'dtk-karta-bostader';
+      const target = lowest ? Math.min(...regs.map((r) => r.value)) : Math.max(...regs.map((r) => r.value));
+      const winner = regs.find((r) => r.value === target)!;
+      out.push({
+        ...base,
+        prompt: `Vilken kommun har ${lowest ? 'lägst' : 'högst'} värde på kartan?`,
+        ...labelOptions(winner.name, names, rng),
+        difficulty: 1, tags: ['dtk', 'karta', 'avläsning'],
+        explanation: `${winner.name} har ${fmt(target)} (${m.unit}), ${lowest ? 'lägst' : 'högst'} av alla kommuner.`,
+        check: () => regs.filter((r) => r.value === target).length === 1,
+      });
+    }
+
+    // 2. Vilken kommun gränsar inte till X? (X med minst tre grannar.)
+    {
+      // Minst tre grannar och minst en kommun som inte är granne.
+      const x = regs.filter((r) => r.neighbors.length >= 3 && r.neighbors.length <= regs.length - 2).sort((a, b) => b.neighbors.length - a.neighbors.length || a.key.localeCompare(b.key))[0];
+      if (!x) throw new Error(`DTK: ${m.id} saknar en kommun med minst tre grannar och en icke-granne`);
+      const nonNeighbors = regs.filter((r) => r.key !== x.key && !x.neighbors.includes(r.key));
+      const correct = nonNeighbors[Math.floor(rng() * nonNeighbors.length)];
+      const others = shuffle(x.neighbors.map(name), rng).slice(0, 3);
+      const options = shuffle([correct.name, ...others], rng);
+      out.push({
+        ...base,
+        prompt: `Vilken av kommunerna gränsar inte till ${x.name}?`,
+        options, answer: options.indexOf(correct.name),
+        difficulty: 2, tags: ['dtk', 'karta', 'grannar'],
+        explanation: `${x.name} gränsar till ${listNames(x.neighbors.map(name))}. ${correct.name} har ingen gemensam gräns med ${x.name}.`,
+        check: () => !x.neighbors.includes(correct.key) && others.every((o) => x.neighbors.map(name).includes(o)) && new Set(options).size === 4,
+      });
+    }
+
+    // 3. Beräkning: summa för grannarna (antal) eller skillnad (procent).
+    if (m.unit === 'procent') {
+      const sorted = [...regs].sort((a, b) => b.value - a.value);
+      const hi = sorted[0];
+      const lo = sorted[sorted.length - 1];
+      const diff = hi.value - lo.value;
+      out.push({
+        ...base,
+        prompt: `Hur många procentenheter större är andelen skog i den kommun som har mest skog än i den som har minst?`,
+        ...spaced(diff, [hi.value, lo.value, diff - 10, diff + 10, diff - 5, diff + 5], 4, rng, (v) => fmt(v)),
+        difficulty: 2, tags: ['dtk', 'karta', 'beräkning'],
+        explanation: `Mest skog har ${hi.name} (${hi.value} procent) och minst har ${lo.name} (${lo.value} procent). ${hi.value} − ${lo.value} = ${diff} procentenheter.`,
+        check: () => diff === Math.max(...regs.map((r) => r.value)) - Math.min(...regs.map((r) => r.value)),
+      });
+    } else {
+      const y = regs.filter((r) => r.neighbors.length >= 2).sort((a, b) => a.neighbors.length - b.neighbors.length || a.key.localeCompare(b.key))[0];
+      const sum = y.neighbors.reduce((s, k) => s + value(k), 0);
+      const withSelf = sum + y.value;
+      // Jämnt avstånd så att utfyllnadsalternativen (avstånd × 1,5) blir heltal.
+      const gap = 2 * Math.max(1, Math.round(sum * 0.04));
+      out.push({
+        ...base,
+        prompt: `Hur stort är det sammanlagda värdet för de kommuner som gränsar till ${y.name}? (${m.unit})`,
+        ...spaced(sum, [withSelf, sum - y.value, sum + value(y.neighbors[0]), sum - value(y.neighbors[0])], gap, rng, (v) => fmt(v)),
+        difficulty: 3, tags: ['dtk', 'karta', 'beräkning'],
+        explanation: `${y.name} gränsar till ${listNames(y.neighbors.map(name))}: ${y.neighbors.map((k) => fmt(value(k))).join(' + ')} = ${fmt(sum)}. ${y.name} själv räknas inte.`,
+        check: () => sum === y.neighbors.map(value).reduce((a, b) => a + b, 0),
+      });
     }
   }
   return out;

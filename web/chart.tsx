@@ -43,10 +43,10 @@ function ChartSvg({ chart }: { chart: Exclude<ChartSpec, { kind: 'table' }> }) {
   const l = layoutChart(chart, prefersDark() ? DARK : LIGHT);
   return (
     <>
-      <svg viewBox={`0 0 ${l.width} ${l.height}`} role="img" aria-label={chart.title}>
+      <svg viewBox={`0 0 ${l.width} ${l.height}`} role="img" aria-label={l.description ? `${chart.title}. ${l.description}` : chart.title}>
         {l.shapes.map((sh, i) => {
           switch (sh.t) {
-            case 'rect': return <rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={2} />;
+            case 'rect': return <rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={sh.rx ?? 2} />;
             case 'line': return <line key={i} x1={sh.x1} y1={sh.y1} x2={sh.x2} y2={sh.y2} stroke={sh.stroke} strokeWidth={sh.width} />;
             case 'path': return <polyline key={i} points={sh.points.map((p) => p.join(',')).join(' ')} fill="none" stroke={sh.stroke} strokeWidth={sh.width} strokeLinejoin="round" />;
             case 'circle': return <circle key={i} cx={sh.cx} cy={sh.cy} r={sh.r} fill={sh.fill} />;

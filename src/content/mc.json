@@ -6487,5 +6487,194 @@
       "medelvärde"
     ],
     "explanation": "Summan är 6,8 + 8,4 + 8,6 + 7,4 + 7,7 + 8,2 = 47,1. Dela med 6: 7,8 procent."
+  },
+  {
+    "id": "dtk-044",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-folk",
+    "since": "2026-11-30",
+    "prompt": "Vilken kommun har högst värde på kartan?",
+    "options": [
+      "Norrå",
+      "Lunden",
+      "Viken",
+      "Holma"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Viken har 31 (tusental invånare), högst av alla kommuner."
+  },
+  {
+    "id": "dtk-045",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-folk",
+    "since": "2026-11-30",
+    "prompt": "Vilken av kommunerna gränsar inte till Åsen?",
+    "options": [
+      "Viken",
+      "Dalen",
+      "Holma",
+      "Norrå"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Åsen gränsar till Dalen, Holma och Norrå. Viken har ingen gemensam gräns med Åsen."
+  },
+  {
+    "id": "dtk-046",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-folk",
+    "since": "2026-11-30",
+    "prompt": "Hur stort är det sammanlagda värdet för de kommuner som gränsar till Åsen? (tusental invånare)",
+    "options": [
+      "17",
+      "26",
+      "31",
+      "34"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Åsen gränsar till Dalen, Holma och Norrå: 17 + 5 + 12 = 34. Åsen själv räknas inte."
+  },
+  {
+    "id": "dtk-047",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-bostader",
+    "since": "2026-11-30",
+    "prompt": "Vilken kommun har lägst värde på kartan?",
+    "options": [
+      "Ekö",
+      "Torpa",
+      "Bergö",
+      "Ulvö"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Ulvö har 35 (antal bostäder), lägst av alla kommuner."
+  },
+  {
+    "id": "dtk-048",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-bostader",
+    "since": "2026-11-30",
+    "prompt": "Vilken av kommunerna gränsar inte till Torpa?",
+    "options": [
+      "Bergö",
+      "Kroka",
+      "Mossen",
+      "Ulvö"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Torpa gränsar till Ekö, Kroka, Mossen och Ulvö. Bergö har ingen gemensam gräns med Torpa."
+  },
+  {
+    "id": "dtk-049",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-bostader",
+    "since": "2026-11-30",
+    "prompt": "Hur stort är det sammanlagda värdet för de kommuner som gränsar till Bergö? (antal bostäder)",
+    "options": [
+      "155",
+      "173",
+      "250",
+      "295"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Bergö gränsar till Kroka och Mossen: 95 + 60 = 155. Bergö själv räknas inte."
+  },
+  {
+    "id": "dtk-050",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-skog",
+    "since": "2026-11-30",
+    "prompt": "Vilken kommun har högst värde på kartan?",
+    "options": [
+      "Kärrby",
+      "Forsa",
+      "Järvsta",
+      "Hedby"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Järvsta har 81 (procent), högst av alla kommuner."
+  },
+  {
+    "id": "dtk-051",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-skog",
+    "since": "2026-11-30",
+    "prompt": "Vilken av kommunerna gränsar inte till Järvsta?",
+    "options": [
+      "Lövsta",
+      "Glimma",
+      "Forsa",
+      "Ibro"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Järvsta gränsar till Glimma, Hedby, Ibro, Kärrby och Lövsta. Forsa har ingen gemensam gräns med Järvsta."
+  },
+  {
+    "id": "dtk-052",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-skog",
+    "since": "2026-11-30",
+    "prompt": "Hur många procentenheter större är andelen skog i den kommun som har mest skog än i den som har minst?",
+    "options": [
+      "26",
+      "34",
+      "39",
+      "44"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Mest skog har Järvsta (81 procent) och minst har Kärrby (37 procent). 81 − 37 = 44 procentenheter."
   }
 ]

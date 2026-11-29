@@ -2,10 +2,17 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Kartor
+
+- Diagram och tabeller har nu också kartor: tre påhittade län där varje kommun har ett värde, till exempel antal invånare.
+- Frågorna gäller att läsa av kartan, vilka kommuner som gränsar till varandra och att räkna med värdena.
+- Kartorna syns bra i både ljust och mörkt läge, och skärmläsare läser upp kommunernas värden.
+- **Testa:** träna Diagram och tabeller några gånger tills en karta dyker upp. Är kartan lätt att läsa på din telefon?
+
 ## 29 november 2026 – Fler meningar med luckor
 
-- 42 nya uppgifter i Fyll i meningen. Det är mer än dubbelt så många som förut, och 14 av dem har två luckor.
-- **Testa:** träna Fyll i meningen några gånger. Säg till om något svarsalternativ också verkar kunna vara rätt.
+- 42 nya uppgifter i Meningar med luckor. Det är mer än dubbelt så många som förut, och 14 av dem har två luckor.
+- **Testa:** träna Meningar med luckor några gånger. Säg till om något svarsalternativ också verkar kunna vara rätt.
 
 ## 29 november 2026 – Fler texter att läsa
 
