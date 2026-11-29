@@ -1,0 +1,36 @@
+{
+  "name": "provpass",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "content": "tsx scripts/build-content.ts",
+    "test": "tsx --test src/core/core.test.ts",
+    "typecheck": "tsc --noEmit",
+    "web-prototype": "node web/build.mjs",
+    "e2e": "node tests/e2e/playtest.mjs",
+    "check": "npm test && npm run content && npm run web-prototype && npm run e2e"
+  },
+  "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~54.0.0",
+    "expo-haptics": "~15.0.0",
+    "expo-status-bar": "~3.0.0",
+    "react": "19.1.0",
+    "react-native": "0.81.4",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-svg": "15.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.1.0",
+    "esbuild": "^0.25.0",
+    "react-dom": "19.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "~5.9.0",
+    "playwright": "^1.50.0"
+  }
+}

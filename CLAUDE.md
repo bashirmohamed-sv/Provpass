@@ -1,0 +1,55 @@
+# Provpass – instruktioner för agenter
+
+Provpass är ett mobilspel som tränar spelaren inför högskoleprovet. Ägaren är inte utvecklare och granskar inte koden. Du ansvarar därför själv för att allt du lämnar efter dig fungerar, är testat och går att förstå för nästa agent.
+
+## Så jobbar du
+
+1. **Läs** `BACKLOG.md` och ta den översta punkten under "Nästa". Gör en punkt per körning. Är punkten för stor, dela upp den i backloggen och gör första delen.
+2. **Bygg** ändringen. Håll webbversionen (`web/`) och Expo-appen (`App.tsx`, `src/native/`) i takt: samma funktion ska finnas i båda.
+3. **Kör `npm run check`.** Allt måste gå igenom: enhetstester, innehållskontroll, webbygge och speltest i webbläsare. Lägg till tester för det du bygger.
+4. **Titta** på skärmdumparna i `tests/e2e/screenshots/` för de skärmar du har ändrat. Rätta det som ser trasigt, trångt eller oläsligt ut på en 390 px bred skärm.
+5. **Skriv** en kort post överst i `CHANGELOG.md` på enkel svenska, utan tekniska ord: vad är nytt för spelaren, och vad ska ägaren testa. Flytta punkten i `BACKLOG.md` till "Klart".
+6. **Spara** bara om steg 3 gick igenom. Om du inte blir klar: lämna koden som den var, och skriv i `BACKLOG.md` vad som stoppade dig.
+
+Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar av spelidén), gör inte det. Lägg frågan under "Frågor till ägaren" i `BACKLOG.md` och ta nästa punkt.
+
+## Kommandon
+
+| Kommando | Vad det gör |
+| --- | --- |
+| `npm test` | Enhetstester för kärnlogiken (`src/core/core.test.ts`) |
+| `npm run content` | Bygger och kontrollerar alla uppgifter till `src/content/` |
+| `npm run web-prototype` | Bygger webbversionen till `dist/provpass.html` |
+| `npm run e2e` | Spelar igenom webbversionen i Chromium och sparar skärmdumpar |
+| `npm run check` | Allt ovan i rätt ordning. Måste gå igenom innan du sparar |
+| `npm start` | Startar Expo-appen (för den som har telefon och Expo Go) |
+
+## Struktur
+
+- `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, Dagens HP, sparat tillstånd.
+- `src/game/` – spellogik som delas av webb och app: `useSession`, texter (`copy.ts`), innehåll, diagramlayout.
+- `src/native/` – React Native-skärmar. `web/` – webbversionen (React DOM), samma logik.
+- `scripts/` – källor och generatorer för uppgifter. `src/content/*.json` genereras; ändra aldrig dem för hand.
+- `tests/e2e/` – speltest i webbläsare.
+
+## Regler för innehåll
+
+- **Använd aldrig uppgifter eller texter från riktiga högskoleprov** eller annat upphovsrättsskyddat material. Skriv egna.
+- Varje uppgift ska ha exakt ett rätt svar. Matematik och logik ska kontrolleras av kod i generatorn, inte bara skrivas för hand.
+- Textuppgifter (ORD, MEK, LÄS, ELF) skrivs i `scripts/*-source.ts`. Läs igenom varje distraktor: kan den försvaras som rätt svar? Byt i så fall.
+- Data i diagram är påhittad och märks "Fiktiva data".
+
+## Regler för spelet
+
+Läs designdokumentets etiska principer. Kortfattat:
+
+- Sälj aldrig poäng, prognos eller inlärning. Inga lootboxar, inga dolda valutor, inga falska nedräkningar.
+- Inga notiser nattetid och ingen skuldbeläggning ("vi saknar dig"). Spelet ska kunna säga "Klart för idag".
+- Texterna i appen är på svenska, sakliga och vänliga. Använd vardagliga namn på delproven (se `DELPROV_INFO` i `src/game/copy.ts`). Testare förstod inte förkortningar eller spelnamn.
+- Appen får inte se ut att vara kopplad till UHR.
+
+## Kodstil
+
+- TypeScript i strikt läge, små funktioner, kommentarer på svenska där logiken inte är självklar.
+- Ingen ny tung beroende utan tydligt skäl. Lägg till nya Expo-paket i `package.json` med versioner som passar Expo SDK 54.
+- Sparat tillstånd (`PlayerState`) måste gå att läsa från äldre versioner. Lägg till fält med standardvärden i `parseState`, och testa det.

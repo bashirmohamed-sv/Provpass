@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Provpass",
+    "slug": "provpass",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F6F4EF",
+    "ios": { "supportsTablet": false, "bundleIdentifier": "se.provpass.app" },
+    "android": { "package": "se.provpass.app" }
+  }
+}

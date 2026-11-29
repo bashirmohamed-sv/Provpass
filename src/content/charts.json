@@ -1,0 +1,463 @@
+[
+  {
+    "id": "dtk-bibliotek",
+    "kind": "bar",
+    "title": "Besök på stadsbiblioteket per månad",
+    "unit": "tusental besök",
+    "source": "Fiktiva data",
+    "categories": [
+      "jan",
+      "feb",
+      "mar",
+      "apr",
+      "maj",
+      "jun"
+    ],
+    "series": [
+      {
+        "name": "Besök",
+        "values": [
+          42,
+          38,
+          45,
+          31,
+          27,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-cyklar",
+    "kind": "bar",
+    "title": "Sålda cyklar per kvartal i två butiker",
+    "unit": "antal cyklar",
+    "source": "Fiktiva data",
+    "categories": [
+      "Kv 1",
+      "Kv 2",
+      "Kv 3",
+      "Kv 4"
+    ],
+    "series": [
+      {
+        "name": "Butik A",
+        "values": [
+          120,
+          340,
+          280,
+          90
+        ]
+      },
+      {
+        "name": "Butik B",
+        "values": [
+          150,
+          260,
+          310,
+          140
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-temp",
+    "kind": "line",
+    "title": "Medeltemperatur per månad i två städer",
+    "unit": "°C",
+    "source": "Fiktiva data",
+    "categories": [
+      "jan",
+      "feb",
+      "mar",
+      "apr",
+      "maj",
+      "jun",
+      "jul",
+      "aug"
+    ],
+    "series": [
+      {
+        "name": "Kiruna",
+        "values": [
+          -14,
+          -13,
+          -8,
+          -2,
+          5,
+          11,
+          14,
+          11
+        ]
+      },
+      {
+        "name": "Malmö",
+        "values": [
+          1,
+          1,
+          3,
+          8,
+          12,
+          16,
+          18,
+          18
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-elbil",
+    "kind": "line",
+    "title": "Andel nya bilar som är elbilar",
+    "unit": "procent",
+    "source": "Fiktiva data",
+    "categories": [
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "name": "Andel elbilar",
+        "values": [
+          4,
+          10,
+          19,
+          32,
+          38,
+          35,
+          41
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-elever",
+    "kind": "table",
+    "title": "Antal elever per program och årskurs på en gymnasieskola",
+    "unit": "antal elever",
+    "source": "Fiktiva data",
+    "columns": [
+      "Åk 1",
+      "Åk 2",
+      "Åk 3"
+    ],
+    "rows": [
+      {
+        "label": "Naturvetenskap",
+        "values": [
+          96,
+          88,
+          81
+        ]
+      },
+      {
+        "label": "Samhällsvetenskap",
+        "values": [
+          120,
+          112,
+          105
+        ]
+      },
+      {
+        "label": "Ekonomi",
+        "values": [
+          64,
+          70,
+          58
+        ]
+      },
+      {
+        "label": "Teknik",
+        "values": [
+          48,
+          45,
+          44
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-frukt",
+    "kind": "table",
+    "title": "Pris per kilo för några frukter",
+    "unit": "kronor per kg",
+    "source": "Fiktiva data",
+    "columns": [
+      "2023",
+      "2025"
+    ],
+    "rows": [
+      {
+        "label": "Äpplen",
+        "values": [
+          25,
+          30
+        ]
+      },
+      {
+        "label": "Bananer",
+        "values": [
+          20,
+          22
+        ]
+      },
+      {
+        "label": "Päron",
+        "values": [
+          32,
+          40
+        ]
+      },
+      {
+        "label": "Apelsiner",
+        "values": [
+          24,
+          27
+        ]
+      },
+      {
+        "label": "Kiwi",
+        "values": [
+          50,
+          45
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-el",
+    "kind": "bar",
+    "title": "Elproduktion i ett land efter kraftslag",
+    "unit": "TWh",
+    "source": "Fiktiva data",
+    "categories": [
+      "Vatten",
+      "Kärnkraft",
+      "Vind",
+      "Sol",
+      "Övrigt"
+    ],
+    "series": [
+      {
+        "name": "2024",
+        "values": [
+          66,
+          48,
+          34,
+          4,
+          10
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-kommuner",
+    "kind": "line",
+    "title": "Folkmängd i tre kommuner",
+    "unit": "tusental invånare",
+    "source": "Fiktiva data",
+    "categories": [
+      "2000",
+      "2005",
+      "2010",
+      "2015",
+      "2020",
+      "2025"
+    ],
+    "series": [
+      {
+        "name": "Åstad",
+        "values": [
+          40,
+          44,
+          50,
+          55,
+          61,
+          66
+        ]
+      },
+      {
+        "name": "Bergby",
+        "values": [
+          52,
+          51,
+          49,
+          48,
+          46,
+          45
+        ]
+      },
+      {
+        "name": "Ckärr",
+        "values": [
+          30,
+          33,
+          33,
+          36,
+          40,
+          39
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-lopning",
+    "kind": "table",
+    "title": "Tid per varv i ett 4-varvslopp",
+    "unit": "sekunder",
+    "source": "Fiktiva data",
+    "columns": [
+      "Varv 1",
+      "Varv 2",
+      "Varv 3",
+      "Varv 4"
+    ],
+    "rows": [
+      {
+        "label": "Lina",
+        "values": [
+          72,
+          75,
+          78,
+          70
+        ]
+      },
+      {
+        "label": "Omar",
+        "values": [
+          70,
+          74,
+          76,
+          79
+        ]
+      },
+      {
+        "label": "Sanna",
+        "values": [
+          75,
+          74,
+          73,
+          71
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-utlan",
+    "kind": "bar",
+    "title": "Utlånade böcker per åldersgrupp och år",
+    "unit": "tusental böcker",
+    "source": "Fiktiva data",
+    "categories": [
+      "0–12 år",
+      "13–19 år",
+      "20–64 år",
+      "65+ år"
+    ],
+    "series": [
+      {
+        "name": "2020",
+        "values": [
+          55,
+          18,
+          40,
+          25
+        ]
+      },
+      {
+        "name": "2025",
+        "values": [
+          61,
+          12,
+          36,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-utslapp",
+    "kind": "table",
+    "title": "Utsläpp av växthusgaser per sektor",
+    "unit": "miljoner ton",
+    "source": "Fiktiva data",
+    "columns": [
+      "2015",
+      "2025"
+    ],
+    "rows": [
+      {
+        "label": "Transporter",
+        "values": [
+          16,
+          12
+        ]
+      },
+      {
+        "label": "Industri",
+        "values": [
+          17,
+          15
+        ]
+      },
+      {
+        "label": "Jordbruk",
+        "values": [
+          7,
+          7
+        ]
+      },
+      {
+        "label": "Uppvärmning",
+        "values": [
+          3,
+          2
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-arbete",
+    "kind": "line",
+    "title": "Arbetslöshet bland kvinnor och män",
+    "unit": "procent",
+    "source": "Fiktiva data",
+    "categories": [
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "series": [
+      {
+        "name": "Kvinnor",
+        "values": [
+          6.8,
+          8.4,
+          8.6,
+          7.4,
+          7.7,
+          8.2
+        ]
+      },
+      {
+        "name": "Män",
+        "values": [
+          7,
+          8.5,
+          9,
+          7.6,
+          8.1,
+          8.8
+        ]
+      }
+    ]
+  }
+]

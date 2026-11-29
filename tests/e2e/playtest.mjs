@@ -1,0 +1,149 @@
+// Automatiskt speltest av webbversionen i en riktig webbläsare (Playwright).
+// Kör: npm run e2e   (bygg först med npm run web-prototype)
+// Spelar alla åtta delprov och Dagens HP över flera simulerade dagar.
+// Avbryter med felkod vid första fel. Skärmdumpar sparas i tests/e2e/screenshots/.
+import { mkdirSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const shots = join(root, 'tests', 'e2e', 'screenshots');
+mkdirSync(shots, { recursive: true });
+const J = (f) => JSON.parse(readFileSync(join(root, 'src', 'content', f), 'utf8'));
+const ord = J('ord.json');
+const kva = J('kva.json');
+const mc = J('mc.json');
+const ordBy = Object.fromEntries(ord.map((o) => [o.word, o]));
+const kvaBy = Object.fromEntries(kva.map((k) => [`${k.premise}|${k.quantityI}|${k.quantityII}`, k]));
+const check = (c, m) => { if (!c) throw new Error(m); };
+
+const browser = await chromium.launch();
+const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, permissions: ['clipboard-read', 'clipboard-write'] });
+const page = await context.newPage();
+await page.clock.install({ time: new Date('2026-11-29T10:00:00') });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e)));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+const shot = (name, full = false) => page.screenshot({ path: join(shots, `${name}.png`), fullPage: full });
+
+await page.goto('file://' + join(root, 'dist', 'provpass.html'));
+await shot('01-start', true);
+
+/** Svarar på aktuell fråga, rätt eller fel. Returnerar frågans delprov och använda uppgifts-id. */
+async function answerCurrent(correct, shotName) {
+  if (await page.getByTestId('word').count()) {
+    const it = ordBy[await page.getByTestId('word').innerText()];
+    check(it, 'okänt ORD-ord');
+    const right = it.options[it.answer];
+    const opts = await page.locator('.option').allInnerTexts();
+    const idx = correct ? opts.findIndex((t) => t.endsWith(right)) : opts.findIndex((t) => !t.endsWith(right));
+    if (shotName) await shot(shotName);
+    await page.getByTestId('opt-' + idx).click();
+    return { d: 'ORD', id: it.id };
+  }
+  if (await page.getByTestId('card').count()) {
+    const premise = (await page.locator('.premise').count()) ? await page.locator('.premise').innerText() : '';
+    const it = kvaBy[`${premise}|${await page.getByTestId('q1').innerText()}|${await page.getByTestId('q2').innerText()}`];
+    check(it, 'okänd KVA-uppgift');
+    if (shotName) await shot(shotName);
+    await page.getByTestId('kva-' + (correct ? it.answer : it.answer === 'A' ? 'B' : 'A')).click();
+    return { d: 'KVA', id: it.id };
+  }
+  const promptText = (await page.getByTestId('mc-prompt').innerText()).replace(/\s+/g, ' ');
+  const opts = (await page.locator('.option').allInnerTexts()).map((t) => t.slice(1).trim());
+  const candidates = mc.filter((m) => {
+    const shown = (m.delprov === 'MEK' ? m.prompt.split('___')[0] : m.prompt).replace(/\s+/g, ' ').trim();
+    const stmtOk = !m.statements || (promptText.includes(m.statements[0]) && promptText.includes(m.statements[1]));
+    const optsOk = m.delprov === 'NOG' || m.options.every((o, i) => o === opts[i]);
+    return promptText.includes(shown) && stmtOk && optsOk;
+  });
+  check(candidates.length >= 1, 'okänd flervalsfråga: ' + promptText.slice(0, 80));
+  check(new Set(candidates.map((c) => c.answer)).size === 1, 'tvetydig matchning: ' + promptText.slice(0, 80));
+  const it = candidates[0];
+  if (shotName) await shot(shotName, true);
+  const idx = correct ? it.answer : (it.answer + 1) % (it.delprov === 'NOG' ? 5 : 4);
+  await page.getByTestId('opt-' + idx).click();
+  return { d: it.delprov, id: it.id };
+}
+
+async function advance(correct) {
+  await page.getByTestId('feedback').waitFor();
+  if (!correct) await page.getByTestId('next').click();
+  else await page.waitForFunction(() => !document.querySelector('[data-testid=feedback]'), null, { timeout: 5000 }).catch(() => {});
+}
+
+async function playDaily(wrongAt, shotPrefix) {
+  await page.getByTestId('daily-play').click();
+  const played = [];
+  for (let i = 0; i < 8; i++) {
+    const r = await answerCurrent(i !== wrongAt, shotPrefix ? `${shotPrefix}-${i + 1}` : null);
+    played.push(r);
+    await advance(i !== wrongAt);
+  }
+  await page.getByTestId('result').waitFor();
+  check(played.map((p) => p.d).join(',') === 'ORD,KVA,MEK,XYZ,LÄS,NOG,ELF,DTK', 'fel ordning i Dagens HP: ' + played.map((p) => p.d));
+  return played;
+}
+
+// ---- 1. Träna varje delprov: första svaret fel, resten rätt ----
+for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
+  await page.getByTestId('practice-' + d).click();
+  let n = 0;
+  while (!(await page.getByTestId('result').count())) {
+    const correct = n !== 0;
+    const r = await answerCurrent(correct, n === 1 ? `10-traning-${d}` : null);
+    check(r.d === d, `fel delprov i ${d}-pass: ${r.d}`);
+    await advance(correct);
+    n++;
+    check(n <= 15, 'för många frågor i ' + d);
+  }
+  const score = await page.getByTestId('score').innerText();
+  console.log(`Träning ${d.padEnd(4)} ${score}`);
+  check(score === `${n - 1}/${n}`, `${d}: fel resultat ${score}`);
+  await page.getByText('Klart för nu').click();
+}
+
+// ---- 2. Dagens HP dag 1: ett fel, delning, låst efter spel ----
+const day1 = await playDaily(3, '20-dagens');
+check((await page.getByTestId('score').innerText()) === '7 av 8 rätt', 'dag 1 ska vara 7/8');
+check((await page.getByTestId('result-streak').innerText()) === '1', 'streak ska vara 1');
+await page.getByTestId('share').click();
+const clip = await page.evaluate(() => navigator.clipboard.readText());
+check(clip.startsWith('Provpass #1 · 7/8 · '), 'fel delningstext: ' + clip);
+check(!day1.some((p) => clip.includes(p.id)), 'delningstexten avslöjar uppgifter');
+await shot('21-dagens-resultat');
+await page.getByText('Klart för idag').click();
+check((await page.getByTestId('daily-play').count()) === 0, 'Dagens HP ska inte gå att spela två gånger');
+await page.reload();
+check((await page.getByTestId('daily-play').count()) === 0, 'status försvann vid omladdning');
+
+// ---- 3. Före kl. 06 gäller gårdagens pussel; dag 2 är en lätt måndag ----
+await page.clock.setSystemTime(new Date('2026-11-30T05:30:00'));
+await page.reload();
+check((await page.getByTestId('daily-card').innerText()).includes('#1'), 'före 06 ska pussel #1 gälla');
+await page.clock.setSystemTime(new Date('2026-11-30T07:00:00'));
+await page.reload();
+const card2 = await page.getByTestId('daily-card').innerText();
+check(card2.includes('#2') && card2.includes('Måndag: lätt'), 'dag 2 ska vara en lätt måndag');
+const day2 = await playDaily(-1);
+check(!day2.some((p) => day1.some((q) => q.id === p.id)), 'dag 2 upprepar uppgifter från dag 1');
+check((await page.getByTestId('result-streak').innerText()) === '2', 'streak ska vara 2');
+check((await page.getByTestId('score').innerText()) === '8 av 8 rätt', 'dag 2 ska vara 8/8');
+
+// ---- 4. En missad dag bryter streaken ----
+await page.getByText('Klart för idag').click();
+await page.clock.setSystemTime(new Date('2026-12-02T08:00:00'));
+await page.reload();
+check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'streak ska brytas efter missad dag');
+
+// ---- 5. Gammal sparning från första prototypen läses in ----
+await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));
+await page.reload();
+await page.getByTestId('practice-NOG').click();
+await page.getByTestId('mc-prompt').waitFor();
+await page.getByText('Avsluta').click();
+
+check(errors.length === 0, 'konsolfel: ' + errors.join(' | '));
+console.log('SPELTEST OK');
+await browser.close();

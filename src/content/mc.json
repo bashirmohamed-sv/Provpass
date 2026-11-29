@@ -1,0 +1,5051 @@
+[
+  {
+    "id": "mek-001",
+    "delprov": "MEK",
+    "prompt": "Utredningen fick hård kritik, ___ den byggde på ett mycket litet urval.",
+    "options": [
+      "eftersom",
+      "trots att",
+      "så att",
+      "medan"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra ledet förklarar varför utredningen kritiserades, så det behövs ett orsaksord.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-002",
+    "delprov": "MEK",
+    "prompt": "Hon var inte bara en skicklig pianist, ___ också en framstående tonsättare.",
+    "options": [
+      "men",
+      "eller",
+      "dock",
+      "utan"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "\"Inte bara … utan också\" är ett fast uttryck.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-003",
+    "delprov": "MEK",
+    "prompt": "Priset på råvaran har ___ kraftigt under året, vilket har gjort många produkter dyrare.",
+    "options": [
+      "stagnerat",
+      "stigit",
+      "varierat",
+      "sjunkit"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Att produkterna blivit dyrare förklaras bara av att priset har stigit.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-004",
+    "delprov": "MEK",
+    "prompt": "Teorin har länge varit ___, men nya mätningar tycks äntligen ge den stöd.",
+    "options": [
+      "välbelagd",
+      "självklar",
+      "omstridd",
+      "allmänt accepterad"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"Men … äntligen ge den stöd\" visar att teorin tidigare saknade stöd, alltså var omstridd.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-005",
+    "delprov": "MEK",
+    "prompt": "Den nya lagen ___ de tidigare reglerna och började gälla den 1 januari.",
+    "options": [
+      "förutsatte",
+      "efterliknade",
+      "förebådade",
+      "ersatte"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "En ny lag som börjar gälla ersätter de regler som gällde förut.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-006",
+    "delprov": "MEK",
+    "prompt": "Eftersom vittnesmålen var ___, kunde domstolen inte fästa något avseende vid dem.",
+    "options": [
+      "motstridiga",
+      "trovärdiga",
+      "utförliga",
+      "samstämmiga"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Domstolen bortser från vittnesmålen, så de måste ha varit opålitliga: de motsade varandra.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-007",
+    "delprov": "MEK",
+    "prompt": "Han var känd för sin ___: han kunde aldrig bestämma sig.",
+    "options": [
+      "noggrannhet",
+      "generositet",
+      "obeslutsamhet",
+      "envishet"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Kolonet förklarar ordet: den som aldrig kan bestämma sig är obeslutsam.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-008",
+    "delprov": "MEK",
+    "prompt": "Rapporten är ___ skriven: på bara tio sidor sammanfattas tre års forskning.",
+    "options": [
+      "utförligt",
+      "omständligt",
+      "koncist",
+      "slarvigt"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Mycket innehåll på få sidor betyder att texten är koncis, alltså kortfattad och koncentrerad.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-009",
+    "delprov": "MEK",
+    "prompt": "Det är ___ att dra några säkra slutsatser, eftersom undersökningen fortfarande pågår.",
+    "options": [
+      "för tidigt",
+      "hög tid",
+      "självklart",
+      "nödvändigt"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "När undersökningen pågår kan man ännu inte dra säkra slutsatser.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-010",
+    "delprov": "MEK",
+    "prompt": "Kritikerna menade att filmen var ___ – den upprepade bara vad som redan sagts i otaliga tidigare filmer.",
+    "options": [
+      "svårbegriplig",
+      "banal",
+      "nyskapande",
+      "kontroversiell"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "En film som bara upprepar det som redan sagts är banal, alltså alldaglig och intetsägande.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-011",
+    "delprov": "MEK",
+    "prompt": "Företaget gick med vinst, ___ den svaga försäljningen under våren.",
+    "options": [
+      "trots",
+      "i stället för",
+      "på grund av",
+      "tack vare"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Svag försäljning talar emot vinst, så det behövs ett ord som uttrycker motsättning.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-012",
+    "delprov": "MEK",
+    "prompt": "Forskarna kunde ___ hypotesen: inget av experimenten gav det förväntade resultatet.",
+    "options": [
+      "förkasta",
+      "bekräfta",
+      "formulera",
+      "utvidga"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "När inget experiment ger det förväntade resultatet talar det emot hypotesen, som då förkastas.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-013",
+    "delprov": "MEK",
+    "prompt": "Hennes förslag var ___ i teorin men visade sig omöjligt att genomföra i praktiken.",
+    "options": [
+      "ogenomtänkt",
+      "lovande",
+      "omöjligt",
+      "orealistiskt"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Men\" kräver en motsats till \"omöjligt i praktiken\", alltså något positivt.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-014",
+    "delprov": "MEK",
+    "prompt": "Under förhandlingarna gjorde båda parter ___ för att kunna nå en överenskommelse.",
+    "options": [
+      "invändningar",
+      "anspråk",
+      "förluster",
+      "eftergifter"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "För att nå en överenskommelse måste man ge efter, alltså göra eftergifter.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-015",
+    "delprov": "MEK",
+    "prompt": "Tidningen tvingades ___ artikeln, eftersom flera av uppgifterna visade sig vara felaktiga.",
+    "options": [
+      "översätta",
+      "publicera",
+      "förlänga",
+      "dra tillbaka"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "En artikel med felaktiga uppgifter dras tillbaka.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-016",
+    "delprov": "MEK",
+    "prompt": "Den ___ debatten slutade med att flera ledamöter lämnade salen i protest.",
+    "options": [
+      "tråkiga",
+      "infekterade",
+      "försonliga",
+      "sansade"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "En debatt där folk lämnar salen i protest har varit infekterad, alltså präglad av ovänskap.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-017",
+    "delprov": "MEK",
+    "prompt": "Trots sin ringa ålder uppträdde hon med stor ___.",
+    "options": [
+      "osäkerhet",
+      "säkerhet",
+      "barnslighet",
+      "blyghet"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "\"Trots\" kräver något som är oväntat för en ung person: stor säkerhet.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-018",
+    "delprov": "MEK",
+    "prompt": "Han hade inga ___ om att vinna, men ville ändå delta.",
+    "options": [
+      "minnen",
+      "kunskaper",
+      "rättigheter",
+      "förhoppningar"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Man har förhoppningar om att vinna. \"Men … ändå\" visar att han deltog utan att tro på vinst.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-019",
+    "delprov": "MEK",
+    "prompt": "Mätningarna är inte tillförlitliga, ___ instrumentet inte har kalibrerats.",
+    "options": [
+      "trots att",
+      "eftersom",
+      "även om",
+      "så att"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Att instrumentet inte är kalibrerat är orsaken till att mätningarna är otillförlitliga.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-020",
+    "delprov": "MEK",
+    "prompt": "Projektet ___ först på grund av pengabrist, men ___ ett år senare när en ny finansiär hade hittats.",
+    "options": [
+      "försenades – lades ned",
+      "påbörjades – avbröts",
+      "avslutades – avbröts",
+      "avbröts – återupptogs"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Pengabrist stoppar ett projekt, och en ny finansiär gör att det kan starta igen.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-021",
+    "delprov": "MEK",
+    "prompt": "Eftersom hon var ___ av naturen, föredrog hon att arbeta ensam.",
+    "options": [
+      "pratsam",
+      "sällskaplig",
+      "utåtriktad",
+      "inåtvänd"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Den som föredrar att arbeta ensam är inåtvänd.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-022",
+    "delprov": "MEK",
+    "prompt": "Romanens handling är så ___ att många läsare tappar tråden.",
+    "options": [
+      "förutsägbar",
+      "invecklad",
+      "enkel",
+      "kortfattad"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Man tappar tråden i en invecklad handling.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-023",
+    "delprov": "MEK",
+    "prompt": "Effekten av medicinen var ___: den gick knappt att mäta.",
+    "options": [
+      "marginell",
+      "omedelbar",
+      "påtaglig",
+      "bestående"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "En effekt som knappt går att mäta är marginell, alltså mycket liten.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-024",
+    "delprov": "MEK",
+    "prompt": "Ingen hade ___ att stormen skulle bli så kraftig, och därför var få förberedda.",
+    "options": [
+      "glömt",
+      "förutsett",
+      "hoppats",
+      "förnekat"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Man var oförberedd eftersom ingen hade förutsett, alltså förväntat sig, stormen.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-025",
+    "delprov": "MEK",
+    "prompt": "Med sina ___ kommentarer lyckades han förolämpa nästan alla i rummet.",
+    "options": [
+      "sakliga",
+      "försiktiga",
+      "spydiga",
+      "vänliga"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Spydiga, alltså elaka och hånfulla, kommentarer förolämpar.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-026",
+    "delprov": "MEK",
+    "prompt": "Den gamla bron var ___ och måste därför ___.",
+    "options": [
+      "förfallen – invigas",
+      "förfallen – rivas",
+      "nybyggd – rivas",
+      "nyrenoverad – stängas"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "\"Därför\" kräver att första ordet förklarar det andra: en förfallen bro rivs.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-027",
+    "delprov": "MEK",
+    "prompt": "Undersökningen visar ett tydligt ___ mellan sömnbrist och sämre minne.",
+    "options": [
+      "utbyte",
+      "motstånd",
+      "avstånd",
+      "samband"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Man talar om samband mellan två saker som hänger ihop.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-028",
+    "delprov": "MEK",
+    "prompt": "Hon ___ erbjudandet, eftersom villkoren var alltför ofördelaktiga.",
+    "options": [
+      "förhandlade",
+      "avböjde",
+      "efterfrågade",
+      "accepterade"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Dåliga villkor är ett skäl att säga nej, alltså avböja.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-029",
+    "delprov": "MEK",
+    "prompt": "Reformen fick ___ effekter: i stället för att minska köerna blev de längre.",
+    "options": [
+      "förväntade",
+      "önskade",
+      "positiva",
+      "oavsiktliga"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Längre köer var motsatsen till målet, alltså en oavsiktlig effekt.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-030",
+    "delprov": "MEK",
+    "prompt": "Skådespelaren var så ___ i rollen att publiken helt glömde bort att det var teater.",
+    "options": [
+      "anonym",
+      "osäker",
+      "felcastad",
+      "övertygande"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Publiken glömmer att det är teater när skådespelaren är övertygande.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-031",
+    "delprov": "MEK",
+    "prompt": "Förslaget röstades ned med ___ majoritet: bara en ledamot röstade för det.",
+    "options": [
+      "svag",
+      "knapp",
+      "överväldigande",
+      "jämn"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "När bara en röstar för är majoriteten mot förslaget överväldigande.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-032",
+    "delprov": "MEK",
+    "prompt": "Forskaren ville inte ___ sig om orsaken innan alla prover hade analyserats.",
+    "options": [
+      "uttala",
+      "intressera",
+      "påminna",
+      "förvåna"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Att \"uttala sig om\" något betyder att ge sin bedömning. De andra verben passar inte med \"om orsaken\" i detta sammanhang.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-033",
+    "delprov": "MEK",
+    "prompt": "Kommunens ekonomi är ___, och därför måste flera planerade satsningar ___.",
+    "options": [
+      "ansträngd – tidigareläggas",
+      "ansträngd – skjutas upp",
+      "stark – skjutas upp",
+      "god – ställas in"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Därför\" kräver att dålig ekonomi leder till att satsningar skjuts upp.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-034",
+    "delprov": "MEK",
+    "prompt": "Den unga forskarens rön väckte ___ bland kollegerna, som länge hade betraktat frågan som löst.",
+    "options": [
+      "förvåning",
+      "likgiltighet",
+      "tristess",
+      "samförstånd"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Om man trodde att frågan var löst blir nya rön överraskande.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-035",
+    "delprov": "MEK",
+    "prompt": "Både regeringen och oppositionen ___ förslaget, vilket gjorde att det gick igenom utan debatt.",
+    "options": [
+      "ställde sig bakom",
+      "kritiserade",
+      "tvivlade på",
+      "motarbetade"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Ett förslag går igenom utan debatt när alla stöder det.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "mek-036",
+    "delprov": "MEK",
+    "prompt": "Hans svar var så ___ att ingen kunde avgöra om han var för eller emot.",
+    "options": [
+      "tydligt",
+      "tvetydigt",
+      "engagerat",
+      "kategoriskt"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Om ingen kan avgöra hans ståndpunkt var svaret tvetydigt.",
+    "tags": [
+      "mek"
+    ]
+  },
+  {
+    "id": "las-001",
+    "delprov": "LÄS",
+    "prompt": "Vad är textens huvudsakliga budskap?",
+    "options": [
+      "Det är bättre att plugga på natten än på dagen.",
+      "Sömnen är ett passivt tillstånd då hjärnan vilar.",
+      "Sömnen spelar en aktiv roll när minnen befästs.",
+      "Hjärnan sparar alla intryck från dagen under sömnen."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Texten beskriver hur synen på sömnen har ändrats och hur sömnen hjälper hjärnan att bearbeta och befästa minnen.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-somn"
+  },
+  {
+    "id": "las-002",
+    "delprov": "LÄS",
+    "prompt": "Vad visade försöket med ordparen?",
+    "options": [
+      "Det spelade ingen roll om deltagarna sov eller inte.",
+      "Deltagarna mindes melodier bättre än ordpar.",
+      "De som hölls vakna mindes fler ordpar än de som sov.",
+      "De som sov mindes fler ordpar än de som hölls vakna."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Andra stycket: de utvilade deltagarna mindes betydligt fler ordpar dagen därpå.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-somn"
+  },
+  {
+    "id": "las-003",
+    "delprov": "LÄS",
+    "prompt": "Hur beskriver texten glömskan?",
+    "options": [
+      "Som en nödvändig del av minnets funktion.",
+      "Som ett misslyckande som bör undvikas.",
+      "Som något forskarna ännu inte kan förklara.",
+      "Som ett tecken på för lite sömn."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: att glömma är \"inte bara ett misslyckande utan också en nödvändig del av hur minnet fungerar\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-somn"
+  },
+  {
+    "id": "las-004",
+    "delprov": "LÄS",
+    "prompt": "Vad anser författaren om stadsodlingens betydelse för miljön?",
+    "options": [
+      "Den är avgörande för klimatet.",
+      "Den är större än jordbrukets.",
+      "Den har inte undersökts alls.",
+      "Den är troligen liten."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Första stycket: det är \"tveksamt om stadsodlingen i sig gör någon större skillnad för miljön\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-stadsodling"
+  },
+  {
+    "id": "las-005",
+    "delprov": "LÄS",
+    "prompt": "Vilken fördel med stadsodling lyfts fram i texten?",
+    "options": [
+      "Den minskar behovet av jordbruk.",
+      "Den gör innergårdarna tystare.",
+      "Den får grannar att lära känna varandra.",
+      "Den gör grönsakerna billigare."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Andra stycket: odlingen skapar mötesplatser, och deltagarna har lärt känna fler i kvarteret.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-stadsodling"
+  },
+  {
+    "id": "las-006",
+    "delprov": "LÄS",
+    "prompt": "Vad menar kritikerna enligt texten?",
+    "options": [
+      "Att kommunerna satsar för mycket på odling.",
+      "Att odlingen främst når redan välbärgade grupper.",
+      "Att odlingslådorna tar för mycket plats.",
+      "Att barn inte lär sig något av att odla."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Sista stycket: odlingslotterna hamnar ofta i välbärgade områden och det är främst medelklassen som deltar.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-stadsodling"
+  },
+  {
+    "id": "las-007",
+    "delprov": "LÄS",
+    "prompt": "Varför var resultatet från maskstudien särskilt anmärkningsvärt?",
+    "options": [
+      "Även kråkor som aldrig fångats reagerade på masken.",
+      "Kråkorna kunde skilja mellan olika fågelarter.",
+      "Kråkorna glömde masken efter några veckor.",
+      "Forskarna kunde inte längre fånga några kråkor."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: kråkorna skränade fortfarande flera år senare, \"trots att många av dem aldrig själva hade fångats\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraka"
+  },
+  {
+    "id": "las-008",
+    "delprov": "LÄS",
+    "prompt": "Vad visade försöken med korparna och verktyget?",
+    "options": [
+      "Att korpar lär sig av människoapor.",
+      "Att korpar föredrar mat framför verktyg.",
+      "Att korpar kan planera för framtiden.",
+      "Att korpar inte kan vänta på en belöning."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: korparna sparade ett verktyg som de behövde först dagen därpå.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraka"
+  },
+  {
+    "id": "las-009",
+    "delprov": "LÄS",
+    "prompt": "Vilken slutsats drar författaren av att kråkfåglarnas hjärnor är små?",
+    "options": [
+      "Kråkfåglarna är egentligen inte särskilt intelligenta.",
+      "Forskningen om kråkfåglar bör tas med en nypa salt.",
+      "Större hjärnor gör djur mindre intelligenta.",
+      "Hjärnans storlek avgör inte ensam hur avancerat ett djur kan tänka."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: storleken är inte \"det enda som avgör hur avancerat ett djur kan tänka\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraka"
+  },
+  {
+    "id": "las-010",
+    "delprov": "LÄS",
+    "prompt": "Vad var den främsta orsaken till att fyrvaktaryrket försvann?",
+    "options": [
+      "Ny teknik gjorde att fyrarna inte behövde skötas av människor.",
+      "Fyrvaktarna ville inte längre bo på avlägsna skär.",
+      "Ideella föreningar tog över fyrarna.",
+      "Satellitnavigering gjorde fyrarna olagliga."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: gasljus och elektricitet gjorde att varje ny teknik minskade behovet av personal.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fyrar"
+  },
+  {
+    "id": "las-011",
+    "delprov": "LÄS",
+    "prompt": "Vad menar författaren med att det är \"ironiskt\" att fyrarna knappast behövs i dag?",
+    "options": [
+      "Att fyrarna är viktigare nu än någonsin.",
+      "Att satellitnavigering är mindre exakt än fyrar.",
+      "Att fyrarna aldrig behövdes för sjöfarten.",
+      "Att fyrarna har överlevt fast deras ursprungliga uppgift nästan har försvunnit."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Sista stycket: fyrarna lever vidare som kulturarv, fast de knappast behövs för sjöfarten.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fyrar"
+  },
+  {
+    "id": "las-012",
+    "delprov": "LÄS",
+    "prompt": "Vad lockar enligt texten besökare till de gamla fyrplatserna?",
+    "options": [
+      "Möjligheten att arbeta som fyrvaktare.",
+      "De moderna konferenslokalerna.",
+      "Närheten till fastlandet.",
+      "Avskildheten."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Tredje stycket: \"det är just avskildheten som lockar\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fyrar"
+  },
+  {
+    "id": "las-013",
+    "delprov": "LÄS",
+    "prompt": "Vad oroar enligt texten språkvårdarna mest?",
+    "options": [
+      "Att lånord inte anpassas till svensk stavning.",
+      "Att svenskan lånar för många engelska ord.",
+      "Att svenskan slutar användas inom vissa samhällsområden.",
+      "Att franska ord försvinner ur svenskan."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Sista stycket: det är domänförlusten, \"snarare än enskilda lånord\", som oroar mest.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-lanord"
+  },
+  {
+    "id": "las-014",
+    "delprov": "LÄS",
+    "prompt": "Varför tar språkforskarna enligt texten lätt på oron för lånord?",
+    "options": [
+      "Engelska ord är lättare att lära sig.",
+      "Lånord försvinner alltid efter några år.",
+      "Lånorden används bara av unga.",
+      "Svenskan har alltid lånat ord och anpassat dem."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket ger exempel på hur svenskan har lånat ord från lågtyska och franska och anpassat dem.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-lanord"
+  },
+  {
+    "id": "las-015",
+    "delprov": "LÄS",
+    "prompt": "Vilket av följande stämmer enligt texten?",
+    "options": [
+      "Ordet \"fönster\" kom från franskan.",
+      "Ordet \"podd\" kom under medeltiden.",
+      "Ordet \"betala\" kom till svenskan från lågtyskan.",
+      "Ordet \"fåtölj\" kom från engelskan."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Andra stycket nämner \"fönster\", \"betala\" och \"språk\" som lån från lågtyskan.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-lanord"
+  },
+  {
+    "id": "las-016",
+    "delprov": "LÄS",
+    "prompt": "Varför minskar biltrafiken ofta mindre än väntat när kollektivtrafiken blir gratis?",
+    "options": [
+      "Biljettkontrollerna försvinner.",
+      "Bilisterna vet inte att bussen är gratis.",
+      "Många nya resenärer brukade gå eller cykla.",
+      "Resandet med buss minskar."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: en stor del av de nya resenärerna gick eller cyklade tidigare.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-avgift"
+  },
+  {
+    "id": "las-017",
+    "delprov": "LÄS",
+    "prompt": "Vilket argument använder förespråkarna?",
+    "options": [
+      "Tätare turer är för dyra för kommunerna.",
+      "Bilister väljer främst bil på grund av priset.",
+      "Avgiftsfrihet gynnar hushåll med små marginaler.",
+      "Avgiftsfrihet minskar alltid biltrafiken kraftigt."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: förespråkarna ser avgiftsfrihet som en rättvisefråga som gynnar hushåll med små marginaler.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-avgift"
+  },
+  {
+    "id": "las-018",
+    "delprov": "LÄS",
+    "prompt": "Vad stöder kritikernas förslag om tätare turer?",
+    "options": [
+      "Resandet minskar när avgiften tas bort.",
+      "Biljettsystemen är billiga att driva.",
+      "Cyklister vill hellre åka buss.",
+      "Bilister anger främst restid och bekvämlighet som skäl att ta bilen."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: många bilister anger restid och bekvämlighet, inte priset, som skäl.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-avgift"
+  },
+  {
+    "id": "elf-001",
+    "delprov": "ELF",
+    "prompt": "Why did the Cumbrian mine have to be guarded?",
+    "options": [
+      "It was located close to France.",
+      "Shepherds used it to mark their sheep.",
+      "It produced graphite mixed with clay.",
+      "Its graphite was extremely valuable."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the mine was \"so valuable that it was guarded\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-pencil"
+  },
+  {
+    "id": "elf-002",
+    "delprov": "ELF",
+    "prompt": "What was the main advantage of Conté's method?",
+    "options": [
+      "It replaced graphite with pure clay.",
+      "It allowed France to buy more English graphite.",
+      "It made pencils of different hardness possible without pure graphite.",
+      "It made pencils that never needed sharpening."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Third paragraph: graphite mixed with clay worked without pure graphite, and the amount of clay controlled the hardness.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-pencil"
+  },
+  {
+    "id": "elf-003",
+    "delprov": "ELF",
+    "prompt": "What does the text suggest about the method used to make pencils today?",
+    "options": [
+      "It was invented by shepherds.",
+      "It is largely the same as Conté's.",
+      "It no longer uses graphite.",
+      "It relies on pure Cumbrian graphite."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Last sentence: Conté's method \"is essentially the one still used today\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-pencil"
+  },
+  {
+    "id": "elf-004",
+    "delprov": "ELF",
+    "prompt": "According to the text, why are hot nights particularly dangerous?",
+    "options": [
+      "They prevent the body from recovering.",
+      "They are more common in the countryside.",
+      "They make asphalt melt.",
+      "They make people use more air conditioning."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Second paragraph: high night-time temperatures \"prevent the body from recovering\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-heat"
+  },
+  {
+    "id": "elf-005",
+    "delprov": "ELF",
+    "prompt": "How do trees help to cool cities, according to the text?",
+    "options": [
+      "By absorbing heat and releasing it at night.",
+      "By providing shade and through evaporation from their leaves.",
+      "By blocking the wind.",
+      "By reflecting sunlight like light roofs."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: trees provide shade and cool the air as water evaporates from the leaves.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-heat"
+  },
+  {
+    "id": "elf-006",
+    "delprov": "ELF",
+    "prompt": "What do \"some planners\" believe?",
+    "options": [
+      "The heat island effect is harmless.",
+      "Light-coloured roofs are the best solution.",
+      "Trees and light roofs alone will not be enough.",
+      "Cities should be built more densely."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Last sentence: such measures are \"only partial remedies\", and bigger changes will be necessary.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-heat"
+  },
+  {
+    "id": "elf-007",
+    "delprov": "ELF",
+    "prompt": "What was the main weakness of the early studies?",
+    "options": [
+      "They focused on attention rather than vocabulary.",
+      "They only included monolingual children.",
+      "They only measured vocabulary in one language.",
+      "They studied too many children."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Second paragraph: the studies \"usually measured vocabulary in only one of the child's languages\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bilingual"
+  },
+  {
+    "id": "elf-008",
+    "delprov": "ELF",
+    "prompt": "How does the author present the idea that bilingualism improves attention?",
+    "options": [
+      "As uncertain and disputed.",
+      "As something the author strongly rejects.",
+      "As a proven fact.",
+      "As an outdated belief."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Third paragraph: the claims are \"hotly debated\" and several large studies have not found the advantage.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bilingual"
+  },
+  {
+    "id": "elf-009",
+    "delprov": "ELF",
+    "prompt": "What do some researchers suspect about published results?",
+    "options": [
+      "Positive findings may have been published more readily than negative ones.",
+      "Researchers have been unwilling to study bilingual children.",
+      "Negative findings have been exaggerated.",
+      "Most studies have been too small to publish."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Last sentence: positive results \"have been more likely to be published than negative ones\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bilingual"
+  },
+  {
+    "id": "elf-010",
+    "delprov": "ELF",
+    "prompt": "Why is the decline of bees hard to deal with, according to the text?",
+    "options": [
+      "Honeybees are difficult to count.",
+      "Beekeepers do not report their losses.",
+      "Pesticides have no effect on bees.",
+      "It has several causes rather than a single one."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Second paragraph: \"No single factor explains the decline, which makes it harder to address.\"",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bees"
+  },
+  {
+    "id": "elf-011",
+    "delprov": "ELF",
+    "prompt": "What concern do some ecologists raise?",
+    "options": [
+      "Wild bees spread disease to honeybees.",
+      "Honeybees produce too little honey.",
+      "Many honeybee hives may compete with wild bees for food.",
+      "Wild bees do not pollinate crops."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Last sentence: large numbers of hives \"compete with them for the same flowers\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bees"
+  },
+  {
+    "id": "elf-012",
+    "delprov": "ELF",
+    "prompt": "What does the author mean by calling the bees' most important contribution \"invisible\"?",
+    "options": [
+      "Wild bees are hard to find.",
+      "Pollination is less noticed than honey production.",
+      "Pollen cannot be seen without a microscope.",
+      "Bees mostly work at night."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "First paragraph: bees are celebrated for honey, but pollination is the more important, less noticed, contribution.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bees"
+  },
+  {
+    "id": "elf-013",
+    "delprov": "ELF",
+    "prompt": "Why might the trial results be misleading, according to the sceptics?",
+    "options": [
+      "Productivity fell in most companies.",
+      "The companies chose themselves and may have been unusually suited to the change.",
+      "Employees were paid less during the trials.",
+      "The trials only included hospitals."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Second paragraph: the companies \"volunteered\" and may have been those \"most likely to benefit\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fourday"
+  },
+  {
+    "id": "elf-014",
+    "delprov": "ELF",
+    "prompt": "Why is the example of a hospital mentioned?",
+    "options": [
+      "To show that some workplaces cannot easily reduce working days.",
+      "To show that hospitals took part in the trials.",
+      "To show that meetings take up much time in hospitals.",
+      "To show that hospital staff have fewer sick days."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Second paragraph: a hospital could not \"cut a day without hiring more staff\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fourday"
+  },
+  {
+    "id": "elf-015",
+    "delprov": "ELF",
+    "prompt": "What question does the final paragraph raise?",
+    "options": [
+      "Whether employees want a four-day week.",
+      "Whether pay should be reduced.",
+      "Whether the positive effects will last over time.",
+      "Whether experiments should be stopped."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Last paragraph: whether productivity remains high once the four-day week is routine.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-fourday"
+  },
+  {
+    "id": "elf-016",
+    "delprov": "ELF",
+    "prompt": "How does fermentation help sauerkraut keep for months?",
+    "options": [
+      "Acid stops harmful microbes from growing.",
+      "The cabbage is kept in a refrigerator.",
+      "Bacteria turn the cabbage into alcohol.",
+      "Vitamins kill harmful bacteria."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "First paragraph: the acid \"prevents harmful microbes from growing\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-ferment"
+  },
+  {
+    "id": "elf-017",
+    "delprov": "ELF",
+    "prompt": "What is the author's view of health claims about fermented foods?",
+    "options": [
+      "They are often stronger than the evidence supports.",
+      "They are fully supported by research.",
+      "They have never been studied.",
+      "They only apply to bread and cheese."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Last paragraph: the products are marketed with \"bold health claims\", but the evidence is \"mixed\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-ferment"
+  },
+  {
+    "id": "elf-018",
+    "delprov": "ELF",
+    "prompt": "Which statement is supported by the text?",
+    "options": [
+      "Many fermented foods contain no living bacteria when eaten.",
+      "Fermentation always increases vitamin content.",
+      "Refrigerators were invented to replace fermentation.",
+      "All fermented foods contain beneficial bacteria."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Last sentence: many, such as most bread and pasteurised products, contain none by the time they are eaten.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-ferment"
+  },
+  {
+    "id": "xyz-001",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "950 kr",
+      "960 kr",
+      "1000 kr",
+      "1100 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,8 av ordinarie pris: 800 / 0,8 = 1000 kr. Fällan är att lägga på 20 % på 800 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-002",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 600 kr efter 25 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "750 kr",
+      "800 kr",
+      "850 kr",
+      "900 kr"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,75 av ordinarie pris: 600 / 0,75 = 800 kr. Fällan är att lägga på 25 % på 600 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-003",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 450 kr efter 10 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "495 kr",
+      "500 kr",
+      "550 kr",
+      "600 kr"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,9 av ordinarie pris: 450 / 0,9 = 500 kr. Fällan är att lägga på 10 % på 450 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-004",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 720 kr efter 40 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "1008 kr",
+      "1120 kr",
+      "1200 kr",
+      "1300 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,6 av ordinarie pris: 720 / 0,6 = 1200 kr. Fällan är att lägga på 40 % på 720 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-005",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 340 kr efter 15 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "391 kr",
+      "400 kr",
+      "490 kr",
+      "500 kr"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,85 av ordinarie pris: 340 / 0,85 = 400 kr. Fällan är att lägga på 15 % på 340 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-006",
+    "delprov": "XYZ",
+    "prompt": "En jacka kostar 420 kr efter 30 % rabatt. Vad var det ordinarie priset?",
+    "options": [
+      "546 kr",
+      "600 kr",
+      "700 kr",
+      "720 kr"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Priset efter rabatt är 0,7 av ordinarie pris: 420 / 0,7 = 600 kr. Fällan är att lägga på 30 % på 420 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-007",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 80 kr till 100 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "20 %",
+      "25 %",
+      "30 %",
+      "50 %"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Ökningen är 20 kr, räknat på det gamla priset: 20 / 80 = 0,25 = 25 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-008",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 250 kr till 300 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "17 %",
+      "20 %",
+      "25 %",
+      "50 %"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Ökningen är 50 kr, räknat på det gamla priset: 50 / 250 = 0,2 = 20 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-009",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 40 kr till 50 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "10 %",
+      "20 %",
+      "25 %",
+      "30 %"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Ökningen är 10 kr, räknat på det gamla priset: 10 / 40 = 0,25 = 25 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-010",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 120 kr till 150 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "20 %",
+      "25 %",
+      "30 %",
+      "50 %"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Ökningen är 30 kr, räknat på det gamla priset: 30 / 120 = 0,25 = 25 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-011",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 400 kr till 460 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "13 %",
+      "15 %",
+      "20 %",
+      "60 %"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Ökningen är 60 kr, räknat på det gamla priset: 60 / 400 = 0,15 = 15 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-012",
+    "delprov": "XYZ",
+    "prompt": "Ett pris höjs från 60 kr till 69 kr. Med hur många procent har priset höjts?",
+    "options": [
+      "9 %",
+      "13 %",
+      "15 %",
+      "20 %"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Ökningen är 9 kr, räknat på det gamla priset: 9 / 60 = 0,15 = 15 %.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-013",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 3x + 7 = 22.",
+    "options": [
+      "0,333333",
+      "5",
+      "9,666667",
+      "45"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Flytta över 7: 3x = 15. Dela med 3: x = 5.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-014",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 5x − 4 = 31.",
+    "options": [
+      "5,4",
+      "7",
+      "10,2",
+      "175"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Flytta över −4: 5x = 35. Dela med 5: x = 7.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-015",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 4x + 9 = 1.",
+    "options": [
+      "−32",
+      "−8,75",
+      "−2",
+      "2,5"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Flytta över 9: 4x = −8. Dela med 4: x = −2.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-016",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 7x + 3 = 52.",
+    "options": [
+      "4,428571",
+      "7",
+      "7,857143",
+      "343"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Flytta över 3: 7x = 49. Dela med 7: x = 7.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-017",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 6x − 10 = 20.",
+    "options": [
+      "1,666667",
+      "5",
+      "13,333333",
+      "180"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Flytta över −10: 6x = 30. Dela med 6: x = 5.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-018",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 2x + 15 = 3.",
+    "options": [
+      "−24",
+      "−13,5",
+      "−6",
+      "9"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Flytta över 15: 2x = −12. Dela med 2: x = −6.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-019",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 5x + 3 = 2x + 18.",
+    "options": [
+      "−5",
+      "2,142857",
+      "5",
+      "7"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Samla x på ena sidan: 3x = 15, så x = 5.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-020",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 7x − 2 = 3x + 14.",
+    "options": [
+      "−4",
+      "1,6",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Samla x på ena sidan: 4x = 16, så x = 4.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-021",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 4x + 11 = 6x + 3.",
+    "options": [
+      "−7",
+      "−4",
+      "−0,8",
+      "4"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Samla x på ena sidan: -2x = -8, så x = 4.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-022",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 9x + 1 = 4x + 26.",
+    "options": [
+      "−5",
+      "1,923077",
+      "5",
+      "5,4"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Samla x på ena sidan: 5x = 25, så x = 5.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-023",
+    "delprov": "XYZ",
+    "prompt": "Lös ekvationen 3x + 20 = 8x − 5.",
+    "options": [
+      "−5",
+      "−3",
+      "−2,272727",
+      "5"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Samla x på ena sidan: -5x = -25, så x = 5.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "xyz-024",
+    "delprov": "XYZ",
+    "prompt": "Vad är 1/3 + 1/4?",
+    "options": [
+      "1/12",
+      "2/7",
+      "7/12",
+      "2/3"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Gemensam nämnare 12: 4/12 + 3/12 = 7/12. Fällan är att lägga ihop täljare och nämnare var för sig.",
+    "tags": [
+      "bråk"
+    ]
+  },
+  {
+    "id": "xyz-025",
+    "delprov": "XYZ",
+    "prompt": "Vad är 2/5 + 1/2?",
+    "options": [
+      "1/5",
+      "3/7",
+      "9/10",
+      "1"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Gemensam nämnare 10: 4/10 + 5/10 = 9/10. Fällan är att lägga ihop täljare och nämnare var för sig.",
+    "tags": [
+      "bråk"
+    ]
+  },
+  {
+    "id": "xyz-026",
+    "delprov": "XYZ",
+    "prompt": "Vad är 3/4 + 1/6?",
+    "options": [
+      "1/8",
+      "2/5",
+      "11/12",
+      "23/24"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Gemensam nämnare 24: 18/24 + 4/24 = 22/24 = 11/12. Fällan är att lägga ihop täljare och nämnare var för sig.",
+    "tags": [
+      "bråk"
+    ]
+  },
+  {
+    "id": "xyz-027",
+    "delprov": "XYZ",
+    "prompt": "Vad är 5/6 + 2/9?",
+    "options": [
+      "5/27",
+      "7/15",
+      "19/18",
+      "29/27"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Gemensam nämnare 54: 45/54 + 12/54 = 57/54 = 19/18. Fällan är att lägga ihop täljare och nämnare var för sig.",
+    "tags": [
+      "bråk"
+    ]
+  },
+  {
+    "id": "xyz-028",
+    "delprov": "XYZ",
+    "prompt": "Vad är 1/8 + 3/4?",
+    "options": [
+      "3/32",
+      "1/3",
+      "7/8",
+      "29/32"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Gemensam nämnare 32: 4/32 + 24/32 = 28/32 = 7/8. Fällan är att lägga ihop täljare och nämnare var för sig.",
+    "tags": [
+      "bråk"
+    ]
+  },
+  {
+    "id": "xyz-029",
+    "delprov": "XYZ",
+    "prompt": "Medelvärdet av talen 4, 7, 10 och x är 8. Vad är x?",
+    "options": [
+      "3",
+      "8",
+      "11",
+      "15"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "4 tal med medelvärdet 8 har summan 32. De kända talen har summan 21, så x = 32 − 21 = 11.",
+    "tags": [
+      "medelvärde"
+    ]
+  },
+  {
+    "id": "xyz-030",
+    "delprov": "XYZ",
+    "prompt": "Medelvärdet av talen 12, 15, 18, 20 och x är 17. Vad är x?",
+    "options": [
+      "3",
+      "17",
+      "20",
+      "25"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "5 tal med medelvärdet 17 har summan 85. De kända talen har summan 65, så x = 85 − 65 = 20.",
+    "tags": [
+      "medelvärde"
+    ]
+  },
+  {
+    "id": "xyz-031",
+    "delprov": "XYZ",
+    "prompt": "Medelvärdet av talen 3, 9 och x är 7. Vad är x?",
+    "options": [
+      "2",
+      "7",
+      "9",
+      "12"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "3 tal med medelvärdet 7 har summan 21. De kända talen har summan 12, så x = 21 − 12 = 9.",
+    "tags": [
+      "medelvärde"
+    ]
+  },
+  {
+    "id": "xyz-032",
+    "delprov": "XYZ",
+    "prompt": "Medelvärdet av talen 50, 60, 70 och x är 65. Vad är x?",
+    "options": [
+      "15",
+      "65",
+      "80",
+      "84"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "4 tal med medelvärdet 65 har summan 260. De kända talen har summan 180, så x = 260 − 180 = 80.",
+    "tags": [
+      "medelvärde"
+    ]
+  },
+  {
+    "id": "xyz-033",
+    "delprov": "XYZ",
+    "prompt": "Medelvärdet av talen 1, 2, 3, 4 och x är 4. Vad är x?",
+    "options": [
+      "4",
+      "6",
+      "10",
+      "15"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "5 tal med medelvärdet 4 har summan 20. De kända talen har summan 10, så x = 20 − 10 = 10.",
+    "tags": [
+      "medelvärde"
+    ]
+  },
+  {
+    "id": "xyz-034",
+    "delprov": "XYZ",
+    "prompt": "En cyklist färdas 30 km på 20 minuter. Vad är medelhastigheten?",
+    "options": [
+      "1,5 km/h",
+      "10 km/h",
+      "45 km/h",
+      "90 km/h"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "20 minuter är 0,333333 timme. 30 / 0,333333 = 90 km/h.",
+    "tags": [
+      "hastighet"
+    ]
+  },
+  {
+    "id": "xyz-035",
+    "delprov": "XYZ",
+    "prompt": "En cyklist färdas 45 km på 36 minuter. Vad är medelhastigheten?",
+    "options": [
+      "1,25 km/h",
+      "27 km/h",
+      "37,5 km/h",
+      "75 km/h"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "36 minuter är 0,6 timme. 45 / 0,6 = 75 km/h.",
+    "tags": [
+      "hastighet"
+    ]
+  },
+  {
+    "id": "xyz-036",
+    "delprov": "XYZ",
+    "prompt": "En cyklist färdas 12 km på 15 minuter. Vad är medelhastigheten?",
+    "options": [
+      "0,8 km/h",
+      "3 km/h",
+      "24 km/h",
+      "48 km/h"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "15 minuter är 0,25 timme. 12 / 0,25 = 48 km/h.",
+    "tags": [
+      "hastighet"
+    ]
+  },
+  {
+    "id": "xyz-037",
+    "delprov": "XYZ",
+    "prompt": "En cyklist färdas 150 km på 100 minuter. Vad är medelhastigheten?",
+    "options": [
+      "1,5 km/h",
+      "45 km/h",
+      "90 km/h",
+      "250 km/h"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "100 minuter är 1,666667 timme. 150 / 1,666667 = 90 km/h.",
+    "tags": [
+      "hastighet"
+    ]
+  },
+  {
+    "id": "xyz-038",
+    "delprov": "XYZ",
+    "prompt": "En cyklist färdas 9 km på 12 minuter. Vad är medelhastigheten?",
+    "options": [
+      "0,75 km/h",
+      "1,8 km/h",
+      "22,5 km/h",
+      "45 km/h"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "12 minuter är 0,2 timme. 9 / 0,2 = 45 km/h.",
+    "tags": [
+      "hastighet"
+    ]
+  },
+  {
+    "id": "xyz-039",
+    "delprov": "XYZ",
+    "prompt": "En rektangel har omkretsen 20 cm. En av sidorna är 4 cm. Vad är rektangelns area?",
+    "options": [
+      "24 cm²",
+      "25 cm²",
+      "48 cm²",
+      "64 cm²"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Den andra sidan är 20/2 − 4 = 6 cm. Arean är 4 · 6 = 24 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "xyz-040",
+    "delprov": "XYZ",
+    "prompt": "En rektangel har omkretsen 36 cm. En av sidorna är 10 cm. Vad är rektangelns area?",
+    "options": [
+      "80 cm²",
+      "81 cm²",
+      "160 cm²",
+      "260 cm²"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Den andra sidan är 36/2 − 10 = 8 cm. Arean är 10 · 8 = 80 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "xyz-041",
+    "delprov": "XYZ",
+    "prompt": "En rektangel har omkretsen 50 cm. En av sidorna är 5 cm. Vad är rektangelns area?",
+    "options": [
+      "100 cm²",
+      "156,25 cm²",
+      "200 cm²",
+      "225 cm²"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Den andra sidan är 50/2 − 5 = 20 cm. Arean är 5 · 20 = 100 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "xyz-042",
+    "delprov": "XYZ",
+    "prompt": "En rektangel har omkretsen 28 cm. En av sidorna är 6 cm. Vad är rektangelns area?",
+    "options": [
+      "48 cm²",
+      "49 cm²",
+      "96 cm²",
+      "132 cm²"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Den andra sidan är 28/2 − 6 = 8 cm. Arean är 6 · 8 = 48 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "xyz-043",
+    "delprov": "XYZ",
+    "prompt": "En rektangel har omkretsen 42 cm. En av sidorna är 9 cm. Vad är rektangelns area?",
+    "options": [
+      "108 cm²",
+      "110,25 cm²",
+      "216 cm²",
+      "297 cm²"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Den andra sidan är 42/2 − 9 = 12 cm. Arean är 9 · 12 = 108 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "xyz-044",
+    "delprov": "XYZ",
+    "prompt": "En rätvinklig triangel har kateterna 6 cm och 8 cm. Hur lång är hypotenusan?",
+    "options": [
+      "8 cm",
+      "10 cm",
+      "11 cm",
+      "14 cm"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Pythagoras sats: c² = 6² + 8² = 36 + 64 = 100, så c = 10 cm.",
+    "tags": [
+      "geometri",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "xyz-045",
+    "delprov": "XYZ",
+    "prompt": "En rätvinklig triangel har kateterna 5 cm och 12 cm. Hur lång är hypotenusan?",
+    "options": [
+      "11 cm",
+      "13 cm",
+      "14 cm",
+      "17 cm"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Pythagoras sats: c² = 5² + 12² = 25 + 144 = 169, så c = 13 cm.",
+    "tags": [
+      "geometri",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "xyz-046",
+    "delprov": "XYZ",
+    "prompt": "En rätvinklig triangel har kateterna 9 cm och 12 cm. Hur lång är hypotenusan?",
+    "options": [
+      "13 cm",
+      "15 cm",
+      "16 cm",
+      "21 cm"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Pythagoras sats: c² = 9² + 12² = 81 + 144 = 225, så c = 15 cm.",
+    "tags": [
+      "geometri",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "xyz-047",
+    "delprov": "XYZ",
+    "prompt": "En rätvinklig triangel har kateterna 8 cm och 15 cm. Hur lång är hypotenusan?",
+    "options": [
+      "15 cm",
+      "17 cm",
+      "18 cm",
+      "23 cm"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Pythagoras sats: c² = 8² + 15² = 64 + 225 = 289, så c = 17 cm.",
+    "tags": [
+      "geometri",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "xyz-048",
+    "delprov": "XYZ",
+    "prompt": "En rätvinklig triangel har kateterna 12 cm och 16 cm. Hur lång är hypotenusan?",
+    "options": [
+      "18 cm",
+      "20 cm",
+      "21 cm",
+      "28 cm"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Pythagoras sats: c² = 12² + 16² = 144 + 256 = 400, så c = 20 cm.",
+    "tags": [
+      "geometri",
+      "pythagoras"
+    ]
+  },
+  {
+    "id": "xyz-049",
+    "delprov": "XYZ",
+    "prompt": "Vad är 2^5 · 2^3 / 2^4? Svara som en potens av 2.",
+    "options": [
+      "2^3,75",
+      "2^4",
+      "2^11",
+      "2^12"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 5 + 3 − 4 = 4.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "xyz-050",
+    "delprov": "XYZ",
+    "prompt": "Vad är 3^7 · 3^2 / 3^5? Svara som en potens av 3.",
+    "options": [
+      "3^2,8",
+      "3^4",
+      "3^9",
+      "3^14"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 7 + 2 − 5 = 4.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "xyz-051",
+    "delprov": "XYZ",
+    "prompt": "Vad är 5^4 · 5^4 / 5^6? Svara som en potens av 5.",
+    "options": [
+      "5^2",
+      "5^2,666667",
+      "5^10",
+      "5^14"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 4 + 4 − 6 = 2.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "xyz-052",
+    "delprov": "XYZ",
+    "prompt": "Vad är 2^10 · 2^6 / 2^9? Svara som en potens av 2.",
+    "options": [
+      "2^6,666667",
+      "2^7",
+      "2^25",
+      "2^51"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 10 + 6 − 9 = 7.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "xyz-053",
+    "delprov": "XYZ",
+    "prompt": "Vad är 10^3 · 10^5 / 10^2? Svara som en potens av 10.",
+    "options": [
+      "10^6",
+      "10^7,5",
+      "10^10",
+      "10^13"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 3 + 5 − 2 = 6.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "xyz-054",
+    "delprov": "XYZ",
+    "prompt": "4 personer målar ett hus på 6 dagar. Hur många dagar tar det för 3 personer, om alla arbetar lika snabbt?",
+    "options": [
+      "4,5 dagar",
+      "5 dagar",
+      "7 dagar",
+      "8 dagar"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Arbetet är 4 · 6 = 24 persondagar. Med 3 personer tar det 24 / 3 = 8 dagar.",
+    "tags": [
+      "proportionalitet"
+    ]
+  },
+  {
+    "id": "xyz-055",
+    "delprov": "XYZ",
+    "prompt": "6 personer målar ett hus på 10 dagar. Hur många dagar tar det för 5 personer, om alla arbetar lika snabbt?",
+    "options": [
+      "8,333333 dagar",
+      "9 dagar",
+      "11 dagar",
+      "12 dagar"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Arbetet är 6 · 10 = 60 persondagar. Med 5 personer tar det 60 / 5 = 12 dagar.",
+    "tags": [
+      "proportionalitet"
+    ]
+  },
+  {
+    "id": "xyz-056",
+    "delprov": "XYZ",
+    "prompt": "3 personer målar ett hus på 8 dagar. Hur många dagar tar det för 4 personer, om alla arbetar lika snabbt?",
+    "options": [
+      "6 dagar",
+      "7 dagar",
+      "9 dagar",
+      "10,666667 dagar"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Arbetet är 3 · 8 = 24 persondagar. Med 4 personer tar det 24 / 4 = 6 dagar.",
+    "tags": [
+      "proportionalitet"
+    ]
+  },
+  {
+    "id": "xyz-057",
+    "delprov": "XYZ",
+    "prompt": "10 personer målar ett hus på 12 dagar. Hur många dagar tar det för 8 personer, om alla arbetar lika snabbt?",
+    "options": [
+      "9,6 dagar",
+      "10 dagar",
+      "14 dagar",
+      "15 dagar"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Arbetet är 10 · 12 = 120 persondagar. Med 8 personer tar det 120 / 8 = 15 dagar.",
+    "tags": [
+      "proportionalitet"
+    ]
+  },
+  {
+    "id": "xyz-058",
+    "delprov": "XYZ",
+    "prompt": "5 personer målar ett hus på 9 dagar. Hur många dagar tar det för 3 personer, om alla arbetar lika snabbt?",
+    "options": [
+      "5,4 dagar",
+      "7 dagar",
+      "11 dagar",
+      "15 dagar"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Arbetet är 5 · 9 = 45 persondagar. Med 3 personer tar det 45 / 3 = 15 dagar.",
+    "tags": [
+      "proportionalitet"
+    ]
+  },
+  {
+    "id": "xyz-059",
+    "delprov": "XYZ",
+    "prompt": "En påse innehåller 3 röda, 5 blå och 2 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "options": [
+      "3/10",
+      "1/3",
+      "3/7",
+      "1/2"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "3 av 10 kulor är röda: 3/10.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "xyz-060",
+    "delprov": "XYZ",
+    "prompt": "En påse innehåller 4 röda, 4 blå och 2 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "options": [
+      "1/3",
+      "2/5",
+      "1/2",
+      "2/3"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "4 av 10 kulor är röda: 4/10 = 2/5.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "xyz-061",
+    "delprov": "XYZ",
+    "prompt": "En påse innehåller 2 röda, 7 blå och 3 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "options": [
+      "1/6",
+      "1/5",
+      "1/3",
+      "7/12"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "2 av 12 kulor är röda: 2/12 = 1/6.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "xyz-062",
+    "delprov": "XYZ",
+    "prompt": "En påse innehåller 6 röda, 3 blå och 1 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "options": [
+      "3/10",
+      "1/3",
+      "3/5",
+      "3/2"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "6 av 10 kulor är röda: 6/10 = 3/5.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "xyz-063",
+    "delprov": "XYZ",
+    "prompt": "En påse innehåller 5 röda, 10 blå och 5 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "options": [
+      "1/4",
+      "3/10",
+      "1/3",
+      "1/2"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "5 av 20 kulor är röda: 5/20 = 1/4.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "xyz-064",
+    "delprov": "XYZ",
+    "prompt": "30 är 20 % av ett tal. Vilket är talet?",
+    "options": [
+      "6",
+      "15",
+      "150",
+      "600"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "20 % = 0,2. Talet är 30 / 0,2 = 150.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-065",
+    "delprov": "XYZ",
+    "prompt": "45 är 15 % av ett tal. Vilket är talet?",
+    "options": [
+      "6,75",
+      "30",
+      "300",
+      "675"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "15 % = 0,15. Talet är 45 / 0,15 = 300.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-066",
+    "delprov": "XYZ",
+    "prompt": "18 är 40 % av ett tal. Vilket är talet?",
+    "options": [
+      "4,5",
+      "7,2",
+      "45",
+      "720"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "40 % = 0,4. Talet är 18 / 0,4 = 45.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-067",
+    "delprov": "XYZ",
+    "prompt": "72 är 60 % av ett tal. Vilket är talet?",
+    "options": [
+      "12",
+      "43,2",
+      "120",
+      "4320"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "60 % = 0,6. Talet är 72 / 0,6 = 120.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-068",
+    "delprov": "XYZ",
+    "prompt": "12 är 8 % av ett tal. Vilket är talet?",
+    "options": [
+      "0,96",
+      "15",
+      "96",
+      "150"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "8 % = 0,08. Talet är 12 / 0,08 = 150.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "xyz-069",
+    "delprov": "XYZ",
+    "prompt": "Ett sparkonto med 1000 kr växer med 10 % per år. Hur mycket finns på kontot efter två år?",
+    "options": [
+      "1100 kr",
+      "1200 kr",
+      "1210 kr",
+      "1310 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Varje år multipliceras beloppet med 1,1: 1000 · 1,1² = 1210 kr. Ränta på ränta ger mer än 20 % totalt.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-070",
+    "delprov": "XYZ",
+    "prompt": "Ett sparkonto med 5000 kr växer med 20 % per år. Hur mycket finns på kontot efter två år?",
+    "options": [
+      "5400 kr",
+      "7000 kr",
+      "7200 kr",
+      "7700 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Varje år multipliceras beloppet med 1,2: 5000 · 1,2² = 7200 kr. Ränta på ränta ger mer än 40 % totalt.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-071",
+    "delprov": "XYZ",
+    "prompt": "Ett sparkonto med 2000 kr växer med 5 % per år. Hur mycket finns på kontot efter två år?",
+    "options": [
+      "2100 kr",
+      "2200 kr",
+      "2205 kr",
+      "2405 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Varje år multipliceras beloppet med 1,05: 2000 · 1,05² = 2205 kr. Ränta på ränta ger mer än 10 % totalt.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-072",
+    "delprov": "XYZ",
+    "prompt": "Ett sparkonto med 800 kr växer med 50 % per år. Hur mycket finns på kontot efter två år?",
+    "options": [
+      "1200 kr",
+      "1600 kr",
+      "1800 kr",
+      "1880 kr"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Varje år multipliceras beloppet med 1,5: 800 · 1,5² = 1800 kr. Ränta på ränta ger mer än 100 % totalt.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "xyz-073",
+    "delprov": "XYZ",
+    "prompt": "f(x) = 3x − 2. Vad är f(4)?",
+    "options": [
+      "5",
+      "6",
+      "10",
+      "14"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Sätt in x = 4: 3 · 4 − 2 = 10.",
+    "tags": [
+      "funktioner"
+    ]
+  },
+  {
+    "id": "xyz-074",
+    "delprov": "XYZ",
+    "prompt": "f(x) = −2x + 7. Vad är f(3)?",
+    "options": [
+      "−20",
+      "−13",
+      "1",
+      "8"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Sätt in x = 3: −2 · 3 + 7 = 1.",
+    "tags": [
+      "funktioner"
+    ]
+  },
+  {
+    "id": "xyz-075",
+    "delprov": "XYZ",
+    "prompt": "f(x) = 5x + 1. Vad är f(−2)?",
+    "options": [
+      "−11",
+      "−9",
+      "−5",
+      "4"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Sätt in x = −2: 5 · −2 + 1 = −9.",
+    "tags": [
+      "funktioner"
+    ]
+  },
+  {
+    "id": "xyz-076",
+    "delprov": "XYZ",
+    "prompt": "f(x) = 0,5x + 4. Vad är f(6)?",
+    "options": [
+      "−1",
+      "5",
+      "7",
+      "10,5"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Sätt in x = 6: 0,5 · 6 + 4 = 7.",
+    "tags": [
+      "funktioner"
+    ]
+  },
+  {
+    "id": "xyz-077",
+    "delprov": "XYZ",
+    "prompt": "f(x) = −3x − 1. Vad är f(−3)?",
+    "options": [
+      "−7",
+      "8",
+      "10",
+      "12"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Sätt in x = −3: −3 · −3 − 1 = 8.",
+    "tags": [
+      "funktioner"
+    ]
+  },
+  {
+    "id": "xyz-078",
+    "delprov": "XYZ",
+    "prompt": "En cirkel har diametern 8 cm. Vad är cirkelns area?",
+    "options": [
+      "8π cm²",
+      "16π cm²",
+      "32π cm²",
+      "64π cm²"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Radien är 4 cm. Arean är π · 4² = 16π cm². Fällan är att använda diametern i stället för radien.",
+    "tags": [
+      "geometri",
+      "cirkel"
+    ]
+  },
+  {
+    "id": "xyz-079",
+    "delprov": "XYZ",
+    "prompt": "En cirkel har diametern 10 cm. Vad är cirkelns area?",
+    "options": [
+      "10π cm²",
+      "25π cm²",
+      "50π cm²",
+      "100π cm²"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Radien är 5 cm. Arean är π · 5² = 25π cm². Fällan är att använda diametern i stället för radien.",
+    "tags": [
+      "geometri",
+      "cirkel"
+    ]
+  },
+  {
+    "id": "xyz-080",
+    "delprov": "XYZ",
+    "prompt": "En cirkel har diametern 6 cm. Vad är cirkelns area?",
+    "options": [
+      "6π cm²",
+      "9π cm²",
+      "18π cm²",
+      "36π cm²"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Radien är 3 cm. Arean är π · 3² = 9π cm². Fällan är att använda diametern i stället för radien.",
+    "tags": [
+      "geometri",
+      "cirkel"
+    ]
+  },
+  {
+    "id": "xyz-081",
+    "delprov": "XYZ",
+    "prompt": "En cirkel har diametern 14 cm. Vad är cirkelns area?",
+    "options": [
+      "14π cm²",
+      "49π cm²",
+      "98π cm²",
+      "196π cm²"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Radien är 7 cm. Arean är π · 7² = 49π cm². Fällan är att använda diametern i stället för radien.",
+    "tags": [
+      "geometri",
+      "cirkel"
+    ]
+  },
+  {
+    "id": "xyz-082",
+    "delprov": "XYZ",
+    "prompt": "En cirkel har diametern 20 cm. Vad är cirkelns area?",
+    "options": [
+      "20π cm²",
+      "100π cm²",
+      "200π cm²",
+      "400π cm²"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Radien är 10 cm. Arean är π · 10² = 100π cm². Fällan är att använda diametern i stället för radien.",
+    "tags": [
+      "geometri",
+      "cirkel"
+    ]
+  },
+  {
+    "id": "xyz-083",
+    "delprov": "XYZ",
+    "prompt": "Vad är 51² − 49²?",
+    "options": [
+      "2",
+      "4",
+      "200",
+      "300"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Konjugatregeln: 51² − 49² = (51 + 49)(51 − 49) = 100 · 2 = 200.",
+    "tags": [
+      "algebra",
+      "konjugatregeln"
+    ]
+  },
+  {
+    "id": "xyz-084",
+    "delprov": "XYZ",
+    "prompt": "Vad är 102² − 98²?",
+    "options": [
+      "4",
+      "16",
+      "800",
+      "900"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Konjugatregeln: 102² − 98² = (102 + 98)(102 − 98) = 200 · 4 = 800.",
+    "tags": [
+      "algebra",
+      "konjugatregeln"
+    ]
+  },
+  {
+    "id": "xyz-085",
+    "delprov": "XYZ",
+    "prompt": "Vad är 35² − 25²?",
+    "options": [
+      "10",
+      "100",
+      "600",
+      "700"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Konjugatregeln: 35² − 25² = (35 + 25)(35 − 25) = 60 · 10 = 600.",
+    "tags": [
+      "algebra",
+      "konjugatregeln"
+    ]
+  },
+  {
+    "id": "xyz-086",
+    "delprov": "XYZ",
+    "prompt": "Vad är 71² − 69²?",
+    "options": [
+      "2",
+      "4",
+      "280",
+      "380"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Konjugatregeln: 71² − 69² = (71 + 69)(71 − 69) = 140 · 2 = 280.",
+    "tags": [
+      "algebra",
+      "konjugatregeln"
+    ]
+  },
+  {
+    "id": "xyz-087",
+    "delprov": "XYZ",
+    "prompt": "Vad är 1005² − 995²?",
+    "options": [
+      "10",
+      "100",
+      "20 000",
+      "20 100"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Konjugatregeln: 1005² − 995² = (1005 + 995)(1005 − 995) = 2000 · 10 = 20 000.",
+    "tags": [
+      "algebra",
+      "konjugatregeln"
+    ]
+  },
+  {
+    "id": "xyz-088",
+    "delprov": "XYZ",
+    "prompt": "Vad är vinkelsumman i en 5-hörning?",
+    "options": [
+      "360°",
+      "540°",
+      "720°",
+      "900°"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "En n-hörning kan delas i n − 2 trianglar: (5 − 2) · 180° = 540°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "xyz-089",
+    "delprov": "XYZ",
+    "prompt": "Vad är vinkelsumman i en 6-hörning?",
+    "options": [
+      "360°",
+      "720°",
+      "900°",
+      "1080°"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "En n-hörning kan delas i n − 2 trianglar: (6 − 2) · 180° = 720°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "xyz-090",
+    "delprov": "XYZ",
+    "prompt": "Vad är vinkelsumman i en 8-hörning?",
+    "options": [
+      "360°",
+      "1080°",
+      "1260°",
+      "1440°"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "En n-hörning kan delas i n − 2 trianglar: (8 − 2) · 180° = 1080°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "xyz-091",
+    "delprov": "XYZ",
+    "prompt": "Vad är vinkelsumman i en 10-hörning?",
+    "options": [
+      "360°",
+      "1440°",
+      "1620°",
+      "1800°"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "En n-hörning kan delas i n − 2 trianglar: (10 − 2) · 180° = 1440°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "nog-001",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "y = −15",
+      "x + y = −24"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. (2) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. Tillsammans räcker de: svaret blir −9.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-002",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "xy = −110",
+      "x + y = −1"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 10 eller 11. (2) ensamt räcker inte: svaret kan till exempel vara 9 eller 10. Inte ens tillsammans räcker de: svaret kan vara −11 eller 10.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-003",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Om man betalar en kaffe med en 100-lapp får man 87 kr tillbaka.",
+      "En bulle kostar 27 kr mer än en kaffe."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 13 kr. (2) ensamt räcker inte: svaret kan till exempel vara 12 kr eller 13 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-004",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "xy = 42",
+      "x < 0"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −3 eller −2. (2) ensamt räcker inte: svaret kan till exempel vara −4 eller −3. Inte ens tillsammans räcker de: svaret kan vara −3 eller −2.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-005",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Två kaffe och en bulle kostar 99 kr.",
+      "Bullen är billigare än kaffet."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 33 kr eller 34 kr. (2) ensamt räcker inte: svaret kan till exempel vara 33 kr eller 34 kr. Inte ens tillsammans räcker de: svaret kan vara 34 kr eller 35 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-006",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "En bulle kostar 5 kr mer än en kaffe.",
+      "Två kaffe och en bulle kostar 116 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. (2) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. Tillsammans räcker de: svaret blir 37 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-007",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Om 2 elever slutar blir det 12 elever kvar.",
+      "Det går 0 fler flickor än pojkar i klassen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 14 elever. (2) ensamt räcker inte: svaret kan till exempel vara 12 elever eller 14 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-008",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Tre kaffe kostar 51 kr.",
+      "Två kaffe och en bulle kostar 54 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 17 kr. (2) ensamt räcker inte: svaret kan till exempel vara 16 kr eller 17 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-009",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 12 pojkar i klassen.",
+      "Det går 1 fler pojkar än flickor i klassen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 elever eller 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever. Tillsammans räcker de: svaret blir 23 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-010",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 14 flickor i klassen.",
+      "Om 2 elever slutar blir det 29 elever kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 31 elever. (2) ensamt räcker: svaret blir 31 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-011",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Bo är äldre än Anna.",
+      "Bo är 37 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 31 år eller 32 år. (2) ensamt räcker inte: svaret kan till exempel vara 31 år eller 32 år. Inte ens tillsammans räcker de: svaret kan vara 31 år eller 32 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-012",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "y = 4",
+      "x − y = −18"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. (2) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. Tillsammans räcker de: svaret blir −14.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-013",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Om 3 nya elever börjar blir klassen 26 elever.",
+      "Det går 5 fler flickor än pojkar i klassen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-014",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Om 5 år är Anna 64 år.",
+      "Anna är 28 år äldre än Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-015",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 3 fler pojkar än flickor i klassen.",
+      "Det går 11 flickor i klassen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 elever eller 25 elever. (2) ensamt räcker inte: svaret kan till exempel vara 24 elever eller 25 elever. Tillsammans räcker de: svaret blir 25 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-016",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Om 5 år är Anna 48 år.",
+      "Anna är 22 år yngre än Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-017",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna är äldre än Bo.",
+      "Om 5 år är Anna 68 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år. (2) ensamt räcker: svaret blir 63 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-018",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna och Bo är tillsammans 89 år.",
+      "Bo är 69 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. (2) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. Tillsammans räcker de: svaret blir 20 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-019",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "3x − 6 = −60",
+      "y = −6"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir −18. (2) ensamt räcker inte: svaret kan till exempel vara −19 eller −18.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-020",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 11 cm och omkretsen är 50 cm.",
+      "Den längre sidan är 3 cm längre än den kortare."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 154 cm². (2) ensamt räcker inte: svaret kan till exempel vara 141,75 cm² eller 154 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-021",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna och Bo är tillsammans 141 år.",
+      "Anna är 9 år yngre än Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. (2) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. Tillsammans räcker de: svaret blir 66 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-022",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Om 5 år är Anna 48 år.",
+      "Anna är äldre än Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-023",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Bo är 18 år.",
+      "Om 23 år är Anna dubbelt så gammal som Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 57 år eller 59 år. Tillsammans räcker de: svaret blir 59 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-024",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna och Bo är tillsammans 118 år.",
+      "Om 5 år är Anna 61 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 55 år eller 56 år. (2) ensamt räcker: svaret blir 56 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-025",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 15 cm.",
+      "Den längre sidan är 16 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 232,5 cm² eller 240 cm². (2) ensamt räcker inte: svaret kan till exempel vara 232 cm² eller 240 cm². Tillsammans räcker de: svaret blir 240 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-026",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "x² = 225",
+      "2x + 5 = 35"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller 15. (2) ensamt räcker: svaret blir 15.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-027",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "En kaffe och en bulle kostar tillsammans 77 kr.",
+      "Bullen är billigare än kaffet."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 43 kr eller 44 kr. (2) ensamt räcker inte: svaret kan till exempel vara 43 kr eller 44 kr. Inte ens tillsammans räcker de: svaret kan vara 43 kr eller 44 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-028",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "För 3 år sedan var Anna 60 år.",
+      "Anna och Bo är tillsammans 111 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 63 år. (2) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-029",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 17 pojkar i klassen.",
+      "Det går 15 flickor i klassen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. (2) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. Tillsammans räcker de: svaret blir 32 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-030",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Om man betalar en kaffe med en 100-lapp får man 66 kr tillbaka.",
+      "Tre kaffe kostar 102 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 34 kr. (2) ensamt räcker: svaret blir 34 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-031",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den längre sidan är 12 cm längre än den kortare.",
+      "Den kortare sidan är 11 cm och omkretsen är 68 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 236,25 cm² eller 253 cm². (2) ensamt räcker: svaret blir 253 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-032",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 4 fler pojkar än flickor i klassen.",
+      "Om 3 nya elever börjar blir klassen 35 elever."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 32 elever. (2) ensamt räcker: svaret blir 32 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-033",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den längre sidan är 13 cm.",
+      "Rektangelns omkrets är 42 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 97,5 cm² eller 104 cm². (2) ensamt räcker inte: svaret kan till exempel vara 104 cm² eller 106,25 cm². Tillsammans räcker de: svaret blir 104 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-034",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "x + y = −26",
+      "y = −18"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. (2) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. Tillsammans räcker de: svaret blir −8.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-035",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "3x − 6 = 27",
+      "y = 14"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 11. (2) ensamt räcker inte: svaret kan till exempel vara 10 eller 11.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-036",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna är 39 år yngre än Bo.",
+      "Om 5 år är Anna 44 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 år eller 39 år. (2) ensamt räcker: svaret blir 39 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-037",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den längre sidan är 12 cm.",
+      "Den kortare sidan är 6 cm och omkretsen är 36 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 cm² eller 72 cm². (2) ensamt räcker: svaret blir 72 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-038",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Om 2 elever slutar blir det 24 elever kvar.",
+      "Om 3 nya elever börjar blir klassen 29 elever."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 26 elever. (2) ensamt räcker: svaret blir 26 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-039",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "x < 0",
+      "xy = 3"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −2 eller −1. (2) ensamt räcker inte: svaret kan till exempel vara −3 eller −1. Inte ens tillsammans räcker de: svaret kan vara −3 eller −1.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-040",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna är äldre än Bo.",
+      "För 3 år sedan var Anna 21 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 år eller 24 år. (2) ensamt räcker: svaret blir 24 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-041",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 14 pojkar i klassen.",
+      "Om 3 nya elever börjar blir klassen 25 elever."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 22 elever. (2) ensamt räcker: svaret blir 22 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-042",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 4 cm och omkretsen är 24 cm.",
+      "Den längre sidan är 8 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 32 cm². (2) ensamt räcker inte: svaret kan till exempel vara 28 cm² eller 32 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-043",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "Anna och Bo är tillsammans 55 år.",
+      "Anna är äldre än Bo."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 43 år eller 44 år. (2) ensamt räcker inte: svaret kan till exempel vara 43 år eller 44 år. Inte ens tillsammans räcker de: svaret kan vara 43 år eller 44 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-044",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 6 flickor i klassen.",
+      "Om 2 elever slutar blir det 12 elever kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 13 elever eller 14 elever. (2) ensamt räcker: svaret blir 14 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-045",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "x > 0",
+      "y = −6"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 2 eller 3. (2) ensamt räcker inte: svaret kan till exempel vara 2 eller 3. Inte ens tillsammans räcker de: svaret kan vara 2 eller 3.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-046",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 6 cm och omkretsen är 34 cm.",
+      "Sidorna är 6 cm och 11 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 66 cm². (2) ensamt räcker: svaret blir 66 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-047",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "xy = 117",
+      "x + y = −22"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −13 eller −9. (2) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. Inte ens tillsammans räcker de: svaret kan vara −13 eller −9.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-048",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Om 3 nya elever börjar blir klassen 26 elever.",
+      "Om 2 elever slutar blir det 21 elever kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 23 elever. (2) ensamt räcker: svaret blir 23 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-049",
+    "delprov": "NOG",
+    "prompt": "Hur många elever går i klassen?",
+    "statements": [
+      "Det går 5 fler flickor än pojkar i klassen.",
+      "Om 3 nya elever börjar blir klassen 24 elever."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 elever eller 21 elever. (2) ensamt räcker: svaret blir 21 elever.",
+    "tags": [
+      "nog",
+      "klass"
+    ]
+  },
+  {
+    "id": "nog-050",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Två kaffe och en bulle kostar 82 kr.",
+      "Kaffet är billigare än bullen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 18 kr eller 19 kr. (2) ensamt räcker inte: svaret kan till exempel vara 18 kr eller 19 kr. Inte ens tillsammans räcker de: svaret kan vara 18 kr eller 19 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "nog-051",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "x < 0",
+      "x + y = −30"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −20 eller −19. (2) ensamt räcker inte: svaret kan till exempel vara −20 eller −19. Inte ens tillsammans räcker de: svaret kan vara −20 eller −19.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-052",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 6 cm och omkretsen är 58 cm.",
+      "Sidorna är 6 cm och 23 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 138 cm². (2) ensamt räcker: svaret blir 138 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-053",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Den kortare sidan är 15 cm och omkretsen är 80 cm.",
+      "Sidorna är 15 cm och 25 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 375 cm². (2) ensamt räcker: svaret blir 375 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-054",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Sidorna är 17 cm och 18 cm.",
+      "Den kortare sidan är 17 cm och omkretsen är 70 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 306 cm². (2) ensamt räcker: svaret blir 306 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-055",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "xy = 108",
+      "x² = 81"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −12 eller −9. (2) ensamt räcker inte: svaret kan till exempel vara −9 eller 9. Inte ens tillsammans räcker de: svaret kan vara −9 eller 9.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-056",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "3x − 6 = −9",
+      "2x + 5 = 3"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir −1. (2) ensamt räcker: svaret blir −1.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-057",
+    "delprov": "NOG",
+    "prompt": "Vad är x?",
+    "statements": [
+      "2x + 5 = 25",
+      "3x − 6 = 24"
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 10. (2) ensamt räcker: svaret blir 10.",
+    "tags": [
+      "nog",
+      "tal"
+    ]
+  },
+  {
+    "id": "nog-058",
+    "delprov": "NOG",
+    "prompt": "Hur gammal är Anna?",
+    "statements": [
+      "För 3 år sedan var Anna 27 år.",
+      "Om 5 år är Anna 35 år."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 30 år. (2) ensamt räcker: svaret blir 30 år.",
+    "tags": [
+      "nog",
+      "åldrar"
+    ]
+  },
+  {
+    "id": "nog-059",
+    "delprov": "NOG",
+    "prompt": "Vad är rektangelns area?",
+    "statements": [
+      "Sidorna är 5 cm och 13 cm.",
+      "Den kortare sidan är 5 cm och omkretsen är 36 cm."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 65 cm². (2) ensamt räcker: svaret blir 65 cm².",
+    "tags": [
+      "nog",
+      "rektangel"
+    ]
+  },
+  {
+    "id": "nog-060",
+    "delprov": "NOG",
+    "prompt": "Vad kostar en kaffe?",
+    "statements": [
+      "Tre kaffe kostar 135 kr.",
+      "Om man betalar en kaffe med en 100-lapp får man 55 kr tillbaka."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 45 kr. (2) ensamt räcker: svaret blir 45 kr.",
+    "tags": [
+      "nog",
+      "fika"
+    ]
+  },
+  {
+    "id": "dtk-001",
+    "delprov": "DTK",
+    "prompt": "Vilken månad har det högsta värdet?",
+    "options": [
+      "jun",
+      "mar",
+      "feb",
+      "apr"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-bibliotek",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "mar har 45 tusental besök, mer än alla andra."
+  },
+  {
+    "id": "dtk-002",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan maj och jan? Svara i tusental besök.",
+    "options": [
+      "3",
+      "9",
+      "15",
+      "21"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-bibliotek",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "maj: 27 och jan: 42. Skillnaden är 15 tusental besök."
+  },
+  {
+    "id": "dtk-003",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet från jan till jun?",
+    "options": [
+      "−77 %",
+      "−72 %",
+      "−67 %",
+      "−57 %"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "chartId": "dtk-bibliotek",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "från 42 (jan) till 18 (jun). Förändringen är (18 − 42) / 42 ≈ −57 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-004",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar? Svara i tusental besök.",
+    "options": [
+      "153",
+      "177",
+      "201",
+      "249"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-bibliotek",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "42 + 38 + 45 + 31 + 27 + 18 = 201 tusental besök."
+  },
+  {
+    "id": "dtk-005",
+    "delprov": "DTK",
+    "prompt": "Vilket kvartal har det högsta värdet för Butik A?",
+    "options": [
+      "Kv 4",
+      "Kv 3",
+      "Kv 1",
+      "Kv 2"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-cyklar",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Kv 2 har 340 antal cyklar för Butik A, mer än alla andra."
+  },
+  {
+    "id": "dtk-006",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Butik B och Butik A för Kv 2? Svara i antal cyklar.",
+    "options": [
+      "48",
+      "80",
+      "160",
+      "600"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-cyklar",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Kv 2: 260 (Butik B) och 340 (Butik A). Skillnaden är 80 antal cyklar."
+  },
+  {
+    "id": "dtk-007",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Butik B från Kv 1 till Kv 4?",
+    "options": [
+      "−27 %",
+      "−22 %",
+      "−17 %",
+      "−7 %"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "chartId": "dtk-cyklar",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Butik B: från 150 (Kv 1) till 140 (Kv 4). Förändringen är (140 − 150) / 150 ≈ −7 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-008",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar för Butik A? Svara i antal cyklar.",
+    "options": [
+      "630",
+      "680",
+      "730",
+      "830"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "chartId": "dtk-cyklar",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "120 + 340 + 280 + 90 = 830 antal cyklar."
+  },
+  {
+    "id": "dtk-009",
+    "delprov": "DTK",
+    "prompt": "Vilken månad har det högsta värdet för Kiruna?",
+    "options": [
+      "jan",
+      "apr",
+      "mar",
+      "jul"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-temp",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "jul har 14 °C för Kiruna, mer än alla andra."
+  },
+  {
+    "id": "dtk-010",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Malmö och Kiruna för maj? Svara i °C.",
+    "options": [
+      "7",
+      "10",
+      "13",
+      "17"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-temp",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "maj: 12 (Malmö) och 5 (Kiruna). Skillnaden är 7 °C."
+  },
+  {
+    "id": "dtk-011",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för Kiruna för alla 8 månaderna? Svara i °C.",
+    "options": [
+      "−1,5",
+      "−0,5",
+      "0,5",
+      "1,5"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-temp",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är −14 + −13 + −8 + −2 + 5 + 11 + 14 + 11 = 4. Dela med 8: 0,5 °C."
+  },
+  {
+    "id": "dtk-012",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet?",
+    "options": [
+      "2025",
+      "2019",
+      "2021",
+      "2020"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "chartId": "dtk-elbil",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2025 har 41 procent, mer än alla andra."
+  },
+  {
+    "id": "dtk-013",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan 2022 och 2019? Svara i procent.",
+    "options": [
+      "6",
+      "28",
+      "50",
+      "56"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-elbil",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2022: 32 och 2019: 4. Skillnaden är 28 procent."
+  },
+  {
+    "id": "dtk-014",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för alla 7 åren? Svara i procent.",
+    "options": [
+      "12,8",
+      "25,6",
+      "32",
+      "38,4"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-elbil",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 4 + 10 + 19 + 32 + 38 + 35 + 41 = 179. Dela med 7: 25,6 procent."
+  },
+  {
+    "id": "dtk-015",
+    "delprov": "DTK",
+    "prompt": "Vilket program har det högsta värdet (Åk 1)?",
+    "options": [
+      "Naturvetenskap",
+      "Samhällsvetenskap",
+      "Ekonomi",
+      "Teknik"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-elever",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Samhällsvetenskap har 120 antal elever (Åk 1), mer än alla andra."
+  },
+  {
+    "id": "dtk-016",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Åk 3 och Åk 1 för Samhällsvetenskap? Svara i antal elever.",
+    "options": [
+      "3",
+      "9",
+      "12",
+      "15"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "chartId": "dtk-elever",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Samhällsvetenskap: 105 (Åk 3) och 120 (Åk 1). Skillnaden är 15 antal elever."
+  },
+  {
+    "id": "dtk-017",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Samhällsvetenskap från Åk 1 till Åk 3?",
+    "options": [
+      "−12 %",
+      "−2 %",
+      "+3 %",
+      "+8 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-elever",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Samhällsvetenskap: från 120 till 105. Förändringen är (105 − 120) / 120 ≈ −12 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-018",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Ekonomi? Svara i antal elever.",
+    "options": [
+      "172",
+      "192",
+      "202",
+      "212"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-elever",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Ekonomi: 64 + 70 + 58 = 192 antal elever."
+  },
+  {
+    "id": "dtk-019",
+    "delprov": "DTK",
+    "prompt": "Vilken frukt har det högsta värdet (2023)?",
+    "options": [
+      "Päron",
+      "Äpplen",
+      "Kiwi",
+      "Apelsiner"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "chartId": "dtk-frukt",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Kiwi har 50 kronor per kg (2023), mer än alla andra."
+  },
+  {
+    "id": "dtk-020",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan 2025 och 2023 för Apelsiner? Svara i kronor per kg.",
+    "options": [
+      "3",
+      "6",
+      "9",
+      "51"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-frukt",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Apelsiner: 27 (2025) och 24 (2023). Skillnaden är 3 kronor per kg."
+  },
+  {
+    "id": "dtk-021",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Bananer från 2023 till 2025?",
+    "options": [
+      "+10 %",
+      "+20 %",
+      "+25 %",
+      "+30 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-frukt",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Bananer: från 20 till 22. Förändringen är (22 − 20) / 20 ≈ +10 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-022",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Kiwi? Svara i kronor per kg.",
+    "options": [
+      "75",
+      "85",
+      "90",
+      "95"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "chartId": "dtk-frukt",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Kiwi: 50 + 45 = 95 kronor per kg."
+  },
+  {
+    "id": "dtk-023",
+    "delprov": "DTK",
+    "prompt": "Vilket kraftslag har det högsta värdet?",
+    "options": [
+      "Kärnkraft",
+      "Vind",
+      "Övrigt",
+      "Vatten"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-el",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Vatten har 66 TWh, mer än alla andra."
+  },
+  {
+    "id": "dtk-024",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Övrigt och Vatten? Svara i TWh.",
+    "options": [
+      "34",
+      "56",
+      "78",
+      "112"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-el",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Övrigt: 10 och Vatten: 66. Skillnaden är 56 TWh."
+  },
+  {
+    "id": "dtk-025",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar? Svara i TWh.",
+    "options": [
+      "124",
+      "162",
+      "200",
+      "243"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-el",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "66 + 48 + 34 + 4 + 10 = 162 TWh."
+  },
+  {
+    "id": "dtk-026",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet för Åstad?",
+    "options": [
+      "2025",
+      "2000",
+      "2020",
+      "2015"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "chartId": "dtk-kommuner",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2025 har 66 tusental invånare för Åstad, mer än alla andra."
+  },
+  {
+    "id": "dtk-027",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Ckärr och Åstad för 2010? Svara i tusental invånare.",
+    "options": [
+      "3",
+      "10",
+      "17",
+      "31"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-kommuner",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2010: 33 (Ckärr) och 50 (Åstad). Skillnaden är 17 tusental invånare."
+  },
+  {
+    "id": "dtk-028",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Bergby från 2000 till 2025?",
+    "options": [
+      "−23 %",
+      "−13 %",
+      "−3 %",
+      "+7 %"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "chartId": "dtk-kommuner",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Bergby: från 52 (2000) till 45 (2025). Förändringen är (45 − 52) / 52 ≈ −13 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-029",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för Åstad för alla 6 åren? Svara i tusental invånare.",
+    "options": [
+      "39,5",
+      "52,7",
+      "65,8",
+      "79"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-kommuner",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 40 + 44 + 50 + 55 + 61 + 66 = 316. Dela med 6: 52,7 tusental invånare."
+  },
+  {
+    "id": "dtk-030",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Varv 4 och Varv 1 för Sanna? Svara i sekunder.",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "8"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-lopning",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Sanna: 71 (Varv 4) och 75 (Varv 1). Skillnaden är 4 sekunder."
+  },
+  {
+    "id": "dtk-031",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Omar från Varv 1 till Varv 4?",
+    "options": [
+      "+13 %",
+      "+23 %",
+      "+28 %",
+      "+33 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-lopning",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Omar: från 70 till 79. Förändringen är (79 − 70) / 70 ≈ +13 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-032",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Omar? Svara i sekunder.",
+    "options": [
+      "279",
+      "289",
+      "299",
+      "319"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-lopning",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Omar: 70 + 74 + 76 + 79 = 299 sekunder."
+  },
+  {
+    "id": "dtk-033",
+    "delprov": "DTK",
+    "prompt": "Vilken åldersgrupp har det högsta värdet för 2020?",
+    "options": [
+      "13–19 år",
+      "0–12 år",
+      "20–64 år",
+      "65+ år"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-utlan",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "0–12 år har 55 tusental böcker för 2020, mer än alla andra."
+  },
+  {
+    "id": "dtk-034",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan 2025 och 2020 för 0–12 år? Svara i tusental böcker.",
+    "options": [
+      "6",
+      "10",
+      "12",
+      "116"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-utlan",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "0–12 år: 61 (2025) och 55 (2020). Skillnaden är 6 tusental böcker."
+  },
+  {
+    "id": "dtk-035",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för 20–64 år från 2020 till 2025?",
+    "options": [
+      "−30 %",
+      "−20 %",
+      "−10 %",
+      "+10 %"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "chartId": "dtk-utlan",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "20–64 år: från 40 till 36. Förändringen är (36 − 40) / 40 ≈ −10 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-036",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar för 2020? Svara i tusental böcker.",
+    "options": [
+      "138",
+      "155",
+      "172",
+      "207"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-utlan",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "55 + 18 + 40 + 25 = 138 tusental böcker."
+  },
+  {
+    "id": "dtk-037",
+    "delprov": "DTK",
+    "prompt": "Vilken sektor har det högsta värdet (2015)?",
+    "options": [
+      "Transporter",
+      "Jordbruk",
+      "Uppvärmning",
+      "Industri"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-utslapp",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Industri har 17 miljoner ton (2015), mer än alla andra."
+  },
+  {
+    "id": "dtk-038",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan 2025 och 2015 för Uppvärmning? Svara i miljoner ton.",
+    "options": [
+      "1",
+      "3",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-utslapp",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Uppvärmning: 2 (2025) och 3 (2015). Skillnaden är 1 miljoner ton."
+  },
+  {
+    "id": "dtk-039",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Transporter från 2015 till 2025?",
+    "options": [
+      "−45 %",
+      "−40 %",
+      "−35 %",
+      "−25 %"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "chartId": "dtk-utslapp",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Transporter: från 16 till 12. Förändringen är (12 − 16) / 16 ≈ −25 %. Räkna alltid på startvärdet."
+  },
+  {
+    "id": "dtk-040",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Uppvärmning? Svara i miljoner ton.",
+    "options": [
+      "0",
+      "5",
+      "25",
+      "35"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-utslapp",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Uppvärmning: 3 + 2 = 5 miljoner ton."
+  },
+  {
+    "id": "dtk-041",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet för Kvinnor?",
+    "options": [
+      "2021",
+      "2023",
+      "2019",
+      "2020"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "chartId": "dtk-arbete",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2021 har 8,6 procent för Kvinnor, mer än alla andra."
+  },
+  {
+    "id": "dtk-042",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Män och Kvinnor för 2020? Svara i procent.",
+    "options": [
+      "0,1",
+      "1,1",
+      "2,1",
+      "16,9"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-arbete",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2020: 8,5 (Män) och 8,4 (Kvinnor). Skillnaden är 0,1 procent."
+  },
+  {
+    "id": "dtk-043",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för Kvinnor för alla 6 åren? Svara i procent.",
+    "options": [
+      "7,8",
+      "9",
+      "9,8",
+      "11,8"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "chartId": "dtk-arbete",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 6,8 + 8,4 + 8,6 + 7,4 + 7,7 + 8,2 = 47,1. Dela med 6: 7,8 procent."
+  }
+]

@@ -1,0 +1,55 @@
+# Testar allt vid varje ändring och publicerar webbversionen på GitHub Pages
+# när huvudgrenen (main) uppdateras.
+name: Test och publicering
+
+on:
+  push:
+    branches: [main, 'claude/**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Tester, innehållskontroll, bygge och speltest
+        run: npm run check
+      - name: Innehållsfilerna ska vara uppdaterade
+        run: git diff --exit-code src/content
+      - name: Förbered webbsidan
+        run: mkdir -p site && cp dist/provpass.html site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: skarmdumpar
+          path: tests/e2e/screenshots
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

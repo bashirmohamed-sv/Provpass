@@ -1,0 +1,2096 @@
+[
+  {
+    "id": "kva-001",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "12 · 15",
+    "quantityII": "180",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "12 · 15 = 180.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-002",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "13 · 14",
+    "quantityII": "183",
+    "answer": "B",
+    "difficulty": 1,
+    "explanation": "13 · 14 = 182.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-003",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "17 · 6",
+    "quantityII": "101",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "17 · 6 = 102.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-004",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "25 · 16",
+    "quantityII": "400",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "25 · 16 = 400.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-005",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "19 · 21",
+    "quantityII": "399",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "19 · 21 = 399.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-006",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "24 · 25",
+    "quantityII": "599",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "24 · 25 = 600.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-007",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "11 · 18",
+    "quantityII": "199",
+    "answer": "B",
+    "difficulty": 1,
+    "explanation": "11 · 18 = 198.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-008",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "16 · 15",
+    "quantityII": "250",
+    "answer": "B",
+    "difficulty": 1,
+    "explanation": "16 · 15 = 240.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-009",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "14 · 14",
+    "quantityII": "195",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "14 · 14 = 196.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-010",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "23 · 9",
+    "quantityII": "207",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "23 · 9 = 207.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-011",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "35 · 12",
+    "quantityII": "421",
+    "answer": "B",
+    "difficulty": 1,
+    "explanation": "35 · 12 = 420.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-012",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "45 · 22",
+    "quantityII": "990",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "45 · 22 = 990.",
+    "tags": [
+      "aritmetik",
+      "multiplikation"
+    ]
+  },
+  {
+    "id": "kva-013",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,2 · 0,3",
+    "quantityII": "0,05",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "0,2 · 0,3 = 0,06. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-014",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,4 · 0,5",
+    "quantityII": "0,2",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "0,4 · 0,5 = 0,2. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-015",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,3 · 0,3",
+    "quantityII": "0,1",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,3 · 0,3 = 0,09. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-016",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,25 · 0,4",
+    "quantityII": "0,1",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "0,25 · 0,4 = 0,1. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-017",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,6 · 0,15",
+    "quantityII": "0,1",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,6 · 0,15 = 0,09. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-018",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,12 · 0,5",
+    "quantityII": "0,07",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,12 · 0,5 = 0,06. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-019",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1,5 · 0,4",
+    "quantityII": "0,6",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "1,5 · 0,4 = 0,6. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-020",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,8 · 0,8",
+    "quantityII": "0,65",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,8 · 0,8 = 0,64. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-021",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2,5 · 0,04",
+    "quantityII": "0,1",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "2,5 · 0,04 = 0,1. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-022",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,05 · 0,6",
+    "quantityII": "0,3",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,05 · 0,6 = 0,03. Räkna som heltal och flytta kommat: antalet decimaler i svaret är summan av decimalerna i faktorerna.",
+    "tags": [
+      "aritmetik",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-023",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "30 % av 80",
+    "quantityII": "80 % av 30",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "p % av q är alltid lika med q % av p, eftersom båda är p · q / 100. Här blir båda 24.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-024",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "15 % av 60",
+    "quantityII": "60 % av 15",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "p % av q är alltid lika med q % av p, eftersom båda är p · q / 100. Här blir båda 9.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-025",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "25 % av 48",
+    "quantityII": "48 % av 25",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "p % av q är alltid lika med q % av p, eftersom båda är p · q / 100. Här blir båda 12.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-026",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "40 % av 35",
+    "quantityII": "35 % av 40",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "p % av q är alltid lika med q % av p, eftersom båda är p · q / 100. Här blir båda 14.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-027",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "20 % av 90",
+    "quantityII": "30 % av 60",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "20 % av 90 = 18 och 30 % av 60 = 18.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-028",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "12 % av 50",
+    "quantityII": "50 % av 11",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "12 % av 50 = 6 och 50 % av 11 = 5,5.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-029",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "35 % av 20",
+    "quantityII": "20 % av 36",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "35 % av 20 = 7 och 20 % av 36 = 7,2.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-030",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "75 % av 40",
+    "quantityII": "60 % av 50",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "75 % av 40 = 30 och 60 % av 50 = 30.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-031",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5 % av 300",
+    "quantityII": "10 % av 140",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "5 % av 300 = 15 och 10 % av 140 = 14.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-032",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "60 % av 25",
+    "quantityII": "25 % av 55",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "60 % av 25 = 15 och 25 % av 55 = 13,75.",
+    "tags": [
+      "procent"
+    ]
+  },
+  {
+    "id": "kva-033",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3/4",
+    "quantityII": "0,7",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "3/4 ≈ 0,75.",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-034",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5/8",
+    "quantityII": "0,625",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "5/8 ≈ 0,625.",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-035",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2/3",
+    "quantityII": "0,67",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "2/3 ≈ 0,6667 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-036",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "7/9",
+    "quantityII": "0,78",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "7/9 ≈ 0,7778 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-037",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4/7",
+    "quantityII": "0,57",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "4/7 ≈ 0,5714 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-038",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5/6",
+    "quantityII": "0,83",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "5/6 ≈ 0,8333 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-039",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3/8",
+    "quantityII": "0,375",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "3/8 ≈ 0,375.",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-040",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "7/12",
+    "quantityII": "0,58",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "7/12 ≈ 0,5833 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-041",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "9/11",
+    "quantityII": "0,82",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "9/11 ≈ 0,8182 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-042",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/6",
+    "quantityII": "0,16",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "1/6 ≈ 0,1667 (decimalerna fortsätter).",
+    "tags": [
+      "bråk",
+      "decimaltal"
+    ]
+  },
+  {
+    "id": "kva-043",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2¹⁰",
+    "quantityII": "10³",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "2¹⁰ = 1024 och 10³ = 1000.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-044",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3⁴",
+    "quantityII": "4³",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "3⁴ = 81 och 4³ = 64.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-045",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2⁶",
+    "quantityII": "6²",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "2⁶ = 64 och 6² = 36.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-046",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5³",
+    "quantityII": "3⁵",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "5³ = 125 och 3⁵ = 243.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-047",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2⁸",
+    "quantityII": "4⁴",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "2⁸ = 256 och 4⁴ = 256.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-048",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2⁵",
+    "quantityII": "5²",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "2⁵ = 32 och 5² = 25.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-049",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3³",
+    "quantityII": "2⁵",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "3³ = 27 och 2⁵ = 32.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-050",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "10²",
+    "quantityII": "2⁷",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "10² = 100 och 2⁷ = 128.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-051",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4³",
+    "quantityII": "8²",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "4³ = 64 och 8² = 64.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-052",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "9²",
+    "quantityII": "3⁴",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "9² = 81 och 3⁴ = 81.",
+    "tags": [
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-053",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(−2)³",
+    "quantityII": "(−3)²",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Udda exponent ger negativt resultat, jämn exponent positivt.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-054",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "−2²",
+    "quantityII": "(−2)²",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Utan parentes gäller exponenten bara 2: −2² = −(2²) = −4.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-055",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(1/2)⁻²",
+    "quantityII": "4",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "En negativ exponent betyder inverterat bråk: (1/2)⁻² = 2² = 4.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-056",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2⁻³",
+    "quantityII": "0,1",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "2⁻³ = 1/8 = 0,125.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-057",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(−1)¹⁰¹",
+    "quantityII": "(−1)¹⁰⁰",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Udda exponent ger −1, jämn exponent ger 1.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-058",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "10⁻²",
+    "quantityII": "0,01",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "10⁻² = 1/100.",
+    "tags": [
+      "potenser",
+      "negativa tal"
+    ]
+  },
+  {
+    "id": "kva-059",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√50",
+    "quantityII": "7",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 50 och 7² = 49.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-060",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√80",
+    "quantityII": "9",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 80 och 9² = 81.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-061",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√120",
+    "quantityII": "11",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 120 och 11² = 121.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-062",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√24",
+    "quantityII": "5",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 24 och 5² = 25.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-063",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√63",
+    "quantityII": "8",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 63 och 8² = 64.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-064",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√144",
+    "quantityII": "12",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 144 och 12² = 144.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-065",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√200",
+    "quantityII": "14",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 200 och 14² = 196.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-066",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√10",
+    "quantityII": "3",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Jämför i stället kvadraterna: 10 och 3² = 9.",
+    "tags": [
+      "rötter"
+    ]
+  },
+  {
+    "id": "kva-067",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 4, 8, 15",
+    "quantityII": "9",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Summan är 27 och det finns 3 tal, så medelvärdet är 9.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-068",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 3, 7, 11, 19",
+    "quantityII": "10",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Summan är 40 och det finns 4 tal, så medelvärdet är 10.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-069",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 12, 15, 21",
+    "quantityII": "16",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Summan är 48 och det finns 3 tal, så medelvärdet är 16.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-070",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 2, 2, 5, 11",
+    "quantityII": "5",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Summan är 20 och det finns 4 tal, så medelvärdet är 5.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-071",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 10, 20, 30, 41",
+    "quantityII": "25",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "Summan är 101 och det finns 4 tal, så medelvärdet är 25,25.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-072",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 7, 9, 14",
+    "quantityII": "10",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Summan är 30 och det finns 3 tal, så medelvärdet är 10.",
+    "tags": [
+      "medelvärde",
+      "statistik"
+    ]
+  },
+  {
+    "id": "kva-073",
+    "delprov": "KVA",
+    "premise": "En bil kör 120 km med medelhastigheten 80 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "90",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 120/80 h = 90 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-074",
+    "delprov": "KVA",
+    "premise": "En bil kör 150 km med medelhastigheten 90 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "100",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 150/90 h = 100 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-075",
+    "delprov": "KVA",
+    "premise": "En bil kör 45 km med medelhastigheten 60 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "45",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 45/60 h = 45 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-076",
+    "delprov": "KVA",
+    "premise": "En bil kör 200 km med medelhastigheten 120 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "105",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 200/120 h = 100 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-077",
+    "delprov": "KVA",
+    "premise": "En bil kör 36 km med medelhastigheten 24 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "90",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 36/24 h = 90 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-078",
+    "delprov": "KVA",
+    "premise": "En bil kör 70 km med medelhastigheten 50 km/h.",
+    "quantityI": "Restiden i minuter",
+    "quantityII": "80",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Tid = sträcka / hastighet = 70/50 h = 84 minuter.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ]
+  },
+  {
+    "id": "kva-079",
+    "delprov": "KVA",
+    "premise": "Ett pris på 100 kr höjs med 10 % och sänks sedan med 10 %.",
+    "quantityI": "Det nya priset i kronor",
+    "quantityII": "100",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Sänkningen räknas på det högre priset: 100 · 1,1 · 0,9 = 99 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "kva-080",
+    "delprov": "KVA",
+    "premise": "Ett pris på 100 kr höjs med 20 % och sänks sedan med 20 %.",
+    "quantityI": "Det nya priset i kronor",
+    "quantityII": "100",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Sänkningen räknas på det högre priset: 100 · 1,2 · 0,8 = 96 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "kva-081",
+    "delprov": "KVA",
+    "premise": "Ett pris på 100 kr höjs med 25 % och sänks sedan med 25 %.",
+    "quantityI": "Det nya priset i kronor",
+    "quantityII": "100",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Sänkningen räknas på det högre priset: 100 · 1,25 · 0,75 = 93,75 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "kva-082",
+    "delprov": "KVA",
+    "premise": "Ett pris på 100 kr höjs med 50 % och sänks sedan med 50 %.",
+    "quantityI": "Det nya priset i kronor",
+    "quantityII": "100",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Sänkningen räknas på det högre priset: 100 · 1,5 · 0,5 = 75 kr.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ]
+  },
+  {
+    "id": "kva-083",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "x²",
+    "quantityII": "x",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Testa x = 0,5 (då är x² mindre) och x = 2 (då är x² större). Svaret beror på x.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-084",
+    "delprov": "KVA",
+    "premise": "x > 1",
+    "quantityI": "x²",
+    "quantityII": "x",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "För x > 1 gäller x² = x · x > x · 1 = x.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-085",
+    "delprov": "KVA",
+    "premise": "0 < x < 1",
+    "quantityI": "x²",
+    "quantityII": "x",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Ett tal mellan 0 och 1 blir mindre när det multipliceras med sig självt.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-086",
+    "delprov": "KVA",
+    "premise": "0 < x < 1",
+    "quantityI": "x",
+    "quantityII": "√x",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "För tal mellan 0 och 1 är roten större än talet. Till exempel √0,25 = 0,5.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-087",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "x³",
+    "quantityII": "x²",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "För negativa x är x³ negativt och x² positivt.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-088",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "x²",
+    "quantityII": "−x",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Testa x = −0,5 (0,25 mot 0,5) och x = −2 (4 mot 2). Svaret beror på x.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-089",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "x + 1/x",
+    "quantityII": "2",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x + 1/x ≥ 2 med likhet när x = 1. Eftersom både \"större\" och \"lika\" är möjligt är informationen otillräcklig.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-090",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "(x + 1)²",
+    "quantityII": "x² + 1",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "(x + 1)² = x² + 2x + 1. Eftersom 2x > 0 är I större.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-091",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(x − 1)²",
+    "quantityII": "x² − 2x + 1",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Kvadreringsregeln: (x − 1)² = x² − 2x + 1 för alla x.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-092",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "x²",
+    "quantityII": "2x − 1",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Skillnaden är x² − 2x + 1 = (x − 1)² ≥ 0, med likhet när x = 1. Både \"större\" och \"lika\" är möjligt.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-093",
+    "delprov": "KVA",
+    "premise": "x ≠ 0",
+    "quantityI": "x²",
+    "quantityII": "0",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Kvadraten av ett tal skilt från noll är alltid positiv.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-094",
+    "delprov": "KVA",
+    "premise": "x > 3",
+    "quantityI": "3x",
+    "quantityII": "x + 6",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "3x − (x + 6) = 2x − 6, som är positivt när x > 3.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-095",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "x/2",
+    "quantityII": "x/3",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "En halv av ett positivt tal är mer än en tredjedel.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-096",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "x/2",
+    "quantityII": "x/3",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "För positiva x är I störst, för negativa x är II störst. Inget villkor är givet.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-097",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "1/x",
+    "quantityII": "x",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Testa x = 0,5 (2 mot 0,5) och x = 2 (0,5 mot 2).",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-098",
+    "delprov": "KVA",
+    "premise": "−1 < x < 0",
+    "quantityI": "x",
+    "quantityII": "x³",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "För x = −0,5 är x³ = −0,125, som ligger närmare noll och därför är större än −0,5.",
+    "tags": [
+      "algebra",
+      "villkor"
+    ]
+  },
+  {
+    "id": "kva-099",
+    "delprov": "KVA",
+    "premise": "x > y > 0",
+    "quantityI": "x/y",
+    "quantityII": "y/x",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "x/y > 1 och y/x < 1 när x > y > 0.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-100",
+    "delprov": "KVA",
+    "premise": "x > y",
+    "quantityI": "x − y",
+    "quantityII": "y − x",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "x − y är positivt, och y − x är samma tal med motsatt tecken.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-101",
+    "delprov": "KVA",
+    "premise": "x > y",
+    "quantityI": "x²",
+    "quantityII": "y²",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Testa x = 2, y = 1 (4 mot 1) och x = 1, y = −3 (1 mot 9).",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-102",
+    "delprov": "KVA",
+    "premise": "x > 0 och y > 0",
+    "quantityI": "(x + y)²",
+    "quantityII": "x² + y²",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "(x + y)² = x² + 2xy + y², och 2xy > 0.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-103",
+    "delprov": "KVA",
+    "premise": "xy = 12 och x, y > 0",
+    "quantityI": "x + y",
+    "quantityII": "7",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x = 3, y = 4 ger 7, men x = 2, y = 6 ger 8.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-104",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 10.",
+    "quantityI": "a · b",
+    "quantityII": "24",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 9 (1 · 9) upp till 25 (5 · 5). Jämför 24 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-105",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 10.",
+    "quantityI": "a · b",
+    "quantityII": "8",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 9 (1 · 9) upp till 25 (5 · 5). Jämför 8 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-106",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 9.",
+    "quantityI": "a · b",
+    "quantityII": "21",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 8 (1 · 8) upp till 20 (4 · 5). Jämför 21 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-107",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 12.",
+    "quantityI": "a · b",
+    "quantityII": "36",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 11 (1 · 11) upp till 36 (6 · 6). Jämför 36 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-108",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 8.",
+    "quantityI": "a · b",
+    "quantityII": "16",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 7 (1 · 7) upp till 16 (4 · 4). Jämför 16 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-109",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 11.",
+    "quantityI": "a · b",
+    "quantityII": "31",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 10 (1 · 10) upp till 30 (5 · 6). Jämför 31 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-110",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 10.",
+    "quantityI": "a · b",
+    "quantityII": "26",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 9 (1 · 9) upp till 25 (5 · 5). Jämför 26 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-111",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal och a + b = 7.",
+    "quantityI": "a · b",
+    "quantityII": "12",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "a · b kan vara allt från 6 (1 · 6) upp till 12 (3 · 4). Jämför 12 med det intervallet och med vilka produkter som faktiskt går att få.",
+    "tags": [
+      "heltal",
+      "uppräkning"
+    ]
+  },
+  {
+    "id": "kva-112",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 1",
+    "quantityII": "Arean av en kvadrat med sidan 2",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 1² ≈ 3,14. Kvadraten: 2² = 4.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-113",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 2",
+    "quantityII": "Arean av en kvadrat med sidan 3",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 2² ≈ 12,57. Kvadraten: 3² = 9.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-114",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 3",
+    "quantityII": "Arean av en kvadrat med sidan 5",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 3² ≈ 28,27. Kvadraten: 5² = 25.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-115",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 1",
+    "quantityII": "Arean av en kvadrat med sidan 1,5",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 1² ≈ 3,14. Kvadraten: 1,5² = 2,25.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-116",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 5",
+    "quantityII": "Arean av en kvadrat med sidan 9",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 5² ≈ 78,54. Kvadraten: 9² = 81.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-117",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 4",
+    "quantityII": "Arean av en kvadrat med sidan 7",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Cirkeln: π · 4² ≈ 50,27. Kvadraten: 7² = 49.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-118",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 50° och 60°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "70",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 50 − 60 = 70°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-119",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 35° och 85°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "60",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 35 − 85 = 60°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-120",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 90° och 45°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "45",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 90 − 45 = 45°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-121",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 100° och 30°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "55",
+    "answer": "B",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 100 − 30 = 50°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-122",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 72° och 54°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "50",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 72 − 54 = 54°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-123",
+    "delprov": "KVA",
+    "premise": "Två av vinklarna i en triangel är 40° och 40°.",
+    "quantityI": "Den tredje vinkeln i grader",
+    "quantityII": "100",
+    "answer": "C",
+    "difficulty": 1,
+    "explanation": "Vinkelsumman i en triangel är 180°, så den tredje vinkeln är 180 − 40 − 40 = 100°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ]
+  },
+  {
+    "id": "kva-124",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet primtal mellan 1 och 20",
+    "quantityII": "8",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Primtalen mellan 1 och 20 är 2, 3, 5, 7, 11, 13, 17, 19, alltså 8 st. Kom ihåg att 1 inte är ett primtal.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ]
+  },
+  {
+    "id": "kva-125",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet primtal mellan 1 och 30",
+    "quantityII": "9",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Primtalen mellan 1 och 30 är 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, alltså 10 st. Kom ihåg att 1 inte är ett primtal.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ]
+  },
+  {
+    "id": "kva-126",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet primtal mellan 1 och 50",
+    "quantityII": "16",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Primtalen mellan 1 och 50 är 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, alltså 15 st. Kom ihåg att 1 inte är ett primtal.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ]
+  },
+  {
+    "id": "kva-127",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet primtal mellan 1 och 40",
+    "quantityII": "12",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Primtalen mellan 1 och 40 är 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, alltså 12 st. Kom ihåg att 1 inte är ett primtal.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ]
+  },
+  {
+    "id": "kva-128",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 36",
+    "quantityII": "9",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Delarna till 36 är 1, 2, 3, 4, 6, 9, 12, 18, 36, alltså 9 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-129",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 24",
+    "quantityII": "7",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Delarna till 24 är 1, 2, 3, 4, 6, 8, 12, 24, alltså 8 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-130",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 100",
+    "quantityII": "8",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Delarna till 100 är 1, 2, 4, 5, 10, 20, 25, 50, 100, alltså 9 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-131",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 48",
+    "quantityII": "11",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Delarna till 48 är 1, 2, 3, 4, 6, 8, 12, 16, 24, 48, alltså 10 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-132",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 60",
+    "quantityII": "12",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Delarna till 60 är 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, alltså 12 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-133",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet positiva delare till 30",
+    "quantityII": "9",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Delarna till 30 är 1, 2, 3, 5, 6, 10, 15, 30, alltså 8 st.",
+    "tags": [
+      "talteori",
+      "delare"
+    ]
+  },
+  {
+    "id": "kva-134",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att få två sexor med två tärningar",
+    "quantityII": "1/30",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "1/6 · 1/6 = 1/36, och 1/36 < 1/30.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "kva-135",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att få minst en krona på två slantsingringar",
+    "quantityII": "0,7",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Ingen krona alls har sannolikheten 1/4, så minst en krona har 3/4 = 0,75.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "kva-136",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att dra ett ess ur en vanlig kortlek med 52 kort",
+    "quantityII": "1/13",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Det finns 4 ess bland 52 kort: 4/52 = 1/13.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "kva-137",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att summan av två tärningar blir 7",
+    "quantityII": "Sannolikheten att summan blir 8",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "Summan 7 kan fås på 6 sätt, summan 8 på 5 sätt.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "kva-138",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att få samma sida tre gånger i rad vid tre slantsingringar",
+    "quantityII": "1/4",
+    "answer": "C",
+    "difficulty": 4,
+    "explanation": "Tre krona eller tre klave: 2 av 8 lika sannolika utfall = 1/4.",
+    "tags": [
+      "sannolikhet"
+    ]
+  },
+  {
+    "id": "kva-139",
+    "delprov": "KVA",
+    "premise": "En rektangel har omkretsen 20 cm.",
+    "quantityI": "Rektangelns area i cm²",
+    "quantityII": "24",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Sidorna 4 och 6 ger arean 24, men sidorna 3 och 7 ger 21 och sidorna 5 och 5 ger 25.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-140",
+    "delprov": "KVA",
+    "premise": "En rektangel har omkretsen 20 cm.",
+    "quantityI": "Rektangelns area i cm²",
+    "quantityII": "30",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Störst area får man med en kvadrat: 5 · 5 = 25, vilket är mindre än 30.",
+    "tags": [
+      "geometri",
+      "area"
+    ]
+  },
+  {
+    "id": "kva-141",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av x och y är 8.",
+    "quantityI": "x",
+    "quantityII": "8",
+    "answer": "D",
+    "difficulty": 2,
+    "explanation": "x + y = 16. x kan vara större, mindre eller lika med 8.",
+    "tags": [
+      "medelvärde",
+      "algebra"
+    ]
+  },
+  {
+    "id": "kva-142",
+    "delprov": "KVA",
+    "premise": "Tre positiva tal har medelvärdet 10.",
+    "quantityI": "Det största av talen",
+    "quantityII": "10",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Det största talet är minst 10. Om alla tre är 10 blir det lika, annars blir det större.",
+    "tags": [
+      "medelvärde",
+      "resonemang"
+    ]
+  },
+  {
+    "id": "kva-143",
+    "delprov": "KVA",
+    "premise": "n är ett heltal.",
+    "quantityI": "n²",
+    "quantityII": "n",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "För n = 0 och n = 1 är de lika, för alla andra heltal är n² större.",
+    "tags": [
+      "heltal"
+    ]
+  },
+  {
+    "id": "kva-144",
+    "delprov": "KVA",
+    "premise": "n är ett positivt heltal.",
+    "quantityI": "2ⁿ",
+    "quantityII": "n²",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "n = 1 ger 2 mot 1, n = 2 ger 4 mot 4 och n = 3 ger 8 mot 9.",
+    "tags": [
+      "heltal",
+      "potenser"
+    ]
+  },
+  {
+    "id": "kva-145",
+    "delprov": "KVA",
+    "premise": "p är ett primtal.",
+    "quantityI": "p",
+    "quantityII": "2",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Det minsta primtalet är 2, så p kan vara lika med eller större än 2.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ]
+  },
+  {
+    "id": "kva-146",
+    "delprov": "KVA",
+    "premise": "x + y = 10",
+    "quantityI": "xy",
+    "quantityII": "25",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "xy = x(10 − x) har största värdet 25 när x = 5. Annars är xy mindre.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-147",
+    "delprov": "KVA",
+    "premise": "x² = 9",
+    "quantityI": "x",
+    "quantityII": "3",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "x kan vara 3 eller −3.",
+    "tags": [
+      "algebra",
+      "ekvationer"
+    ]
+  },
+  {
+    "id": "kva-148",
+    "delprov": "KVA",
+    "premise": "|x| = 4",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "x kan vara 4 eller −4.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ]
+  },
+  {
+    "id": "kva-149",
+    "delprov": "KVA",
+    "premise": "x > 0 och y < 0",
+    "quantityI": "xy",
+    "quantityII": "x + y",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x = 1, y = −1 ger −1 mot 0. x = 0,1, y = −10 ger −1 mot −9,9.",
+    "tags": [
+      "algebra",
+      "två variabler"
+    ]
+  },
+  {
+    "id": "kva-150",
+    "delprov": "KVA",
+    "premise": "Anna är äldre än Bo. Bo är äldre än Cia.",
+    "quantityI": "Annas ålder",
+    "quantityII": "Cias ålder",
+    "answer": "A",
+    "difficulty": 1,
+    "explanation": "Om Anna är äldre än Bo och Bo äldre än Cia är Anna äldre än Cia.",
+    "tags": [
+      "logik",
+      "ordning"
+    ]
+  },
+  {
+    "id": "kva-151",
+    "delprov": "KVA",
+    "premise": "Anna är äldre än Bo. Cia är yngre än Anna.",
+    "quantityI": "Bos ålder",
+    "quantityII": "Cias ålder",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Både Bo och Cia är yngre än Anna, men vi vet inget om hur de förhåller sig till varandra.",
+    "tags": [
+      "logik",
+      "ordning"
+    ]
+  },
+  {
+    "id": "kva-152",
+    "delprov": "KVA",
+    "premise": "a är ett jämnt heltal och b är ett udda heltal.",
+    "quantityI": "a + b",
+    "quantityII": "ab",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "a = 2, b = 1 ger 3 mot 2. a = 2, b = 3 ger 5 mot 6.",
+    "tags": [
+      "heltal",
+      "paritet"
+    ]
+  }
+]

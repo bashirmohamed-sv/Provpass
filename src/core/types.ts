@@ -1,0 +1,166 @@
+// Kärntyper för Provpass. Ren TypeScript utan beroenden till React Native,
+// så att samma logik kan köras i appen, på webben och i tester.
+
+import type { DailyResult } from './daily';
+
+/** Högskoleprovets åtta delprov, i provets ordning. */
+export const DELPROV = ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK'] as const;
+export type Delprov = (typeof DELPROV)[number];
+export const VERBAL: readonly Delprov[] = ['ORD', 'LÄS', 'MEK', 'ELF'];
+export const KVANT: readonly Delprov[] = ['XYZ', 'KVA', 'NOG', 'DTK'];
+
+/** Skapar ett objekt med ett värde per delprov. */
+export function perDelprov<T>(value: T): Record<Delprov, T> {
+  return Object.fromEntries(DELPROV.map((d) => [d, value])) as Record<Delprov, T>;
+}
+
+/** Ett pass är antingen träning i ett delprov eller Dagens HP. */
+export type SessionKind = Delprov | 'DAILY';
+
+/** Svårighet 1 (lätt) – 5 (svår). Startvärde innan uppgiften har kalibrerats. */
+export type Difficulty = 1 | 2 | 3 | 4 | 5;
+
+export interface OrdItem {
+  id: string;
+  delprov: 'ORD';
+  /** Ordet som ska förklaras, t.ex. "flegmatisk". */
+  word: string;
+  /** Fem svarsalternativ (A–E), som på provet. */
+  options: [string, string, string, string, string];
+  /** Index 0–4 för rätt alternativ. */
+  answer: number;
+  difficulty: Difficulty;
+  /** Kort förklaring som visas efter svaret. */
+  explanation: string;
+  tags: string[];
+}
+
+/** KVA-svar, samma fyra alternativ som på provet. */
+export type KvaAnswer = 'A' | 'B' | 'C' | 'D';
+
+export const KVA_OPTIONS: Record<KvaAnswer, string> = {
+  A: 'I är större än II',
+  B: 'II är större än I',
+  C: 'I är lika med II',
+  D: 'Informationen är otillräcklig',
+};
+
+export interface KvaItem {
+  id: string;
+  delprov: 'KVA';
+  /** Given information, t.ex. "x > 0". Kan vara tom. */
+  premise: string;
+  quantityI: string;
+  quantityII: string;
+  answer: KvaAnswer;
+  difficulty: Difficulty;
+  explanation: string;
+  tags: string[];
+}
+
+/** Delprov som besvaras som vanliga flervalsfrågor. */
+export type McDelprov = 'LÄS' | 'MEK' | 'ELF' | 'XYZ' | 'NOG' | 'DTK';
+
+/** En läsförståelsetext (LÄS eller ELF). Flera frågor kan höra till samma text. */
+export interface Passage {
+  id: string;
+  title: string;
+  /** Stycken åtskilda av tom rad. */
+  text: string;
+  lang: 'sv' | 'en';
+}
+
+/** Diagram och tabeller för DTK. Ritas av plattformens egen kod från datan. */
+export type ChartSpec =
+  | { id: string; kind: 'bar'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
+  | { id: string; kind: 'line'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
+  | { id: string; kind: 'table'; title: string; unit: string; source?: string; columns: string[]; rows: { label: string; values: number[] }[] };
+
+export interface McItem {
+  id: string;
+  delprov: McDelprov;
+  /** Själva frågan. I MEK markeras luckor med ___. */
+  prompt: string;
+  options: string[];
+  /** Index för rätt alternativ. */
+  answer: number;
+  difficulty: Difficulty;
+  explanation: string;
+  tags: string[];
+  /** LÄS/ELF: texten frågan gäller. */
+  passageId?: string;
+  /** DTK: diagrammet frågan gäller. */
+  chartId?: string;
+  /** NOG: påståendena (1) och (2). */
+  statements?: [string, string];
+}
+
+export type Item = OrdItem | KvaItem | McItem;
+
+/** Frågor om samma text eller diagram hör ihop och visas i följd. */
+export function groupOf(item: Item): string | null {
+  if (item.delprov === 'ORD' || item.delprov === 'KVA') return null;
+  return item.passageId ?? item.chartId ?? null;
+}
+
+/** NOG har alltid samma fem svarsalternativ, som på provet. */
+export const NOG_OPTIONS = [
+  'i (1) men ej i (2)',
+  'i (2) men ej i (1)',
+  'i (1) tillsammans med (2)',
+  'i (1) och (2) var för sig',
+  'ej genom de båda påståendena',
+];
+
+/** Provtakt per uppgift i sekunder, härledd från UHR:s rekommenderade provtid per delprov. */
+export const PACE_SECONDS: Record<Delprov, number> = {
+  ORD: 18, // 10 uppgifter på 3 min
+  LÄS: 132, // 10 uppgifter på 22 min
+  MEK: 48, // 10 uppgifter på 8 min
+  ELF: 132, // 10 uppgifter på 22 min
+  XYZ: 60, // 12 uppgifter på 12 min
+  KVA: 60, // 10 uppgifter på 10 min
+  NOG: 100, // 6 uppgifter på 10 min
+  DTK: 115, // 12 uppgifter på 23 min
+};
+
+/** Antal uppgifter i ett träningspass (ungefär 5 minuter). */
+export const SESSION_LENGTHS: Record<Delprov, number> = {
+  ORD: 10, LÄS: 3, MEK: 8, ELF: 3, XYZ: 6, KVA: 8, NOG: 4, DTK: 3,
+};
+
+export interface AnswerRecord {
+  itemId: string;
+  delprov: Delprov;
+  correct: boolean;
+  /** Svarstid i millisekunder. Vid tidsgräns = hela tiden. */
+  timeMs: number;
+  timedOut: boolean;
+  /** Tidpunkt (ms sedan epoch). */
+  at: number;
+}
+
+export interface ReviewEntry {
+  itemId: string;
+  /** Steg i repetitionsschemat (0 = nyss fel). */
+  stage: number;
+  /** När uppgiften ska repeteras (ms sedan epoch). */
+  dueAt: number;
+}
+
+export interface PlayerState {
+  version: 1;
+  /** Elo-liknande förmågeskattning per delprov. */
+  rating: Record<Delprov, number>;
+  /** Antal besvarade uppgifter per delprov (styr K-faktorn). */
+  answered: Record<Delprov, number>;
+  /** Senast visade tidpunkt per uppgift, för att undvika upprepning. */
+  lastSeen: Record<string, number>;
+  reviews: Record<string, ReviewEntry>;
+  xp: number;
+  /** Datum (YYYY-MM-DD, lokal tid) då spelaren slutförde minst ett pass. */
+  playedDays: string[];
+  bestCombo: number;
+  /** Slutförda Dagens HP, nyckel = pusseldag (YYYY-MM-DD). */
+  daily: Record<string, DailyResult>;
+}
