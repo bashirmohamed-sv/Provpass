@@ -47,6 +47,7 @@ Läs designdokumentets etiska principer. Kortfattat:
 - Inga notiser nattetid och ingen skuldbeläggning ("vi saknar dig"). Spelet ska kunna säga "Klart för idag".
 - Texterna i appen är på svenska, sakliga och vänliga. Använd vardagliga namn på delproven (se `DELPROV_INFO` i `src/game/copy.ts`). Testare förstod inte förkortningar eller spelnamn.
 - Appen får inte se ut att vara kopplad till UHR.
+- **Utseende:** följ principerna och färgerna i `docs/DESIGN.md`. Rätt och fel får aldrig visas enbart med färg.
 
 ## Kodstil
 
