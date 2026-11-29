@@ -215,9 +215,13 @@ import {
   type McItem,
 } from './index';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ORD_POOL = JSON.parse(readFileSync(new URL('../content/ord.json', import.meta.url), 'utf8')) as OrdItem[];
-const KVA_POOL = JSON.parse(readFileSync(new URL('../content/kva.json', import.meta.url), 'utf8')) as KvaItem[];
+/** Läser en genererad innehållsfil (sökväg relativt den här filen). */
+const readContent = (name: string) => readFileSync(fileURLToPath(new URL(`../content/${name}`, import.meta.url)), 'utf8');
+
+const ORD_POOL = JSON.parse(readContent('ord.json')) as OrdItem[];
+const KVA_POOL = JSON.parse(readContent('kva.json')) as KvaItem[];
 
 test('pusseldagen byts kl. 06:00 lokal tid', () => {
   assert.equal(puzzleDay(new Date('2026-12-03T05:59:00').getTime()), '2026-12-02');
@@ -242,7 +246,7 @@ test('datumhjälpare klarar månads- och årsskiften', () => {
   assert.equal(weekday('2026-11-30'), 1, '30 november 2026 är en måndag');
 });
 
-const MC_POOL = JSON.parse(readFileSync(new URL('../content/mc.json', import.meta.url), 'utf8')) as McItem[];
+const MC_POOL = JSON.parse(readContent('mc.json')) as McItem[];
 const ALL: Item[] = [...ORD_POOL, ...KVA_POOL, ...MC_POOL];
 
 test('Dagens HP: samma uppgifter varje gång, en per delprov i bestämd ordning', () => {

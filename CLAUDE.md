@@ -10,6 +10,7 @@ Provpass är ett mobilspel som tränar spelaren inför högskoleprovet. Ägaren 
 4. **Titta** på skärmdumparna i `tests/e2e/screenshots/` för de skärmar du har ändrat. Rätta det som ser trasigt, trångt eller oläsligt ut på en 390 px bred skärm.
 5. **Skriv** en kort post överst i `CHANGELOG.md` på enkel svenska, utan tekniska ord: vad är nytt för spelaren, och vad ska ägaren testa. Flytta punkten i `BACKLOG.md` till "Klart".
 6. **Spara** bara om steg 3 gick igenom. Om du inte blir klar: lämna koden som den var, och skriv i `BACKLOG.md` vad som stoppade dig.
+7. **Kontrollera GitHub.** Efter att du har sparat: vänta tills körningen i GitHub Actions är klar (`gh run list`). Den kör också typkontrollen av appen, som inte går att köra i sandlådan. Är den röd, rätta direkt.
 
 Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar av spelidén), gör inte det. Lägg frågan under "Frågor till ägaren" i `BACKLOG.md` och ta nästa punkt.
 
