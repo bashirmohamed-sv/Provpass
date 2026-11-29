@@ -215,10 +215,11 @@ import {
   type McItem,
 } from './index';
 import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Läser en genererad innehållsfil (sökväg relativt den här filen). */
-const readContent = (name: string) => readFileSync(fileURLToPath(new URL(`../content/${name}`, import.meta.url)), 'utf8');
+const readContent = (name: string) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'content', name), 'utf8');
 
 const ORD_POOL = JSON.parse(readContent('ord.json')) as OrdItem[];
 const KVA_POOL = JSON.parse(readContent('kva.json')) as KvaItem[];
