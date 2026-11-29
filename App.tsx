@@ -1,11 +1,11 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
+import { countTip, puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
 import { itemsFor } from './src/game/content';
-import { sessionTitle } from './src/game/copy';
-import { applyDailyProgress, startDaily } from './src/game/dailyFlow';
+import { PACE_TIP, sessionTitle } from './src/game/copy';
+import { applyDailyProgress, mergeTips, startDaily } from './src/game/dailyFlow';
 import {
   completeDaily,
   completePractice,
@@ -14,18 +14,22 @@ import {
   type SessionSource,
 } from './src/game/useSession';
 import { useNow } from './src/native/components/daily';
+import { GhostButton, PrimaryButton } from './src/native/components/ui';
 import { HomeScreen } from './src/native/screens/HomeScreen';
 import { PlayScreen } from './src/native/screens/PlayScreen';
 import { DailyResultScreen, PracticeResultScreen } from './src/native/screens/ResultScreen';
 import { loadPlayer, savePlayer } from './src/native/storage';
-import { colors } from './src/native/theme';
+import { space, usePalette } from './src/native/theme';
 
+type PlayScreenState = { name: 'play'; source: SessionSource; dayKey?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; key: number };
 type Screen =
   | { name: 'home' }
-  | { name: 'play'; source: SessionSource; dayKey?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; key: number }
+  | PlayScreenState
+  | { name: 'pace-tip'; then: PlayScreenState }
   | { name: 'result'; result: SessionResult };
 
 export default function App() {
+  const palette = usePalette();
   const [player, setPlayerState] = useState<PlayerState | null>(null);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
 
@@ -53,13 +57,20 @@ export default function App() {
     setPlayer((p) => refreshForDay(p, dayKeyNow));
   }, [dayKeyNow, setPlayer]);
 
+  /** Första gången någonsin förklaras klockan innan första frågan visas. */
+  const paceTipSeen = (player?.tipCounts.pace ?? 0) > 0;
+  const go = useCallback((next: PlayScreenState) => {
+    setScreen(paceTipSeen ? next : { name: 'pace-tip', then: next });
+  }, [paceTipSeen]);
+
   const home = useCallback(() => setScreen({ name: 'home' }), []);
   const practice = useCallback((d: Delprov) => {
-    setScreen({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
-  }, []);
+    go({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
+  }, [go]);
   const finish = useCallback((outcome: SessionOutcome, dayKey?: string) => {
     const result = outcome.kind === 'DAILY' && dayKey ? completeDaily(outcome, dayKey) : completePractice(outcome);
-    setPlayer(() => result.player);
+    // Tips som visats under passet räknades i det sparade tillståndet; behåll dem.
+    setPlayer((cur) => ({ ...result.player, tipCounts: mergeTips(result.player.tipCounts, cur.tipCounts) }));
     setScreen({ name: 'result', result });
   }, [setPlayer]);
   const daily = useCallback(() => {
@@ -70,18 +81,31 @@ export default function App() {
       finish(start.outcome, start.dayKey);
       return;
     }
-    setScreen({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
-  }, [player, setPlayer, finish]);
+    go({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
+  }, [player, setPlayer, finish, go]);
+
+  const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   let content: React.ReactNode;
   if (!player) {
     content = (
       <View style={{ flex: 1, justifyContent: 'center' }}>
-        <ActivityIndicator color={colors.accent} />
+        <ActivityIndicator color={palette.accent} />
       </View>
     );
   } else if (screen.name === 'home') {
     content = <HomeScreen player={player} onDaily={daily} onPractice={practice} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+  } else if (screen.name === 'pace-tip') {
+    const then = screen.then;
+    content = (
+      <View style={{ flex: 1, justifyContent: 'center', padding: space(6), gap: space(4) }}>
+        <Text style={{ fontSize: 48, textAlign: 'center' }} accessibilityElementsHidden>⏱</Text>
+        <Text style={{ fontSize: 24, fontWeight: '900', color: palette.ink, textAlign: 'center' }} accessibilityRole="header">{PACE_TIP.title}</Text>
+        <Text style={{ fontSize: 16, lineHeight: 24, color: palette.ink }}>{PACE_TIP.body}</Text>
+        <PrimaryButton label={PACE_TIP.button} onPress={() => { tipShown('pace'); setScreen({ ...then, key: Date.now() }); }} />
+        <GhostButton label="Tillbaka" onPress={home} />
+      </View>
+    );
   } else if (screen.name === 'play') {
     const { dayKey, source } = screen;
     const isDaily = source.kind === 'DAILY' && !!dayKey;
@@ -93,9 +117,10 @@ export default function App() {
         initialRecords={screen.initialRecords}
         onProgress={isDaily ? (e) => setPlayer((p) => applyDailyProgress(p, dayKey!, e)) : undefined}
         confirmQuit={isDaily}
-        title={isDaily ? `Dagens HP #${puzzleNumber(dayKey!)}` : sessionTitle(source.kind)}
+        title={isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(source.kind)}
         onFinish={(o) => finish(o, dayKey)}
         onQuit={home}
+        onTipShown={tipShown}
       />
     );
   } else {
@@ -109,8 +134,8 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}>
-        <StatusBar style="dark" />
+      <SafeAreaView style={{ flex: 1, backgroundColor: palette.bg }}>
+        <StatusBar style="auto" />
         {content}
       </SafeAreaView>
     </SafeAreaProvider>

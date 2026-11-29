@@ -1,63 +1,148 @@
-import React from 'react';
+// Återanvändbara delar för appen. Rätt och fel visas alltid med ikon, aldrig bara med färg.
+import React, { useMemo } from 'react';
 import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import { colors, radius, space } from '../theme';
+import Svg, { Circle, Path } from 'react-native-svg';
+import { gridFor, type GridCell } from '../../core';
+import type { Session } from '../../game/useSession';
+import { radius, space, usePalette, type Palette } from '../theme';
 
 export function PrimaryButton({ label, onPress, style }: { label: string; onPress: () => void; style?: ViewStyle }) {
+  const p = usePalette();
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [styles.primary, pressed && { opacity: 0.85 }, style]}
-    >
-      <Text style={styles.primaryText}>{label}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [{ backgroundColor: p.accent, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center', minHeight: 52, justifyContent: 'center' }, pressed && { opacity: 0.85 }, style]}>
+      <Text style={{ color: p.onAccent, fontSize: 17, fontWeight: '700' }}>{label}</Text>
     </Pressable>
   );
 }
 
 export function GhostButton({ label, onPress }: { label: string; onPress: () => void }) {
+  const p = usePalette();
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={styles.ghost}>
-      <Text style={styles.ghostText}>{label}</Text>
+    <Pressable accessibilityRole="button" onPress={onPress} style={{ paddingVertical: space(3), alignItems: 'center', minHeight: 44, justifyContent: 'center' }}>
+      <Text style={{ color: p.accentText, fontSize: 16, fontWeight: '600' }}>{label}</Text>
     </Pressable>
   );
 }
 
-/** Tidsstapel som krymper i takt med provtakten. Blir orange de sista 25 %. */
-export function TimerBar({ remainingMs, paceMs }: { remainingMs: number; paceMs: number }) {
-  const share = Math.max(0, Math.min(1, remainingMs / paceMs));
+export function Icon({ name, size = 18, color }: { name: 'check' | 'cross' | 'clock'; size?: number; color: string }) {
   return (
-    <View style={styles.timerTrack} accessibilityLabel={`${Math.ceil(remainingMs / 1000)} sekunder kvar`}>
-      <View style={[styles.timerFill, { width: `${share * 100}%`, backgroundColor: share < 0.25 ? colors.warn : colors.accent }]} />
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+      {name === 'check' && <Path d="M5 12.5l4.5 4.5L19 7.5" />}
+      {name === 'cross' && <Path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />}
+      {name === 'clock' && (
+        <>
+          <Circle cx="12" cy="12" r="8.5" strokeWidth={2.5} />
+          <Path d="M12 7.5V12l3 2" strokeWidth={2.5} />
+        </>
+      )}
+    </Svg>
+  );
+}
+
+const CELL_LABEL: Record<GridCell, string> = { G: 'rätt i provtakt', Y: 'rätt men långsamt', X: 'fel' };
+
+/** Resultatruta med tre former: fylld med bock, kontur med klocka, kontur med kryss. */
+export function Cell({ cell, size = 26 }: { cell: GridCell | 'current' | 'future'; size?: number }) {
+  const p = usePalette();
+  const base: ViewStyle = { width: size, height: size, borderRadius: size / 4.5, alignItems: 'center', justifyContent: 'center' };
+  const style: ViewStyle =
+    cell === 'G' ? { backgroundColor: p.goodFill }
+    : cell === 'Y' ? { backgroundColor: p.surface, borderWidth: 2.5, borderColor: p.slow }
+    : cell === 'X' ? { backgroundColor: p.surface, borderWidth: 2.5, borderColor: p.miss }
+    : cell === 'current' ? { backgroundColor: p.accentSoft, borderWidth: 2.5, borderColor: p.accent }
+    : { borderWidth: 2, borderColor: p.line };
+  const icon = cell === 'G' ? 'check' : cell === 'Y' ? 'clock' : cell === 'X' ? 'cross' : null;
+  const color = cell === 'G' ? p.onAccent : cell === 'Y' ? p.slow : p.miss;
+  return (
+    <View style={[base, style]} accessibilityLabel={cell in CELL_LABEL ? CELL_LABEL[cell as GridCell] : undefined}>
+      {icon && <Icon name={icon} size={Math.round(size * 0.62)} color={color} />}
     </View>
   );
 }
 
-export function Stars({ count, size = 28 }: { count: number; size?: number }) {
+export function Squares({ grid, size = 26, center = false }: { grid: string; size?: number; center?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', gap: space(1) }} accessibilityLabel={`${count} av 3 stjärnor`}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: size / 4, justifyContent: center ? 'center' : 'flex-start' }}>
+      {grid.split('').map((c, i) => <Cell key={i} cell={c as GridCell} size={size} />)}
+    </View>
+  );
+}
+
+export function SquaresLegend() {
+  const p = usePalette();
+  const item = (cell: GridCell, text: string) => (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+      <Cell cell={cell} size={16} />
+      <Text style={{ fontSize: 12, color: p.muted }}>{text}</Text>
+    </View>
+  );
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space(2.5) }}>
+      {item('G', 'rätt i provtakt')}
+      {item('Y', 'rätt men långsamt')}
+      {item('X', 'fel')}
+    </View>
+  );
+}
+
+export function Meter({ value }: { value: number }) {
+  const p = usePalette();
+  return (
+    <View style={{ height: 6, backgroundColor: p.track, borderRadius: 3, overflow: 'hidden', width: '100%' }}>
+      <View style={{ height: 6, width: `${Math.round(value * 100)}%`, backgroundColor: p.goodFill, borderRadius: 3 }} />
+    </View>
+  );
+}
+
+export function Stars({ count, size = 44 }: { count: number; size?: number }) {
+  const p = usePalette();
+  return (
+    <View style={{ flexDirection: 'row', gap: space(1), justifyContent: 'center' }} accessibilityLabel={`${count} av 3 stjärnor`}>
       {[0, 1, 2].map((i) => (
-        <Text key={i} style={{ fontSize: size, color: i < count ? colors.star : colors.line }}>★</Text>
+        <Text key={i} style={{ fontSize: size, color: i < count ? p.star : p.track }}>★</Text>
       ))}
     </View>
   );
 }
 
-export function Progress({ index, total, correct }: { index: number; total: number; correct: number }) {
+/** Klocka med sekunder och texten "Provtakt". Visar tiden, inte förloppet. */
+export function Clock({ remainingMs, paceMs, stopped }: { remainingMs: number; paceMs: number; stopped: boolean }) {
+  const p = usePalette();
+  const secs = Math.ceil(remainingMs / 1000);
+  const share = Math.max(0, Math.min(1, remainingMs / paceMs));
+  const warn = !stopped && (secs <= 5 || share < 0.2);
+  const r = 9;
+  const circ = 2 * Math.PI * r;
   return (
-    <View style={styles.progressRow}>
-      <Text style={styles.progressText}>{index + 1} / {total}</Text>
-      <Text style={styles.progressText}>{correct} rätt</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 76, justifyContent: 'flex-end' }} accessibilityLabel={`Provtakt: ${secs} sekunder kvar`}>
+      <Svg width={22} height={22} viewBox="0 0 22 22">
+        <Circle cx={11} cy={11} r={r} stroke={p.track} strokeWidth={3} fill="none" />
+        <Circle cx={11} cy={11} r={r} stroke={warn ? p.warn : p.accent} strokeWidth={3} fill="none" strokeDasharray={`${circ}`} strokeDashoffset={circ * (1 - share)} rotation={-90} origin="11, 11" />
+      </Svg>
+      <View>
+        <Text style={{ fontSize: 16, fontWeight: '700', color: warn ? p.warn : p.ink, fontVariant: ['tabular-nums'] }}>
+          {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}
+        </Text>
+        <Text style={{ fontSize: 12, color: p.muted }}>Provtakt</Text>
+      </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  primary: { backgroundColor: colors.accent, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' },
-  primaryText: { color: '#fff', fontSize: 17, fontWeight: '700' },
-  ghost: { paddingVertical: space(3), alignItems: 'center' },
-  ghostText: { color: colors.accent, fontSize: 16, fontWeight: '600' },
-  timerTrack: { height: 6, backgroundColor: colors.line, borderRadius: 3, overflow: 'hidden' },
-  timerFill: { height: 6, borderRadius: 3 },
-  progressRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: space(2) },
-  progressText: { color: colors.muted, fontSize: 14, fontWeight: '600' },
-});
+/** En punkt per fråga i passet. */
+export function ProgressDots({ s }: { s: Session }) {
+  const done = gridFor(s.records);
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: space(2.5), marginBottom: space(1) }}>
+      {Array.from({ length: s.total }, (_, i) => (
+        <Cell key={i} cell={i < done.length ? done[i] : i === s.index ? 'current' : 'future'} size={18} />
+      ))}
+    </View>
+  );
+}
+
+/** Skapar stilar från paletten en gång per palett. */
+export function useStyles<T extends StyleSheet.NamedStyles<T>>(make: (p: Palette) => T): T {
+  const p = usePalette();
+  return useMemo(() => StyleSheet.create(make(p)), [p]);
+}

@@ -1,17 +1,21 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
-import { Alert, Animated, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Modal, PanResponder, Pressable, ScrollView, Text, View } from 'react-native';
 import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
 import { DELPROV_INFO, pauseText } from '../../game/copy';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { McQuestion } from '../components/McQuestion';
-import { GhostButton, PrimaryButton, TimerBar } from '../components/ui';
+import { LETTERS, markLabel, Option, optionState } from '../components/Option';
+import { Clock, GhostButton, Icon, PrimaryButton, ProgressDots, useStyles } from '../components/ui';
 import { feedback } from '../feedback';
-import { colors, radius, space } from '../theme';
+import { radius, space, usePalette, type Palette } from '../theme';
 
-// Ett pass: träning i ett delprov eller Dagens HP (blandat). Varje uppgift visas
-// med sitt minispels mekanik: Ordblixt för ORD, Vågen för KVA.
+// Ett pass: träning i ett delprov eller dagens pussel (blandat).
+// Samma upplägg som webben: klocka, punkter för förloppet och en panel längst ned efter svaret.
 
-export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit }: {
+/** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
+const ORD_AUTO_NEXT_MS = 2500;
+
+export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
@@ -19,110 +23,172 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
   onQuit: () => void;
   initialRecords?: AnswerRecord[];
   onProgress?: (e: SessionProgress) => void;
-  /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  /** Dagens pussel: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
   confirmQuit?: boolean;
+  onTipShown: (tip: string) => void;
 }) {
+  const st = useStyles(makeStyles);
   const s = useSession({ source, player, onFinish, initialRecords, onProgress });
   const answered = s.phase === 'feedback';
+  const [asking, setAsking] = useState(false);
   const quit = () => {
     if (!confirmQuit) return onQuit();
-    Alert.alert('Pausa dagens pussel?', pauseText(answered), [
-      { text: 'Fortsätt spela', style: 'cancel' },
-      { text: 'Pausa', onPress: onQuit },
-    ]);
+    s.setPaused(true);
+    setAsking(true);
   };
 
   useEffect(() => {
     if (!answered) return;
-    if (s.lastCorrect) {
-      feedback.correct();
-      const t = setTimeout(s.next, s.item?.delprov === 'KVA' ? 1600 : 1100);
+    if (s.lastCorrect) feedback.correct();
+    else feedback.wrong();
+    if (s.lastCorrect && s.item?.delprov === 'ORD') {
+      const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
       return () => clearTimeout(t);
     }
-    feedback.wrong();
   }, [answered, s.lastCorrect, s.next, s.item]);
+
+  // Scrollning: hoppa till frågan i läsuppgifter, och visa alternativen ovanför panelen efter svaret.
+  const scrollRef = useRef<ScrollView>(null);
+  const [viewH, setViewH] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
+  const promptY = useRef(0);
+  const optionsBottom = useRef(0);
+  const contentTop = useRef(0);
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [s.index]);
+  useEffect(() => {
+    if (!answered || viewH === 0) return;
+    // Ord och jämförelser: alternativen ligger sist, så visa slutet av sidan.
+    if (s.item?.delprov === 'ORD' || s.item?.delprov === 'KVA') {
+      scrollRef.current?.scrollToEnd({ animated: true });
+      return;
+    }
+    const bottom = contentTop.current + optionsBottom.current + space(3);
+    if (bottom > scrollY + viewH) scrollRef.current?.scrollTo({ y: bottom - viewH, animated: true });
+    // Körs när panelen har gjort ytan mindre (viewH ändras).
+  }, [answered, viewH]);
 
   if (!s.item) return null;
   const showCombo = s.combo >= 2 && s.item.delprov === 'ORD';
+  const promptAbs = contentTop.current + promptY.current;
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.top}>
+    <View style={st.screen}>
+      <View style={st.top}>
         <GhostButton label={confirmQuit ? 'Pausa' : 'Avsluta'} onPress={quit} />
-        <Text style={styles.title}>{title}</Text>
-        <Text style={styles.combo}>{showCombo ? `×${comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}` : ''}</Text>
+        <Text style={st.title} numberOfLines={1}>{title}</Text>
+        <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
       </View>
-      <View style={styles.progressRow}>
-        <Text style={styles.progressText}>{s.index + 1} / {s.total} · {DELPROV_INFO[s.item.delprov].title}</Text>
-        <Text style={styles.progressText}>{s.correctCount} rätt</Text>
-      </View>
-      <TimerBar remainingMs={answered ? 0 : s.remainingMs} paceMs={s.paceMs} />
-
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: space(8) }} keyboardShouldPersistTaps="handled" scrollEnabled={s.item.delprov !== 'KVA'}>
-      {s.item.delprov === 'ORD' ? (
-        <OrdQuestion s={s} item={s.item} />
-      ) : s.item.delprov === 'KVA' ? (
-        <KvaQuestion key={s.index} s={s} item={s.item} />
-      ) : (
-        <McQuestion s={s} item={s.item} />
-      )}
-
-      {answered && (
-        <View style={styles.feedbackBox}>
-          <Text style={[styles.verdict, { color: s.lastCorrect ? colors.good : colors.bad }]}>
-            {s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}
-            {s.item.delprov === 'KVA' ? ` Svar: ${KVA_OPTIONS[s.item.answer]}.` : ''}
-          </Text>
-          <Text style={styles.explanation}>{s.item.explanation}</Text>
-          {!s.lastCorrect && <PrimaryButton label="Fortsätt" onPress={s.next} style={{ marginTop: space(3) }} />}
+      <View style={{ paddingHorizontal: space(5) }}>
+        <ProgressDots s={s} />
+        <View style={st.progressRow}>
+          <Text style={st.progressText}>{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</Text>
+          {showCombo && <Text style={st.combo}>Kombo ×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</Text>}
         </View>
-      )}
-      </ScrollView>
+      </View>
+
+      <View style={{ flex: 1 }}>
+        <ScrollView
+          ref={scrollRef}
+          style={{ flex: 1 }}
+          contentContainerStyle={{ paddingHorizontal: space(5), paddingBottom: space(8) }}
+          keyboardShouldPersistTaps="handled"
+          scrollEnabled={s.item.delprov !== 'KVA' || answered}
+          onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
+          onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
+          scrollEventThrottle={100}
+        >
+          <View onLayout={(e) => { contentTop.current = e.nativeEvent.layout.y; }}>
+            {s.item.delprov === 'ORD' ? (
+              <OrdQuestion s={s} item={s.item} />
+            ) : s.item.delprov === 'KVA' ? (
+              <KvaQuestion key={s.index} s={s} item={s.item} />
+            ) : (
+              <McQuestion
+                s={s}
+                item={s.item}
+                player={player}
+                onTipShown={onTipShown}
+                onPromptY={(y) => { promptY.current = y; }}
+                onOptionsBottom={(y) => { optionsBottom.current = y; }}
+                showJump={promptAbs > scrollY + viewH - 40}
+                onJump={() => scrollRef.current?.scrollTo({ y: Math.max(0, promptAbs - space(2)), animated: true })}
+              />
+            )}
+          </View>
+        </ScrollView>
+      </View>
+
+      {answered && <FeedbackSheet s={s} />}
+
+      <Modal visible={asking} transparent animationType="fade" onRequestClose={() => { setAsking(false); s.setPaused(false); }}>
+        <View style={st.backdrop}>
+          <View style={st.modal}>
+            <Text style={st.modalTitle} accessibilityRole="header">Pausa dagens pussel?</Text>
+            <Text style={st.modalText}>{pauseText(answered)}</Text>
+            <PrimaryButton label="Fortsätt spela" onPress={() => { setAsking(false); s.setPaused(false); }} />
+            <GhostButton label="Pausa" onPress={() => { setAsking(false); onQuit(); }} />
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
 
-const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+/** Panel längst ned efter svaret: rätt/fel med ikon, förklaring och "Nästa". */
+function FeedbackSheet({ s }: { s: Session }) {
+  const p = usePalette();
+  const st = useStyles(makeStyles);
+  const item = s.item!;
+  const isLast = s.index + 1 >= s.total;
+  const color = s.lastCorrect ? p.goodText : p.bad;
+  return (
+    <View style={[st.sheet, { borderTopColor: color }]} accessibilityLiveRegion="polite">
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
+        <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} color={color} />
+        <Text style={[st.verdict, { color }]}>{s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}</Text>
+      </View>
+      {item.delprov === 'KVA' && <Text style={st.answerLine}>Rätt svar: {KVA_OPTIONS[item.answer]}.</Text>}
+      <ScrollView style={{ maxHeight: 150 }}>
+        <Text style={st.explanation}>{item.explanation}</Text>
+      </ScrollView>
+      <PrimaryButton label={isLast ? 'Se resultatet' : 'Nästa'} onPress={s.next} style={{ marginTop: space(3) }} />
+    </View>
+  );
+}
 
 function OrdQuestion({ s, item }: { s: Session; item: OrdItem }) {
+  const st = useStyles(makeStyles);
   const pres = s.presentation!;
   const answered = s.phase === 'feedback';
   return (
     <>
-      <View style={styles.wordBox}>
-        <Text style={styles.label}>Vilket alternativ betyder ungefär samma sak?</Text>
-        <Text style={styles.word} accessibilityRole="header">{item.word}</Text>
+      <View style={st.wordBox}>
+        <Text style={st.label}>Vilket alternativ betyder ungefär samma sak?</Text>
+        <Text style={st.word} accessibilityRole="header">{item.word}</Text>
       </View>
       <View style={{ gap: space(2) }}>
-        {pres.options.map((opt, i) => {
-          const isAnswer = i === pres.answer;
-          const isChosen = i === s.lastChoice;
-          const bg = answered ? (isAnswer ? colors.goodSoft : isChosen ? colors.badSoft : colors.card) : colors.card;
-          const border = answered ? (isAnswer ? colors.good : isChosen ? colors.bad : colors.line) : colors.line;
-          return (
-            <Pressable
-              key={i}
-              disabled={answered}
-              onPress={() => { feedback.tap(); s.answer(i); }}
-              style={({ pressed }) => [styles.option, { backgroundColor: bg, borderColor: border }, pressed && { opacity: 0.8 }]}
-              accessibilityRole="button"
-              accessibilityLabel={`${LETTERS[i]}: ${opt}`}
-            >
-              <Text style={styles.letter}>{LETTERS[i]}</Text>
-              <Text style={styles.optionText}>{opt}</Text>
-            </Pressable>
-          );
-        })}
+        {pres.options.map((opt, i) => (
+          <Option key={i} big letter={LETTERS[i]} text={opt} state={optionState(i, pres.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} />
+        ))}
       </View>
     </>
   );
 }
 
-const SWIPE_THRESHOLD = 80;
-const DIRECTION_ANSWER = { left: 'A', right: 'B', up: 'C', down: 'D' } as const;
-const SHORT: Record<KvaAnswer, string> = { A: 'I större', B: 'II större', C: 'Lika', D: 'Kan ej avgöras' };
+const SWIPE_THRESHOLD = 70;
+/** Knapparna placeras som svepriktningarna, så att placeringen lär ut gesten. */
+const DPAD: Record<'up' | 'left' | 'right' | 'down', { a: KvaAnswer; label: string; arrow: string }> = {
+  up: { a: 'C', label: 'Lika', arrow: '↑' },
+  left: { a: 'A', label: 'I större', arrow: '←' },
+  right: { a: 'B', label: 'II större', arrow: '→' },
+  down: { a: 'D', label: 'Kan ej avgöras', arrow: '↓' },
+};
 
 function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
+  const p = usePalette();
+  const st = useStyles(makeStyles);
   const answered = s.phase === 'feedback';
   const pan = useRef(new Animated.ValueXY()).current;
   // Gesten skapas en gång; refs ger den aktuella värden.
@@ -143,11 +209,11 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
         onPanResponderMove: Animated.event([null, { dx: pan.x, dy: pan.y }], { useNativeDriver: false }),
         onPanResponderRelease: (_, g) => {
           const horizontal = Math.abs(g.dx) > Math.abs(g.dy);
-          let dir: keyof typeof DIRECTION_ANSWER | null = null;
-          if (horizontal && Math.abs(g.dx) > SWIPE_THRESHOLD) dir = g.dx < 0 ? 'left' : 'right';
-          else if (!horizontal && Math.abs(g.dy) > SWIPE_THRESHOLD) dir = g.dy < 0 ? 'up' : 'down';
+          let choice: KvaAnswer | null = null;
+          if (horizontal && Math.abs(g.dx) > SWIPE_THRESHOLD) choice = g.dx < 0 ? 'A' : 'B';
+          else if (!horizontal && Math.abs(g.dy) > SWIPE_THRESHOLD) choice = g.dy < 0 ? 'C' : 'D';
           Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
-          if (dir) commit(DIRECTION_ANSWER[dir]);
+          if (choice) commit(choice);
         },
       }),
     [pan, commit],
@@ -155,72 +221,94 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
 
   const rotate = pan.x.interpolate({ inputRange: [-200, 0, 200], outputRange: ['-8deg', '0deg', '8deg'] });
 
+  const button = (area: keyof typeof DPAD) => {
+    const d = DPAD[area];
+    const state = optionState(0, item.answer, s.lastChoice, answered, d.a);
+    const good = state === 'right' || state === 'yours-right';
+    const bad = state === 'yours-wrong';
+    const color = good ? p.goodText : p.bad;
+    const label = markLabel(state);
+    return (
+      <Pressable
+        disabled={answered}
+        onPress={() => commit(d.a)}
+        style={({ pressed }) => [
+          st.dpadBtn,
+          good && { backgroundColor: p.goodSoft, borderColor: p.goodText, borderWidth: 2 },
+          bad && { backgroundColor: p.badSoft, borderColor: p.bad, borderWidth: 2 },
+          state === 'other' && { opacity: 0.6 },
+          pressed && { opacity: 0.8 },
+        ]}
+        accessibilityRole="button"
+        accessibilityLabel={`${KVA_OPTIONS[d.a]}${label ? `. ${label}` : ''}`}
+      >
+        <Text style={st.arrow}>{d.arrow}</Text>
+        <Text style={st.dpadText}>{d.label}</Text>
+        {label && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+            <Icon name={bad ? 'cross' : 'check'} size={13} color={color} />
+            <Text style={{ fontSize: 12, fontWeight: '700', color }}>{label}</Text>
+          </View>
+        )}
+      </Pressable>
+    );
+  };
+
   return (
     <>
-      <Text style={[styles.hint, { marginTop: space(4) }]}>↑ Lika</Text>
-      <View style={styles.middle}>
-        <Text style={[styles.hint, styles.side]}>←{'\n'}I{'\n'}större</Text>
-        <Animated.View
-          {...responder.panHandlers}
-          style={[
-            styles.card,
-            answered && { borderColor: s.lastCorrect ? colors.good : colors.bad, borderWidth: 1.5 },
-            { transform: [{ translateX: pan.x }, { translateY: pan.y }, { rotate }] },
-          ]}
-          accessibilityHint="Svep åt vänster om I är större, höger om II är större, upp om de är lika och ned om det inte går att avgöra."
-        >
-          {item.premise ? <Text style={styles.premise}>{item.premise}</Text> : null}
-          <Text style={styles.qLabel}>I</Text>
-          <Text style={styles.quantity}>{item.quantityI}</Text>
-          <View style={styles.divider} />
-          <Text style={styles.qLabel}>II</Text>
-          <Text style={styles.quantity}>{item.quantityII}</Text>
-        </Animated.View>
-        <Text style={[styles.hint, styles.side]}>→{'\n'}II{'\n'}större</Text>
+      <Text style={st.instruction}>Svep kortet eller tryck på en knapp.</Text>
+      <Animated.View
+        {...responder.panHandlers}
+        style={[st.card, { transform: [{ translateX: pan.x }, { translateY: pan.y }, { rotate }] }]}
+        accessibilityHint="Svep åt vänster om I är större, höger om II är större, upp om de är lika och ned om det inte går att avgöra."
+      >
+        {item.premise ? <Text style={st.premise}>{item.premise}</Text> : null}
+        <Text style={st.qLabel}>I</Text>
+        <Text style={st.quantity}>{item.quantityI}</Text>
+        <View style={st.divider} />
+        <Text style={st.qLabel}>II</Text>
+        <Text style={st.quantity}>{item.quantityII}</Text>
+      </Animated.View>
+      <View style={st.dpad}>
+        <View style={st.dpadRow}>{button('up')}</View>
+        <View style={st.dpadRow}>{button('left')}{button('right')}</View>
+        <View style={st.dpadRow}>{button('down')}</View>
       </View>
-      <Text style={styles.hint}>↓ Kan ej avgöras</Text>
-      {!answered && (
-        <View style={styles.buttons}>
-          {(['A', 'B', 'C', 'D'] as KvaAnswer[]).map((a) => (
-            <Pressable key={a} onPress={() => commit(a)} style={styles.smallBtn} accessibilityRole="button" accessibilityLabel={KVA_OPTIONS[a]}>
-              <Text style={styles.smallBtnText}>{SHORT[a]}</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
     </>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, padding: space(5), backgroundColor: colors.bg },
-  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontSize: 15, fontWeight: '800', color: colors.ink },
-  combo: { fontSize: 15, fontWeight: '800', color: colors.accent, minWidth: 48, textAlign: 'right' },
-  progressRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: space(2) },
-  progressText: { color: colors.muted, fontSize: 14, fontWeight: '600' },
-  wordBox: { alignItems: 'center', paddingVertical: space(8) },
-  label: { color: colors.muted, fontSize: 14, marginBottom: space(2) },
-  word: { fontSize: 36, fontWeight: '800', color: colors.ink },
-  option: { flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderRadius: radius.md, paddingVertical: space(3.5), paddingHorizontal: space(4) },
-  letter: { width: 24, fontWeight: '700', color: colors.muted },
-  optionText: { fontSize: 17, color: colors.ink, flexShrink: 1 },
-  middle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginVertical: space(2) },
-  hint: { textAlign: 'center', color: colors.muted, fontSize: 13, fontWeight: '600' },
-  side: { width: 48 },
+const makeStyles = (p: Palette) => ({
+  screen: { flex: 1, backgroundColor: p.bg },
+  top: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, paddingHorizontal: space(3), paddingTop: space(2), gap: space(2) },
+  title: { fontSize: 16, fontWeight: '800' as const, color: p.ink, flexShrink: 1 },
+  combo: { fontSize: 14, fontWeight: '800' as const, color: p.accentText },
+  progressRow: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, marginBottom: space(1) },
+  progressText: { color: p.muted, fontSize: 14, fontWeight: '600' as const },
+  wordBox: { alignItems: 'center' as const, paddingVertical: space(8) },
+  label: { color: p.muted, fontSize: 15, marginBottom: space(2) },
+  word: { fontSize: 36, fontWeight: '800' as const, color: p.ink },
+  instruction: { fontSize: 14, color: p.muted, fontWeight: '600' as const, marginTop: space(3), marginBottom: space(2), textAlign: 'center' as const },
   card: {
-    flex: 1, backgroundColor: colors.card, borderRadius: radius.lg, padding: space(5), minHeight: 260,
-    justifyContent: 'center', borderWidth: 1, borderColor: colors.line,
+    backgroundColor: p.surface, borderRadius: radius.lg, padding: space(5), minHeight: 220,
+    justifyContent: 'center' as const, borderWidth: 1, borderColor: p.line,
     shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 3,
   },
-  premise: { fontSize: 15, color: colors.muted, textAlign: 'center', marginBottom: space(4) },
-  qLabel: { fontSize: 13, fontWeight: '800', color: colors.accent, textAlign: 'center' },
-  quantity: { fontSize: 22, fontWeight: '700', color: colors.ink, textAlign: 'center', marginVertical: space(1) },
-  divider: { height: 1, backgroundColor: colors.line, marginVertical: space(3) },
-  buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2), marginTop: space(4), justifyContent: 'center' },
-  smallBtn: { borderWidth: 1.5, borderColor: colors.line, backgroundColor: colors.card, borderRadius: radius.sm, paddingVertical: space(2.5), paddingHorizontal: space(3) },
-  smallBtnText: { fontSize: 14, fontWeight: '600', color: colors.ink },
-  feedbackBox: { marginTop: space(4) },
-  verdict: { fontSize: 16, fontWeight: '800', marginBottom: space(1) },
-  explanation: { fontSize: 15, color: colors.ink, lineHeight: 21 },
+  premise: { fontSize: 15, color: p.muted, textAlign: 'center' as const, marginBottom: space(4) },
+  qLabel: { fontSize: 13, fontWeight: '800' as const, color: p.accentText, textAlign: 'center' as const },
+  quantity: { fontSize: 22, fontWeight: '700' as const, color: p.ink, textAlign: 'center' as const, marginVertical: space(1) },
+  divider: { height: 1, backgroundColor: p.line, marginVertical: space(3) },
+  dpad: { marginTop: space(4), gap: space(2) },
+  dpadRow: { flexDirection: 'row' as const, justifyContent: 'center' as const, gap: space(2) },
+  dpadBtn: { width: '48%' as const, minHeight: 64, alignItems: 'center' as const, justifyContent: 'center' as const, borderWidth: 1.5, borderColor: p.border, backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(2), paddingHorizontal: space(2) },
+  arrow: { fontSize: 18, fontWeight: '800' as const, color: p.accentText },
+  dpadText: { fontSize: 15, fontWeight: '700' as const, color: p.ink },
+  sheet: { backgroundColor: p.surface, borderTopWidth: 3, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: space(5), paddingBottom: space(4), shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 8 },
+  verdict: { fontSize: 20, fontWeight: '800' as const },
+  answerLine: { fontSize: 15, fontWeight: '700' as const, color: p.ink, marginTop: space(1) },
+  explanation: { fontSize: 15, color: p.ink, lineHeight: 22, marginTop: space(1.5) },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center' as const, padding: space(5) },
+  modal: { backgroundColor: p.surface, borderRadius: radius.lg, padding: space(5), gap: space(3) },
+  modalTitle: { fontSize: 20, fontWeight: '800' as const, color: p.ink },
+  modalText: { fontSize: 15, lineHeight: 22, color: p.ink },
 });

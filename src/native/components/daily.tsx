@@ -1,33 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Pressable, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Share, Text } from 'react-native';
 import { shareText, type DailyResult } from '../../core';
-import { GRID_LEGEND } from '../../game/copy';
-import { colors, space } from '../theme';
-
-const CELL_COLOR: Record<string, string> = { G: '#2EAD62', Y: '#F2B01E', X: '#C9C5BD' };
-
-export function Squares({ grid, size = 26, dark = false }: { grid: string; size?: number; dark?: boolean }) {
-  return (
-    <View style={{ flexDirection: 'row', gap: size / 4 }} accessibilityLabel={GRID_LEGEND}>
-      {grid.split('').map((c, i) => (
-        <View
-          key={i}
-          style={{ width: size, height: size, borderRadius: size / 4, backgroundColor: c === 'X' && dark ? '#5D5A55' : CELL_COLOR[c] ?? CELL_COLOR.X }}
-        />
-      ))}
-    </View>
-  );
-}
+import { space, usePalette } from '../theme';
 
 /** Öppnar telefonens delningsmeny med resultatet (utan uppgifterna). */
-export function ShareButton({ result, color = colors.accent }: { result: DailyResult; color?: string }) {
+export function ShareButton({ result, color }: { result: DailyResult; color?: string }) {
+  const p = usePalette();
+  const c = color ?? p.accentText;
   return (
     <Pressable
       accessibilityRole="button"
       onPress={() => Share.share({ message: shareText(result) }).catch(() => {})}
-      style={[styles.share, { borderColor: color }]}
+      style={({ pressed }) => [{ marginTop: space(2), borderWidth: 1.5, borderColor: c, borderRadius: 14, paddingVertical: space(3), alignItems: 'center', minHeight: 48, justifyContent: 'center' }, pressed && { opacity: 0.8 }]}
     >
-      <Text style={[styles.shareText, { color }]}>Dela resultatet</Text>
+      <Text style={{ fontWeight: '700', fontSize: 16, color: c }}>Dela resultatet</Text>
     </Pressable>
   );
 }
@@ -41,8 +27,3 @@ export function useNow(intervalMs: number) {
   }, [intervalMs]);
   return now;
 }
-
-const styles = StyleSheet.create({
-  share: { marginTop: space(2), borderWidth: 1.5, borderRadius: 14, paddingVertical: space(3), alignItems: 'center' },
-  shareText: { fontWeight: '700', fontSize: 15 },
-});

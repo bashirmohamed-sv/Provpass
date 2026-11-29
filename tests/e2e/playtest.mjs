@@ -92,6 +92,13 @@ async function advance(correct) {
   const text = await page.getByTestId('feedback').innerText();
   check(correct ? text.includes('Rätt!') : !text.includes('Rätt!'), 'fel besked i feedbackpanelen: ' + text.slice(0, 40));
   if (!correct) check((await page.getByText('Ditt svar').count()) > 0 && (await page.getByText('Rätt svar').count()) > 0, 'etiketterna Ditt svar och Rätt svar saknas');
+  // Förklaringen och Nästa ska synas utan att man scrollar.
+  const vp = page.viewportSize();
+  await page.waitForTimeout(250); // panelen glider in
+  const box = await page.getByTestId('feedback').boundingBox();
+  check(box && box.y >= 0 && box.y + box.height <= vp.height + 1, 'feedbackpanelen får inte hamna utanför skärmen: ' + JSON.stringify(box) + ' ' + vp.height);
+  const next = await page.getByTestId('next').boundingBox();
+  check(next && next.y + next.height <= vp.height + 1, 'Nästa-knappen ska synas utan scroll');
   await page.getByTestId('next').click();
 }
 
@@ -109,6 +116,8 @@ async function playDaily(wrongAt, shotPrefix) {
 }
 
 // ---- 1. Träna varje delprov: första svaret fel, resten rätt ----
+// Körs på en smal skärm (360 px) för att se att feedbackpanelen får plats.
+await page.setViewportSize({ width: 360, height: 740 });
 for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
   await page.getByTestId('practice-' + d).click();
   let n = 0;
@@ -116,7 +125,12 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
     const correct = n !== 0;
     const r = await answerCurrent(correct, n === 1 ? `10-traning-${d}` : null);
     check(r.d === d, `fel delprov i ${d}-pass: ${r.d}`);
-    if (n === 0) await shot(`11-fel-${d}`, true);
+    if (n === 0) {
+      // Skärmdump som spelaren ser den: efter att panelen glidit in och sidan scrollats.
+      await page.getByTestId('feedback').waitFor();
+      await page.waitForTimeout(400);
+      await shot(`11-fel-${d}`);
+    }
     await advance(correct);
     n++;
     check(n <= 15, 'för många frågor i ' + d);
@@ -127,6 +141,8 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
   await page.getByText('Klart för nu').click();
 }
 
+await page.setViewportSize({ width: 390, height: 844 });
+
 // ---- 2. Dagens HP dag 1: ett fel, delning, låst efter spel ----
 const day1 = await playDaily(3, '20-dagens');
 check((await page.getByTestId('score').innerText()) === '7 av 8 rätt', 'dag 1 ska vara 7/8');
@@ -136,6 +152,13 @@ const clip = await page.evaluate(() => navigator.clipboard.readText());
 check(clip.startsWith('Provpass #1 · 7/8 · '), 'fel delningstext: ' + clip);
 check(!day1.some((p) => clip.includes(p.id)), 'delningstexten avslöjar uppgifter');
 await shot('21-dagens-resultat');
+// Resultatrutorna ska gå att skilja åt utan färg: jämför de tre rutorna i gråskala.
+await page.addStyleTag({ content: 'html { filter: grayscale(1); }' });
+await shot('21b-dagens-resultat-graskala');
+const legendCells = page.locator('.legend .cell');
+const grey = await Promise.all([0, 1, 2].map((i) => legendCells.nth(i).screenshot()));
+check(!grey[0].equals(grey[1]) && !grey[1].equals(grey[2]) && !grey[0].equals(grey[2]), 'resultatrutorna går inte att skilja åt i gråskala');
+await page.addStyleTag({ content: 'html { filter: none; }' });
 await page.getByText('Klart för idag').click();
 check((await page.getByTestId('daily-play').count()) === 0, 'Dagens HP ska inte gå att spela två gånger');
 await page.reload();

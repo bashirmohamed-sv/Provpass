@@ -61,7 +61,7 @@ export function weakestDelprov(records: { delprov: Delprov; correct: boolean }[]
   return best;
 }
 
-export const GRID_LEGEND = 'Grön = rätt i provtakt · Gul = rätt men långsamt · Grå = fel';
+export const GRID_LEGEND = 'Bock = rätt i provtakt · Klocka = rätt men långsamt · Kryss = fel';
 
 const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 

@@ -2,6 +2,21 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 29 november 2026 – Nytt utseende och tydligare spel
+
+- Nya färger som är lättare att läsa, och ett mörkt läge som följer telefonens inställning.
+- Klockan visar nu sekunder och texten "Provtakt". Första gången du spelar förklaras vad klockan betyder. Punkterna under rubriken visar hur långt du har kommit.
+- Efter varje svar kommer en panel längst ned med förklaringen och en stor knapp "Nästa". Du bestämmer själv när du går vidare. Bara ordfrågor går vidare av sig själva när du svarat rätt.
+- Rätt och fel visas med bock och kryss och texterna "Ditt svar" och "Rätt svar", inte bara med färg.
+- Resultatrutorna har olika former: fylld ruta med bock, ruta med klocka och ruta med kryss. De går att skilja åt även för den som är färgblind.
+- Jämför storlekar: de fyra knapparna sitter som svepriktningarna, så det är lätt att lära sig svepen.
+- Räcker informationen? har en knapp "Hur funkar det?" med ett löst exempel. Den visas av sig själv de tre första gångerna.
+- Läsförståelse: texten ligger direkt i sidan, med en knapp "Till frågan".
+- Startsidan: nya spelare ser "Så funkar det" i stället för nollor. Träningskorten visar din nivå med en mätare, och en del föreslås varje dag.
+- Resultatskärmen är enklare: stjärnor, antal rätt och hur nära du är nästa nivå.
+- "Dela resultatet" öppnar telefonens delningsmeny.
+- **Testa:** spela i mörkt läge och i ljust läge. Svara fel med flit och se att du förstår vad som var rätt. Prova Räcker informationen? och Jämför storlekar. Säg till om något är svårt att läsa.
+
 ## 29 november 2026 – Pausa dagens pussel och streakfrysar
 
 - Dagens HP går att pausa. Knappen uppe till vänster heter nu "Pausa" och frågar först om du är säker. Svaren sparas och du fortsätter där du slutade, fram till kl. 06.

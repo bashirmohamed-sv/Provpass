@@ -29,6 +29,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Tester, innehållskontroll, bygge och speltest
         run: npm run check
+      - name: Typkontroll av hela koden, även appen (testas här eftersom appens paket bara finns i CI)
+        id: typecheck
+        continue-on-error: true
+        run: npm run typecheck
       - name: Innehållsfilerna ska vara uppdaterade
         run: git diff --exit-code src/content
       - name: Förbered webbsidan

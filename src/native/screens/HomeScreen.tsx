@@ -1,10 +1,24 @@
 import React from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { dailyStreak, formatDuration, freezesLeft, KVANT, masteryLevel, nextReleaseAt, puzzleDay, puzzleNumber, VERBAL, type Delprov, type PlayerState } from '../../core';
-import { countdownText, dailyDifficultyLabel, DELPROV_INFO, freezeNoticeText, pausedText } from '../../game/copy';
+import { Pressable, ScrollView, Text, View } from 'react-native';
+import {
+  dailyStreak,
+  formatDuration,
+  freezesLeft,
+  KVANT,
+  masteryProgress,
+  nextReleaseAt,
+  puzzleDay,
+  puzzleNumber,
+  suggestDelprov,
+  VERBAL,
+  type Delprov,
+  type PlayerState,
+} from '../../core';
+import { countdownText, dailyDifficultyLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText } from '../../game/copy';
 import { dailyStarted } from '../../game/dailyFlow';
-import { ShareButton, Squares, useNow } from '../components/daily';
-import { colors, radius, space } from '../theme';
+import { ShareButton, useNow } from '../components/daily';
+import { Meter, Squares, useStyles } from '../components/ui';
+import { radius, space, type Palette } from '../theme';
 
 export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
   player: PlayerState;
@@ -12,84 +26,116 @@ export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
   onPractice: (d: Delprov) => void;
   onDismissNotice: () => void;
 }) {
+  const st = useStyles(makeStyles);
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
   const today = player.daily[dayKey];
   const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
   const started = dailyStarted(player, dayKey);
   const freezes = freezesLeft(player, dayKey);
+  // Ny spelare: inga nollor, inget streak-piller, utan en kort förklaring.
+  const isNew = Object.keys(player.daily).length === 0 && player.xp === 0;
+  const suggested = suggestDelprov(player);
+  const onCard = today ? st.onDone : st.onAccent;
 
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <Text style={styles.brand}>Provpass</Text>
-      <Text style={styles.sub}>Träna inför högskoleprovet, fem minuter i taget.</Text>
+    <ScrollView contentContainerStyle={st.screen}>
+      <Text style={st.brand}>Provpass</Text>
+      <Text style={st.sub}>Träna inför högskoleprovet, fem minuter i taget.</Text>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
-        <View style={styles.notice}>
-          <Text style={styles.noticeText}>{freezeNoticeText(player.freezeNotice, freezes)}</Text>
-          <Pressable onPress={onDismissNotice} accessibilityRole="button"><Text style={styles.noticeOk}>OK</Text></Pressable>
+        <View style={st.notice}>
+          <Text style={st.noticeText}>{freezeNoticeText(player.freezeNotice, freezes)}</Text>
+          <Pressable onPress={onDismissNotice} accessibilityRole="button" hitSlop={8}><Text style={st.noticeOk}>OK</Text></Pressable>
         </View>
       )}
 
-      <View style={[styles.daily, today && { backgroundColor: colors.ink }]}>
-        <View style={styles.dailyHead}>
-          <Text style={styles.dailyTitle}>Dagens HP #{puzzleNumber(dayKey)}</Text>
-          <Text style={styles.streak}>{days} {days === 1 ? 'dag' : 'dagar'} i rad</Text>
+      <View style={[st.daily, today && st.dailyDone]}>
+        <View style={st.dailyHead}>
+          <Text style={[st.dailyTitle, onCard]}>Dagens pussel #{puzzleNumber(dayKey)}</Text>
+          {!isNew && <Text style={[st.streak, onCard]}>{days} {days === 1 ? 'dag' : 'dagar'} i rad</Text>}
         </View>
         {today ? (
           <>
-            <Squares grid={today.grid} dark />
-            <Text style={styles.dailyScore}>{today.correct} av {today.total} rätt · {formatDuration(today.timeMs)}</Text>
-            <ShareButton result={today} color="#fff" />
-            <Text style={styles.dailyNext}>Klart för idag. Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</Text>
+            <Squares grid={today.grid} />
+            <Text style={[st.dailyScore, onCard]}>{today.correct} av {today.total} rätt · {formatDuration(today.timeMs)}</Text>
+            <ShareButton result={today} color={st.onDone.color} />
+            <Text style={[st.dailyInfo, onCard]}>Klart för idag. Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</Text>
           </>
         ) : (
           <>
             {started !== null ? (
-              <Text style={styles.dailyInfo}>{pausedText(started)}</Text>
+              <Text style={[st.dailyInfo, onCard]}>{pausedText(started)}</Text>
             ) : (
               <>
-                <Text style={styles.dailyInfo}>{dailyDifficultyLabel(dayKey)} · 8 uppgifter, en från varje del av provet · cirka 10 minuter</Text>
-                <Text style={[styles.dailyInfo, { opacity: 0.8 }]}>Samma pussel för alla i dag. Jämför med dina vänner.</Text>
+                <Text style={[st.dailyInfo, onCard]}>8 frågor, en från varje del av högskoleprovet. Samma för alla i dag.</Text>
+                <Text style={[st.dailyInfo, st.soft]}>{dailyDifficultyLabel(dayKey)} · cirka 10 minuter</Text>
               </>
             )}
-            <Pressable onPress={onDaily} style={styles.dailyPlay} accessibilityRole="button">
-              <Text style={styles.dailyPlayText}>{started !== null ? 'Fortsätt dagens pussel' : 'Spela dagens pussel'}</Text>
+            <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+              <Text style={st.dailyPlayText}>{started !== null ? 'Fortsätt dagens pussel' : 'Spela dagens pussel'}</Text>
             </Pressable>
           </>
         )}
-        <Text style={styles.freezes}>Streakfrysar kvar den här månaden: {freezes}</Text>
+        {!isNew && <Text style={[st.freezes, today ? st.onDone : st.soft]}>Streakfrysar kvar den här månaden: {freezes}</Text>}
       </View>
 
-      <View style={styles.stats}>
-        <Stat value={String(player.xp)} label="XP" />
-        <Stat value={String(player.bestCombo)} label="bästa kombo" />
-        <Stat value={String(Object.keys(player.daily).length)} label="dagspussel" />
-      </View>
+      {isNew ? (
+        <View style={st.how}>
+          <Text style={st.howTitle} accessibilityRole="header">Så funkar det</Text>
+          {HOW_IT_WORKS.map((t, i) => (
+            <View key={t} style={{ flexDirection: 'row', gap: space(2) }}>
+              <Text style={st.howText}>{i + 1}.</Text>
+              <Text style={[st.howText, { flex: 1 }]}>{t}</Text>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <View style={st.stats}>
+          <Stat value={String(days)} label={days === 1 ? 'dag i rad' : 'dagar i rad'} />
+          <Stat value={String(Object.keys(player.daily).length)} label="dagspussel" />
+          <Stat value={String(player.xp)} label="XP" />
+        </View>
+      )}
 
-      <Text style={styles.section}>Träna en del i taget</Text>
-      <Text style={styles.intro}>Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Välj en del och träna i cirka fem minuter.</Text>
-      {([['Verbal del · ord och text', VERBAL], ['Kvantitativ del · siffror och logik', KVANT]] as const).map(([title, list]) => (
+      <Text style={st.section}>Träna en del i taget</Text>
+      <Text style={st.intro}>Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</Text>
+      {([['Ord och text', VERBAL], ['Siffror och logik', KVANT]] as const).map(([title, list]) => (
         <View key={title}>
-          <Text style={styles.groupTitle}>{title}</Text>
-          {list.map((d: Delprov) => {
-            const info = DELPROV_INFO[d];
-            const m = masteryLevel(player.rating[d]);
-            return (
-              <Pressable key={d} onPress={() => onPractice(d)} style={({ pressed }) => [styles.game, pressed && { opacity: 0.9 }]} accessibilityRole="button">
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.gameName}>{info.title}</Text>
-                  <Text style={styles.gameBlurb}>{info.how}</Text>
-                  <Text style={styles.mastery}>{d} · {info.length} · Nivå: {m.name}</Text>
-                </View>
-                <Text style={styles.play}>Träna ›</Text>
-              </Pressable>
-            );
-          })}
+          <Text style={st.groupTitle}>{title}</Text>
+          <View style={st.cards}>
+            {list.map((d: Delprov) => {
+              const info = DELPROV_INFO[d];
+              const m = masteryProgress(player.rating[d]);
+              const isSuggested = d === suggested;
+              return (
+                <Pressable
+                  key={d}
+                  onPress={() => onPractice(d)}
+                  style={({ pressed }) => [st.game, isSuggested && st.gameSuggested, pressed && { opacity: 0.9 }]}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${info.title}. ${info.how}${isSuggested ? ' Föreslås i dag.' : ''}`}
+                >
+                  {isSuggested && <Text style={st.badge}>Föreslås i dag</Text>}
+                  <Text style={st.gameName}>{info.title}</Text>
+                  <Text style={st.gameHow}>{info.how}</Text>
+                  <View style={{ flexGrow: 1 }} />
+                  {player.answered[d] === 0 ? (
+                    <Text style={st.level}>Inte tränat än</Text>
+                  ) : (
+                    <View style={{ gap: 4 }}>
+                      <Text style={[st.level, { color: st.gameName.color }]}>{m.name}</Text>
+                      <Meter value={m.progress} />
+                    </View>
+                  )}
+                </Pressable>
+              );
+            })}
+          </View>
         </View>
       ))}
 
-      <Text style={styles.footer}>
+      <Text style={st.footer}>
         Uppgifterna är skrivna för Provpass. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </Text>
     </ScrollView>
@@ -97,46 +143,51 @@ export function HomeScreen({ player, onDaily, onPractice, onDismissNotice }: {
 }
 
 function Stat({ value, label }: { value: string; label: string }) {
+  const st = useStyles(makeStyles);
   return (
-    <View style={styles.stat}>
-      <Text style={styles.statValue}>{value}</Text>
-      <Text style={styles.statLabel}>{label}</Text>
+    <View style={st.stat}>
+      <Text style={st.statValue}>{value}</Text>
+      <Text style={st.statLabel}>{label}</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { padding: space(5), backgroundColor: colors.bg, flexGrow: 1 },
-  brand: { fontSize: 32, fontWeight: '900', color: colors.ink, marginTop: space(4) },
-  sub: { fontSize: 15, color: colors.muted, marginTop: space(1), marginBottom: space(5) },
-  daily: { backgroundColor: colors.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4), gap: space(1.5) },
-  dailyHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: space(2) },
-  dailyTitle: { fontSize: 22, fontWeight: '900', color: '#fff' },
-  streak: { fontSize: 14, fontWeight: '700', color: '#fff', backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, overflow: 'hidden' },
-  dailyInfo: { fontSize: 15, color: '#fff' },
-  dailyPlay: { marginTop: space(2), backgroundColor: '#fff', borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' },
-  dailyPlayText: { color: colors.accent, fontWeight: '800', fontSize: 17 },
-  dailyScore: { color: '#fff', fontWeight: '700', marginTop: space(1) },
-  dailyNext: { color: '#fff', opacity: 0.85, fontSize: 14 },
-  notice: { flexDirection: 'row', alignItems: 'center', gap: space(3), backgroundColor: colors.accentSoft, borderRadius: radius.md, padding: space(3), marginBottom: space(3) },
-  noticeText: { flex: 1, fontSize: 14, color: colors.ink, lineHeight: 20 },
-  noticeOk: { color: colors.accent, fontWeight: '700', fontSize: 15, padding: space(1) },
-  freezes: { color: '#fff', opacity: 0.8, fontSize: 12, marginTop: space(1) },
-  stats: { flexDirection: 'row', gap: space(3), marginBottom: space(2) },
-  stat: { flex: 1, backgroundColor: colors.card, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: colors.line },
-  statValue: { fontSize: 22, fontWeight: '800', color: colors.ink },
-  statLabel: { fontSize: 12, color: colors.muted, marginTop: 2 },
-  section: { fontSize: 17, fontWeight: '800', color: colors.ink, marginTop: space(4), marginBottom: space(1) },
-  intro: { fontSize: 14, color: colors.muted, lineHeight: 20, marginBottom: space(2) },
-  groupTitle: { fontSize: 13, fontWeight: '800', color: colors.muted, marginTop: space(3), marginBottom: space(2) },
-  game: {
-    flexDirection: 'row', alignItems: 'center', backgroundColor: colors.card, borderRadius: radius.lg,
-    padding: space(4), marginBottom: space(2), borderWidth: 1, borderColor: colors.line,
-  },
-  gameTag: { fontSize: 12, fontWeight: '800', color: colors.accent, letterSpacing: 1 },
-  gameName: { fontSize: 18, fontWeight: '800', color: colors.ink },
-  gameBlurb: { fontSize: 14, color: colors.ink, marginTop: 2 },
-  mastery: { fontSize: 12, color: colors.muted, marginTop: space(1) },
-  play: { fontSize: 16, fontWeight: '800', color: colors.accent },
-  footer: { fontSize: 12, color: colors.muted, marginTop: space(6), lineHeight: 17 },
+const makeStyles = (p: Palette) => ({
+  screen: { padding: space(5), backgroundColor: p.bg, flexGrow: 1 },
+  brand: { fontSize: 32, fontWeight: '900' as const, color: p.ink, marginTop: space(4) },
+  sub: { fontSize: 15, color: p.muted, marginTop: space(1), marginBottom: space(5) },
+  daily: { backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4), gap: space(1.5) },
+  dailyDone: { backgroundColor: p.dailyDone },
+  onAccent: { color: p.onAccent },
+  onDone: { color: p.onDailyDone },
+  soft: { color: p.onAccentMuted },
+  dailyHead: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, flexWrap: 'wrap' as const, gap: space(2) },
+  dailyTitle: { fontSize: 22, fontWeight: '900' as const },
+  streak: { fontSize: 14, fontWeight: '700' as const, backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, overflow: 'hidden' as const },
+  dailyInfo: { fontSize: 15, lineHeight: 21 },
+  dailyPlay: { marginTop: space(2), backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' as const, minHeight: 52 },
+  dailyPlayText: { color: p.accentText, fontWeight: '800' as const, fontSize: 17 },
+  dailyScore: { fontWeight: '700' as const, marginTop: space(1) },
+  notice: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.accentSoft, borderRadius: radius.md, padding: space(3), marginBottom: space(3) },
+  noticeText: { flex: 1, fontSize: 14, color: p.ink, lineHeight: 20 },
+  noticeOk: { color: p.accentText, fontWeight: '700' as const, fontSize: 15, padding: space(1) },
+  freezes: { fontSize: 13, marginTop: space(1) },
+  how: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(5), gap: space(2), marginBottom: space(2) },
+  howTitle: { fontSize: 18, fontWeight: '800' as const, color: p.ink },
+  howText: { fontSize: 15, color: p.ink, lineHeight: 22 },
+  stats: { flexDirection: 'row' as const, gap: space(3), marginBottom: space(2) },
+  stat: { flex: 1, backgroundColor: p.surface, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: p.line },
+  statValue: { fontSize: 22, fontWeight: '800' as const, color: p.ink },
+  statLabel: { fontSize: 13, color: p.muted, marginTop: 2 },
+  section: { fontSize: 20, fontWeight: '800' as const, color: p.ink, marginTop: space(5), marginBottom: space(1) },
+  intro: { fontSize: 14, color: p.muted, lineHeight: 20, marginBottom: space(2) },
+  groupTitle: { fontSize: 14, fontWeight: '800' as const, color: p.muted, marginTop: space(3), marginBottom: space(2) },
+  cards: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, justifyContent: 'space-between' as const, rowGap: space(3) },
+  game: { width: '48.5%' as const, minHeight: 150, backgroundColor: p.surface, borderRadius: radius.lg, padding: space(3.5), borderWidth: 1, borderColor: p.border, gap: space(1) },
+  gameSuggested: { borderColor: p.accent, borderWidth: 2 },
+  badge: { alignSelf: 'flex-start' as const, fontSize: 12, fontWeight: '800' as const, color: p.accentText, backgroundColor: p.accentSoft, borderRadius: 999, paddingVertical: 2, paddingHorizontal: 8, overflow: 'hidden' as const },
+  gameName: { fontSize: 17, fontWeight: '800' as const, color: p.ink },
+  gameHow: { fontSize: 14, color: p.muted, lineHeight: 19 },
+  level: { fontSize: 13, fontWeight: '700' as const, color: p.muted, marginTop: space(1) },
+  footer: { fontSize: 12, color: p.muted, marginTop: space(6), lineHeight: 17 },
 });

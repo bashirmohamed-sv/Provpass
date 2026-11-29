@@ -1,39 +1,36 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { dailyStreak, formatDuration, masteryLevel, nextReleaseAt, type Delprov } from '../../core';
-import { countdownText, DELPROV_INFO, GRID_LEGEND, ratingDeltaText, resultHeadline, weakestDelprov } from '../../game/copy';
+import { ScrollView, Text, View } from 'react-native';
+import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, type Delprov } from '../../core';
+import { countdownText, DELPROV_INFO, resultHeadline, weakestDelprov } from '../../game/copy';
 import type { SessionResult } from '../../game/useSession';
-import { ShareButton, Squares, useNow } from '../components/daily';
-import { GhostButton, PrimaryButton, Stars } from '../components/ui';
-import { colors, radius, space } from '../theme';
+import { ShareButton, useNow } from '../components/daily';
+import { GhostButton, Meter, PrimaryButton, Squares, SquaresLegend, Stars, useStyles } from '../components/ui';
+import { radius, space, type Palette } from '../theme';
 
 export function DailyResultScreen({ result, onHome, onPractice }: {
   result: SessionResult;
   onHome: () => void;
   onPractice: (d: Delprov) => void;
 }) {
+  const st = useStyles(makeStyles);
   const now = useNow(30000);
   const d = result.daily!.result;
   const weakest = weakestDelprov(result.records);
   const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey, result.player.frozenDays);
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <Text style={styles.tag}>DAGENS HP #{d.number}</Text>
-      <Text style={styles.headline}>{d.correct} av {d.total} rätt</Text>
-      <View style={{ alignItems: 'center' }}>
-        <Squares grid={d.grid} size={34} />
-      </View>
-      <Text style={styles.legend}>{GRID_LEGEND}</Text>
-      <View style={styles.grid}>
-        <Cell value={formatDuration(d.timeMs)} label="tid" />
-        <Cell value={String(days)} label={days === 1 ? 'dag i rad' : 'dagar i rad'} />
-        <Cell value={`+${result.summary.xp}`} label="XP" />
-        <Cell value={String(result.summary.bestCombo)} label="bästa kombo" />
+    <ScrollView contentContainerStyle={st.screen}>
+      <Text style={st.eyebrow}>Dagens pussel #{d.number}</Text>
+      <Text style={st.headline}>{d.correct} av {d.total} rätt</Text>
+      <Squares grid={d.grid} size={34} center />
+      <SquaresLegend />
+      <View style={st.grid}>
+        <Stat value={formatDuration(d.timeMs)} label="tid" />
+        <Stat value={String(days)} label={days === 1 ? 'dag i rad' : 'dagar i rad'} />
       </View>
       <ShareButton result={d} />
-      <Text style={styles.next}>Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</Text>
+      <Text style={st.next}>Nytt pussel om {countdownText(nextReleaseAt(now) - now)} · +{result.summary.xp} XP</Text>
       {weakest ? (
-        <PrimaryButton label={`Träna ${DELPROV_INFO[weakest].title.toLowerCase()}, där du tappade mest`} onPress={() => onPractice(weakest)} />
+        <PrimaryButton label={`Träna ${DELPROV_INFO[weakest].title.toLowerCase()}`} onPress={() => onPractice(weakest)} />
       ) : (
         <PrimaryButton label="Träna en del i taget" onPress={onHome} />
       )}
@@ -43,58 +40,59 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
 }
 
 export function PracticeResultScreen({ result, onAgain, onHome }: { result: SessionResult; onAgain: () => void; onHome: () => void }) {
+  const st = useStyles(makeStyles);
   const s = result.summary;
   const d = result.kind as Delprov;
-  const m = masteryLevel(result.ratingAfter[d]);
+  const before = masteryProgress(result.ratingBefore[d]);
+  const after = masteryProgress(result.ratingAfter[d]);
+  const levelUp = after.name !== before.name;
   return (
-    <ScrollView contentContainerStyle={styles.screen}>
-      <Text style={styles.tag}>{DELPROV_INFO[d].title.toUpperCase()}</Text>
-      <View style={{ alignItems: 'center' }}>
-        <Stars count={s.stars} size={44} />
-      </View>
-      <Text style={styles.headline}>{resultHeadline(s)}</Text>
-      <View style={styles.grid}>
-        <Cell value={`${s.correct}/${s.total}`} label="rätt" />
-        <Cell value={String(s.points)} label="poäng" />
-        <Cell value={`+${s.xp}`} label="XP" />
-        <Cell value={String(s.bestCombo)} label="bästa kombo" />
-      </View>
-      <View style={styles.box}>
-        <Text style={styles.boxTitle}>Förmåga {ratingDeltaText(result.ratingBefore[d], result.ratingAfter[d])}</Text>
-        <Text style={styles.boxText}>
-          Nivå i {DELPROV_INFO[d].title.toLowerCase()}: {m.name}
-          {m.next ? ` · ${Math.max(0, Math.round(m.next - result.ratingAfter[d]))} kvar till nästa nivå` : ''}
-        </Text>
+    <ScrollView contentContainerStyle={st.screen}>
+      <Text style={st.eyebrow}>{DELPROV_INFO[d].title}</Text>
+      <Stars count={s.stars} />
+      <Text style={st.headline}>{resultHeadline(s)}</Text>
+      <Text style={st.bigScore}>{s.correct}/{s.total}</Text>
+      <Text style={st.center}>rätt</Text>
+      <View style={st.infobox}>
+        <Text style={st.infoStrong}>{levelUp ? `Ny nivå: ${after.name}!` : `Nivå: ${after.name}`}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
+          <View style={{ flex: 1 }}><Meter value={after.progress} /></View>
+          {after.nextName && <Text style={st.small}>{after.nextName}</Text>}
+        </View>
         {!s.allWithinPace && s.correct > 0 && (
-          <Text style={styles.boxText}>Tips: några rätta svar tog längre tid än provtakten. Snabbhet ger den tredje stjärnan.</Text>
+          <Text style={st.infoText}>Tips: några rätta svar tog längre tid än provtakten. Snabbhet ger den tredje stjärnan.</Text>
         )}
       </View>
+      <Text style={st.next}>+{s.xp} XP</Text>
       <PrimaryButton label="Spela ett pass till" onPress={onAgain} />
       <GhostButton label="Klart för nu" onPress={onHome} />
     </ScrollView>
   );
 }
 
-function Cell({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: string; label: string }) {
+  const st = useStyles(makeStyles);
   return (
-    <View style={styles.cell}>
-      <Text style={styles.cellValue}>{value}</Text>
-      <Text style={styles.cellLabel}>{label}</Text>
+    <View style={st.stat}>
+      <Text style={st.statValue}>{value}</Text>
+      <Text style={st.statLabel}>{label}</Text>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flexGrow: 1, padding: space(5), backgroundColor: colors.bg, justifyContent: 'center', gap: space(3) },
-  tag: { fontSize: 14, fontWeight: '800', color: colors.accent, textAlign: 'center', letterSpacing: 1 },
-  headline: { fontSize: 22, fontWeight: '800', color: colors.ink, textAlign: 'center' },
-  legend: { fontSize: 12, color: colors.muted, textAlign: 'center' },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space(2) },
-  cell: { flexBasis: '48%', flexGrow: 1, backgroundColor: colors.card, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: colors.line },
-  cellValue: { fontSize: 22, fontWeight: '800', color: colors.ink },
-  cellLabel: { fontSize: 12, color: colors.muted },
-  next: { fontSize: 14, color: colors.muted, textAlign: 'center' },
-  box: { backgroundColor: colors.accentSoft, borderRadius: radius.md, padding: space(4), gap: space(1) },
-  boxTitle: { fontSize: 16, fontWeight: '800', color: colors.accent },
-  boxText: { fontSize: 14, color: colors.ink, lineHeight: 20 },
+const makeStyles = (p: Palette) => ({
+  screen: { padding: space(5), paddingTop: space(10), backgroundColor: p.bg, flexGrow: 1, gap: space(3) },
+  eyebrow: { textAlign: 'center' as const, fontSize: 14, fontWeight: '800' as const, color: p.muted },
+  headline: { textAlign: 'center' as const, fontSize: 28, fontWeight: '900' as const, color: p.ink },
+  bigScore: { textAlign: 'center' as const, fontSize: 56, fontWeight: '900' as const, color: p.ink },
+  center: { textAlign: 'center' as const, color: p.muted, fontSize: 15, marginTop: -space(3) },
+  grid: { flexDirection: 'row' as const, gap: space(3) },
+  stat: { flex: 1, backgroundColor: p.surface, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: p.line, alignItems: 'center' as const },
+  statValue: { fontSize: 22, fontWeight: '800' as const, color: p.ink },
+  statLabel: { fontSize: 13, color: p.muted },
+  next: { textAlign: 'center' as const, color: p.muted, fontSize: 14 },
+  infobox: { backgroundColor: p.surface, borderRadius: radius.md, padding: space(4), borderWidth: 1, borderColor: p.line, gap: space(2) },
+  infoStrong: { fontSize: 16, fontWeight: '800' as const, color: p.ink },
+  infoText: { fontSize: 14, color: p.ink, lineHeight: 20 },
+  small: { fontSize: 13, color: p.muted },
 });
