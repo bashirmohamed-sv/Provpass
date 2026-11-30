@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 30 november 2026 – Fler ordfrågor
+
+- 112 nya ord i Ordförståelse. Nu finns 316 ord, så det dröjer längre innan du känner igen frågorna.
+- Orden är en blandning av vardagliga ord (till exempel *sorglös*, *påtaglig* och *ödmjuk*) och svårare (till exempel *austär*, *ratificera* och *entledigande*).
+- Flera ord har en fälla och en förklaring efteråt, till exempel *förnumstig* som inte betyder förnuftig.
+- De nya orden kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Ordförståelse några gånger. Säg till om något svarsalternativ också verkar kunna vara rätt.
+
 ## 29 november 2026 – Lättare att använda för fler
 
 - Spelet följer nu telefonens och webbläsarens inställning för textstorlek. Med mycket stor text radbryts allt i stället för att hamna utanför skärmen.

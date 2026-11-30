@@ -23,7 +23,7 @@ const pad = (n: number) => String(n).padStart(3, '0');
 const ord: OrdItem[] = [];
 const seenWords = new Set<string>();
 ORD_ROWS.forEach((row, i) => {
-  const [word, correct, d1, d2, d3, d4, difficulty, note] = row;
+  const [word, correct, d1, d2, d3, d4, difficulty, note, since] = row;
   const id = `ord-${pad(i + 1)}`;
   const options: [string, string, string, string, string] = [correct, d1, d2, d3, d4];
   if (seenWords.has(word)) fail(`${id}: ordet "${word}" finns redan`);
@@ -31,7 +31,7 @@ ORD_ROWS.forEach((row, i) => {
   if (new Set(options.map((o) => o.toLowerCase())).size !== 5) fail(`${id} (${word}): alternativen är inte unika`);
   if (options.some((o) => o.toLowerCase() === word.toLowerCase())) fail(`${id} (${word}): ett alternativ är samma som ordet`);
   const explanation = `${word[0].toUpperCase()}${word.slice(1)} betyder ${correct}.${note ? ' ' + note : ''}`;
-  ord.push({ id, delprov: 'ORD', word, options, answer: 0, difficulty, explanation, tags: ['ord'] });
+  ord.push({ id, delprov: 'ORD', word, options, answer: 0, difficulty, explanation, tags: ['ord'], ...(since ? { since } : {}) });
 });
 
 // ---------- KVA ----------
@@ -120,7 +120,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 200, KVA: 150, MEK: 30, LÄS: 15, ELF: 15, XYZ: 80, NOG: 50, DTK: 40 };
+const MIN: Record<Delprov, number> = { ORD: 300, KVA: 150, MEK: 30, LÄS: 15, ELF: 15, XYZ: 80, NOG: 50, DTK: 40 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

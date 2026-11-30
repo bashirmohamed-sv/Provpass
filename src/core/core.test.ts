@@ -518,3 +518,16 @@ test('nytt innehåll med startdatum ändrar inte pussel som redan har funnits', 
   const later = Array.from({ length: 30 }, (_, k) => selectDaily(bigger, addDays('2026-12-10', k))).flat();
   assert.ok(later.some((i) => i.id.endsWith('-ny')));
 });
+
+test('ordfrågor: minst 300 unika ord, och nya ord kommer inte med i pussel före sitt startdatum', () => {
+  assert.ok(ORD_POOL.length >= 300, `bara ${ORD_POOL.length} ord`);
+  assert.equal(new Set(ORD_POOL.map((o) => o.word)).size, ORD_POOL.length);
+  const late = ORD_POOL.filter((o) => o.since);
+  assert.ok(late.length >= 100);
+  const lateIds = new Set(late.map((o) => o.id));
+  const first = late.map((o) => o.since!).sort()[0];
+  for (let day = '2026-11-01'; day < first; day = addDays(day, 1)) {
+    const ids = selectDaily(ORD_POOL, day).map((i) => i.id);
+    assert.ok(!ids.some((id) => lateIds.has(id)), `nytt ord i pusslet ${day}`);
+  }
+});
