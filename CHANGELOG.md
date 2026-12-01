@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 1 december 2026 – Fler uppgifter i Räcker informationen?
+
+- 40 nya uppgifter i Räcker informationen?. Nu finns 100 stycken.
+- Fyra nya sorters frågor: priser på rea (procent), hur stor andel av en förening som är barn, medelvärdet av två prov och vinklar i en triangel.
+- Alla svar är kontrollerade av datorn, och förklaringen visar två möjliga svar när ett påstående inte räcker.
+- De nya uppgifterna kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Räcker informationen? några gånger. Säg till om någon mening är svår att förstå eller om ett facit verkar fel.
+
 ## 30 november 2026 – Fler ordfrågor
 
 - 112 nya ord i Ordförståelse. Nu finns 316 ord, så det dröjer längre innan du känner igen frågorna.

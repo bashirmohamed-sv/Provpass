@@ -7,7 +7,7 @@ import { LAUNCH_DAY, addDays, puzzleDay, selectDaily } from '../src/core/daily';
 import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
 import { CHARTS, generateDtk, generateMapItems, MAPS } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
-import { generateNog } from './gen-nog';
+import { generateNog, generateNogExtra } from './gen-nog';
 import { generateXyz } from './gen-xyz';
 import { decide, generateDrafts } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
@@ -88,7 +88,8 @@ for (const d of generateXyz()) {
   addMc('XYZ', item);
 }
 
-for (const d of generateNog()) {
+// De nya uppgifterna (med startdatum) läggs sist så att de äldres id:n inte ändras.
+for (const d of [...generateNog(), ...generateNogExtra()]) {
   if (!d.check()) fail(`NOG: kontrollen misslyckades för "${d.prompt} ${d.statements?.join(' / ')}"`);
   if (d.options.join('|') !== NOG_OPTIONS.join('|')) fail('NOG: fel svarsalternativ');
   const { check: _c, ...item } = d;
@@ -120,7 +121,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 300, KVA: 150, MEK: 30, LÄS: 15, ELF: 15, XYZ: 80, NOG: 50, DTK: 40 };
+const MIN: Record<Delprov, number> = { ORD: 300, KVA: 150, MEK: 30, LÄS: 15, ELF: 15, XYZ: 80, NOG: 100, DTK: 40 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

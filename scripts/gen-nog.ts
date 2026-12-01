@@ -14,6 +14,11 @@ interface Statement {
   text: string;
   holds: (v: Vars) => boolean;
   hard?: boolean;
+  /**
+   * Vilka upplysningar påståendet bygger på (standard: [kind]). Två påståenden som delar
+   * en upplysning paras aldrig ihop, så att det ena inte bara upprepar det andra.
+   */
+  uses?: string[];
 }
 
 interface Scenario {
@@ -151,6 +156,146 @@ const SCENARIOS: Scenario[] = [
   },
 ];
 
+// ---------- Mallar som lades till 2026-12-01 ----------
+// Alla påståenden är linjära i variablerna (eller ger en hel linje av lösningar), så att
+// heltalsdomänen inte råkar göra ett påstående tillräckligt bara för att lösningen måste
+// vara ett heltal. Pengar, poäng, antal och grader är heltal i verkligheten också.
+
+const RABATTER = [10, 20, 25, 30, 40, 50];
+const ANDELAR = [10, 20, 25, 30, 40, 50, 60, 75, 80];
+
+const EXTRA_SCENARIOS: Scenario[] = [
+  {
+    name: 'rea',
+    question: 'En jacka säljs på rea. Vad kostade jackan före rean?',
+    // p = pris före rean (kr), r = rabatt i procent.
+    domain: grid2('p', range(1, 3000), 'r', range(1, 99)),
+    truthOk: (v) => v.p >= 200 && v.p <= 1500 && v.p % 50 === 0 && RABATTER.includes(v.r) && (v.p * v.r) % 100 === 0,
+    answerOf: (v) => v.p,
+    answerText: (x) => `${fmt(x)} kr`,
+    statements: (t) => {
+      const sale = (t.p * (100 - t.r)) / 100;
+      const off = (t.p * t.r) / 100;
+      return [
+        { kind: 'sale', text: `På rean kostar jackan ${fmt(sale)} kr.`, holds: (v) => v.p * (100 - v.r) === sale * 100 },
+        { kind: 'r', text: `Rabatten är ${t.r} procent.`, holds: (v) => v.r === t.r },
+        { kind: 'off', text: `Den som köper jackan på rean sparar ${fmt(off)} kr.`, holds: (v) => v.p * v.r === off * 100 },
+        { kind: 'two', text: `Två jackor kostade tillsammans ${fmt(2 * t.p)} kr före rean.`, holds: (v) => 2 * v.p === 2 * t.p },
+        { kind: 'raise', text: `Om jackan hade blivit 10 procent dyrare än före rean hade den kostat ${fmt(1.1 * t.p)} kr.`, holds: (v) => v.p * 110 === t.p * 110, hard: true },
+        { kind: 'saleR', uses: ['sale', 'r'], text: `På rean kostar jackan ${fmt(sale)} kr, vilket är ${t.r} procent mindre än före rean.`, holds: (v) => v.r === t.r && v.p * (100 - v.r) === sale * 100 },
+        // Samma sort som 'r' så att de två upplysningarna om rabatten aldrig paras ihop.
+        { kind: 'r', text: t.r >= 25 ? 'Rabatten är minst 25 procent.' : 'Rabatten är mindre än 25 procent.', holds: (v) => (t.r >= 25 ? v.r >= 25 : v.r < 25) },
+      ];
+    },
+  },
+  {
+    name: 'andel',
+    question: 'Hur många av medlemmarna i en idrottsförening är barn?',
+    // n = antal medlemmar, b = antal barn.
+    domain: grid2('n', range(1, 400), 'b', range(0, 400), (v) => v.b <= v.n),
+    truthOk: (v) => v.n >= 40 && v.n <= 160 && v.b >= 5 && ANDELAR.includes((100 * v.b) / v.n),
+    answerOf: (v) => v.b,
+    answerText: (x) => `${x} barn`,
+    statements: (t) => {
+      const pct = (100 * t.b) / t.n;
+      const adults = t.n - t.b;
+      const s: Statement[] = [
+        { kind: 'share', text: `${pct} procent av medlemmarna är barn.`, holds: (v) => 100 * v.b === pct * v.n, hard: true },
+        { kind: 'n', text: `Föreningen har ${t.n} medlemmar.`, holds: (v) => v.n === t.n },
+        { kind: 'adults', text: `Föreningen har ${adults} vuxna medlemmar.`, holds: (v) => v.n - v.b === adults },
+        { kind: 'nAdults', uses: ['n', 'adults'], text: `Föreningen har ${t.n} medlemmar, och ${adults} av dem är vuxna.`, holds: (v) => v.n === t.n && v.n - v.b === adults },
+        { kind: 'more', text: `Om 6 barn till går med i föreningen blir det ${t.b + 6} barn.`, holds: (v) => v.b + 6 === t.b + 6 },
+      ];
+      if (adults !== t.b) {
+        s.push({ kind: 'majority', uses: ['diff'], text: adults > t.b ? 'Föreningen har fler vuxna än barn.' : 'Föreningen har fler barn än vuxna.', holds: (v) => (adults > t.b ? v.n - v.b > v.b : v.b > v.n - v.b) });
+        s.push({
+          kind: 'diff',
+          text: adults > t.b ? `Det finns ${adults - t.b} fler vuxna än barn i föreningen.` : `Det finns ${t.b - adults} fler barn än vuxna i föreningen.`,
+          holds: (v) => v.n - 2 * v.b === adults - t.b,
+        });
+      }
+      return s;
+    },
+  },
+  {
+    name: 'medelvärde',
+    question: 'Elin skrev två prov. Hur många poäng fick hon på det andra provet?',
+    // a = poäng på första provet, b = poäng på andra provet.
+    domain: grid2('a', range(0, 200), 'b', range(0, 200)),
+    truthOk: (v) => v.a >= 10 && v.a <= 40 && v.b >= 10 && v.b <= 40 && v.a !== v.b,
+    answerOf: (v) => v.b,
+    answerText: (x) => `${x} poäng`,
+    statements: (t) => {
+      const sum = t.a + t.b;
+      const s: Statement[] = [
+        { kind: 'mean', text: `Medelvärdet av Elins poäng på de två proven är ${fmt(sum / 2)}.`, holds: (v) => v.a + v.b === sum },
+        { kind: 'a', text: `På det första provet fick Elin ${t.a} poäng.`, holds: (v) => v.a === t.a },
+        {
+          kind: 'diff',
+          text: t.b > t.a ? `Elin fick ${t.b - t.a} poäng mer på det andra provet än på det första.` : `Elin fick ${t.a - t.b} poäng färre på det andra provet än på det första.`,
+          holds: (v) => v.b - v.a === t.b - t.a,
+        },
+        // Samma upplysning som 'mean' i annan form, därför samma sort (paras aldrig ihop).
+        { kind: 'mean', text: `Om Elin hade fått 4 poäng mer på det första provet hade medelvärdet blivit ${fmt((sum + 4) / 2)}.`, holds: (v) => v.a + v.b === sum, hard: true },
+        // b − medelvärdet = (b − a)/2: samma upplysning som 'diff'.
+        {
+          kind: 'diff',
+          text: t.b > t.a ? `Elins poäng på det andra provet var ${fmt((t.b - t.a) / 2)} över medelvärdet av de två proven.` : `Elins poäng på det andra provet var ${fmt((t.a - t.b) / 2)} under medelvärdet av de två proven.`,
+          holds: (v) => v.b - v.a === t.b - t.a,
+          hard: true,
+        },
+        { kind: 'better', uses: ['diff'], text: t.b > t.a ? 'Elin fick fler poäng på det andra provet än på det första.' : 'Elin fick färre poäng på det andra provet än på det första.', holds: (v) => (t.b > t.a ? v.b > v.a : v.b < v.a) },
+        { kind: 'sumDiff', uses: ['mean', 'diff'], text: `Elin fick sammanlagt ${sum} poäng på de två proven, och ${t.b > t.a ? 'fler' : 'färre'} poäng på det andra provet än på det första.`, holds: (v) => v.a + v.b === sum && (t.b > t.a ? v.b > v.a : v.b < v.a) },
+        { kind: 'meanA', uses: ['mean', 'a'], text: `Medelvärdet av Elins poäng är ${fmt(sum / 2)}, och på det första provet fick hon ${t.a} poäng.`, holds: (v) => v.a + v.b === sum && v.a === t.a },
+      ];
+      if (t.b % t.a === 0) s.push({ kind: 'ratio', text: `Elin fick ${t.b / t.a} gånger så många poäng på det andra provet som på det första.`, holds: (v) => v.b === (t.b / t.a) * v.a, hard: true });
+      return s;
+    },
+  },
+  {
+    name: 'vinklar',
+    question: 'Hur stor är vinkeln C i triangeln ABC?',
+    // a och b = vinklarna A och B i grader. C = 180 − A − B.
+    domain: grid2('a', range(1, 178), 'b', range(1, 178), (v) => v.a + v.b <= 179),
+    truthOk: (v) => v.a >= 20 && v.a <= 100 && v.b >= 20 && v.b <= 100 && v.a + v.b <= 150 && v.a !== v.b,
+    answerOf: (v) => 180 - v.a - v.b,
+    answerText: (x) => `${x}°`,
+    statements: (t) => {
+      const c = 180 - t.a - t.b;
+      const s: Statement[] = [
+        { kind: 'a', text: `Vinkeln A är ${t.a}°.`, holds: (v) => v.a === t.a },
+        { kind: 'b', text: `Vinkeln B är ${t.b}°.`, holds: (v) => v.b === t.b },
+        { kind: 'sum', text: `Vinklarna A och B är tillsammans ${t.a + t.b}°.`, holds: (v) => v.a + v.b === t.a + t.b },
+        {
+          kind: 'diff',
+          text: t.a > t.b ? `Vinkeln A är ${t.a - t.b}° större än vinkeln B.` : `Vinkeln B är ${t.b - t.a}° större än vinkeln A.`,
+          holds: (v) => v.a - v.b === t.a - t.b,
+        },
+        // Yttervinkeln vid C = A + B: samma upplysning som 'sum', därför samma sort.
+        { kind: 'sum', text: `Yttervinkeln vid C är ${t.a + t.b}°.`, holds: (v) => v.a + v.b === t.a + t.b, hard: true },
+      ];
+      if (c !== t.a) {
+        s.push({
+          kind: 'ca',
+          text: c > t.a ? `Vinkeln C är ${c - t.a}° större än vinkeln A.` : `Vinkeln C är ${t.a - c}° mindre än vinkeln A.`,
+          holds: (v) => 180 - 2 * v.a - v.b === c - t.a,
+          hard: true,
+        });
+      }
+      if (t.a % t.b === 0) s.push({ kind: 'ratio', text: `Vinkeln A är ${t.a / t.b} gånger så stor som vinkeln B.`, holds: (v) => v.a === (t.a / t.b) * v.b, hard: true });
+      s.push({ kind: 'ab', uses: ['a', 'b'], text: `Vinkeln A är ${t.a}° och vinkeln B är ${t.b}°.`, holds: (v) => v.a === t.a && v.b === t.b });
+      if (c !== 90) s.push({ kind: 'cType', text: c > 90 ? 'Vinkeln C är trubbig.' : 'Vinkeln C är spetsig.', holds: (v) => (c > 90 ? 180 - v.a - v.b > 90 : 180 - v.a - v.b < 90) });
+      if (t.a === 90) s.push({ kind: 'right', uses: ['a'], text: 'Vinkeln A är rät.', holds: (v) => v.a === 90 });
+      return s;
+    },
+  },
+];
+
+function overlaps(s1: Statement, s2: Statement): boolean {
+  const u2 = s2.uses ?? [s2.kind];
+  return (s1.uses ?? [s1.kind]).some((u) => u2.includes(u));
+}
+
 /** A–E enligt provets regler, eller null om ett påstående motsäger premissen. */
 function decide(sc: Scenario, s1: Statement, s2: Statement): number | null {
   // Antal möjliga svar: 0, 1 eller 2 (= fler än ett). Avbryter vid andra olika svaret.
@@ -195,22 +340,39 @@ function explain(sc: Scenario, s1: Statement, s2: Statement, answer: number, tru
   return `${p1} ${p2}${tail}`;
 }
 
-export function generateNog(target = 60): Array<Omit<McItem, 'id' | 'delprov'> & { check: () => boolean }> {
-  const rng: Rng = createRng(4242);
+type NogDraft = Omit<McItem, 'id' | 'delprov'> & { check: () => boolean };
+
+/** De första 60 uppgifterna. Ändra inte: deras id:n och dagspussel måste vara oförändrade. */
+export function generateNog(target = 60): NogDraft[] {
+  return generateFrom(SCENARIOS, 4242, target);
+}
+
+/**
+ * Uppgifter som lades till 2026-12-01: procent, medelvärde och vinklar.
+ * Egen slump och egna mallar, så att de äldre uppgifterna inte påverkas.
+ * De kommer med i dagens pussel från startdatumet NOG_EXTRA_SINCE.
+ */
+export const NOG_EXTRA_SINCE = '2026-12-02';
+export function generateNogExtra(target = 40): NogDraft[] {
+  return generateFrom(EXTRA_SCENARIOS, 5151, target).map((d) => ({ ...d, since: NOG_EXTRA_SINCE }));
+}
+
+function generateFrom(scenarios: Scenario[], seed: number, target: number): NogDraft[] {
+  const rng: Rng = createRng(seed);
   const perAnswer = Math.ceil(target / 5);
   const counts = [0, 0, 0, 0, 0];
   const seen = new Set<string>();
-  const out: Array<Omit<McItem, 'id' | 'delprov'> & { check: () => boolean }> = [];
+  const out: NogDraft[] = [];
 
-  const truthPools = new Map(SCENARIOS.map((sc) => [sc, sc.domain.filter(sc.truthOk)]));
+  const truthPools = new Map(scenarios.map((sc) => [sc, sc.domain.filter(sc.truthOk)]));
   for (let attempt = 0; attempt < 20000 && out.length < target; attempt++) {
-    const sc = SCENARIOS[Math.floor(rng() * SCENARIOS.length)];
+    const sc = scenarios[Math.floor(rng() * scenarios.length)];
     const pool = truthPools.get(sc)!;
     const truth = pool[Math.floor(rng() * pool.length)];
     const stmts = shuffle(sc.statements(truth), rng);
     if (stmts.length < 2) continue;
     const [s1, s2] = stmts;
-    if (s1.kind === s2.kind) continue;
+    if (overlaps(s1, s2)) continue;
     const answer = decide(sc, s1, s2);
     if (answer === null || counts[answer] >= perAnswer) continue;
     const key = `${sc.question}|${s1.text}|${s2.text}`;

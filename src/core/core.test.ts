@@ -531,3 +531,28 @@ test('ordfrågor: minst 300 unika ord, och nya ord kommer inte med i pussel för
     assert.ok(!ids.some((id) => lateIds.has(id)), `nytt ord i pusslet ${day}`);
   }
 });
+
+test('Räcker informationen?: minst 100 uppgifter, och de nya har startdatum och blandade svar', () => {
+  const nog = MC_POOL.filter((m) => m.delprov === 'NOG');
+  assert.ok(nog.length >= 100, `bara ${nog.length} uppgifter`);
+  const late = nog.filter((m) => m.since);
+  assert.ok(late.length >= 30, `bara ${late.length} nya uppgifter`);
+  // Minst tre nya sorters uppgifter (mallar), och alla fem svaren förekommer.
+  const kinds = new Set(late.map((m) => m.tags[1]));
+  for (const k of ['rea', 'andel', 'medelvärde', 'vinklar']) assert.ok(kinds.has(k), `mallen ${k} saknas`);
+  for (let a = 0; a < 5; a++) assert.ok(late.some((m) => m.answer === a), `svar ${a} saknas`);
+  // Påståendena i en uppgift är aldrig samma text, och samma par förekommer bara en gång.
+  const pairs = new Set<string>();
+  for (const m of nog) {
+    assert.notEqual(m.statements![0], m.statements![1], m.id);
+    const key = `${m.prompt}|${m.statements!.join('|')}`;
+    assert.ok(!pairs.has(key), `${m.id} finns redan`);
+    pairs.add(key);
+  }
+  // De nya uppgifterna kommer inte med i pussel före sitt startdatum.
+  const lateIds = new Set(late.map((m) => m.id));
+  const first = late.map((m) => m.since!).sort()[0];
+  for (let day = '2026-11-01'; day < first; day = addDays(day, 1)) {
+    assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
+  }
+});

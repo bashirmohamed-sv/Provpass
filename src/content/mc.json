@@ -5672,6 +5672,966 @@
     ]
   },
   {
+    "id": "nog-061",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln C är spetsig.",
+      "Vinkeln B är 21° större än vinkeln A."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 54° eller 55°. (2) ensamt räcker inte: svaret kan till exempel vara 53° eller 55°. Inte ens tillsammans räcker de: svaret kan vara 53° eller 55°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-062",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Två jackor kostade tillsammans 1900 kr före rean.",
+      "På rean kostar jackan 475 kr, vilket är 50 procent mindre än före rean."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-063",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 66° och vinkeln B är 37°.",
+      "Vinklarna A och B är tillsammans 103°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 77°. (2) ensamt räcker: svaret blir 77°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-064",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Om 6 barn till går med i föreningen blir det 26 barn.",
+      "Föreningen har 40 medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 20 barn. (2) ensamt räcker inte: svaret kan till exempel vara 19 barn eller 20 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-065",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinklarna A och B är tillsammans 95°.",
+      "Vinkeln B är 53°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 85°. (2) ensamt räcker inte: svaret kan till exempel vara 84° eller 85°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-066",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Två jackor kostade tillsammans 3000 kr före rean.",
+      "På rean kostar jackan 1200 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1500 kr eller 1600 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-067",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 47° större än vinkeln B.",
+      "Vinkeln A är 89° och vinkeln B är 42°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 47° eller 49°. (2) ensamt räcker: svaret blir 49°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-068",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "Elin fick 12 poäng mer på det andra provet än på det första.",
+      "Medelvärdet av Elins poäng är 22, och på det första provet fick hon 16 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 27 poäng eller 28 poäng. (2) ensamt räcker: svaret blir 28 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-069",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinklarna A och B är tillsammans 140°.",
+      "Vinkeln A är 88° och vinkeln B är 52°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 40°. (2) ensamt räcker: svaret blir 40°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-070",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "Elin fick 2 gånger så många poäng på det andra provet som på det första.",
+      "På det första provet fick Elin 20 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 poäng eller 40 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 39 poäng eller 40 poäng. Tillsammans räcker de: svaret blir 40 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-071",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "På det första provet fick Elin 33 poäng.",
+      "Elin fick sammanlagt 53 poäng på de två proven, och färre poäng på det andra provet än på det första."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. Tillsammans räcker de: svaret blir 20 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-072",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "Elin fick sammanlagt 39 poäng på de två proven, och fler poäng på det andra provet än på det första.",
+      "På det första provet fick Elin 16 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. Tillsammans räcker de: svaret blir 23 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-073",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "Elin fick 6 poäng färre på det andra provet än på det första.",
+      "Medelvärdet av Elins poäng på de två proven är 19."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. Tillsammans räcker de: svaret blir 16 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-074",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "På rean kostar jackan 700 kr, vilket är 50 procent mindre än före rean.",
+      "Den som köper jackan på rean sparar 700 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 1400 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1400 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-075",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln C är 12° mindre än vinkeln A.",
+      "Vinkeln B är 48° större än vinkeln A."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 35° eller 36°. (2) ensamt räcker inte: svaret kan till exempel vara 34° eller 36°. Tillsammans räcker de: svaret blir 36°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-076",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "60 procent av medlemmarna är barn.",
+      "Föreningen har 115 medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 barn eller 69 barn. (2) ensamt räcker inte: svaret kan till exempel vara 68 barn eller 69 barn. Tillsammans räcker de: svaret blir 69 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-077",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Föreningen har 65 medlemmar, och 39 av dem är vuxna.",
+      "Om 6 barn till går med i föreningen blir det 32 barn."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 26 barn. (2) ensamt räcker: svaret blir 26 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-078",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Två jackor kostade tillsammans 2500 kr före rean.",
+      "Rabatten är minst 25 procent."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 1250 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-079",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 64° och vinkeln B är 39°.",
+      "Vinklarna A och B är tillsammans 103°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 77°. (2) ensamt räcker: svaret blir 77°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-080",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Det finns 51 fler vuxna än barn i föreningen.",
+      "Föreningen har 68 vuxna medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. (2) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. Tillsammans räcker de: svaret blir 17 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-081",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln B är 33° större än vinkeln A.",
+      "Vinkeln C är 24° större än vinkeln A."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 63° eller 65°. (2) ensamt räcker inte: svaret kan till exempel vara 64° eller 65°. Tillsammans räcker de: svaret blir 65°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-082",
+    "delprov": "NOG",
+    "prompt": "Elin skrev två prov. Hur många poäng fick hon på det andra provet?",
+    "statements": [
+      "Om Elin hade fått 4 poäng mer på det första provet hade medelvärdet blivit 26.",
+      "Elin fick färre poäng på det andra provet än på det första."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 16 poäng eller 17 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 16 poäng eller 17 poäng. Inte ens tillsammans räcker de: svaret kan vara 16 poäng eller 17 poäng.",
+    "tags": [
+      "nog",
+      "medelvärde"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-083",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Om jackan hade blivit 10 procent dyrare än före rean hade den kostat 1650 kr.",
+      "Den som köper jackan på rean sparar 300 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1500 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-084",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Den som köper jackan på rean sparar 110 kr.",
+      "På rean kostar jackan 990 kr, vilket är 10 procent mindre än före rean."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1000 kr eller 1100 kr. (2) ensamt räcker: svaret blir 1100 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-085",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Om jackan hade blivit 10 procent dyrare än före rean hade den kostat 1375 kr.",
+      "Två jackor kostade tillsammans 2500 kr före rean."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker: svaret blir 1250 kr. (2) ensamt räcker: svaret blir 1250 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-086",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinklarna A och B är tillsammans 130°.",
+      "Vinkeln A är 35°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 50°. (2) ensamt räcker inte: svaret kan till exempel vara 49° eller 50°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-087",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 38°.",
+      "Vinklarna A och B är tillsammans 99°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 80° eller 81°. (2) ensamt räcker: svaret blir 81°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-088",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Om 6 barn till går med i föreningen blir det 63 barn.",
+      "Föreningen har 38 vuxna medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 57 barn. (2) ensamt räcker inte: svaret kan till exempel vara 56 barn eller 57 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-089",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln C är spetsig.",
+      "Yttervinkeln vid C är 139°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 40° eller 41°. (2) ensamt räcker: svaret blir 41°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-090",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Om jackan hade blivit 10 procent dyrare än före rean hade den kostat 1045 kr.",
+      "På rean kostar jackan 475 kr, vilket är 50 procent mindre än före rean."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-091",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Rabatten är 40 procent.",
+      "Två jackor kostade tillsammans 2500 kr före rean."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr. (2) ensamt räcker: svaret blir 1250 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-092",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Föreningen har fler vuxna än barn.",
+      "Föreningen har 126 vuxna medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 13 barn eller 14 barn. (2) ensamt räcker inte: svaret kan till exempel vara 13 barn eller 14 barn. Inte ens tillsammans räcker de: svaret kan vara 13 barn eller 14 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-093",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 66° större än vinkeln B.",
+      "Yttervinkeln vid C är 106°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 74°. (2) ensamt räcker: svaret blir 74°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-094",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "På rean kostar jackan 570 kr, vilket är 40 procent mindre än före rean.",
+      "Om jackan hade blivit 10 procent dyrare än före rean hade den kostat 1045 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-095",
+    "delprov": "NOG",
+    "prompt": "Hur många av medlemmarna i en idrottsförening är barn?",
+    "statements": [
+      "Föreningen har fler vuxna än barn.",
+      "Föreningen har 80 medlemmar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 31 barn eller 32 barn. (2) ensamt räcker inte: svaret kan till exempel vara 31 barn eller 32 barn. Inte ens tillsammans räcker de: svaret kan vara 31 barn eller 32 barn.",
+    "tags": [
+      "nog",
+      "andel"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-096",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Den som köper jackan på rean sparar 345 kr.",
+      "Rabatten är minst 25 procent."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1150 kr eller 1380 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1149 kr eller 1150 kr. Inte ens tillsammans räcker de: svaret kan vara 1150 kr eller 1380 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-097",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln B är 56°.",
+      "Vinklarna A och B är tillsammans 107°."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 73°. (2) ensamt räcker: svaret blir 73°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-098",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Den som köper jackan på rean sparar 200 kr.",
+      "Rabatten är minst 25 procent."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 400 kr eller 500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 499 kr eller 500 kr. Inte ens tillsammans räcker de: svaret kan vara 400 kr eller 500 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-099",
+    "delprov": "NOG",
+    "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
+    "statements": [
+      "Rabatten är mindre än 25 procent.",
+      "Den som köper jackan på rean sparar 190 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 949 kr eller 950 kr. (2) ensamt räcker inte: svaret kan till exempel vara 950 kr eller 1000 kr. Inte ens tillsammans räcker de: svaret kan vara 950 kr eller 1000 kr.",
+    "tags": [
+      "nog",
+      "rea"
+    ],
+    "since": "2026-12-02"
+  },
+  {
+    "id": "nog-100",
+    "delprov": "NOG",
+    "prompt": "Hur stor är vinkeln C i triangeln ABC?",
+    "statements": [
+      "Vinkeln A är 13° större än vinkeln B.",
+      "Vinkeln C är trubbig."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 121° eller 123°. (2) ensamt räcker inte: svaret kan till exempel vara 122° eller 123°. Inte ens tillsammans räcker de: svaret kan vara 121° eller 123°.",
+    "tags": [
+      "nog",
+      "vinklar"
+    ],
+    "since": "2026-12-02"
+  },
+  {
     "id": "dtk-001",
     "delprov": "DTK",
     "prompt": "Vilken månad har det högsta värdet?",
