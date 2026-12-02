@@ -214,3 +214,127 @@ export function generateXyz(): Draft[] {
 
   return out;
 }
+
+/**
+ * Uppgifter som lades till 2026-12-02: ekvationssystem, viktat medelvärde, skala,
+ * kombinatorik, olikheter och procentenheter. De läggs sist (efter generateXyz) så att
+ * de äldre uppgifternas id:n inte ändras, och kommer med i dagens pussel från XYZ_EXTRA_SINCE.
+ */
+export const XYZ_EXTRA_SINCE = '2026-12-03';
+export function generateXyzExtra(): Draft[] {
+  const out: Draft[] = [];
+  const add = (d: Difficulty, prompt: string, o: { options: string[]; answer: number }, explanation: string, tags: string[], check: () => boolean) =>
+    out.push({ prompt, options: o.options, answer: o.answer, difficulty: d, explanation, tags, check, since: XYZ_EXTRA_SINCE });
+  const signed = (n: number) => (n < 0 ? `− ${fmt(-n)}` : `+ ${fmt(n)}`);
+
+  // 19. Ekvationssystem med summa och differens
+  for (const [x, y] of [[7, 3], [12, 5], [9, -2], [15, 8]] as const) {
+    const s = x + y;
+    const d = x - y;
+    add(2, `x + y = ${fmt(s)} och x − y = ${fmt(d)}. Vad är x?`,
+      numeric(x, [y, s, d, s - d, x + 1]),
+      `Addera ekvationerna: 2x = ${fmt(s)} + ${fmt(d)} = ${fmt(s + d)}, så x = ${fmt(x)}. (Då är y = ${fmt(y)}.)`,
+      ['algebra', 'ekvationssystem'], () => x + y === s && x - y === d && (s + d) / 2 === x);
+  }
+
+  // 20. Ekvationssystem där en ekvation multipliceras först
+  for (const [x, y] of [[4, 5], [6, 2], [3, 7]] as const) {
+    const p = 2 * x + 3 * y;
+    const q = x + y;
+    add(3, `2x + 3y = ${p} och x + y = ${q}. Vad är y?`,
+      numeric(y, [x, q, p - q, y + 1, 2 * y]),
+      `Multiplicera den andra ekvationen med 2: 2x + 2y = ${2 * q}. Dra bort den från den första: y = ${p} − ${2 * q} = ${y}.`,
+      ['algebra', 'ekvationssystem'], () => 2 * x + 3 * y === p && x + y === q && p - 2 * q === y);
+  }
+
+  // 21. Viktat medelvärde av två grupper
+  for (const [a, p, b, q] of [[10, 20, 30, 24], [20, 30, 5, 40], [12, 15, 4, 11], [6, 50, 2, 90], [15, 8, 5, 12], [30, 70, 10, 90], [8, 4, 12, 9]] as const) {
+    const mean = (a * p + b * q) / (a + b);
+    const one = (v: number) => fmt(Math.round(v * 10) / 10);
+    add(3, `I en grupp med ${a} elever är medelpoängen ${p}. I en annan grupp med ${b} elever är medelpoängen ${q}. Vad är medelpoängen för alla ${a + b} elever tillsammans?`,
+      numeric(mean, [(p + q) / 2, (b * p + a * q) / (a + b), mean + 1, mean - 1], one),
+      `Den första gruppen har ${a} · ${p} = ${a * p} poäng och den andra ${b} · ${q} = ${b * q} poäng. Totalt ${a * p + b * q} poäng på ${a + b} elever: ${a * p + b * q} / ${a + b} = ${fmt(mean)}. Fällan är att ta medelvärdet av ${p} och ${q}, fast grupperna är olika stora.`,
+      ['medelvärde', 'viktat medelvärde'], () => Number.isInteger(mean) && Math.abs(mean * (a + b) - (a * p + b * q)) < 1e-9);
+  }
+
+  // 22. Skala på karta (längd)
+  for (const [scale, cm] of [[50000, 4], [25000, 6], [100000, 3.5], [20000, 12], [200000, 7], [10000, 9]] as const) {
+    const km = (scale * cm) / 100000;
+    add(2, `På en karta i skala 1 : ${fmt(scale)} är avståndet mellan två gårdar ${fmt(cm)} cm. Hur långt är det i verkligheten?`,
+      numeric(km, [km * 10, km / 10, km * 100, km / 100], (v) => `${fmt(v)} km`),
+      `${fmt(cm)} cm på kartan är ${fmt(cm)} · ${fmt(scale)} = ${fmt(cm * scale)} cm i verkligheten. 1 km = 100 000 cm, så det blir ${fmt(km)} km.`,
+      ['skala', 'enheter'], () => Math.abs((km * 100000) / scale - cm) < 1e-9);
+  }
+
+  // 23. Skala och area: arean skalas med skalan i kvadrat
+  for (const [scale, w, h] of [[100, 3, 4], [50, 10, 6], [200, 2, 3], [100, 5, 2.5]] as const) {
+    const realW = (w * scale) / 100; // meter
+    const realH = (h * scale) / 100;
+    const area = realW * realH;
+    const linear = (w * h * scale) / 10000; // fel: arean skalad bara en gång
+    add(4, `En ritning har skalan 1 : ${scale}. Ett rektangulärt rum är ${fmt(w)} cm × ${fmt(h)} cm på ritningen. Vilken area har rummet i verkligheten?`,
+      numeric(area, [linear, area * 10, area / 10, area * 100], (v) => `${fmt(v)} m²`),
+      `Räkna om sidorna först: ${fmt(w)} cm blir ${fmt(realW)} m och ${fmt(h)} cm blir ${fmt(realH)} m. Arean är ${fmt(realW)} · ${fmt(realH)} = ${fmt(area)} m². Fällan är att bara multiplicera arean med ${scale}; arean växer med ${scale}².`,
+      ['geometri', 'skala', 'area'], () => Math.abs(area - (w * h * scale * scale) / 10000) < 1e-9 && Math.abs(area - linear) > 1e-9);
+  }
+
+  // 24. Kombinatorik: multiplikationsprincipen
+  for (const [a, b, c] of [[3, 4, 2], [2, 5, 3], [4, 3, 5], [6, 2, 3]] as const) {
+    const n = a * b * c;
+    let count = 0;
+    for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) for (let k = 0; k < c; k++) count++;
+    add(2, `En restaurang har ${a} förrätter, ${b} varmrätter och ${c} efterrätter. På hur många sätt kan man välja en förrätt, en varmrätt och en efterrätt?`,
+      numeric(n, [a + b + c, a * b + c, (a + b) * c, 2 * n]),
+      `Varje förrätt kan kombineras med varje varmrätt och varje efterrätt: ${a} · ${b} · ${c} = ${n} sätt. Fällan är att addera antalen.`,
+      ['kombinatorik'], () => count === n);
+  }
+
+  // 25. Kombinatorik: par (handskakningar)
+  for (const [i, n] of [5, 8, 10, 12].entries()) {
+    const pairs = (n * (n - 1)) / 2;
+    // Varannan uppgift får en mindre distraktor, så att rätt svar inte alltid står först.
+    const wrong = i % 2 === 0 ? [n * (n - 1), n * n, (n * (n + 1)) / 2] : [n * (n - 1), n - 1, (n * (n + 1)) / 2];
+    let count = 0;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) count++;
+    add(3, `${n} personer ses på ett möte. Alla skakar hand en gång med var och en av de andra. Hur många handskakningar blir det?`,
+      numeric(pairs, wrong),
+      `Varje person skakar hand med ${n - 1} andra: ${n} · ${n - 1} = ${n * (n - 1)}. Men då räknas varje handskakning två gånger, så det blir ${n * (n - 1)} / 2 = ${pairs}.`,
+      ['kombinatorik'], () => count === pairs);
+  }
+
+  // Heltalslösningar räknas ut genom att prova alla heltal, oberoende av formeln.
+  const ints = Array.from({ length: 201 }, (_, i) => i - 100);
+
+  // 26. Olikhet: största heltal
+  for (const [a, b, c] of [[3, 4, 20], [5, -2, 23], [2, 7, 18], [4, 1, 29]] as const) {
+    const bound = (c - b) / a;
+    const ans = Number.isInteger(bound) ? bound - 1 : Math.floor(bound);
+    const exact = Number.isInteger(bound) ? fmt(bound) : `${frac(c - b, a)} ≈ ${fmt(Math.round(bound * 100) / 100)}`;
+    add(2, `Vilket är det största heltal x som uppfyller ${a}x ${signed(b)} < ${c}?`,
+      numeric(ans, [ans + 1, ans - 1, c - b, ans + 2]),
+      `${a}x < ${c} ${signed(-b)} = ${c - b}, så x < ${exact}. Det största heltalet som är mindre än det är ${fmt(ans)}.${Number.isInteger(bound) ? ` Fällan är att svara ${fmt(bound)}: ${a} · ${fmt(bound)} ${signed(b)} = ${c}, och det är inte mindre än ${c}.` : ''}`,
+      ['algebra', 'olikheter'], () => Math.max(...ints.filter((x) => a * x + b < c)) === ans);
+  }
+
+  // 27. Olikhet med negativ koefficient: tecknet vänds
+  for (const [c, a, b] of [[12, 3, 3], [20, 4, 6], [5, 2, 13]] as const) {
+    const bound = (c - b) / a; // c − ax < b  ⇔  x > (c − b)/a
+    const ans = Number.isInteger(bound) ? bound + 1 : Math.ceil(bound);
+    const flipped = Number.isInteger(bound) ? bound - 1 : Math.floor(bound);
+    add(4, `Vilket är det minsta heltal x som uppfyller ${c} − ${a}x < ${b}?`,
+      numeric(ans, [flipped, -ans, ans + 1, bound, ans - 2]),
+      `Flytta över: −${a}x < ${fmt(b - c)}. Dela med −${a} och vänd olikhetstecknet: x > ${fmt(bound)}. Det minsta heltalet som är större än det är ${fmt(ans)}. Fällan är att glömma att vända tecknet.`,
+      ['algebra', 'olikheter'], () => Math.min(...ints.filter((x) => c - a * x < b)) === ans);
+  }
+
+  // 28. Procent och procentenheter
+  for (const [p1, p2] of [[10, 15], [25, 30], [8, 10], [40, 42], [12, 15], [60, 75]] as const) {
+    const pct = ((p2 - p1) / p1) * 100;
+    add(3, `Andelen elever som cyklar till skolan ökade från ${p1} % till ${p2} %. Med hur många procent ökade andelen?`,
+      numeric(pct, [p2 - p1, ((p2 - p1) / p2) * 100, pct * 2, pct + 10], (v) => `${fmt(v, 0)} %`),
+      `Andelen ökade med ${p2 - p1} procentenheter. Räknat på den gamla andelen är det ${p2 - p1} / ${p1} = ${fmt(pct / 100)} = ${fmt(pct)} %. Fällan är att svara ${p2 - p1} %.`,
+      ['procent', 'procentenheter'], () => Number.isInteger(pct) && Math.abs(p1 * (1 + pct / 100) - p2) < 1e-9);
+  }
+
+  return out;
+}

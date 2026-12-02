@@ -556,3 +556,26 @@ test('Räcker informationen?: minst 100 uppgifter, och de nya har startdatum och
     assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
   }
 });
+
+test('Matteproblem: minst 130 uppgifter, och de nya har startdatum, nya mallar och unika alternativ', () => {
+  const xyz = MC_POOL.filter((m) => m.delprov === 'XYZ');
+  assert.ok(xyz.length >= 130, `bara ${xyz.length} uppgifter`);
+  const late = xyz.filter((m) => m.since);
+  assert.ok(late.length >= 40, `bara ${late.length} nya uppgifter`);
+  // Minst tre nya sorters uppgifter (mallar).
+  const tags = new Set(late.flatMap((m) => m.tags));
+  for (const t of ['ekvationssystem', 'viktat medelvärde', 'skala', 'kombinatorik', 'olikheter', 'procentenheter']) assert.ok(tags.has(t), `mallen ${t} saknas`);
+  // Varje fråga finns en gång och har fyra olika alternativ.
+  const prompts = new Set<string>();
+  for (const m of xyz) {
+    assert.ok(!prompts.has(m.prompt), `${m.id} finns redan`);
+    prompts.add(m.prompt);
+    assert.equal(new Set(m.options).size, 4, m.id);
+  }
+  // De nya uppgifterna kommer inte med i pussel före sitt startdatum.
+  const lateIds = new Set(late.map((m) => m.id));
+  const first = late.map((m) => m.since!).sort()[0];
+  for (let day = '2026-11-01'; day < first; day = addDays(day, 1)) {
+    assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
+  }
+});

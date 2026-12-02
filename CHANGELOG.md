@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 2 december 2026 – Fler uppgifter i Matteproblem
+
+- 45 nya uppgifter i Matteproblem. Nu finns 136 stycken.
+- Sex nya sorters frågor: två ekvationer på en gång, medelvärde för två grupper av olika storlek, skala på kartor och ritningar, hur många sätt något kan väljas på, olikheter (största eller minsta heltal) och skillnaden mellan procent och procentenheter.
+- Alla svar är uträknade och kontrollerade av datorn. Förklaringen säger vilken fälla de fel svaren bygger på.
+- De nya uppgifterna kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Matteproblem några gånger. Säg till om någon fråga är svår att förstå eller om ett facit verkar fel.
+
 ## 1 december 2026 – Fler uppgifter i Räcker informationen?
 
 - 40 nya uppgifter i Räcker informationen?. Nu finns 100 stycken.

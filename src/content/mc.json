@@ -4292,6 +4292,857 @@
     ]
   },
   {
+    "id": "xyz-092",
+    "delprov": "XYZ",
+    "prompt": "x + y = 10 och x − y = 4. Vad är x?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "10"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Addera ekvationerna: 2x = 10 + 4 = 14, så x = 7. (Då är y = 3.)",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-093",
+    "delprov": "XYZ",
+    "prompt": "x + y = 17 och x − y = 7. Vad är x?",
+    "options": [
+      "5",
+      "7",
+      "12",
+      "17"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Addera ekvationerna: 2x = 17 + 7 = 24, så x = 12. (Då är y = 5.)",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-094",
+    "delprov": "XYZ",
+    "prompt": "x + y = 7 och x − y = 11. Vad är x?",
+    "options": [
+      "−2",
+      "7",
+      "9",
+      "11"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Addera ekvationerna: 2x = 7 + 11 = 18, så x = 9. (Då är y = −2.)",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-095",
+    "delprov": "XYZ",
+    "prompt": "x + y = 23 och x − y = 7. Vad är x?",
+    "options": [
+      "7",
+      "8",
+      "15",
+      "23"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Addera ekvationerna: 2x = 23 + 7 = 30, så x = 15. (Då är y = 8.)",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-096",
+    "delprov": "XYZ",
+    "prompt": "2x + 3y = 23 och x + y = 9. Vad är y?",
+    "options": [
+      "4",
+      "5",
+      "9",
+      "14"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Multiplicera den andra ekvationen med 2: 2x + 2y = 18. Dra bort den från den första: y = 23 − 18 = 5.",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-097",
+    "delprov": "XYZ",
+    "prompt": "2x + 3y = 18 och x + y = 8. Vad är y?",
+    "options": [
+      "2",
+      "6",
+      "8",
+      "10"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Multiplicera den andra ekvationen med 2: 2x + 2y = 16. Dra bort den från den första: y = 18 − 16 = 2.",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-098",
+    "delprov": "XYZ",
+    "prompt": "2x + 3y = 27 och x + y = 10. Vad är y?",
+    "options": [
+      "3",
+      "7",
+      "10",
+      "17"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Multiplicera den andra ekvationen med 2: 2x + 2y = 20. Dra bort den från den första: y = 27 − 20 = 7.",
+    "tags": [
+      "algebra",
+      "ekvationssystem"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-099",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 10 elever är medelpoängen 20. I en annan grupp med 30 elever är medelpoängen 24. Vad är medelpoängen för alla 40 elever tillsammans?",
+    "options": [
+      "21",
+      "22",
+      "23",
+      "24"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 10 · 20 = 200 poäng och den andra 30 · 24 = 720 poäng. Totalt 920 poäng på 40 elever: 920 / 40 = 23. Fällan är att ta medelvärdet av 20 och 24, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-100",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 20 elever är medelpoängen 30. I en annan grupp med 5 elever är medelpoängen 40. Vad är medelpoängen för alla 25 elever tillsammans?",
+    "options": [
+      "32",
+      "33",
+      "35",
+      "38"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 20 · 30 = 600 poäng och den andra 5 · 40 = 200 poäng. Totalt 800 poäng på 25 elever: 800 / 25 = 32. Fällan är att ta medelvärdet av 30 och 40, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-101",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 12 elever är medelpoängen 15. I en annan grupp med 4 elever är medelpoängen 11. Vad är medelpoängen för alla 16 elever tillsammans?",
+    "options": [
+      "12",
+      "13",
+      "14",
+      "15"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 12 · 15 = 180 poäng och den andra 4 · 11 = 44 poäng. Totalt 224 poäng på 16 elever: 224 / 16 = 14. Fällan är att ta medelvärdet av 15 och 11, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-102",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 6 elever är medelpoängen 50. I en annan grupp med 2 elever är medelpoängen 90. Vad är medelpoängen för alla 8 elever tillsammans?",
+    "options": [
+      "60",
+      "61",
+      "70",
+      "80"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 6 · 50 = 300 poäng och den andra 2 · 90 = 180 poäng. Totalt 480 poäng på 8 elever: 480 / 8 = 60. Fällan är att ta medelvärdet av 50 och 90, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-103",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 15 elever är medelpoängen 8. I en annan grupp med 5 elever är medelpoängen 12. Vad är medelpoängen för alla 20 elever tillsammans?",
+    "options": [
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 15 · 8 = 120 poäng och den andra 5 · 12 = 60 poäng. Totalt 180 poäng på 20 elever: 180 / 20 = 9. Fällan är att ta medelvärdet av 8 och 12, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-104",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 30 elever är medelpoängen 70. I en annan grupp med 10 elever är medelpoängen 90. Vad är medelpoängen för alla 40 elever tillsammans?",
+    "options": [
+      "75",
+      "76",
+      "80",
+      "85"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 30 · 70 = 2100 poäng och den andra 10 · 90 = 900 poäng. Totalt 3000 poäng på 40 elever: 3000 / 40 = 75. Fällan är att ta medelvärdet av 70 och 90, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-105",
+    "delprov": "XYZ",
+    "prompt": "I en grupp med 8 elever är medelpoängen 4. I en annan grupp med 12 elever är medelpoängen 9. Vad är medelpoängen för alla 20 elever tillsammans?",
+    "options": [
+      "6",
+      "6,5",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Den första gruppen har 8 · 4 = 32 poäng och den andra 12 · 9 = 108 poäng. Totalt 140 poäng på 20 elever: 140 / 20 = 7. Fällan är att ta medelvärdet av 4 och 9, fast grupperna är olika stora.",
+    "tags": [
+      "medelvärde",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-106",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 50 000 är avståndet mellan två gårdar 4 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "0,2 km",
+      "2 km",
+      "20 km",
+      "200 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "4 cm på kartan är 4 · 50 000 = 200 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 2 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-107",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 25 000 är avståndet mellan två gårdar 6 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "0,15 km",
+      "1,5 km",
+      "15 km",
+      "150 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "6 cm på kartan är 6 · 25 000 = 150 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 1,5 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-108",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 100 000 är avståndet mellan två gårdar 3,5 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "0,35 km",
+      "3,5 km",
+      "35 km",
+      "350 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "3,5 cm på kartan är 3,5 · 100 000 = 350 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 3,5 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-109",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 20 000 är avståndet mellan två gårdar 12 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "0,24 km",
+      "2,4 km",
+      "24 km",
+      "240 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "12 cm på kartan är 12 · 20 000 = 240 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 2,4 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-110",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 200 000 är avståndet mellan två gårdar 7 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "1,4 km",
+      "14 km",
+      "140 km",
+      "1400 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "7 cm på kartan är 7 · 200 000 = 1 400 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 14 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-111",
+    "delprov": "XYZ",
+    "prompt": "På en karta i skala 1 : 10 000 är avståndet mellan två gårdar 9 cm. Hur långt är det i verkligheten?",
+    "options": [
+      "0,09 km",
+      "0,9 km",
+      "9 km",
+      "90 km"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "9 cm på kartan är 9 · 10 000 = 90 000 cm i verkligheten. 1 km = 100 000 cm, så det blir 0,9 km.",
+    "tags": [
+      "skala",
+      "enheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-112",
+    "delprov": "XYZ",
+    "prompt": "En ritning har skalan 1 : 100. Ett rektangulärt rum är 3 cm × 4 cm på ritningen. Vilken area har rummet i verkligheten?",
+    "options": [
+      "0,12 m²",
+      "1,2 m²",
+      "12 m²",
+      "120 m²"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Räkna om sidorna först: 3 cm blir 3 m och 4 cm blir 4 m. Arean är 3 · 4 = 12 m². Fällan är att bara multiplicera arean med 100; arean växer med 100².",
+    "tags": [
+      "geometri",
+      "skala",
+      "area"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-113",
+    "delprov": "XYZ",
+    "prompt": "En ritning har skalan 1 : 50. Ett rektangulärt rum är 10 cm × 6 cm på ritningen. Vilken area har rummet i verkligheten?",
+    "options": [
+      "0,3 m²",
+      "1,5 m²",
+      "15 m²",
+      "150 m²"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Räkna om sidorna först: 10 cm blir 5 m och 6 cm blir 3 m. Arean är 5 · 3 = 15 m². Fällan är att bara multiplicera arean med 50; arean växer med 50².",
+    "tags": [
+      "geometri",
+      "skala",
+      "area"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-114",
+    "delprov": "XYZ",
+    "prompt": "En ritning har skalan 1 : 200. Ett rektangulärt rum är 2 cm × 3 cm på ritningen. Vilken area har rummet i verkligheten?",
+    "options": [
+      "0,12 m²",
+      "2,4 m²",
+      "24 m²",
+      "240 m²"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Räkna om sidorna först: 2 cm blir 4 m och 3 cm blir 6 m. Arean är 4 · 6 = 24 m². Fällan är att bara multiplicera arean med 200; arean växer med 200².",
+    "tags": [
+      "geometri",
+      "skala",
+      "area"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-115",
+    "delprov": "XYZ",
+    "prompt": "En ritning har skalan 1 : 100. Ett rektangulärt rum är 5 cm × 2,5 cm på ritningen. Vilken area har rummet i verkligheten?",
+    "options": [
+      "0,125 m²",
+      "1,25 m²",
+      "12,5 m²",
+      "125 m²"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Räkna om sidorna först: 5 cm blir 5 m och 2,5 cm blir 2,5 m. Arean är 5 · 2,5 = 12,5 m². Fällan är att bara multiplicera arean med 100; arean växer med 100².",
+    "tags": [
+      "geometri",
+      "skala",
+      "area"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-116",
+    "delprov": "XYZ",
+    "prompt": "En restaurang har 3 förrätter, 4 varmrätter och 2 efterrätter. På hur många sätt kan man välja en förrätt, en varmrätt och en efterrätt?",
+    "options": [
+      "9",
+      "14",
+      "24",
+      "48"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Varje förrätt kan kombineras med varje varmrätt och varje efterrätt: 3 · 4 · 2 = 24 sätt. Fällan är att addera antalen.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-117",
+    "delprov": "XYZ",
+    "prompt": "En restaurang har 2 förrätter, 5 varmrätter och 3 efterrätter. På hur många sätt kan man välja en förrätt, en varmrätt och en efterrätt?",
+    "options": [
+      "10",
+      "13",
+      "21",
+      "30"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Varje förrätt kan kombineras med varje varmrätt och varje efterrätt: 2 · 5 · 3 = 30 sätt. Fällan är att addera antalen.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-118",
+    "delprov": "XYZ",
+    "prompt": "En restaurang har 4 förrätter, 3 varmrätter och 5 efterrätter. På hur många sätt kan man välja en förrätt, en varmrätt och en efterrätt?",
+    "options": [
+      "12",
+      "17",
+      "35",
+      "60"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Varje förrätt kan kombineras med varje varmrätt och varje efterrätt: 4 · 3 · 5 = 60 sätt. Fällan är att addera antalen.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-119",
+    "delprov": "XYZ",
+    "prompt": "En restaurang har 6 förrätter, 2 varmrätter och 3 efterrätter. På hur många sätt kan man välja en förrätt, en varmrätt och en efterrätt?",
+    "options": [
+      "11",
+      "15",
+      "24",
+      "36"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Varje förrätt kan kombineras med varje varmrätt och varje efterrätt: 6 · 2 · 3 = 36 sätt. Fällan är att addera antalen.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-120",
+    "delprov": "XYZ",
+    "prompt": "5 personer ses på ett möte. Alla skakar hand en gång med var och en av de andra. Hur många handskakningar blir det?",
+    "options": [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Varje person skakar hand med 4 andra: 5 · 4 = 20. Men då räknas varje handskakning två gånger, så det blir 20 / 2 = 10.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-121",
+    "delprov": "XYZ",
+    "prompt": "8 personer ses på ett möte. Alla skakar hand en gång med var och en av de andra. Hur många handskakningar blir det?",
+    "options": [
+      "7",
+      "28",
+      "36",
+      "56"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Varje person skakar hand med 7 andra: 8 · 7 = 56. Men då räknas varje handskakning två gånger, så det blir 56 / 2 = 28.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-122",
+    "delprov": "XYZ",
+    "prompt": "10 personer ses på ett möte. Alla skakar hand en gång med var och en av de andra. Hur många handskakningar blir det?",
+    "options": [
+      "45",
+      "55",
+      "90",
+      "100"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Varje person skakar hand med 9 andra: 10 · 9 = 90. Men då räknas varje handskakning två gånger, så det blir 90 / 2 = 45.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-123",
+    "delprov": "XYZ",
+    "prompt": "12 personer ses på ett möte. Alla skakar hand en gång med var och en av de andra. Hur många handskakningar blir det?",
+    "options": [
+      "11",
+      "66",
+      "78",
+      "132"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Varje person skakar hand med 11 andra: 12 · 11 = 132. Men då räknas varje handskakning två gånger, så det blir 132 / 2 = 66.",
+    "tags": [
+      "kombinatorik"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-124",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det största heltal x som uppfyller 3x + 4 < 20?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "16"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "3x < 20 − 4 = 16, så x < 16/3 ≈ 5,33. Det största heltalet som är mindre än det är 5.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-125",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det största heltal x som uppfyller 5x − 2 < 23?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "25"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "5x < 23 + 2 = 25, så x < 5. Det största heltalet som är mindre än det är 4. Fällan är att svara 5: 5 · 5 − 2 = 23, och det är inte mindre än 23.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-126",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det största heltal x som uppfyller 2x + 7 < 18?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "11"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "2x < 18 − 7 = 11, så x < 11/2 ≈ 5,5. Det största heltalet som är mindre än det är 5.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-127",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det största heltal x som uppfyller 4x + 1 < 29?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "28"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "4x < 29 − 1 = 28, så x < 7. Det största heltalet som är mindre än det är 6. Fällan är att svara 7: 4 · 7 + 1 = 29, och det är inte mindre än 29.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-128",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det minsta heltal x som uppfyller 12 − 3x < 3?",
+    "options": [
+      "−4",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Flytta över: −3x < −9. Dela med −3 och vänd olikhetstecknet: x > 3. Det minsta heltalet som är större än det är 4. Fällan är att glömma att vända tecknet.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-129",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det minsta heltal x som uppfyller 20 − 4x < 6?",
+    "options": [
+      "−4",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Flytta över: −4x < −14. Dela med −4 och vänd olikhetstecknet: x > 3,5. Det minsta heltalet som är större än det är 4. Fällan är att glömma att vända tecknet.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-130",
+    "delprov": "XYZ",
+    "prompt": "Vilket är det minsta heltal x som uppfyller 5 − 2x < 13?",
+    "options": [
+      "−5",
+      "−3",
+      "−2",
+      "3"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Flytta över: −2x < 8. Dela med −2 och vänd olikhetstecknet: x > −4. Det minsta heltalet som är större än det är −3. Fällan är att glömma att vända tecknet.",
+    "tags": [
+      "algebra",
+      "olikheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-131",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 10 % till 15 %. Med hur många procent ökade andelen?",
+    "options": [
+      "5 %",
+      "33 %",
+      "50 %",
+      "100 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 5 procentenheter. Räknat på den gamla andelen är det 5 / 10 = 0,5 = 50 %. Fällan är att svara 5 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-132",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 25 % till 30 %. Med hur många procent ökade andelen?",
+    "options": [
+      "5 %",
+      "17 %",
+      "20 %",
+      "40 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 5 procentenheter. Räknat på den gamla andelen är det 5 / 25 = 0,2 = 20 %. Fällan är att svara 5 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-133",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 8 % till 10 %. Med hur många procent ökade andelen?",
+    "options": [
+      "2 %",
+      "20 %",
+      "25 %",
+      "50 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 2 procentenheter. Räknat på den gamla andelen är det 2 / 8 = 0,25 = 25 %. Fällan är att svara 2 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-134",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 40 % till 42 %. Med hur många procent ökade andelen?",
+    "options": [
+      "2 %",
+      "5 %",
+      "10 %",
+      "15 %"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 2 procentenheter. Räknat på den gamla andelen är det 2 / 40 = 0,05 = 5 %. Fällan är att svara 2 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-135",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 12 % till 15 %. Med hur många procent ökade andelen?",
+    "options": [
+      "3 %",
+      "20 %",
+      "25 %",
+      "50 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 3 procentenheter. Räknat på den gamla andelen är det 3 / 12 = 0,25 = 25 %. Fällan är att svara 3 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
+    "id": "xyz-136",
+    "delprov": "XYZ",
+    "prompt": "Andelen elever som cyklar till skolan ökade från 60 % till 75 %. Med hur många procent ökade andelen?",
+    "options": [
+      "15 %",
+      "20 %",
+      "25 %",
+      "50 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Andelen ökade med 15 procentenheter. Räknat på den gamla andelen är det 15 / 60 = 0,25 = 25 %. Fällan är att svara 15 %.",
+    "tags": [
+      "procent",
+      "procentenheter"
+    ],
+    "since": "2026-12-03"
+  },
+  {
     "id": "nog-001",
     "delprov": "NOG",
     "prompt": "Vad är x?",
