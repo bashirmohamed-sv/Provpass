@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 3 december 2026 – Fler uppgifter i Jämför storlekar
+
+- 60 nya uppgifter i Jämför storlekar. Nu finns 212 stycken.
+- Åtta nya sorters frågor: två bråk mot varandra, priser som ändras flera gånger i rad, olikheter med två okända tal, trianglar och cirklar, median och medelvärde, rester vid division, enheter (till exempel m² och cm², km/h och m/s) och hur många sätt något kan ordnas eller väljas på.
+- Fler av de nya frågorna har svaret "Kan ej avgöras", som tidigare var ovanligt. Förklaringen visar då två exempel som ger olika svar.
+- Alla svar är uträknade och kontrollerade av datorn.
+- De nya uppgifterna kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Jämför storlekar några gånger. Säg till om någon fråga är svår att förstå eller om ett facit verkar fel.
+
 ## 2 december 2026 – Fler uppgifter i Matteproblem
 
 - 45 nya uppgifter i Matteproblem. Nu finns 136 stycken.

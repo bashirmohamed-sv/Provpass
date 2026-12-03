@@ -579,3 +579,24 @@ test('Matteproblem: minst 130 uppgifter, och de nya har startdatum, nya mallar o
     assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
   }
 });
+
+test('Jämför storlekar: minst 200 uppgifter, och de nya har startdatum, nya mallar och blandade svar', () => {
+  assert.ok(KVA_POOL.length >= 200, `bara ${KVA_POOL.length} uppgifter`);
+  const late = KVA_POOL.filter((k) => k.since);
+  assert.ok(late.length >= 40, `bara ${late.length} nya uppgifter`);
+  // Minst tre nya sorters uppgifter (mallar), och alla fyra svaren förekommer.
+  const tags = new Set(late.flatMap((k) => k.tags));
+  for (const t of ['jämförelse', 'pythagoras', 'median', 'delbarhet', 'enheter', 'kombinatorik']) assert.ok(tags.has(t), `mallen ${t} saknas`);
+  for (const a of ['A', 'B', 'C', 'D']) assert.ok(late.some((k) => k.answer === a), `svar ${a} saknas`);
+  // Samma jämförelse förekommer bara en gång, och de nya ligger sist.
+  const keys = new Set(KVA_POOL.map((k) => `${k.premise}|${k.quantityI}|${k.quantityII}`));
+  assert.equal(keys.size, KVA_POOL.length);
+  const firstLate = KVA_POOL.findIndex((k) => k.since);
+  assert.ok(KVA_POOL.slice(firstLate).every((k) => k.since), 'nya uppgifter ska ligga sist');
+  // De nya uppgifterna kommer inte med i pussel före sitt startdatum.
+  const lateIds = new Set(late.map((k) => k.id));
+  const first = late.map((k) => k.since!).sort()[0];
+  for (let day = '2026-11-01'; day < first; day = addDays(day, 1)) {
+    assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
+  }
+});

@@ -9,7 +9,7 @@ import { CHARTS, generateDtk, generateMapItems, MAPS } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog, generateNogExtra } from './gen-nog';
 import { generateXyz, generateXyzExtra } from './gen-xyz';
-import { decide, generateDrafts } from './kva-templates';
+import { decide, generateDrafts, generateDraftsExtra } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
 import { ORD_ROWS } from './ord-source';
 import { PASSAGES } from './reading-source';
@@ -37,14 +37,18 @@ ORD_ROWS.forEach((row, i) => {
 // ---------- KVA ----------
 const kva: KvaItem[] = [];
 const seenKva = new Set<string>();
-for (const d of generateDrafts()) {
+// Nya mallar läggs sist så att äldre id:n inte ändras.
+for (const d of [...generateDrafts(), ...generateDraftsExtra()]) {
   const key = `${d.premise}|${d.quantityI}|${d.quantityII}`;
-  if (seenKva.has(key)) continue;
+  if (seenKva.has(key)) {
+    if (d.since) fail(`Ny KVA-uppgift finns redan: "${key}"`);
+    continue;
+  }
   seenKva.add(key);
   const id = `kva-${pad(kva.length + 1)}`;
   const answer = decide(d.samples);
   if (d.expected && d.expected !== answer) fail(`${id}: mallen förväntar ${d.expected} men uträkningen ger ${answer} för "${key}"`);
-  kva.push({ id, delprov: 'KVA', premise: d.premise, quantityI: d.quantityI, quantityII: d.quantityII, answer, difficulty: d.difficulty, explanation: d.explanation, tags: d.tags });
+  kva.push({ id, delprov: 'KVA', premise: d.premise, quantityI: d.quantityI, quantityII: d.quantityII, answer, difficulty: d.difficulty, explanation: d.explanation, tags: d.tags, ...(d.since ? { since: d.since } : {}) });
 }
 
 // ---------- Flervalsdelprov ----------
@@ -122,7 +126,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 300, KVA: 150, MEK: 30, LÄS: 15, ELF: 15, XYZ: 130, NOG: 100, DTK: 40 };
+const MIN: Record<Delprov, number> = { ORD: 300, KVA: 200, MEK: 30, LÄS: 15, ELF: 15, XYZ: 130, NOG: 100, DTK: 40 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);
