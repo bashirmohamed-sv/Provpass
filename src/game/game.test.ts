@@ -88,3 +88,27 @@ test('resultatrubriken säger bara fullträff när allt var rätt', () => {
   assert.match(resultHeadline({ ...base, correct: 10 } as never), /Fullträff/);
   assert.doesNotMatch(resultHeadline({ ...base, correct: 8 } as never), /Fullträff/);
 });
+
+import mcItems from '../content/mc.json';
+test('diagram: etiketterna under staplar och linjer får plats bredvid varandra', () => {
+  // Ungefärlig textbredd i px vid 12 px text (ungefär 0,55 × storleken per tecken i ett vanligt typsnitt).
+  const width = (text: string) => text.length * 12 * 0.55;
+  const xy = (charts as { kind: string }[]).filter((c) => c.kind === 'bar' || c.kind === 'line') as Parameters<typeof layoutAny>[0][];
+  for (const c of xy) {
+    const l = layoutAny(c);
+    const labels = l.shapes.filter((s) => s.t === 'text' && s.y === l.height - 8) as { x: number; text: string }[];
+    for (let i = 1; i < labels.length; i++) {
+      const gap = labels[i].x - labels[i - 1].x;
+      assert.ok(gap >= (width(labels[i].text) + width(labels[i - 1].text)) / 2 + 4, `${c.id}: "${labels[i - 1].text}" och "${labels[i].text}" krockar`);
+    }
+  }
+});
+
+test('diagram: varje diagram har frågor, och ett diagrams frågor har samma startdatum', () => {
+  const dtk = (mcItems as { delprov: string; chartId?: string; since?: string }[]).filter((m) => m.delprov === 'DTK');
+  for (const c of charts as { id: string }[]) {
+    const qs = dtk.filter((m) => m.chartId === c.id);
+    assert.ok(qs.length >= 3, `${c.id} har bara ${qs.length} frågor`);
+    assert.equal(new Set(qs.map((q) => q.since ?? '')).size, 1, `${c.id}: frågorna har olika startdatum`);
+  }
+});

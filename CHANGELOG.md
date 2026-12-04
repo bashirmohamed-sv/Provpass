@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 4 december 2026 – Fler diagram och kartor
+
+- 5 nya diagram och tabeller: resenärer på en busslinje, medlemmar i två idrottsföreningar, teaterbiljetter, nederbörd på två orter och anställda i ett företag.
+- 2 nya kartor: övernattningar under en sommar och hur många som pendlar med buss eller tåg.
+- Nya sorters frågor: hur stor andel av helheten något är (i procent), var skillnaden mellan två linjer eller staplar är störst, och hur många kommuner som gränsar till en viss kommun.
+- Alla svar är uträknade och kontrollerade av datorn. På de nya kartorna möts inga kommuner bara i ett hörn, så grannfrågorna kan bara tolkas på ett sätt.
+- De nya diagrammen kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Diagram och tabeller några gånger från och med i morgon. Säg till om något diagram är svårt att läsa på telefonen eller om ett facit verkar fel.
+
 ## 3 december 2026 – Fler uppgifter i Jämför storlekar
 
 - 60 nya uppgifter i Jämför storlekar. Nu finns 212 stycken.

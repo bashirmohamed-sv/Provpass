@@ -42,7 +42,23 @@ export const CHARTS: ChartSpec[] = [
  * mening, och om procentuell förändring är meningsfull (bara över tid, och inte
  * för temperaturer eller andelar i procent, där förändringen anges i procentenheter).
  */
-const META: Record<string, { noun: string; pct: 'categories' | 'columns' | 'series' | null }> = {
+interface ChartMeta {
+  noun: string;
+  pct: 'categories' | 'columns' | 'series' | null;
+  /**
+   * Andelsfråga (bara nya diagram): hur stor del av en helhet som ett värde utgör.
+   * whole = 'series' betyder alla kategorier i serien/kolumnen, 'category' alla serier för kategorin/raden.
+   */
+  share?: { cat: string; series: string; whole: 'series' | 'category'; prompt: string };
+  /** Fråga om var skillnaden mellan de två serierna är störst (bara nya diagram med två serier). */
+  gap?: boolean;
+}
+
+/** Substantiv som tar "vilken" i stället för "vilket". */
+const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning']);
+const which = (noun: string) => `${EN_NOUNS.has(noun) ? 'Vilken' : 'Vilket'} ${noun}`;
+
+const META: Record<string, ChartMeta> = {
   'dtk-bibliotek': { noun: 'månad', pct: 'categories' },
   'dtk-cyklar': { noun: 'kvartal', pct: 'categories' },
   'dtk-temp': { noun: 'månad', pct: null },
@@ -112,10 +128,15 @@ function labelOptions(correct: string, all: string[], rng: Rng) {
 export function generateDtk(): Draft[] {
   const rng = createRng(777);
   const out: Draft[] = [];
-  const u = (c: ChartSpec) => c.unit;
+  for (const c of CHARTS) out.push(...chartQuestions(c, META[c.id], rng));
+  return out;
+}
 
-  for (const c of CHARTS) {
-    const meta = META[c.id];
+/** Frågorna till ett diagram eller en tabell. Samma slumpkälla används i tur och ordning. */
+function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefined, rng: Rng): Draft[] {
+  const out: Draft[] = [];
+  const u = (c: ChartSpec) => c.unit;
+  {
     if (!meta) throw new Error(`DTK: META saknas för ${c.id}`);
     const all = cells(c);
     const seriesNames = c.kind === 'table' ? c.columns : c.series.map((s) => s.name);
@@ -133,7 +154,7 @@ export function generateDtk(): Draft[] {
       const winners = vals.filter((x) => x.v === max);
       if (winners.length === 1 && cats.length >= 4) {
         out.push({
-          prompt: `Vilket ${meta.noun} har det högsta värdet${where(s0)}?`.replace(/^Vilket (månad|frukt|löpare|sektor|åldersgrupp)/, "Vilken $1"),
+          prompt: `${which(meta.noun)} har det högsta värdet${where(s0)}?`,
           ...labelOptions(winners[0].cat, cats, rng),
           difficulty: 1, chartId: c.id, tags: ['dtk', 'avläsning'],
           explanation: `${winners[0].cat} har ${fmt(max)} ${u(c)}${where(s0)}, mer än alla andra.`,
@@ -239,8 +260,83 @@ export function generateDtk(): Draft[] {
         });
       }
     }
+
+    // Fråga 5 (nya diagram): hur stor andel av helheten ett värde utgör, i hela procent.
+    if (meta.share) {
+      const { cat, series, whole, prompt } = meta.share;
+      const part = get(cat, series);
+      const parts = whole === 'series' ? cats.map((x) => ({ name: x, v: get(x, series) })) : seriesNames.map((x) => ({ name: x, v: get(cat, x) }));
+      const total = parts.reduce((s, p) => s + p.v, 0);
+      const exact = (part / total) * 100;
+      const pct = Math.round(exact);
+      // Vanliga fel: dela med helheten utan det egna värdet, eller med fel helhet (den andra riktningen i tabellen).
+      const rest = total - part;
+      const other = whole === 'series' ? seriesNames.reduce((s, x) => s + get(cat, x), 0) : cats.reduce((s, x) => s + get(x, series), 0);
+      const wrong = [Math.round((part / rest) * 100), Math.round((part / other) * 100), pct + 10, pct - 10, pct + 5, pct - 5].filter((v) => v > 0 && v < 100);
+      out.push({
+        prompt: `${prompt} Avrunda till hela procent.`,
+        ...spaced(pct, wrong, 4, rng, (v) => `${fmt(v)} %`),
+        difficulty: 3, chartId: c.id, tags: ['dtk', 'procent', 'andel'],
+        explanation: `Helheten är ${parts.map((p) => fmt(p.v)).join(' + ')} = ${fmt(total)}. Andelen är ${fmt(part)} / ${fmt(total)} ≈ ${fmt(exact, 1)} %, alltså ${pct} %.`,
+        // Rätt avrundat, och inte så nära en halv procent att avläsningen avgör svaret.
+        check: () => Math.abs(exact - pct) <= 0.5 && Math.abs(Math.abs(exact - Math.trunc(exact)) - 0.5) > 0.1,
+      });
+    }
+
+    // Fråga 6 (nya diagram): var skillnaden mellan de två serierna är störst.
+    if (meta.gap) {
+      if (seriesNames.length !== 2) throw new Error(`DTK: ${c.id} måste ha två serier för skillnadsfrågan`);
+      const diffs = cats.map((cat) => ({ cat, d: Math.abs(get(cat, s0) - get(cat, sLast)) }));
+      const max = Math.max(...diffs.map((x) => x.d));
+      const winner = diffs.find((x) => x.d === max)!;
+      const second = Math.max(...diffs.filter((x) => x !== winner).map((x) => x.d));
+      out.push({
+        prompt: `${which(meta.noun)} var skillnaden mellan ${s0} och ${sLast} störst?`,
+        ...labelOptions(winner.cat, cats, rng),
+        difficulty: 3, chartId: c.id, tags: ['dtk', 'skillnad'],
+        explanation: `${winner.cat}: ${fmt(get(winner.cat, s0))} och ${fmt(get(winner.cat, sLast))}, skillnad ${fmt(max)} ${u(c)}. Ingen annan skillnad är större än ${fmt(second)}.`,
+        // Exakt en största skillnad, och tydligt större än näst största.
+        check: () => diffs.filter((x) => x.d === max).length === 1 && max - second >= 5,
+      });
+    }
   }
   return out;
+}
+
+// ---------- Fler diagram (tillagda 2026-12-04) ----------
+// Egna startdatum och egen slumpkälla, så att äldre uppgifter och dagspussel inte ändras.
+
+/** Första pusseldag då de nya diagrammen och kartorna får komma i dagens pussel. */
+export const EXTRA_SINCE = '2026-12-05';
+
+export const CHARTS_EXTRA: Exclude<ChartSpec, MapSpec>[] = [
+  { id: 'dtk-buss', kind: 'bar', title: 'Resenärer per veckodag på en busslinje', unit: 'hundratal resenärer', source: SOURCE,
+    categories: ['mån', 'tis', 'ons', 'tor', 'fre', 'lör', 'sön'], series: [{ name: 'Resenärer', values: [34, 36, 35, 38, 42, 21, 15] }] },
+  { id: 'dtk-foreningar', kind: 'line', title: 'Antal medlemmar i två idrottsföreningar', unit: 'antal medlemmar', source: SOURCE,
+    categories: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Eken', values: [210, 180, 150, 175, 205, 230, 260] }, { name: 'Linden', values: [240, 230, 215, 220, 225, 228, 235] }] },
+  { id: 'dtk-biljetter', kind: 'table', title: 'Sålda biljetter till en teater per dag och biljettyp', unit: 'antal biljetter', source: SOURCE,
+    columns: ['Vuxen', 'Student', 'Barn'], rows: [{ label: 'Torsdag', values: [140, 60, 20] }, { label: 'Fredag', values: [210, 85, 15] }, { label: 'Lördag', values: [260, 70, 90] }, { label: 'Söndag', values: [120, 25, 150] }] },
+  { id: 'dtk-nederbord', kind: 'bar', title: 'Nederbörd per årstid på två orter', unit: 'mm', source: SOURCE,
+    categories: ['Vinter', 'Vår', 'Sommar', 'Höst'], series: [{ name: 'Strandby', values: [180, 120, 160, 240] }, { name: 'Fjällsta', values: [150, 90, 210, 170] }] },
+  { id: 'dtk-anstallda', kind: 'table', title: 'Anställda per avdelning i ett företag', unit: 'antal anställda', source: SOURCE,
+    columns: ['2021', '2023', '2025'], rows: [{ label: 'Försäljning', values: [42, 48, 55] }, { label: 'Produktion', values: [120, 110, 96] }, { label: 'Ekonomi', values: [15, 16, 16] }, { label: 'IT', values: [18, 24, 33] }, { label: 'Kundtjänst', values: [30, 36, 30] }] },
+];
+
+const META_EXTRA: Record<string, ChartMeta> = {
+  'dtk-buss': { noun: 'veckodag', pct: null,
+    share: { cat: 'fre', series: 'Resenärer', whole: 'series', prompt: 'Hur stor andel av veckans resenärer reste på fredagen?' } },
+  'dtk-foreningar': { noun: 'år', pct: 'categories', gap: true },
+  'dtk-biljetter': { noun: 'dag', pct: null,
+    share: { cat: 'Söndag', series: 'Barn', whole: 'category', prompt: 'Hur stor andel av biljetterna på söndagen var barnbiljetter?' } },
+  'dtk-nederbord': { noun: 'årstid', pct: null, gap: true,
+    share: { cat: 'Höst', series: 'Strandby', whole: 'series', prompt: 'Hur stor andel av årets nederbörd i Strandby kom på hösten?' } },
+  'dtk-anstallda': { noun: 'avdelning', pct: 'columns',
+    share: { cat: 'IT', series: '2025', whole: 'series', prompt: 'Hur stor andel av de anställda arbetade på IT år 2025?' } },
+};
+
+export function generateDtkExtra(): Draft[] {
+  const rng = createRng(1204);
+  return CHARTS_EXTRA.flatMap((c) => chartQuestions(c, META_EXTRA[c.id], rng)).map((d) => ({ ...d, since: EXTRA_SINCE }));
 }
 
 // ---------- Kartor (tillagda 2026-11-29) ----------
@@ -283,20 +379,41 @@ export const MAPS: MapSpec[] = [
 
 const listNames = (names: string[]) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} och ${names[names.length - 1]}`);
 
+/** Vad frågorna om en karta ska handla om. */
+interface MapMeta {
+  /** Fråga efter lägsta i stället för högsta värdet. */
+  lowest?: boolean;
+  /** För kartor i procent: vad andelen gäller (fråga om skillnad i procentenheter). */
+  pctWhat?: { prompt: string; most: string; least: string };
+  /** Fråga om hur många kommuner som gränsar till en kommun (bara nya kartor). */
+  countNeighbors?: boolean;
+}
+
+const MAP_META: Record<string, MapMeta> = {
+  'dtk-karta-folk': {},
+  'dtk-karta-bostader': { lowest: true },
+  'dtk-karta-skog': { pctWhat: { prompt: 'Hur många procentenheter större är andelen skog i den kommun som har mest skog än i den som har minst?', most: 'Mest skog', least: 'minst' } },
+};
+
 /** Tre frågor per karta: avläsning, grannar och en beräkning. */
 export function generateMapItems(): Draft[] {
   const rng = createRng(4242);
+  return MAPS.flatMap((m) => mapQuestions(m, MAP_META[m.id], MAPS_SINCE, rng));
+}
+
+function mapQuestions(m: MapSpec, meta: MapMeta | undefined, since: string, rng: Rng): Draft[] {
+  if (!meta) throw new Error(`DTK: MAP_META saknas för ${m.id}`);
   const out: Draft[] = [];
-  for (const m of MAPS) {
+  {
     const regs = mapRegions(m);
     const name = (k: string) => regs.find((r) => r.key === k)!.name;
     const value = (k: string) => regs.find((r) => r.key === k)!.value;
     const names = regs.map((r) => r.name);
-    const base = { chartId: m.id, since: MAPS_SINCE };
+    const base = { chartId: m.id, since };
 
     // 1. Högsta eller lägsta värdet.
     {
-      const lowest = m.id === 'dtk-karta-bostader';
+      const lowest = !!meta.lowest;
       const target = lowest ? Math.min(...regs.map((r) => r.value)) : Math.max(...regs.map((r) => r.value));
       const winner = regs.find((r) => r.value === target)!;
       out.push({
@@ -330,16 +447,17 @@ export function generateMapItems(): Draft[] {
 
     // 3. Beräkning: summa för grannarna (antal) eller skillnad (procent).
     if (m.unit === 'procent') {
+      if (!meta.pctWhat) throw new Error(`DTK: ${m.id} är i procent men saknar pctWhat`);
       const sorted = [...regs].sort((a, b) => b.value - a.value);
       const hi = sorted[0];
       const lo = sorted[sorted.length - 1];
       const diff = hi.value - lo.value;
       out.push({
         ...base,
-        prompt: `Hur många procentenheter större är andelen skog i den kommun som har mest skog än i den som har minst?`,
+        prompt: meta.pctWhat.prompt,
         ...spaced(diff, [hi.value, lo.value, diff - 10, diff + 10, diff - 5, diff + 5], 4, rng, (v) => fmt(v)),
         difficulty: 2, tags: ['dtk', 'karta', 'beräkning'],
-        explanation: `Mest skog har ${hi.name} (${hi.value} procent) och minst har ${lo.name} (${lo.value} procent). ${hi.value} − ${lo.value} = ${diff} procentenheter.`,
+        explanation: `${meta.pctWhat.most} har ${hi.name} (${hi.value} procent) och ${meta.pctWhat.least} har ${lo.name} (${lo.value} procent). ${hi.value} − ${lo.value} = ${diff} procentenheter.`,
         check: () => diff === Math.max(...regs.map((r) => r.value)) - Math.min(...regs.map((r) => r.value)),
       });
     } else {
@@ -357,6 +475,82 @@ export function generateMapItems(): Draft[] {
         check: () => sum === y.neighbors.map(value).reduce((a, b) => a + b, 0),
       });
     }
+
+    // 4. (Nya kartor) Hur många kommuner gränsar till en kommun? Välj en kommun som har minst tre
+    // grannar men inte gränsar till alla, så att svaret inte alltid blir "alla andra".
+    if (meta.countNeighbors) {
+      const z = regs.filter((r) => r.neighbors.length >= 3 && r.neighbors.length <= regs.length - 2).sort((a, b) => b.neighbors.length - a.neighbors.length || b.key.localeCompare(a.key))[0];
+      if (!z) throw new Error(`DTK: ${m.id} saknar en kommun för grannfrågan`);
+      const n = z.neighbors.length;
+      // Fyra heltal i följd som innehåller rätt svar, utan noll och utan fler än det finns andra kommuner.
+      const lowStart = Math.max(1, Math.min(n - Math.floor(rng() * 4), regs.length - 4));
+      const nums = [0, 1, 2, 3].map((i) => lowStart + i);
+      out.push({
+        ...base,
+        prompt: `Hur många kommuner gränsar till ${z.name}?`,
+        options: nums.map((v) => fmt(v)), answer: nums.indexOf(n),
+        difficulty: 2, tags: ['dtk', 'karta', 'grannar'],
+        explanation: `${z.name} gränsar till ${listNames(z.neighbors.map(name))}, alltså ${n} kommuner. Kommuner som bara möts i ett hörn räknas inte.`,
+        check: () => nums.includes(n) && nums.every((v) => v >= 1 && v <= regs.length - 1),
+      });
+    }
   }
   return out;
+}
+
+// ---------- Fler kartor (tillagda 2026-12-04) ----------
+
+export const MAPS_EXTRA: MapSpec[] = [
+  {
+    id: 'dtk-karta-turism', kind: 'map', title: 'Övernattningar på hotell och camping under en sommar', unit: 'tusental övernattningar', source: SOURCE,
+    grid: ['RRRSS..', 'RRRSSSS', 'TTOOOSS', 'TTOOOPP', '.TTQQPP', '..QQQP.'],
+    regions: [
+      { key: 'R', name: 'Rödby', value: 48 }, { key: 'S', name: 'Sälby', value: 72 }, { key: 'T', name: 'Tallås', value: 15 },
+      { key: 'O', name: 'Orrvik', value: 33 }, { key: 'P', name: 'Piltorp', value: 61 }, { key: 'Q', name: 'Kvarnby', value: 26 },
+    ],
+    classes: [20, 40, 60],
+  },
+  {
+    id: 'dtk-karta-pendling', kind: 'map', title: 'Andel av de förvärvsarbetande som pendlar med buss eller tåg', unit: 'procent', source: SOURCE,
+    grid: ['WWWXXX.', 'WWWXXYY', 'ZZEEEYY', 'ZZEEFFY', '.ZGGFFF', '.GGGFF.'],
+    regions: [
+      { key: 'W', name: 'Vallby', value: 18 }, { key: 'X', name: 'Åkra', value: 34 }, { key: 'Y', name: 'Ymsen', value: 12 },
+      { key: 'Z', name: 'Brunna', value: 27 }, { key: 'E', name: 'Edsta', value: 41 }, { key: 'F', name: 'Furuby', value: 22 },
+      { key: 'G', name: 'Gärdet', value: 30 },
+    ],
+    classes: [15, 25, 35],
+  },
+];
+
+const MAP_META_EXTRA: Record<string, MapMeta> = {
+  'dtk-karta-turism': { countNeighbors: true },
+  'dtk-karta-pendling': { lowest: true, countNeighbors: true,
+    pctWhat: { prompt: 'Hur många procentenheter större är andelen som pendlar med buss eller tåg i den kommun där andelen är störst än i den där den är minst?', most: 'Störst andel', least: 'minst' } },
+};
+
+/**
+ * Kommuner som bara möts i ett hörn räknas inte som grannar. På de nya kartorna får det inte
+ * förekomma alls, så att ingen kan tolka grannfrågorna på två sätt.
+ */
+function cornerOnlyContacts(m: MapSpec): string[] {
+  const at = (c: number, r: number) => m.grid[r]?.[c] ?? '.';
+  const regs = mapRegions(m);
+  const bad: string[] = [];
+  m.grid.forEach((row, r) => [...row].forEach((k, c) => {
+    if (k === '.') return;
+    for (const [dc, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const o = at(c + dc, r + dr);
+      if (o !== '.' && o !== k && !regs.find((x) => x.key === k)!.neighbors.includes(o)) bad.push(`${k}/${o}`);
+    }
+  }));
+  return bad;
+}
+
+export function generateMapItemsExtra(): Draft[] {
+  for (const m of MAPS_EXTRA) {
+    const bad = cornerOnlyContacts(m);
+    if (bad.length) throw new Error(`DTK: ${m.id} har kommuner som bara möts i ett hörn: ${bad.join(', ')}`);
+  }
+  const rng = createRng(1205);
+  return MAPS_EXTRA.flatMap((m) => mapQuestions(m, MAP_META_EXTRA[m.id], EXTRA_SINCE, rng));
 }

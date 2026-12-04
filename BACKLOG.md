@@ -6,11 +6,10 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
-1. **Fler diagram och kartor.** 5 nya diagram eller tabeller och 2 nya kartor, med frågor som räknas fram av kod.
-2. **Fler lästexter.** 6 nya svenska och 6 nya engelska texter med 3 frågor var.
-3. **Spara webbversionen på hemskärmen.** Gör testlänken installerbar (webbappmanifest och ikon) och spelbar utan nät. Klart när speltestet kan ladda sidan offline.
-4. **Din utveckling.** En enkel skärm som visar nivån i varje del över de senaste 30 dagarna. Spara en punkt per dag i `PlayerState` (med standardvärde i `parseState`).
-5. **Tillgänglighet, del 2: prova på riktig telefon.** Spela med VoiceOver (iPhone) och TalkBack (Android) och med största textstorleken. Går inte att testa automatiskt i sandlådan: skriv vad som behöver testas under "Frågor till ägaren" och ta nästa punkt.
+1. **Fler lästexter.** 6 nya svenska och 6 nya engelska texter med 3 frågor var.
+2. **Spara webbversionen på hemskärmen.** Gör testlänken installerbar (webbappmanifest och ikon) och spelbar utan nät. Klart när speltestet kan ladda sidan offline.
+3. **Din utveckling.** En enkel skärm som visar nivån i varje del över de senaste 30 dagarna. Spara en punkt per dag i `PlayerState` (med standardvärde i `parseState`).
+4. **Tillgänglighet, del 2: prova på riktig telefon.** Spela med VoiceOver (iPhone) och TalkBack (Android) och med största textstorleken. Går inte att testa automatiskt i sandlådan: skriv vad som behöver testas under "Frågor till ägaren" och ta nästa punkt.
 
 ## Frågor till ägaren
 
@@ -39,3 +38,4 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 - 40 nya uppgifter i Räcker informationen? (nu 100) från fyra nya mallar i `scripts/gen-nog.ts` (rea, andel, medelvärde, vinklar). De ligger i `EXTRA_SCENARIOS` med egen slump och `since`, så att de 60 äldre uppgifterna och gamla dagspussel inte ändras. Påståenden som bygger på samma upplysning (`uses`) paras inte ihop.
 - 45 nya uppgifter i Matteproblem (nu 136) från sex nya mallar i `scripts/gen-xyz.ts` (`generateXyzExtra`): ekvationssystem, viktat medelvärde, skala (längd och area), kombinatorik, olikheter och procentenheter. De har `since` och läggs sist, så att äldre id:n och dagspussel inte ändras. Minsta antal XYZ är nu 130.
 - 60 nya uppgifter i Jämför storlekar (nu 212) från åtta nya mallar i `scripts/kva-templates.ts` (`generateDraftsExtra`): bråk mot bråk, upprepade procentförändringar, olikheter med två variabler, geometri (Pythagoras, triangelns sidor, omkrets), median, rester vid division, enheter och kombinatorik. Facit räknas fram av koden, och mallens förväntade svar kontrolleras. De har `since` och läggs sist; en ny uppgift som redan finns stoppar bygget. Minsta antal KVA är nu 200.
+- 5 nya diagram och tabeller och 2 nya kartor i Diagram och tabeller (nu 17 diagram/tabeller och 5 kartor, 83 frågor). De ligger i `CHARTS_EXTRA` och `MAPS_EXTRA` i `scripts/gen-dtk.ts` med egen slump och `since` = 2026-12-05, så att äldre uppgifter och dagspussel inte ändras. Två nya frågetyper för de nya diagrammen: andel av helheten (avrundad, aldrig nära en halv procent) och var skillnaden mellan två serier är störst. Nya kartor får en fråga om antal grannar, och bygget stoppar om två kommuner bara möts i ett hörn. Test i `game.test.ts` kontrollerar att etiketterna under staplarna får plats. Minsta antal DTK är nu 65.

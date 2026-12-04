@@ -8487,5 +8487,637 @@
       "beräkning"
     ],
     "explanation": "Mest skog har Järvsta (81 procent) och minst har Kärrby (37 procent). 81 − 37 = 44 procentenheter."
+  },
+  {
+    "id": "dtk-053",
+    "delprov": "DTK",
+    "prompt": "Vilken veckodag har det högsta värdet?",
+    "options": [
+      "ons",
+      "fre",
+      "sön",
+      "lör"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-buss",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "fre har 42 hundratal resenärer, mer än alla andra.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-054",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan sön och mån? Svara i hundratal resenärer.",
+    "options": [
+      "19",
+      "27",
+      "35",
+      "49"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-buss",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "sön: 15 och mån: 34. Skillnaden är 19 hundratal resenärer.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-055",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar? Svara i hundratal resenärer.",
+    "options": [
+      "194",
+      "221",
+      "248",
+      "275"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-buss",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "34 + 36 + 35 + 38 + 42 + 21 + 15 = 221 hundratal resenärer.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-056",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av veckans resenärer reste på fredagen? Avrunda till hela procent.",
+    "options": [
+      "9 %",
+      "19 %",
+      "24 %",
+      "29 %"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-buss",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 34 + 36 + 35 + 38 + 42 + 21 + 15 = 221. Andelen är 42 / 221 ≈ 19 %, alltså 19 %.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-057",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet för Eken?",
+    "options": [
+      "2023",
+      "2025",
+      "2021",
+      "2019"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-foreningar",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2025 har 260 antal medlemmar för Eken, mer än alla andra.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-058",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Linden och Eken för 2025? Svara i antal medlemmar.",
+    "options": [
+      "15",
+      "25",
+      "50",
+      "495"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-foreningar",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2025: 235 (Linden) och 260 (Eken). Skillnaden är 25 antal medlemmar.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-059",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Eken från 2019 till 2025?",
+    "options": [
+      "+4 %",
+      "+14 %",
+      "+24 %",
+      "+34 %"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "chartId": "dtk-foreningar",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Eken: från 210 (2019) till 260 (2025). Förändringen är (260 − 210) / 210 ≈ +24 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-060",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för Eken för alla 7 åren? Svara i antal medlemmar.",
+    "options": [
+      "100,7",
+      "151,1",
+      "201,4",
+      "251,8"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-foreningar",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 210 + 180 + 150 + 175 + 205 + 230 + 260 = 1410. Dela med 7: 201,4 antal medlemmar.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-061",
+    "delprov": "DTK",
+    "prompt": "Vilket år var skillnaden mellan Eken och Linden störst?",
+    "options": [
+      "2020",
+      "2022",
+      "2021",
+      "2019"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-foreningar",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2021: 150 och 215, skillnad 65 antal medlemmar. Ingen annan skillnad är större än 50.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-062",
+    "delprov": "DTK",
+    "prompt": "Vilken dag har det högsta värdet (Vuxen)?",
+    "options": [
+      "Fredag",
+      "Söndag",
+      "Lördag",
+      "Torsdag"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "chartId": "dtk-biljetter",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Lördag har 260 antal biljetter (Vuxen), mer än alla andra.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-063",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Barn och Vuxen för Söndag? Svara i antal biljetter.",
+    "options": [
+      "6",
+      "18",
+      "30",
+      "270"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-biljetter",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Söndag: 150 (Barn) och 120 (Vuxen). Skillnaden är 30 antal biljetter.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-064",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Fredag? Svara i antal biljetter.",
+    "options": [
+      "290",
+      "300",
+      "310",
+      "320"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-biljetter",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Fredag: 210 + 85 + 15 = 310 antal biljetter.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-065",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av biljetterna på söndagen var barnbiljetter? Avrunda till hela procent.",
+    "options": [
+      "41 %",
+      "46 %",
+      "51 %",
+      "55 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-biljetter",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 120 + 25 + 150 = 295. Andelen är 150 / 295 ≈ 50,8 %, alltså 51 %.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-066",
+    "delprov": "DTK",
+    "prompt": "Vilken årstid har det högsta värdet för Strandby?",
+    "options": [
+      "Vår",
+      "Vinter",
+      "Sommar",
+      "Höst"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-nederbord",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Höst har 240 mm för Strandby, mer än alla andra.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-067",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Fjällsta och Strandby för Vinter? Svara i mm.",
+    "options": [
+      "6",
+      "30",
+      "42",
+      "60"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-nederbord",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Vinter: 150 (Fjällsta) och 180 (Strandby). Skillnaden är 30 mm.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-068",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar för Strandby? Svara i mm.",
+    "options": [
+      "700",
+      "784",
+      "868",
+      "1050"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-nederbord",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "180 + 120 + 160 + 240 = 700 mm.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-069",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av årets nederbörd i Strandby kom på hösten? Avrunda till hela procent.",
+    "options": [
+      "34 %",
+      "44 %",
+      "52 %",
+      "59 %"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "chartId": "dtk-nederbord",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 180 + 120 + 160 + 240 = 700. Andelen är 240 / 700 ≈ 34,3 %, alltså 34 %.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-070",
+    "delprov": "DTK",
+    "prompt": "Vilken årstid var skillnaden mellan Strandby och Fjällsta störst?",
+    "options": [
+      "Vinter",
+      "Sommar",
+      "Höst",
+      "Vår"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-nederbord",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Höst: 240 och 170, skillnad 70 mm. Ingen annan skillnad är större än 50.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-071",
+    "delprov": "DTK",
+    "prompt": "Vilken avdelning har det högsta värdet (2021)?",
+    "options": [
+      "Produktion",
+      "Försäljning",
+      "Kundtjänst",
+      "Ekonomi"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "chartId": "dtk-anstallda",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Produktion har 120 antal anställda (2021), mer än alla andra.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-072",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan 2025 och 2021 för IT? Svara i antal anställda.",
+    "options": [
+      "3",
+      "9",
+      "15",
+      "51"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-anstallda",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "IT: 33 (2025) och 18 (2021). Skillnaden är 15 antal anställda.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-073",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för IT från 2021 till 2025?",
+    "options": [
+      "+83 %",
+      "+93 %",
+      "+98 %",
+      "+103 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-anstallda",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "IT: från 18 till 33. Förändringen är (33 − 18) / 18 ≈ +83 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-074",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Kundtjänst? Svara i antal anställda.",
+    "options": [
+      "86",
+      "91",
+      "96",
+      "116"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-anstallda",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Kundtjänst: 30 + 36 + 30 = 96 antal anställda.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-075",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av de anställda arbetade på IT år 2025? Avrunda till hela procent.",
+    "options": [
+      "9 %",
+      "14 %",
+      "19 %",
+      "24 %"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-anstallda",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 55 + 96 + 16 + 33 + 30 = 230. Andelen är 33 / 230 ≈ 14,3 %, alltså 14 %.",
+    "since": "2026-12-05"
+  },
+  {
+    "id": "dtk-076",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-turism",
+    "since": "2026-12-05",
+    "prompt": "Vilken kommun har högst värde på kartan?",
+    "options": [
+      "Piltorp",
+      "Kvarnby",
+      "Rödby",
+      "Sälby"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Sälby har 72 (tusental övernattningar), högst av alla kommuner."
+  },
+  {
+    "id": "dtk-077",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-turism",
+    "since": "2026-12-05",
+    "prompt": "Vilken av kommunerna gränsar inte till Piltorp?",
+    "options": [
+      "Sälby",
+      "Rödby",
+      "Orrvik",
+      "Kvarnby"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Piltorp gränsar till Orrvik, Kvarnby och Sälby. Rödby har ingen gemensam gräns med Piltorp."
+  },
+  {
+    "id": "dtk-078",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-turism",
+    "since": "2026-12-05",
+    "prompt": "Hur stort är det sammanlagda värdet för de kommuner som gränsar till Piltorp? (tusental övernattningar)",
+    "options": [
+      "98",
+      "131",
+      "164",
+      "192"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Piltorp gränsar till Orrvik, Kvarnby och Sälby: 33 + 26 + 72 = 131. Piltorp själv räknas inte."
+  },
+  {
+    "id": "dtk-079",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-turism",
+    "since": "2026-12-05",
+    "prompt": "Hur många kommuner gränsar till Tallås?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Tallås gränsar till Orrvik, Kvarnby och Rödby, alltså 3 kommuner. Kommuner som bara möts i ett hörn räknas inte."
+  },
+  {
+    "id": "dtk-080",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-pendling",
+    "since": "2026-12-05",
+    "prompt": "Vilken kommun har lägst värde på kartan?",
+    "options": [
+      "Brunna",
+      "Gärdet",
+      "Edsta",
+      "Ymsen"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Ymsen har 12 (procent), lägst av alla kommuner."
+  },
+  {
+    "id": "dtk-081",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-pendling",
+    "since": "2026-12-05",
+    "prompt": "Vilken av kommunerna gränsar inte till Furuby?",
+    "options": [
+      "Gärdet",
+      "Edsta",
+      "Ymsen",
+      "Åkra"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Furuby gränsar till Edsta, Gärdet och Ymsen. Åkra har ingen gemensam gräns med Furuby."
+  },
+  {
+    "id": "dtk-082",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-pendling",
+    "since": "2026-12-05",
+    "prompt": "Hur många procentenheter större är andelen som pendlar med buss eller tåg i den kommun där andelen är störst än i den där den är minst?",
+    "options": [
+      "12",
+      "29",
+      "34",
+      "39"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Störst andel har Edsta (41 procent) och minst har Ymsen (12 procent). 41 − 12 = 29 procentenheter."
+  },
+  {
+    "id": "dtk-083",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-pendling",
+    "since": "2026-12-05",
+    "prompt": "Hur många kommuner gränsar till Brunna?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Brunna gränsar till Edsta, Gärdet och Vallby, alltså 3 kommuner. Kommuner som bara möts i ett hörn räknas inte."
   }
 ]

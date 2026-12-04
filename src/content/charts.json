@@ -620,5 +620,319 @@
       55,
       70
     ]
+  },
+  {
+    "id": "dtk-buss",
+    "kind": "bar",
+    "title": "Resenärer per veckodag på en busslinje",
+    "unit": "hundratal resenärer",
+    "source": "Fiktiva data",
+    "categories": [
+      "mån",
+      "tis",
+      "ons",
+      "tor",
+      "fre",
+      "lör",
+      "sön"
+    ],
+    "series": [
+      {
+        "name": "Resenärer",
+        "values": [
+          34,
+          36,
+          35,
+          38,
+          42,
+          21,
+          15
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-foreningar",
+    "kind": "line",
+    "title": "Antal medlemmar i två idrottsföreningar",
+    "unit": "antal medlemmar",
+    "source": "Fiktiva data",
+    "categories": [
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "name": "Eken",
+        "values": [
+          210,
+          180,
+          150,
+          175,
+          205,
+          230,
+          260
+        ]
+      },
+      {
+        "name": "Linden",
+        "values": [
+          240,
+          230,
+          215,
+          220,
+          225,
+          228,
+          235
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-biljetter",
+    "kind": "table",
+    "title": "Sålda biljetter till en teater per dag och biljettyp",
+    "unit": "antal biljetter",
+    "source": "Fiktiva data",
+    "columns": [
+      "Vuxen",
+      "Student",
+      "Barn"
+    ],
+    "rows": [
+      {
+        "label": "Torsdag",
+        "values": [
+          140,
+          60,
+          20
+        ]
+      },
+      {
+        "label": "Fredag",
+        "values": [
+          210,
+          85,
+          15
+        ]
+      },
+      {
+        "label": "Lördag",
+        "values": [
+          260,
+          70,
+          90
+        ]
+      },
+      {
+        "label": "Söndag",
+        "values": [
+          120,
+          25,
+          150
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-nederbord",
+    "kind": "bar",
+    "title": "Nederbörd per årstid på två orter",
+    "unit": "mm",
+    "source": "Fiktiva data",
+    "categories": [
+      "Vinter",
+      "Vår",
+      "Sommar",
+      "Höst"
+    ],
+    "series": [
+      {
+        "name": "Strandby",
+        "values": [
+          180,
+          120,
+          160,
+          240
+        ]
+      },
+      {
+        "name": "Fjällsta",
+        "values": [
+          150,
+          90,
+          210,
+          170
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-anstallda",
+    "kind": "table",
+    "title": "Anställda per avdelning i ett företag",
+    "unit": "antal anställda",
+    "source": "Fiktiva data",
+    "columns": [
+      "2021",
+      "2023",
+      "2025"
+    ],
+    "rows": [
+      {
+        "label": "Försäljning",
+        "values": [
+          42,
+          48,
+          55
+        ]
+      },
+      {
+        "label": "Produktion",
+        "values": [
+          120,
+          110,
+          96
+        ]
+      },
+      {
+        "label": "Ekonomi",
+        "values": [
+          15,
+          16,
+          16
+        ]
+      },
+      {
+        "label": "IT",
+        "values": [
+          18,
+          24,
+          33
+        ]
+      },
+      {
+        "label": "Kundtjänst",
+        "values": [
+          30,
+          36,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-karta-turism",
+    "kind": "map",
+    "title": "Övernattningar på hotell och camping under en sommar",
+    "unit": "tusental övernattningar",
+    "source": "Fiktiva data",
+    "grid": [
+      "RRRSS..",
+      "RRRSSSS",
+      "TTOOOSS",
+      "TTOOOPP",
+      ".TTQQPP",
+      "..QQQP."
+    ],
+    "regions": [
+      {
+        "key": "R",
+        "name": "Rödby",
+        "value": 48
+      },
+      {
+        "key": "S",
+        "name": "Sälby",
+        "value": 72
+      },
+      {
+        "key": "T",
+        "name": "Tallås",
+        "value": 15
+      },
+      {
+        "key": "O",
+        "name": "Orrvik",
+        "value": 33
+      },
+      {
+        "key": "P",
+        "name": "Piltorp",
+        "value": 61
+      },
+      {
+        "key": "Q",
+        "name": "Kvarnby",
+        "value": 26
+      }
+    ],
+    "classes": [
+      20,
+      40,
+      60
+    ]
+  },
+  {
+    "id": "dtk-karta-pendling",
+    "kind": "map",
+    "title": "Andel av de förvärvsarbetande som pendlar med buss eller tåg",
+    "unit": "procent",
+    "source": "Fiktiva data",
+    "grid": [
+      "WWWXXX.",
+      "WWWXXYY",
+      "ZZEEEYY",
+      "ZZEEFFY",
+      ".ZGGFFF",
+      ".GGGFF."
+    ],
+    "regions": [
+      {
+        "key": "W",
+        "name": "Vallby",
+        "value": 18
+      },
+      {
+        "key": "X",
+        "name": "Åkra",
+        "value": 34
+      },
+      {
+        "key": "Y",
+        "name": "Ymsen",
+        "value": 12
+      },
+      {
+        "key": "Z",
+        "name": "Brunna",
+        "value": 27
+      },
+      {
+        "key": "E",
+        "name": "Edsta",
+        "value": 41
+      },
+      {
+        "key": "F",
+        "name": "Furuby",
+        "value": 22
+      },
+      {
+        "key": "G",
+        "name": "Gärdet",
+        "value": 30
+      }
+    ],
+    "classes": [
+      15,
+      25,
+      35
+    ]
   }
 ]
