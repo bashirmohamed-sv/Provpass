@@ -497,4 +497,257 @@ Attempts to get rid of an earworm by trying not to think of it rarely work; in f
         'Last paragraph: trying not to think of it rarely works and tends to make it last longer.'],
     ],
   },
+  // ---------------- Tillagda 2026-12-05 (since: inte i pussel före 2026-12-06) ----------------
+  {
+    id: 'las-ljus',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'När natten blir för ljus',
+    text: `För hundra år sedan kunde de flesta människor se Vintergatan från sin egen trädgård. I dag är det många som aldrig har sett den. Gatlyktor, skyltar och upplysta byggnader sprider så mycket ljus mot himlen att de svagare stjärnorna försvinner. Fenomenet kallas ljusföroreningar.
+
+Det handlar inte bara om utsikten. Många djur är beroende av mörkret. Nattaktiva insekter dras till lampor och flyger runt dem tills de dör av utmattning eller blir uppätna. Flyttfåglar som orienterar sig efter stjärnorna kan förlora riktningen över starkt upplysta städer. Även människor påverkas: ljus på natten kan störa kroppens inre klocka och göra det svårare att somna.
+
+Övergången till lysdioder har gett blandat resultat. Lamporna drar mindre ström, vilket är bra för miljön. Men det vita ljuset innehåller mer blått än de gamla gula gatlyktorna, och blått ljus tycks störa både djur och människor mer. Eftersom belysningen har blivit billigare har dessutom många kommuner valt att lysa upp fler platser än tidigare.
+
+Lösningarna är ofta enkla. Lampor kan skärmas av så att ljuset riktas nedåt i stället för mot himlen, de kan ge ett varmare ljus och de kan dämpas under de timmar då nästan ingen är ute.`,
+    questions: [
+      ['Vad menar texten med att övergången till lysdioder har gett "blandat resultat"?', 'De sparar energi men kan störa mer och har lett till att mer lyses upp.', 'De ger ett gulare ljus som är svårare att se i.', 'De är dyrare än de gamla lamporna men håller längre.', 'De har minskat ljusföroreningarna i städerna men samtidigt ökat elförbrukningen kraftigt.', 3,
+        'Tredje stycket: lysdioderna drar mindre ström, men det vita ljuset innehåller mer blått, och billigare belysning har gjort att fler platser lyses upp.'],
+      ['Hur kan ljus på natten påverka flyttfåglar enligt texten?', 'De kan tappa riktningen över upplysta städer.', 'De flyger runt lampor tills de blir utmattade.', 'De slutar flytta och stannar i städerna.', 'De får svårare att hitta insekter att äta.', 1,
+        'Andra stycket: flyttfåglar som orienterar sig efter stjärnorna kan förlora riktningen över starkt upplysta städer. Det är insekterna som flyger runt lamporna.'],
+      ['Vilken åtgärd nämns i texten?', 'Att rikta ljuset nedåt med skärmar.', 'Att släcka all gatubelysning på natten.', 'Att byta tillbaka till de gamla gula gatlyktorna.', 'Att förbjuda upplysta skyltar.', 2,
+        'Sista stycket: lampor kan skärmas av så att ljuset riktas nedåt, ge varmare ljus och dämpas. Texten talar om att dämpa, inte släcka allt.'],
+    ],
+  },
+  {
+    id: 'las-dialekt',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'Dialekterna som försvann – och de nya',
+    text: `I början av 1900-talet kunde två personer från socknar några mil från varandra ha svårt att förstå varandras tal. Många ord, böjningar och uttal fanns bara i ett litet område. Sedan dess har de lokala dialekterna försvagats kraftigt, och få unga talar i dag som deras farföräldrar gjorde.
+
+Förklaringarna är flera. Skolan lärde ut ett gemensamt skriftspråk, och radio och tv gjorde rikssvenskan till något som hördes i varje hem. Människor flyttade också i allt högre grad från landsbygden till städerna, där dialekter från olika håll möttes och slipades av mot varandra.
+
+Det betyder ändå inte att svenskan har blivit enhetlig. I stället för hundratals sockenmål har det vuxit fram ett mindre antal regionala varianter. En person från Skåne, en från Göteborg och en från Norrland kan i regel höras på uttalet, även om de knappt använder ett enda gammalt dialektord.
+
+Dessutom uppstår nya sätt att tala. I flerspråkiga förorter har unga utvecklat ett eget ordförråd och en egen satsmelodi, med lån från många språk. Språkforskare ser det som ett exempel på att språk alltid förändras, och att utjämning på ett håll ofta följs av ny variation på ett annat.`,
+    questions: [
+      ['Vilken förklaring till att dialekterna försvagades nämns i texten?', 'Att många flyttade till städer där olika dialekter möttes.', 'Att dialekterna förbjöds i skolan.', 'Att de gamla dialektorden var för svåra för barnen att lära sig av sina föräldrar.', 'Att unga började tala engelska i stället.', 2,
+        'Andra stycket: skolans skriftspråk, radio och tv samt flytten till städerna, där dialekter "slipades av mot varandra". Texten säger inget om förbud.'],
+      ['Vad menar texten med att svenskan inte har blivit enhetlig?', 'Det finns fortfarande regionala skillnader, främst i uttalet.', 'De flesta talar fortfarande sina gamla sockenmål.', 'Rikssvenskan har slutat användas i radio och tv.', 'Unga i hela landet har börjat använda samma gamla dialektord som sina farföräldrar.', 2,
+        'Tredje stycket: hundratals sockenmål har ersatts av ett mindre antal regionala varianter som hörs på uttalet.'],
+      ['Vilken slutsats drar språkforskarna enligt texten?', 'Att språk hela tiden förändras och att ny variation uppstår.', 'Att svenskan snart kommer att vara helt enhetlig.', 'Att de nya sätten att tala är ett hot mot svenskan.', 'Att de gamla sockenmålen håller på att komma tillbaka bland unga i förorterna.', 3,
+        'Sista stycket: språk förändras alltid, och utjämning på ett håll följs ofta av ny variation på ett annat.'],
+    ],
+  },
+  {
+    id: 'las-matsvinn',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'Bäst före är inte dålig efter',
+    text: `En stor del av den mat som slängs i Sverige slängs i hemmen. En del av svinnet går knappast att undvika, som skal och ben. Men mycket är fullt ätbar mat som har blivit liggande för länge, eller som slängs för att förpackningen säger att datumet har passerat.
+
+Här blandar många ihop två olika märkningar. "Bäst före" är tillverkarens löfte om att varan behåller sin smak och konsistens fram till ett visst datum, om den förvaras rätt. Efter datumet kan kvaliteten börja försämras, men varan är ofta fullt ätbar länge till. Yoghurt, pasta och konserver är exempel på varor som sällan blir farliga bara för att datumet har passerat. Det bästa rådet är att titta, lukta och smaka.
+
+"Sista förbrukningsdag" fungerar annorlunda. Den märkningen används för varor som snabbt kan bli farliga att äta, till exempel färsk fisk och vissa sorters köttfärs. Efter det datumet bör varan inte ätas, även om den ser och luktar bra, eftersom bakterier kan finnas utan att märkas.
+
+Några butiker har börjat sälja varor med passerat bäst före-datum till lägre pris. Det minskar svinnet, men kräver att kunderna litar på att varan fortfarande håller.`,
+    questions: [
+      ['Vad innebär märkningen "bäst före" enligt texten?', 'Att varan håller sin kvalitet åtminstone till datumet om den förvaras rätt.', 'Att varan inte får ätas efter datumet.', 'Att varan måste säljas före datumet.', 'Att varan inte får ätas efter datumet, även om den luktar och ser bra ut.', 1,
+        'Andra stycket: "bäst före" är ett löfte om smak och konsistens fram till datumet; efteråt är varan ofta ätbar länge till.'],
+      ['Varför ska man inte lita på lukt och utseende när sista förbrukningsdag har passerat?', 'Bakterier kan finnas utan att det märks.', 'Varan har tappat sin smak.', 'Förpackningen kan ha skadats under transporten till butiken.', 'Det är förbjudet att äta varan.', 2,
+        'Tredje stycket: varan bör inte ätas även om den ser och luktar bra, "eftersom bakterier kan finnas utan att märkas".'],
+      ['Vad krävs enligt texten för att försäljningen av varor med passerat bäst före-datum ska fungera?', 'Att kunderna litar på att varorna fortfarande håller.', 'Att butikerna sänker priset på alla varor.', 'Att varorna har sista förbrukningsdag i stället.', 'Att tillverkarna ändrar datumen.', 2,
+        'Sista stycket: försäljningen minskar svinnet "men kräver att kunderna litar på att varan fortfarande håller".'],
+    ],
+  },
+  {
+    id: 'las-vatmark',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'Att fylla diket igen',
+    text: `Under 1800- och 1900-talen dikades stora arealer våtmark ut i Sverige. Målet var att vinna ny mark för jordbruk och skogsbruk, och utdikningen sågs länge som ett tecken på framsteg. I dag finns en växande insikt om att den också hade ett pris.
+
+En orörd myr består till stor del av torv, alltså växtdelar som inte har brutits ned eftersom marken är vattenmättad och syrefattig. Torven lagrar stora mängder kol. När marken dikas ut kommer syre åt torven, som långsamt bryts ned och avger koldioxid. En utdikad myr kan därför fortsätta att släppa ut växthusgaser i årtionden.
+
+Våtmarker fyller också andra funktioner. De fungerar som svampar som håller kvar vatten vid kraftiga regn och släpper ut det långsamt under torrperioder. De ger dessutom livsmiljö åt många fåglar, insekter och växter.
+
+Därför har man på flera håll börjat återväta gammal myrmark genom att täppa igen dikena. Det är dock inte självklart att effekten blir positiv direkt. När marken blir blöt igen kan utsläppen av metan, en annan växthusgas, öka under en period. Dessutom kan återvätningen krocka med intressena hos markägare som brukar marken i dag.`,
+    questions: [
+      ['Varför bryts torven ned när en myr dikas ut?', 'Syre kommer åt torven när vattnet försvinner.', 'Diket för bort växterna som bildar torv.', 'Marken blir för kall för att torven ska hålla.', 'Fåglar och insekter äter upp torven.', 2,
+        'Andra stycket: torven har bevarats för att marken är vattenmättad och syrefattig; när den dikas ut kommer syre åt torven.'],
+      ['Vad menar texten med att våtmarker fungerar "som svampar"?', 'De håller kvar vatten och släpper ut det långsamt.', 'De växer snabbt efter regn.', 'De består mest av svampar och mossor.', 'De suger snabbt upp koldioxid ur luften när det regnar mycket.', 2,
+        'Tredje stycket: våtmarkerna håller kvar vatten vid kraftiga regn och släpper ut det långsamt under torrperioder.'],
+      ['Vilken invändning mot återvätning tar texten upp?', 'Att utsläppen av metan kan öka under en tid.', 'Att återvätta myrar alltid släpper ut mer koldioxid.', 'Att fåglar och insekter störs av vattnet.', 'Att dikena är för dyra att fylla igen.', 3,
+        'Sista stycket: när marken blir blöt igen kan metanutsläppen öka under en period, och intressen hos markägare kan krocka.'],
+    ],
+  },
+  {
+    id: 'las-tystlasning',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'När läsning hördes',
+    text: `I dag tar vi för givet att man läser tyst för sig själv. Den som läser högt på ett tåg väcker förvåning. Men under långa perioder av historien var det tvärtom: att läsa innebar ofta att läsa högt, även när man var ensam.
+
+En del av förklaringen finns i hur texterna såg ut. I många antika och tidigmedeltida handskrifter skrevs orden utan mellanrum och med få skiljetecken. Att läsa en sådan text krävde att man ljudade sig fram, ungefär som ett barn som lär sig läsa. Först när skrivare började sätta ut mellanrum mellan orden blev det lättare att se var ett ord slutade och nästa började.
+
+Ett ofta citerat exempel kommer från kyrkofadern Augustinus, som omkring år 400 beskrev hur han blev förvånad när han såg biskop Ambrosius läsa utan att röra läpparna. Länge tolkades det som bevis för att tyst läsning var nästan okänd. I dag är många historiker mer försiktiga. De påpekar att det finns andra källor som tyder på att tyst läsning förekom, och att Augustinus kanske snarare förvånades över att Ambrosius läste tyst när andra var närvarande.
+
+Klart är ändå att högläsning länge hade en stark ställning, inte minst eftersom få kunde läsa och många lyssnade.`,
+    questions: [
+      ['Varför var det svårt att läsa tyst i många gamla handskrifter?', 'Orden skrevs utan mellanrum, så man fick ljuda sig fram.', 'Texterna var skrivna på ett språk som få förstod.', 'Det var förbjudet att läsa utan att någon lyssnade.', 'Handskrifterna var så små att de var svåra att läsa utan att hålla dem nära.', 2,
+        'Andra stycket: orden skrevs utan mellanrum och med få skiljetecken, så läsaren fick ljuda sig fram.'],
+      ['Hur ser många historiker i dag på berättelsen om Augustinus och Ambrosius?', 'De tvivlar på att den visar att tyst läsning var nästan okänd.', 'De anser att den bevisar att ingen läste tyst före år 400.', 'De tror att berättelsen är påhittad i efterhand.', 'De menar att Ambrosius egentligen läste högt.', 4,
+        'Tredje stycket: historikerna är "mer försiktiga", eftersom andra källor tyder på att tyst läsning förekom.'],
+      ['Vad framställer texten som säkert?', 'Att högläsning länge var mycket vanlig.', 'Att tyst läsning uppfanns av Ambrosius.', 'Att mellanrum mellan ord infördes år 400.', 'Att alla läste högt fram till 1900-talet.', 3,
+        'Sista stycket: "Klart är ändå att högläsning länge hade en stark ställning". De andra påståendena saknar stöd i texten.'],
+    ],
+  },
+  {
+    id: 'las-bibliotek',
+    lang: 'sv',
+    since: '2026-12-06',
+    title: 'Biblioteket som vardagsrum',
+    text: `Den som besöker ett folkbibliotek i dag möter ofta något annat än tysta hyllrader. Där finns läxhjälp, språkcaféer, datorer och personal som hjälper äldre att logga in på myndigheternas webbplatser. På många håll beskrivs biblioteket som stadens gemensamma vardagsrum, ett av få ställen där man får vara utan att köpa något.
+
+Förändringen har delvis praktiska skäl. När allt fler tjänster flyttar till nätet behöver de som saknar dator eller vana någonstans att vända sig. Biblioteket har blivit det stället, ofta utan att få mer pengar för uppdraget.
+
+Utvecklingen är inte okontroversiell. En del besökare saknar lugnet och menar att biblioteket håller på att förlora sin kärna, nämligen böckerna och läsningen. Bibliotekarier vittnar om att de har mindre tid för att hjälpa låntagare att hitta rätt bok när andra uppgifter tar över.
+
+Andra menar att motsättningen är överdriven. Ett bibliotek som lockar människor av andra skäl, till exempel för att använda en dator eller träffa vänner, får också fler som lånar böcker. Flera bibliotek har dessutom försökt tillgodose båda behoven genom att skapa särskilda tysta rum där samtal inte är tillåtna.`,
+    questions: [
+      ['Vad menas med att biblioteket har blivit stadens "vardagsrum"?', 'Att det är en öppen plats där man kan vistas utan att betala.', 'Att det har möblerats om med soffor och fåtöljer.', 'Att man kan låna möbler där.', 'Att det har flyttat in i bostadsområden.', 2,
+        'Första stycket: biblioteket beskrivs som ett av få ställen "där man får vara utan att köpa något".'],
+      ['Vad säger texten om bibliotekens nya uppgifter?', 'De har ofta kommit utan att biblioteken fått mer pengar.', 'De har gjort att färre lånar böcker.', 'De har gjort att bibliotekarierna inte längre behövs för att hjälpa låntagarna.', 'De har bestämts av besökarna själva.', 2,
+        'Andra stycket: biblioteket har blivit det stället "ofta utan att få mer pengar för uppdraget".'],
+      ['Vilket argument använder de som tycker att motsättningen är överdriven?', 'Den som kommer för något annat kan också börja låna böcker.', 'Böckerna är inte längre den viktigaste delen av bibliotekens uppdrag i dag.', 'Besökarna vill egentligen inte ha tysta rum.', 'Datorer har gjort tryckta böcker onödiga.', 3,
+        'Sista stycket: ett bibliotek som lockar människor av andra skäl "får också fler som lånar böcker".'],
+    ],
+  },
+  {
+    id: 'elf-icecores',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Reading the ice',
+    text: `In parts of Antarctica and Greenland, snow has fallen year after year without melting. Each layer is pressed down by the snow above it and slowly turns into ice. By drilling deep into these ice sheets and pulling up long cylinders of ice, known as ice cores, scientists can study the climate of the distant past.
+
+The most valuable information is found in tiny bubbles. As the snow is compressed, small pockets of air are trapped inside the ice. These bubbles are samples of the atmosphere as it was when the ice formed, and by analysing them researchers can measure how much carbon dioxide the air contained thousands of years ago. The ice itself also holds clues: the chemical make-up of the frozen water reveals roughly how cold it was when the snow fell.
+
+In places where a lot of snow falls each year, the layers can be counted much like tree rings. Deeper down, however, the weight of the ice squeezes the layers so thin that they can no longer be told apart, and other methods must be used to date them.
+
+Ice cores have shown that carbon dioxide levels and temperature have risen and fallen together over hundreds of thousands of years, a finding that has become central to our understanding of the climate.`,
+    questions: [
+      ['What do the air bubbles in ice cores allow scientists to measure?', 'The amount of carbon dioxide in the atmosphere long ago.', 'How much snow fell in a single year.', 'The age of the ice sheet as a whole.', 'How quickly the ice is melting today.', 1,
+        'Second paragraph: the bubbles are samples of the old atmosphere, so researchers can measure how much carbon dioxide it contained.'],
+      ['Why can the layers not be counted deep down in the ice?', 'They have been squeezed too thin to tell apart.', 'Too little snow fell in the distant past.', 'The air bubbles have escaped from the deepest and oldest ice.', 'The ice there has melted and frozen again.', 2,
+        'Third paragraph: the weight of the ice squeezes the layers so thin that they can no longer be told apart.'],
+      ['What does the text present as an important result of ice-core research?', 'Carbon dioxide and temperature have changed together over very long periods.', 'Snow in Antarctica has never melted.', 'Tree rings are more reliable than ice cores.', 'Temperatures in the distant past were always much lower than they are today, everywhere.', 2,
+        'Last paragraph: carbon dioxide levels and temperature "have risen and fallen together over hundreds of thousands of years".'],
+    ],
+  },
+  {
+    id: 'elf-queues',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Why waiting feels so long',
+    text: `Ten minutes in a queue can feel like an eternity, while ten minutes spent chatting with a friend passes in a flash. Researchers who study waiting have found that how long a wait feels often matters more to people than how long it actually is.
+
+Several factors seem to make waiting feel longer. Time spent doing nothing drags more than time that is filled with something to look at or do. Waits that are uncertain, where people have no idea how long they will have to stand there, feel longer than waits of a known length. And waits that seem unfair, for instance when someone who arrived later is served first, cause particular irritation.
+
+Businesses have used these findings in various ways. A frequently told story concerns an office building where tenants complained about slow lifts. Instead of installing faster lifts, the owners put up mirrors next to the doors. People spent the time looking at themselves, and the complaints reportedly stopped. Whether or not the story is true, the idea behind it is widely applied: screens showing the expected waiting time, or a single shared queue in place of several separate ones, are now common.
+
+Such tricks have limits, though. If a wait is truly too long, no mirror will make customers happy for very long.`,
+    questions: [
+      ['Which kind of wait is said to feel longer?', 'One where people do not know how long it will last.', 'One where people talk to a friend.', 'One where the queue is shared by everyone.', 'One that lasts exactly ten minutes.', 1,
+        'Second paragraph: uncertain waits, where people have no idea how long they will stand there, feel longer than waits of a known length.'],
+      ['Why does the writer add "Whether or not the story is true"?', 'To show that the story may not be accurate, even though its idea is used.', 'To prove that the mirrors did not work.', 'To suggest that the lifts were actually fast.', 'To show that the tenants in the building were lying about how slow the lifts were.', 3,
+        'Third paragraph: the story is "frequently told" and the complaints "reportedly" stopped, so the writer does not vouch for it, only for the idea behind it.'],
+      ['What is the main point of the last paragraph?', 'Making a wait feel shorter cannot make up for a wait that is far too long.', 'Mirrors are the most effective way to calm customers.', 'Businesses should stop trying to shorten waiting times and use mirrors and screens instead.', 'Customers prefer long waits to uncertain ones.', 2,
+        'Last paragraph: "If a wait is truly too long, no mirror will make customers happy for very long."'],
+    ],
+  },
+  {
+    id: 'elf-foxes',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Foxes in the city',
+    text: `The red fox is usually thought of as a creature of fields and forests, but in many European cities it has become a familiar neighbour. Foxes cross car parks at dusk, sleep under garden sheds and raise their cubs in railway embankments. In some suburbs there are more foxes per square kilometre than in the surrounding countryside.
+
+One reason for their success is that they are not fussy eaters. In the countryside foxes mostly hunt small rodents, but in towns they eat almost anything: birds, insects, fallen fruit and leftovers from bins or from people who feed them deliberately. This variety of food means that a city fox often needs a much smaller territory than its rural relatives.
+
+Living among people seems to have changed their behaviour. Studies suggest that urban foxes are bolder and approach unfamiliar objects more readily than foxes in the countryside. Researchers are still debating whether this is something each fox learns during its life or whether city populations have gradually become different over many generations.
+
+Not everyone is pleased with the new neighbours. Some residents complain about noise at night or holes dug in lawns. Others enjoy seeing a wild animal close to home. Experts generally advise against feeding foxes, as it can make them too dependent on people.`,
+    questions: [
+      ['Why can a city fox often manage with a smaller territory?', 'It has access to many different kinds of food.', 'It is bolder than foxes in the countryside.', 'It mostly hunts small rodents.', 'There are fewer foxes in cities.', 2,
+        'Second paragraph: the variety of food in towns means that a city fox often needs a much smaller territory.'],
+      ['What are researchers still unsure about?', 'Whether the boldness of urban foxes is learned or has developed over generations.', 'Whether urban foxes eat more rodents than foxes living in the surrounding countryside do.', 'Whether foxes eat food from bins.', 'Whether foxes live in European cities at all.', 3,
+        'Third paragraph: researchers debate whether the behaviour is learned by each fox or has developed in city populations over many generations.'],
+      ['What do experts recommend, according to the text?', 'That people should not feed foxes.', 'That foxes should be moved to the countryside.', 'That gardens should be fenced off.', 'That people should leave food out in winter.', 1,
+        'Last paragraph: experts generally advise against feeding foxes, as it can make them too dependent on people.'],
+    ],
+  },
+  {
+    id: 'elf-repair',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Fixing things together',
+    text: `On a Saturday afternoon in a community hall, a retired electrician bends over a broken toaster while its owner watches. At the next table, a volunteer is sewing a torn jacket. This is a repair café, a meeting where people bring broken belongings and fix them with the help of volunteers. The idea began in the Netherlands in 2009 and has since spread to many countries.
+
+The organisers stress that the point is not simply to provide free repairs. Visitors are expected to take part in the work, and many leave having learnt how to open a device or replace a part. The hope is that they will feel more confident about mending things themselves next time, instead of throwing them away.
+
+Volunteers often report the same obstacles. Some products are glued together so that they cannot be opened without being damaged. Spare parts can be hard to find or cost almost as much as a new product. And for some electronic devices, the necessary instructions are not available to the public.
+
+Such experiences have fed into a wider debate about a so-called right to repair. Its supporters want manufacturers to design products that can be taken apart and to make spare parts and manuals available. Manufacturers have sometimes objected, arguing for example that untrained repairs may be unsafe.`,
+    questions: [
+      ['According to the organisers, what is an important aim of repair cafés?', 'To help visitors learn to repair things themselves.', 'To offer free repairs so that people do not need to do anything.', 'To sell spare parts more cheaply.', 'To train volunteers to become electricians.', 2,
+        'Second paragraph: the point is not simply free repairs; visitors take part and should feel more confident about mending things themselves.'],
+      ['Which obstacle do volunteers mention?', 'Some products cannot be opened without being damaged.', 'Visitors refuse to take part in the work.', 'There are too few broken items brought in for the volunteers to repair.', 'Manufacturers forbid repair cafés.', 1,
+        'Third paragraph: some products are glued together so that they cannot be opened without damage.'],
+      ['What argument have manufacturers sometimes used against the right to repair?', 'That repairs by untrained people may be unsafe.', 'That spare parts are already easy to find.', 'That repair cafés take customers from shops.', 'That products are already designed to be taken apart.', 2,
+        'Last paragraph: manufacturers have argued, for example, that untrained repairs may be unsafe.'],
+    ],
+  },
+  {
+    id: 'elf-notes',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Pen or keyboard?',
+    text: `Students who take notes on a laptop can usually write far more than those who use pen and paper. It might seem obvious, then, that the laptop is the better tool. Some researchers, however, have argued the opposite.
+
+Their reasoning is that speed can be a disadvantage. A fast typist can record a lecture almost word for word without really thinking about what is being said. Someone writing by hand cannot keep up, and is therefore forced to choose what matters and to put it in their own words. According to this view, that extra mental effort helps the material stick.
+
+A widely discussed study from 2014 seemed to support the idea: students who had taken notes by hand did better on questions that required understanding, not just remembering facts. The study received a great deal of attention. Later attempts to repeat it, however, have produced mixed results, and some found little or no difference between the two groups.
+
+What many researchers now emphasise is that the method of note-taking may matter less than how it is used. A student who types but summarises in their own words may learn just as well as one who writes by hand. Laptops do bring one clear risk, though: the temptation to check messages or browse during the lecture.`,
+    questions: [
+      ['Why could writing by hand help learning, according to some researchers?', 'It forces the writer to select and rephrase what is important.', 'It allows the writer to record more of what is said during the lecture.', 'It makes it easier to check facts afterwards.', 'It is less tiring than typing.', 2,
+        'Second paragraph: someone writing by hand cannot keep up and must choose what matters and use their own words, which helps the material stick.'],
+      ['What does the text say about the 2014 study?', 'Later studies have not clearly confirmed its result.', 'It showed that laptops are better for understanding.', 'It has been proven wrong by all later research.', 'It received very little attention when it was first published.', 3,
+        'Third paragraph: later attempts to repeat it produced mixed results, and some found little or no difference. "All" later research is too strong.'],
+      ['Which conclusion is closest to what many researchers now believe?', 'How notes are taken may matter more than the tool used.', 'Students should always take notes by hand rather than on a laptop.', 'Laptops should be banned from lectures.', 'Taking notes has no effect on learning.', 2,
+        'Last paragraph: the method "may matter less than how it is used"; typing and summarising in one\'s own words may work just as well.'],
+    ],
+  },
+  {
+    id: 'elf-salt',
+    lang: 'en',
+    since: '2026-12-06',
+    title: 'Worth its salt',
+    text: `Today salt is so cheap that it is easy to forget how valuable it once was. Before refrigerators, salting was one of the few reliable ways to keep meat and fish from spoiling. Salt draws water out of food, and without water most of the bacteria that cause decay cannot grow. A community with access to salt could store food for the winter or send it on long journeys.
+
+Because salt was so useful, it was also a source of wealth and power. Trade routes were built to carry it from coastal salt works and inland mines, and many rulers taxed it heavily. Since everyone needed salt, a tax on it was difficult to avoid, which made it a dependable source of income for the state but a heavy burden for the poor.
+
+The importance of salt has left traces in language. It is often claimed that Roman soldiers were paid in salt and that this is where the word "salary" comes from. Historians point out that there is little evidence for such payments. The word does seem to be related to the Latin word for salt, but exactly how remains uncertain.
+
+Salt lost much of its value in the twentieth century, as new methods of extraction made it cheap and freezers took over the job of preserving food.`,
+    questions: [
+      ['How does salt help to preserve food, according to the text?', 'It removes the water that most bacteria need.', 'It kills all bacteria instantly.', 'It keeps food cold.', 'It improves the taste of food that has already started to spoil.', 2,
+        'First paragraph: salt draws water out of food, and without water most of the bacteria that cause decay cannot grow.'],
+      ['Why was a tax on salt a heavy burden for the poor?', 'Everyone needed salt, so the tax could hardly be avoided.', 'Only poor people bought salt.', 'The poor had to transport the salt from the mines and salt works themselves.', 'Salt was taxed more heavily in poor areas.', 2,
+        'Second paragraph: since everyone needed salt, the tax was difficult to avoid, which made it a heavy burden for the poor.'],
+      ['What does the text say about the claim that Roman soldiers were paid in salt?', 'There is little evidence for it, although "salary" seems linked to salt.', 'It is the proven origin of the word "salary".', 'It is false, and the word "salary" has nothing at all to do with the Latin word for salt.', 'It explains why salt was taxed so heavily.', 4,
+        'Third paragraph: there is "little evidence for such payments", but the word "does seem to be related" to the Latin word for salt.'],
+    ],
+  },
 ];

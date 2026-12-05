@@ -2700,6 +2700,690 @@
     "since": "2026-11-30"
   },
   {
+    "id": "las-037",
+    "delprov": "LÄS",
+    "prompt": "Vad menar texten med att övergången till lysdioder har gett \"blandat resultat\"?",
+    "options": [
+      "De är dyrare än de gamla lamporna men håller längre.",
+      "De ger ett gulare ljus som är svårare att se i.",
+      "De sparar energi men kan störa mer och har lett till att mer lyses upp.",
+      "De har minskat ljusföroreningarna i städerna men samtidigt ökat elförbrukningen kraftigt."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: lysdioderna drar mindre ström, men det vita ljuset innehåller mer blått, och billigare belysning har gjort att fler platser lyses upp.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ljus",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-038",
+    "delprov": "LÄS",
+    "prompt": "Hur kan ljus på natten påverka flyttfåglar enligt texten?",
+    "options": [
+      "De får svårare att hitta insekter att äta.",
+      "De flyger runt lampor tills de blir utmattade.",
+      "De kan tappa riktningen över upplysta städer.",
+      "De slutar flytta och stannar i städerna."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Andra stycket: flyttfåglar som orienterar sig efter stjärnorna kan förlora riktningen över starkt upplysta städer. Det är insekterna som flyger runt lamporna.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ljus",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-039",
+    "delprov": "LÄS",
+    "prompt": "Vilken åtgärd nämns i texten?",
+    "options": [
+      "Att förbjuda upplysta skyltar.",
+      "Att rikta ljuset nedåt med skärmar.",
+      "Att släcka all gatubelysning på natten.",
+      "Att byta tillbaka till de gamla gula gatlyktorna."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Sista stycket: lampor kan skärmas av så att ljuset riktas nedåt, ge varmare ljus och dämpas. Texten talar om att dämpa, inte släcka allt.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ljus",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-040",
+    "delprov": "LÄS",
+    "prompt": "Vilken förklaring till att dialekterna försvagades nämns i texten?",
+    "options": [
+      "Att de gamla dialektorden var för svåra för barnen att lära sig av sina föräldrar.",
+      "Att dialekterna förbjöds i skolan.",
+      "Att unga började tala engelska i stället.",
+      "Att många flyttade till städer där olika dialekter möttes."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: skolans skriftspråk, radio och tv samt flytten till städerna, där dialekter \"slipades av mot varandra\". Texten säger inget om förbud.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dialekt",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-041",
+    "delprov": "LÄS",
+    "prompt": "Vad menar texten med att svenskan inte har blivit enhetlig?",
+    "options": [
+      "Rikssvenskan har slutat användas i radio och tv.",
+      "Unga i hela landet har börjat använda samma gamla dialektord som sina farföräldrar.",
+      "De flesta talar fortfarande sina gamla sockenmål.",
+      "Det finns fortfarande regionala skillnader, främst i uttalet."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: hundratals sockenmål har ersatts av ett mindre antal regionala varianter som hörs på uttalet.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dialekt",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-042",
+    "delprov": "LÄS",
+    "prompt": "Vilken slutsats drar språkforskarna enligt texten?",
+    "options": [
+      "Att de nya sätten att tala är ett hot mot svenskan.",
+      "Att svenskan snart kommer att vara helt enhetlig.",
+      "Att språk hela tiden förändras och att ny variation uppstår.",
+      "Att de gamla sockenmålen håller på att komma tillbaka bland unga i förorterna."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sista stycket: språk förändras alltid, och utjämning på ett håll följs ofta av ny variation på ett annat.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dialekt",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-043",
+    "delprov": "LÄS",
+    "prompt": "Vad innebär märkningen \"bäst före\" enligt texten?",
+    "options": [
+      "Att varan håller sin kvalitet åtminstone till datumet om den förvaras rätt.",
+      "Att varan måste säljas före datumet.",
+      "Att varan inte får ätas efter datumet.",
+      "Att varan inte får ätas efter datumet, även om den luktar och ser bra ut."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: \"bäst före\" är ett löfte om smak och konsistens fram till datumet; efteråt är varan ofta ätbar länge till.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-matsvinn",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-044",
+    "delprov": "LÄS",
+    "prompt": "Varför ska man inte lita på lukt och utseende när sista förbrukningsdag har passerat?",
+    "options": [
+      "Varan har tappat sin smak.",
+      "Det är förbjudet att äta varan.",
+      "Bakterier kan finnas utan att det märks.",
+      "Förpackningen kan ha skadats under transporten till butiken."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: varan bör inte ätas även om den ser och luktar bra, \"eftersom bakterier kan finnas utan att märkas\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-matsvinn",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-045",
+    "delprov": "LÄS",
+    "prompt": "Vad krävs enligt texten för att försäljningen av varor med passerat bäst före-datum ska fungera?",
+    "options": [
+      "Att varorna har sista förbrukningsdag i stället.",
+      "Att kunderna litar på att varorna fortfarande håller.",
+      "Att butikerna sänker priset på alla varor.",
+      "Att tillverkarna ändrar datumen."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Sista stycket: försäljningen minskar svinnet \"men kräver att kunderna litar på att varan fortfarande håller\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-matsvinn",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-046",
+    "delprov": "LÄS",
+    "prompt": "Varför bryts torven ned när en myr dikas ut?",
+    "options": [
+      "Fåglar och insekter äter upp torven.",
+      "Diket för bort växterna som bildar torv.",
+      "Marken blir för kall för att torven ska hålla.",
+      "Syre kommer åt torven när vattnet försvinner."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: torven har bevarats för att marken är vattenmättad och syrefattig; när den dikas ut kommer syre åt torven.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-vatmark",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-047",
+    "delprov": "LÄS",
+    "prompt": "Vad menar texten med att våtmarker fungerar \"som svampar\"?",
+    "options": [
+      "De består mest av svampar och mossor.",
+      "De håller kvar vatten och släpper ut det långsamt.",
+      "De suger snabbt upp koldioxid ur luften när det regnar mycket.",
+      "De växer snabbt efter regn."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: våtmarkerna håller kvar vatten vid kraftiga regn och släpper ut det långsamt under torrperioder.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-vatmark",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-048",
+    "delprov": "LÄS",
+    "prompt": "Vilken invändning mot återvätning tar texten upp?",
+    "options": [
+      "Att återvätta myrar alltid släpper ut mer koldioxid.",
+      "Att dikena är för dyra att fylla igen.",
+      "Att fåglar och insekter störs av vattnet.",
+      "Att utsläppen av metan kan öka under en tid."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: när marken blir blöt igen kan metanutsläppen öka under en period, och intressen hos markägare kan krocka.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-vatmark",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-049",
+    "delprov": "LÄS",
+    "prompt": "Varför var det svårt att läsa tyst i många gamla handskrifter?",
+    "options": [
+      "Texterna var skrivna på ett språk som få förstod.",
+      "Det var förbjudet att läsa utan att någon lyssnade.",
+      "Handskrifterna var så små att de var svåra att läsa utan att hålla dem nära.",
+      "Orden skrevs utan mellanrum, så man fick ljuda sig fram."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: orden skrevs utan mellanrum och med få skiljetecken, så läsaren fick ljuda sig fram.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tystlasning",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-050",
+    "delprov": "LÄS",
+    "prompt": "Hur ser många historiker i dag på berättelsen om Augustinus och Ambrosius?",
+    "options": [
+      "De tror att berättelsen är påhittad i efterhand.",
+      "De tvivlar på att den visar att tyst läsning var nästan okänd.",
+      "De anser att den bevisar att ingen läste tyst före år 400.",
+      "De menar att Ambrosius egentligen läste högt."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Tredje stycket: historikerna är \"mer försiktiga\", eftersom andra källor tyder på att tyst läsning förekom.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tystlasning",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-051",
+    "delprov": "LÄS",
+    "prompt": "Vad framställer texten som säkert?",
+    "options": [
+      "Att tyst läsning uppfanns av Ambrosius.",
+      "Att mellanrum mellan ord infördes år 400.",
+      "Att alla läste högt fram till 1900-talet.",
+      "Att högläsning länge var mycket vanlig."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: \"Klart är ändå att högläsning länge hade en stark ställning\". De andra påståendena saknar stöd i texten.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tystlasning",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-052",
+    "delprov": "LÄS",
+    "prompt": "Vad menas med att biblioteket har blivit stadens \"vardagsrum\"?",
+    "options": [
+      "Att det har möblerats om med soffor och fåtöljer.",
+      "Att det är en öppen plats där man kan vistas utan att betala.",
+      "Att det har flyttat in i bostadsområden.",
+      "Att man kan låna möbler där."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Första stycket: biblioteket beskrivs som ett av få ställen \"där man får vara utan att köpa något\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-bibliotek",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-053",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om bibliotekens nya uppgifter?",
+    "options": [
+      "De har bestämts av besökarna själva.",
+      "De har ofta kommit utan att biblioteken fått mer pengar.",
+      "De har gjort att färre lånar böcker.",
+      "De har gjort att bibliotekarierna inte längre behövs för att hjälpa låntagarna."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: biblioteket har blivit det stället \"ofta utan att få mer pengar för uppdraget\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-bibliotek",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "las-054",
+    "delprov": "LÄS",
+    "prompt": "Vilket argument använder de som tycker att motsättningen är överdriven?",
+    "options": [
+      "Besökarna vill egentligen inte ha tysta rum.",
+      "Datorer har gjort tryckta böcker onödiga.",
+      "Böckerna är inte längre den viktigaste delen av bibliotekens uppdrag i dag.",
+      "Den som kommer för något annat kan också börja låna böcker."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: ett bibliotek som lockar människor av andra skäl \"får också fler som lånar böcker\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-bibliotek",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-037",
+    "delprov": "ELF",
+    "prompt": "What do the air bubbles in ice cores allow scientists to measure?",
+    "options": [
+      "The age of the ice sheet as a whole.",
+      "How quickly the ice is melting today.",
+      "The amount of carbon dioxide in the atmosphere long ago.",
+      "How much snow fell in a single year."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the bubbles are samples of the old atmosphere, so researchers can measure how much carbon dioxide it contained.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-icecores",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-038",
+    "delprov": "ELF",
+    "prompt": "Why can the layers not be counted deep down in the ice?",
+    "options": [
+      "The ice there has melted and frozen again.",
+      "They have been squeezed too thin to tell apart.",
+      "Too little snow fell in the distant past.",
+      "The air bubbles have escaped from the deepest and oldest ice."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: the weight of the ice squeezes the layers so thin that they can no longer be told apart.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-icecores",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-039",
+    "delprov": "ELF",
+    "prompt": "What does the text present as an important result of ice-core research?",
+    "options": [
+      "Snow in Antarctica has never melted.",
+      "Carbon dioxide and temperature have changed together over very long periods.",
+      "Temperatures in the distant past were always much lower than they are today, everywhere.",
+      "Tree rings are more reliable than ice cores."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Last paragraph: carbon dioxide levels and temperature \"have risen and fallen together over hundreds of thousands of years\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-icecores",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-040",
+    "delprov": "ELF",
+    "prompt": "Which kind of wait is said to feel longer?",
+    "options": [
+      "One where the queue is shared by everyone.",
+      "One where people talk to a friend.",
+      "One where people do not know how long it will last.",
+      "One that lasts exactly ten minutes."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Second paragraph: uncertain waits, where people have no idea how long they will stand there, feel longer than waits of a known length.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-queues",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-041",
+    "delprov": "ELF",
+    "prompt": "Why does the writer add \"Whether or not the story is true\"?",
+    "options": [
+      "To suggest that the lifts were actually fast.",
+      "To prove that the mirrors did not work.",
+      "To show that the tenants in the building were lying about how slow the lifts were.",
+      "To show that the story may not be accurate, even though its idea is used."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Third paragraph: the story is \"frequently told\" and the complaints \"reportedly\" stopped, so the writer does not vouch for it, only for the idea behind it.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-queues",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-042",
+    "delprov": "ELF",
+    "prompt": "What is the main point of the last paragraph?",
+    "options": [
+      "Making a wait feel shorter cannot make up for a wait that is far too long.",
+      "Customers prefer long waits to uncertain ones.",
+      "Businesses should stop trying to shorten waiting times and use mirrors and screens instead.",
+      "Mirrors are the most effective way to calm customers."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Last paragraph: \"If a wait is truly too long, no mirror will make customers happy for very long.\"",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-queues",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-043",
+    "delprov": "ELF",
+    "prompt": "Why can a city fox often manage with a smaller territory?",
+    "options": [
+      "It mostly hunts small rodents.",
+      "It has access to many different kinds of food.",
+      "It is bolder than foxes in the countryside.",
+      "There are fewer foxes in cities."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: the variety of food in towns means that a city fox often needs a much smaller territory.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-foxes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-044",
+    "delprov": "ELF",
+    "prompt": "What are researchers still unsure about?",
+    "options": [
+      "Whether urban foxes eat more rodents than foxes living in the surrounding countryside do.",
+      "Whether the boldness of urban foxes is learned or has developed over generations.",
+      "Whether foxes eat food from bins.",
+      "Whether foxes live in European cities at all."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Third paragraph: researchers debate whether the behaviour is learned by each fox or has developed in city populations over many generations.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-foxes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-045",
+    "delprov": "ELF",
+    "prompt": "What do experts recommend, according to the text?",
+    "options": [
+      "That foxes should be moved to the countryside.",
+      "That people should leave food out in winter.",
+      "That gardens should be fenced off.",
+      "That people should not feed foxes."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Last paragraph: experts generally advise against feeding foxes, as it can make them too dependent on people.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-foxes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-046",
+    "delprov": "ELF",
+    "prompt": "According to the organisers, what is an important aim of repair cafés?",
+    "options": [
+      "To sell spare parts more cheaply.",
+      "To offer free repairs so that people do not need to do anything.",
+      "To train volunteers to become electricians.",
+      "To help visitors learn to repair things themselves."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Second paragraph: the point is not simply free repairs; visitors take part and should feel more confident about mending things themselves.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-repair",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-047",
+    "delprov": "ELF",
+    "prompt": "Which obstacle do volunteers mention?",
+    "options": [
+      "Some products cannot be opened without being damaged.",
+      "Visitors refuse to take part in the work.",
+      "There are too few broken items brought in for the volunteers to repair.",
+      "Manufacturers forbid repair cafés."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Third paragraph: some products are glued together so that they cannot be opened without damage.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-repair",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-048",
+    "delprov": "ELF",
+    "prompt": "What argument have manufacturers sometimes used against the right to repair?",
+    "options": [
+      "That spare parts are already easy to find.",
+      "That repairs by untrained people may be unsafe.",
+      "That products are already designed to be taken apart.",
+      "That repair cafés take customers from shops."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Last paragraph: manufacturers have argued, for example, that untrained repairs may be unsafe.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-repair",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-049",
+    "delprov": "ELF",
+    "prompt": "Why could writing by hand help learning, according to some researchers?",
+    "options": [
+      "It is less tiring than typing.",
+      "It forces the writer to select and rephrase what is important.",
+      "It makes it easier to check facts afterwards.",
+      "It allows the writer to record more of what is said during the lecture."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: someone writing by hand cannot keep up and must choose what matters and use their own words, which helps the material stick.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-notes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-050",
+    "delprov": "ELF",
+    "prompt": "What does the text say about the 2014 study?",
+    "options": [
+      "Later studies have not clearly confirmed its result.",
+      "It received very little attention when it was first published.",
+      "It has been proven wrong by all later research.",
+      "It showed that laptops are better for understanding."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Third paragraph: later attempts to repeat it produced mixed results, and some found little or no difference. \"All\" later research is too strong.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-notes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-051",
+    "delprov": "ELF",
+    "prompt": "Which conclusion is closest to what many researchers now believe?",
+    "options": [
+      "Students should always take notes by hand rather than on a laptop.",
+      "Taking notes has no effect on learning.",
+      "Laptops should be banned from lectures.",
+      "How notes are taken may matter more than the tool used."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Last paragraph: the method \"may matter less than how it is used\"; typing and summarising in one's own words may work just as well.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-notes",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-052",
+    "delprov": "ELF",
+    "prompt": "How does salt help to preserve food, according to the text?",
+    "options": [
+      "It kills all bacteria instantly.",
+      "It keeps food cold.",
+      "It removes the water that most bacteria need.",
+      "It improves the taste of food that has already started to spoil."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "First paragraph: salt draws water out of food, and without water most of the bacteria that cause decay cannot grow.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-salt",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-053",
+    "delprov": "ELF",
+    "prompt": "Why was a tax on salt a heavy burden for the poor?",
+    "options": [
+      "Only poor people bought salt.",
+      "Everyone needed salt, so the tax could hardly be avoided.",
+      "Salt was taxed more heavily in poor areas.",
+      "The poor had to transport the salt from the mines and salt works themselves."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: since everyone needed salt, the tax was difficult to avoid, which made it a heavy burden for the poor.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-salt",
+    "since": "2026-12-06"
+  },
+  {
+    "id": "elf-054",
+    "delprov": "ELF",
+    "prompt": "What does the text say about the claim that Roman soldiers were paid in salt?",
+    "options": [
+      "There is little evidence for it, although \"salary\" seems linked to salt.",
+      "It is the proven origin of the word \"salary\".",
+      "It explains why salt was taxed so heavily.",
+      "It is false, and the word \"salary\" has nothing at all to do with the Latin word for salt."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Third paragraph: there is \"little evidence for such payments\", but the word \"does seem to be related\" to the Latin word for salt.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-salt",
+    "since": "2026-12-06"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",

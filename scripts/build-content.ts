@@ -79,6 +79,8 @@ PASSAGES.forEach((p, pi) => {
   passages.push({ id: p.id, title: p.title, text: p.text, lang: p.lang });
   const delprov: McDelprov = p.lang === 'sv' ? 'LÄS' : 'ELF';
   if (!p.id.startsWith(p.lang === 'sv' ? 'las-' : 'elf-')) fail(`${p.id}: id ska börja med ${p.lang === 'sv' ? 'las-' : 'elf-'}`);
+  if (passages.filter((q) => q.id === p.id).length > 1) fail(`${p.id}: två texter har samma id`);
+  if (p.questions.length !== 3) fail(`${p.id}: ${p.questions.length} frågor, ska vara 3`);
   const words = p.text.split(/\s+/).length;
   if (words < 120 || words > 320) fail(`${p.id}: texten har ${words} ord (ska vara 120–320 för mobil)`);
   p.questions.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation], qi) => {
@@ -127,7 +129,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 300, KVA: 200, MEK: 30, LÄS: 15, ELF: 15, XYZ: 130, NOG: 100, DTK: 65 };
+const MIN: Record<Delprov, number> = { ORD: 300, KVA: 200, MEK: 30, LÄS: 50, ELF: 50, XYZ: 130, NOG: 100, DTK: 65 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);
@@ -141,6 +143,14 @@ for (const d of ['MEK', 'LÄS', 'ELF', 'XYZ', 'DTK'] as McDelprov[]) {
   const pos = [0, 0, 0, 0];
   for (const m of items) pos[m.answer]++;
   if (Math.max(...pos) > items.length * 0.45) fail(`${d}: rätt svar står för ofta på samma plats ${JSON.stringify(pos)}`);
+}
+
+// Rätt svar får inte för ofta vara det längsta alternativet i läsfrågorna (det kan läras in).
+// Gäller texter som lagts till från och med 2026-12-06; äldre frågor ändras inte, eftersom de finns i gamla pussel.
+for (const d of ['LÄS', 'ELF'] as McDelprov[]) {
+  const items = mc.filter((m) => m.delprov === d && (m.since ?? '') >= '2026-12-06');
+  const longest = items.filter((m) => m.options[m.answer].length >= Math.max(...m.options.map((o) => o.length))).length;
+  if (items.length && longest > items.length * 0.4) fail(`${d}: rätt svar är längst i ${longest} av ${items.length} nya frågor (högst 40 %)`);
 }
 
 console.log('Antal uppgifter:', JSON.stringify(counts));

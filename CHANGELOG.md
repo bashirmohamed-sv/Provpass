@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 5 december 2026 – Fler lästexter
+
+- 6 nya texter i Svensk läsförståelse: ljus på natten, dialekter som försvinner, bäst före-datum, våtmarker, när man läste högt, och bibliotekens nya roll.
+- 6 nya texter i Engelsk läsförståelse: iskärnor, varför väntan känns lång, rävar i staden, reparationskaféer, anteckningar för hand eller på dator, och saltets historia.
+- Varje text har 3 frågor. Nu finns 18 svenska och 18 engelska texter.
+- I de nya frågorna är det rätta svaret inte längre oftast det längsta alternativet, så det går inte att gissa sig fram på längden.
+- De nya texterna kommer med i dagens pussel från och med i morgon. Pussel som redan har spelats ändras inte.
+- **Testa:** träna Svensk och Engelsk läsförståelse några gånger. Säg till om en text är för lång att läsa på telefonen, eller om något fel svar också verkar kunna vara rätt.
+
 ## 4 december 2026 – Fler diagram och kartor
 
 - 5 nya diagram och tabeller: resenärer på en busslinje, medlemmar i två idrottsföreningar, teaterbiljetter, nederbörd på två orter och anställda i ett företag.
