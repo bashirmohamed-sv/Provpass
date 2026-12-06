@@ -34,7 +34,7 @@ jobs:
       - name: Innehållsfilerna ska vara uppdaterade
         run: git diff --exit-code src/content
       - name: Förbered webbsidan
-        run: mkdir -p site && cp dist/provpass.html site/index.html
+        run: cp -r dist/site site
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

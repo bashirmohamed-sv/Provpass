@@ -3,6 +3,7 @@
 // Spelar alla åtta delprov och Dagens HP över flera simulerade dagar.
 // Avbryter med felkod vid första fel. Skärmdumpar sparas i tests/e2e/screenshots/.
 import { mkdirSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -311,6 +312,70 @@ await page.getByTestId('pace-tip-ok').click();
 await page.getByTestId('nog-help-close').click();
 await page.getByTestId('mc-prompt').waitFor();
 await page.getByText('Avsluta').click();
+
+// ---- 6. Hemskärmen och utan nät: den publicerade sidan (dist/site) går att installera och spela offline ----
+const siteDir = join(root, 'dist', 'site');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const server = createServer((req, res) => {
+  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (path.endsWith('/')) path += 'index.html';
+  try {
+    const data = readFileSync(join(siteDir, path.replace(/^\/+/, '').replace(/\.\./g, '')));
+    res.writeHead(200, { 'content-type': TYPES[path.slice(path.lastIndexOf('.'))] ?? 'application/octet-stream' });
+    res.end(data);
+  } catch {
+    res.writeHead(404);
+    res.end();
+  }
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const siteUrl = `http://127.0.0.1:${server.address().port}/`;
+const pwaContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const pwa = await pwaContext.newPage();
+const pwaErrors = [];
+pwa.on('pageerror', (e) => pwaErrors.push(String(e)));
+pwa.on('console', (m) => { if (m.type() === 'error') pwaErrors.push(m.text()); });
+await pwa.goto(siteUrl);
+await pwa.getByTestId('daily-play').waitFor();
+const install = await pwa.evaluate(async () => {
+  const link = document.querySelector('link[rel=manifest]');
+  const m = await (await fetch(link.href)).json();
+  const sizes = [];
+  for (const icon of m.icons) {
+    const img = new Image();
+    img.src = new URL(icon.src, link.href).href;
+    await img.decode();
+    sizes.push({ want: icon.sizes, got: `${img.naturalWidth}x${img.naturalHeight}`, purpose: icon.purpose });
+  }
+  const touch = document.querySelector('link[rel=apple-touch-icon]');
+  const ti = new Image();
+  ti.src = touch.href;
+  await ti.decode();
+  return { m, sizes, touch: ti.naturalWidth };
+});
+check(install.m.name === 'Provpass' && install.m.short_name === 'Provpass', 'manifestet ska ha namn');
+check(install.m.display === 'standalone' && install.m.start_url === './' && install.m.lang === 'sv', 'manifestet ska öppna appen i helskärm på svenska');
+check(install.sizes.every((s) => s.want === s.got), 'ikonerna ska ha rätt storlek: ' + JSON.stringify(install.sizes));
+check(install.sizes.some((s) => s.want === '192x192') && install.sizes.some((s) => s.want === '512x512' && s.purpose === 'maskable'), 'ikoner 192 och 512 (även maskable) krävs för installation');
+check(install.touch === 180, 'ikonen för iPhone ska vara 180 px');
+await pwa.waitForFunction(() => navigator.serviceWorker?.controller != null, null, { timeout: 15000 });
+const cached = await pwa.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).reduce((a, b) => a + b, 0));
+check(cached >= 7, 'alla filer ska sparas för spel utan nät, sparade ' + cached);
+// Stäng av nätet och servern helt, och ladda om.
+await pwaContext.setOffline(true);
+await new Promise((r) => { server.close(r); server.closeAllConnections(); });
+await pwa.reload();
+await pwa.getByTestId('daily-play').waitFor();
+await pwa.screenshot({ path: join(shots, '40-utan-nat-start.png') });
+await pwa.getByTestId('practice-ORD').click();
+if (await pwa.getByTestId('pace-tip').count()) await pwa.getByTestId('pace-tip-ok').click();
+await pwa.getByTestId('word').waitFor();
+await pwa.screenshot({ path: join(shots, '41-utan-nat-spel.png') });
+await pwa.goto(siteUrl + 'index.html?fran=hemskarm');
+await pwa.getByTestId('daily-play').waitFor();
+check(pwaErrors.length === 0, 'konsolfel på den installerbara sidan: ' + pwaErrors.join(' | '));
+await pwaContext.close();
+console.log('Hemskärm och utan nät OK');
 
 check(paceTipSeen === 1, `förklaringen av klockan ska visas exakt en gång, visades ${paceTipSeen}`);
 check(nogHelpSeen === 3, `NOG-hjälpen ska visas automatiskt tre gånger, visades ${nogHelpSeen}`);

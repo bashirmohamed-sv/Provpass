@@ -33,7 +33,7 @@ npm run check                              # tester, innehåll, webbygge, spelte
 npm start                                  # Expo-appen, skanna QR-koden med Expo Go
 ```
 
-`npm run web-prototype` bygger en fristående webbversion till `dist/provpass.html`.
+`npm run web-prototype` bygger en fristående webbversion till `dist/provpass.html` och den publicerade sidan till `dist/site/` (installerbar på hemskärmen och spelbar utan nät, se `web/pwa.mjs`).
 
 ## Känt
 

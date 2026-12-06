@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 6 december 2026 – Spara på hemskärmen och spela utan nät
+
+- Testlänken kan nu läggas på telefonens hemskärm. Den får en egen ikon (en vit bock på blå botten) och öppnas i helskärm, som en vanlig app.
+- När sidan har öppnats en gång fungerar den även utan nät, till exempel på tunnelbanan eller i flygläge. Framstegen sparas som vanligt.
+- När en ny version publiceras hämtas den i bakgrunden och syns nästa gång du öppnar spelet.
+- **Testa:** öppna testlänken i telefonen. På iPhone (Safari): tryck på dela-knappen och välj "Lägg till på hemskärmen". På Android (Chrome): tryck på menyn med tre prickar och välj "Installera app" eller "Lägg till på startskärmen". Öppna sedan spelet från ikonen, slå på flygläge, stäng spelet helt och öppna det igen. Det ska gå att spela. Säg till om ikonen ser konstig ut eller om något inte fungerar utan nät.
+
 ## 5 december 2026 – Fler lästexter
 
 - 6 nya texter i Svensk läsförståelse: ljus på natten, dialekter som försvinner, bäst före-datum, våtmarker, när man läste högt, och bibliotekens nya roll.

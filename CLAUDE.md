@@ -20,7 +20,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 | --- | --- |
 | `npm test` | Enhetstester för kärnlogiken (`src/core/core.test.ts`) |
 | `npm run content` | Bygger och kontrollerar alla uppgifter till `src/content/` |
-| `npm run web-prototype` | Bygger webbversionen till `dist/provpass.html` |
+| `npm run web-prototype` | Bygger webbversionen till `dist/provpass.html` och den publicerade, installerbara sidan till `dist/site/` |
 | `npm run e2e` | Spelar igenom webbversionen i Chromium och sparar skärmdumpar |
 | `npm run check` | Allt ovan i rätt ordning. Måste gå igenom innan du sparar |
 | `npm start` | Startar Expo-appen (för den som har telefon och Expo Go) |
