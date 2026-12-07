@@ -145,3 +145,21 @@ export function dayLabel(dayKey: string): string {
   const wd = new Date(y, m - 1, d).getDay();
   return `${WEEKDAYS[wd]} ${d} ${MONTHS[m - 1]}`;
 }
+
+// ---------- Din utveckling ----------
+
+export const PROGRESS_TITLE = 'Din utveckling';
+export const PROGRESS_OPEN = 'Se din utveckling';
+export const PROGRESS_INTRO = 'Så har din nivå i varje del ändrats de senaste 30 dagarna. En punkt för varje dag du har spelat. Nivån bygger på hur svåra frågor du klarar och hur snabbt du svarar.';
+export const PROGRESS_EMPTY = 'Utvecklingen sparas från och med nu. Spela ett pass, så syns den första punkten här.';
+
+/** En mening om hur nivån i en del har ändrats. Saklig, utan beröm eller skuld. */
+export function progressSummary(line: { trained: boolean; points: unknown[]; from: string | null; to: string | null; change: number }): string {
+  if (!line.trained) return 'Inte tränat än.';
+  if (line.points.length === 0 || !line.to) return 'Inget sparat de senaste 30 dagarna.';
+  if (line.points.length === 1) return `${line.to}. Fler punkter kommer när du spelar fler dagar.`;
+  if (line.from && line.from !== line.to) return `${line.to}, ${line.change > 0 ? 'upp' : 'ner'} från ${line.from}.`;
+  if (line.change >= 15) return `${line.to}, på väg uppåt.`;
+  if (line.change <= -15) return `${line.to}, något lägre än i början.`;
+  return `${line.to}, ungefär som i början.`;
+}

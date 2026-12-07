@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Rect, Text as SvgText } from 'react-native-svg';
 import { NOG_OPTIONS, type ChartSpec, type McItem, type PlayerState } from '../../core';
-import { layoutChart } from '../../game/chartLayout';
+import { layoutChart, type Layout } from '../../game/chartLayout';
 import { CHARTS, PASSAGES } from '../../game/content';
 import { DELPROV_INFO, NOG_HELP, NOG_HELP_AUTO_TIMES } from '../../game/copy';
 import type { Session } from '../../game/useSession';
@@ -170,17 +170,7 @@ function ChartSvg({ chart }: { chart: Exclude<ChartSpec, { kind: 'table' }> }) {
   const l = layoutChart(chart, p);
   return (
     <View>
-      <Svg accessibilityLabel={l.description ? `${chart.title}. ${l.description}` : chart.title} width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
-        {l.shapes.map((sh, i) => {
-          switch (sh.t) {
-            case 'rect': return <Rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={sh.rx ?? 2} />;
-            case 'line': return <Line key={i} x1={sh.x1} y1={sh.y1} x2={sh.x2} y2={sh.y2} stroke={sh.stroke} strokeWidth={sh.width} />;
-            case 'path': return <Polyline key={i} points={sh.points.map((pt) => pt.join(',')).join(' ')} fill="none" stroke={sh.stroke} strokeWidth={sh.width} strokeLinejoin="round" />;
-            case 'circle': return <Circle key={i} cx={sh.cx} cy={sh.cy} r={sh.r} fill={sh.fill} />;
-            case 'text': return <SvgText key={i} x={sh.x} y={sh.y} fontSize={sh.size} fill={sh.fill} textAnchor={sh.anchor} fontWeight={sh.bold ? '700' : '400'}>{sh.text}</SvgText>;
-          }
-        })}
-      </Svg>
+      <LayoutSvg layout={l} label={l.description ? `${chart.title}. ${l.description}` : chart.title} />
       {l.legend.length > 0 && (
         <View style={st.legend}>
           {l.legend.map((x) => (
@@ -225,3 +215,20 @@ const makeStyles = (p: Palette) => ({
   swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1, borderColor: p.border },
   legendText: { fontSize: 13, color: p.ink },
 });
+
+/** Ritar former från chartLayout/progressLayout. Används av DTK och Din utveckling. */
+export function LayoutSvg({ layout: l, label }: { layout: Layout; label: string }) {
+  return (
+    <Svg accessibilityLabel={label} width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
+      {l.shapes.map((sh, i) => {
+        switch (sh.t) {
+          case 'rect': return <Rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={sh.rx ?? 2} />;
+          case 'line': return <Line key={i} x1={sh.x1} y1={sh.y1} x2={sh.x2} y2={sh.y2} stroke={sh.stroke} strokeWidth={sh.width} />;
+          case 'path': return <Polyline key={i} points={sh.points.map((pt) => pt.join(',')).join(' ')} fill="none" stroke={sh.stroke} strokeWidth={sh.width} strokeLinejoin="round" />;
+          case 'circle': return <Circle key={i} cx={sh.cx} cy={sh.cy} r={sh.r} fill={sh.fill} />;
+          case 'text': return <SvgText key={i} x={sh.x} y={sh.y} fontSize={sh.size} fill={sh.fill} textAnchor={sh.anchor} fontWeight={sh.bold ? '700' : '400'}>{sh.text}</SvgText>;
+        }
+      })}
+    </Svg>
+  );
+}

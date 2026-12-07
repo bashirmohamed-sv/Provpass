@@ -59,6 +59,7 @@ async function a11y(where) {
 await page.goto('file://' + join(root, 'dist', 'provpass.html'));
 await shot('01-start', true);
 await a11y('startsidan');
+check((await page.getByTestId('open-progress').count()) === 0, 'en ny spelare ska inte se Din utveckling');
 
 let paceTipSeen = 0;
 let nogHelpSeen = 0;
@@ -287,6 +288,22 @@ check((await page.getByTestId('streak').innerText()).startsWith('0 dagar'), 'ark
 check((await page.getByTestId('archive-2026-12-04').innerText()).includes('i efterhand'), 'arkivet ska visa att pusslet spelats i efterhand');
 check((await page.getByTestId('daily-play').count()) === 1, 'dagens pussel ska fortfarande gå att spela');
 
+// ---- 4c0. Din utveckling: en punkt per spelad dag (29/11, 30/11 och 6/12) ----
+await page.getByTestId('open-progress').click();
+await page.getByTestId('progress').waitFor();
+for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
+  const item = page.getByTestId('progress-' + d);
+  check((await item.locator('svg[role=img]').count()) === 1, `Din utveckling: diagram saknas för ${d}`);
+  check((await item.locator('circle').count()) === 3, `Din utveckling: ${d} ska ha 3 punkter, har ${await item.locator('circle').count()}`);
+  check((await item.locator('.progress-summary').innerText()).length > 3, `Din utveckling: text saknas för ${d}`);
+}
+check((await page.getByTestId('progress-empty').count()) === 0, 'Din utveckling ska inte säga att inget är sparat');
+await a11y('din utveckling');
+await shot('27-utveckling', true);
+await shot('27b-utveckling-overst');
+await page.getByText('Till startsidan').click();
+await page.getByTestId('daily-card').waitFor();
+
 // ---- 4c. Dubbel textstorlek (WCAG 1.4.4): inget ska hamna utanför skärmen ----
 const bigText = await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
 await a11y('startsidan, dubbel text');
@@ -301,6 +318,10 @@ for (const d of ['KVA', 'DTK', 'LÄS']) {
   await shot(`31-dubbel-text-${d}`);
   await page.getByText('Avsluta').click();
 }
+await page.getByTestId('open-progress').click();
+await a11y('din utveckling, dubbel text');
+await shot('32-dubbel-text-utveckling');
+await page.getByText('‹ Tillbaka').click();
 await bigText.evaluate((el) => el.remove());
 
 // ---- 5. Gammal sparning från första prototypen läses in ----

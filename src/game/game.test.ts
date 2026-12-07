@@ -112,3 +112,42 @@ test('diagram: varje diagram har frågor, och ett diagrams frågor har samma sta
     assert.equal(new Set(qs.map((q) => q.since ?? '')).size, 1, `${c.id}: frågorna har olika startdatum`);
   }
 });
+
+import { initialState, progressLines, type ProgressLine } from '../core';
+import { progressSummary } from './copy';
+import { layoutProgress, PROGRESS_CHART } from './progressLayout';
+
+test('Din utveckling: meningen beskriver ändringen sakligt', () => {
+  const base: ProgressLine = { delprov: 'ORD', points: [], trained: true, from: null, to: null, change: 0 };
+  const pts = (n: number) => Array.from({ length: n }, (_, i) => ({ day: '2026-12-01', index: i, rating: 1000 }));
+  assert.equal(progressSummary({ ...base, trained: false }), 'Inte tränat än.');
+  assert.equal(progressSummary(base), 'Inget sparat de senaste 30 dagarna.');
+  assert.equal(progressSummary({ ...base, points: pts(1), from: 'Brons', to: 'Brons' }), 'Brons. Fler punkter kommer när du spelar fler dagar.');
+  assert.equal(progressSummary({ ...base, points: pts(2), from: 'Brons', to: 'Silver', change: 60 }), 'Silver, upp från Brons.');
+  assert.equal(progressSummary({ ...base, points: pts(2), from: 'Silver', to: 'Brons', change: -40 }), 'Brons, ner från Silver.');
+  assert.equal(progressSummary({ ...base, points: pts(2), from: 'Brons', to: 'Brons', change: 20 }), 'Brons, på väg uppåt.');
+  assert.equal(progressSummary({ ...base, points: pts(2), from: 'Brons', to: 'Brons', change: 5 }), 'Brons, ungefär som i början.');
+});
+
+for (const [name, palette] of [['ljust', LIGHT], ['mörkt', DARK]] as const) {
+  test(`Din utveckling (${name} läge): diagrammet håller sig inom ramen och visar nivånamn`, () => {
+    const now = new Date('2026-12-01T12:00:00').getTime();
+    const s = { ...initialState(), answered: { ...initialState().answered, ORD: 30 }, history: { '2026-11-03': { ORD: 960 }, '2026-11-20': { ORD: 1120 }, '2026-12-01': { ORD: 1290 } } };
+    for (const line of [progressLines(s, now)[0], { ...progressLines(s, now)[0], points: [{ day: '2026-12-01', index: 29, rating: 1200 }] }]) {
+      const l = layoutProgress(line, palette);
+      assert.equal(l.width, PROGRESS_CHART.width);
+      for (const sh of l.shapes) {
+        if (sh.t === 'circle') assert.ok(sh.cx >= 0 && sh.cx <= l.width && sh.cy >= 0 && sh.cy <= l.height, 'punkt utanför');
+        if (sh.t === 'text') {
+          assert.ok(sh.size >= 12, 'för liten text');
+          assert.ok(sh.y > sh.size - 2 && sh.y <= l.height, `text utanför: ${sh.text} ${sh.y}`);
+        }
+      }
+      const names = l.shapes.filter((sh) => sh.t === 'text').map((sh) => (sh as { text: string }).text);
+      assert.ok(names.some((n) => ['Brons', 'Silver', 'Guld', 'Nybörjare'].includes(n)), 'nivånamn saknas: ' + names);
+      // Nivånamnen får inte krocka med varandra.
+      const ys = l.shapes.filter((sh) => sh.t === 'text' && sh.anchor === 'end' && sh.text !== 'I dag').map((sh) => (sh as { y: number }).y).sort((a, b) => a - b);
+      for (let i = 1; i < ys.length; i++) assert.ok(ys[i] - ys[i - 1] >= 12, 'nivånamn krockar');
+    }
+  });
+}

@@ -18,6 +18,7 @@ import { useNow } from './src/native/components/daily';
 import { GhostButton, PrimaryButton } from './src/native/components/ui';
 import { HomeScreen } from './src/native/screens/HomeScreen';
 import { PlayScreen } from './src/native/screens/PlayScreen';
+import { ProgressScreen } from './src/native/screens/ProgressScreen';
 import { ArchiveResultScreen, DailyResultScreen, PracticeResultScreen } from './src/native/screens/ResultScreen';
 import { loadPlayer, savePlayer } from './src/native/storage';
 import { space, usePalette } from './src/native/theme';
@@ -25,6 +26,7 @@ import { space, usePalette } from './src/native/theme';
 type PlayScreenState = { name: 'play'; source: SessionSource; dayKey?: string; /** Gammalt pussel från arkivet. */ archiveDay?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; key: number };
 type Screen =
   | { name: 'home' }
+  | { name: 'progress' }
   | PlayScreenState
   | { name: 'pace-tip'; then: PlayScreenState }
   | { name: 'result'; result: SessionResult };
@@ -103,7 +105,9 @@ export default function App() {
       </View>
     );
   } else if (screen.name === 'home') {
-    content = <HomeScreen player={player} onDaily={daily} onPractice={practice} onArchive={archive} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    content = <HomeScreen player={player} onDaily={daily} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+  } else if (screen.name === 'progress') {
+    content = <ProgressScreen player={player} onBack={home} />;
   } else if (screen.name === 'pace-tip') {
     const then = screen.then;
     content = (

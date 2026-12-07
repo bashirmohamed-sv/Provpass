@@ -15,16 +15,17 @@ import {
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText } from '../../game/copy';
+import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText, PROGRESS_OPEN } from '../../game/copy';
 import { dailyStarted } from '../../game/dailyFlow';
 import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
 import { Meter, Squares, useStyles } from '../components/ui';
 import { radius, space, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onPractice, onArchive, onDismissNotice }: {
+export function HomeScreen({ player, onDaily, onPractice, onArchive, onProgress, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
+  onProgress: () => void;
   onPractice: (d: Delprov) => void;
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
@@ -99,6 +100,11 @@ export function HomeScreen({ player, onDaily, onPractice, onArchive, onDismissNo
           <Stat value={String(Object.keys(player.daily).length)} label="dagspussel" />
           <Stat value={String(player.xp)} label="XP" />
         </View>
+      )}
+      {!isNew && (
+        <Pressable onPress={onProgress} style={({ pressed }) => [st.progressOpen, pressed && { opacity: 0.8 }]} accessibilityRole="button">
+          <Text style={st.progressOpenText}>{PROGRESS_OPEN}</Text>
+        </Pressable>
       )}
 
       <Text style={st.section}>Träna en del i taget</Text>
@@ -246,6 +252,8 @@ const makeStyles = (p: Palette) => ({
   how: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(5), gap: space(2), marginBottom: space(2) },
   howTitle: { fontSize: 18, fontWeight: '800' as const, color: p.ink },
   howText: { fontSize: 15, color: p.ink, lineHeight: 22 },
+  progressOpen: { borderWidth: 1.5, borderColor: p.accentText, backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(3), alignItems: 'center' as const, justifyContent: 'center' as const, minHeight: 48, marginTop: space(1) },
+  progressOpenText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
   stats: { flexDirection: 'row' as const, gap: space(3), marginBottom: space(2) },
   stat: { flex: 1, backgroundColor: p.surface, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: p.line },
   statValue: { fontSize: 22, fontWeight: '800' as const, color: p.ink },

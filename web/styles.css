@@ -223,3 +223,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Med stor text: alternativets text tar raden, och märkningen (Ditt svar/Rätt svar) hamnar under. */
 .option-text { flex: 1 1 8em; min-width: 0; overflow-wrap: anywhere; }
 .option-mark { margin-left: auto; }
+
+/* Din utveckling */
+.progress-open { background: var(--surface); color: var(--accent-text); border: 1.5px solid var(--accent-text); border-radius: 16px; padding: 12px 16px; font-weight: 700; font-size: 0.9375rem; min-height: 48px; width: 100%; margin: 4px 0 0; }
+.back { align-self: flex-start; padding: 8px 0; }
+.page-title { font-size: 1.625rem; font-weight: 900; margin: 4px 0 6px; }
+.progress-item { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-top: 10px; }
+.progress-item h2 { font-size: 1.0625rem; font-weight: 800; margin: 0; }
+.progress-summary { margin: 2px 0 6px; font-size: 0.9375rem; }
+.progress-item svg { width: 100%; height: auto; display: block; }

@@ -12,6 +12,7 @@ import { cssVariables, DARK, LIGHT } from '../src/game/theme';
 import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { Home } from './home';
 import { Play } from './play';
+import { Progress } from './progress';
 import { ArchiveResult, DailyResultScreen, PracticeResult } from './result';
 import { useNow } from './ui';
 
@@ -52,7 +53,7 @@ type PlayScreen = {
   player?: PlayerState;
   key: number;
 };
-type Screen = { name: 'home' } | PlayScreen | { name: 'pace-tip'; then: PlayScreen } | { name: 'result'; result: SessionResult };
+type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'pace-tip'; then: PlayScreen } | { name: 'result'; result: SessionResult };
 
 function App() {
   const [player, setPlayerState] = useState<PlayerState>(() => {
@@ -119,8 +120,9 @@ function App() {
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onPractice={practice} onArchive={archive} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
+  if (screen.name === 'progress') return <Progress player={player} onBack={home} />;
   if (screen.name === 'pace-tip') {
     const start = () => {
       tipShown('pace');

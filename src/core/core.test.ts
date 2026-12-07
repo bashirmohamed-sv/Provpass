@@ -600,3 +600,55 @@ test('Jämför storlekar: minst 200 uppgifter, och de nya har startdatum, nya ma
     assert.ok(!selectDaily(ALL, day).some((i) => lateIds.has(i.id)), `ny uppgift i pusslet ${day}`);
   }
 });
+
+// ---------- Din utveckling ----------
+import { HISTORY_KEEP_DAYS, progressLines, PROGRESS_DAYS, recordHistory } from './index';
+
+test('ett avslutat pass sparar en punkt per dag, bara för tränade delar', () => {
+  const summary = summarize('KVA', [rec('k', true, 1000, 'KVA')]);
+  let s: ReturnType<typeof initialState> = { ...initialState(), answered: { ...initialState().answered, KVA: 3 }, rating: { ...initialState().rating, KVA: 1062.4 } };
+  s = finishSession(s, summary, NOW);
+  assert.deepEqual(s.history, { '2026-12-01': { KVA: 1062 } });
+  // Ett andra pass samma dag skriver över dagens punkt.
+  s = finishSession({ ...s, rating: { ...s.rating, KVA: 1080 } }, summary, NOW + 3600_000);
+  assert.deepEqual(s.history, { '2026-12-01': { KVA: 1080 } });
+});
+
+test('gamla punkter rensas efter HISTORY_KEEP_DAYS dagar', () => {
+  const s = { ...initialState(), answered: { ...initialState().answered, ORD: 1 }, history: { '2026-09-01': { ORD: 900 }, '2026-11-20': { ORD: 950 } } };
+  const next = recordHistory(s, NOW);
+  assert.ok(HISTORY_KEEP_DAYS >= PROGRESS_DAYS);
+  assert.deepEqual(Object.keys(next.history).sort(), ['2026-11-20', '2026-12-01']);
+});
+
+test('gammal sparning utan utveckling läses in med tom historik', () => {
+  const old = JSON.stringify({ version: 1, rating: { ORD: 1000 }, answered: {}, lastSeen: {}, reviews: {}, xp: 3, playedDays: [], bestCombo: 0, daily: {} });
+  assert.deepEqual(parseState(old).history, {});
+  assert.deepEqual(parseState(JSON.stringify({ version: 1, history: 'trasig' })).history, {});
+});
+
+test('utvecklingen visar 30 dagar och börjar från nivån före perioden', () => {
+  const s = {
+    ...initialState(),
+    answered: { ...initialState().answered, ORD: 40, KVA: 5 },
+    history: {
+      '2026-10-20': { ORD: 1040 }, // före perioden: blir startpunkt
+      '2026-11-10': { ORD: 1060, KVA: 990 },
+      '2026-12-01': { ORD: 1160, KVA: 1000 },
+      '2026-12-05': { ORD: 2000 }, // efter "i dag": räknas inte
+    },
+  };
+  const lines = progressLines(s, NOW);
+  const ordLine = lines.find((l) => l.delprov === 'ORD')!;
+  assert.deepEqual(ordLine.points.map((p) => [p.index, p.rating]), [[0, 1040], [8, 1060], [29, 1160]]);
+  assert.equal(ordLine.points[0].day, '2026-11-02');
+  assert.equal(ordLine.from, 'Nybörjare');
+  assert.equal(ordLine.to, 'Silver');
+  assert.equal(ordLine.change, 120);
+  const kva = lines.find((l) => l.delprov === 'KVA')!;
+  assert.deepEqual(kva.points.map((p) => p.index), [8, 29]);
+  const nog = lines.find((l) => l.delprov === 'NOG')!;
+  assert.equal(nog.trained, false);
+  assert.equal(nog.points.length, 0);
+  assert.equal(lines.length, 8);
+});

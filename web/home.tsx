@@ -26,14 +26,16 @@ import {
   freezeNoticeText,
   HOW_IT_WORKS,
   pausedText,
+  PROGRESS_OPEN,
 } from '../src/game/copy';
 import { dailyStarted } from '../src/game/dailyFlow';
 import { ShareButton } from './result';
 import { Meter, Squares, useNow } from './ui';
 
-export function Home({ player, onDaily, onPractice, onArchive, onDismissNotice }: {
+export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
+  onProgress: () => void;
   onPractice: (d: Delprov) => void;
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
@@ -99,6 +101,7 @@ export function Home({ player, onDaily, onPractice, onArchive, onDismissNotice }
           <div className="stat"><b>{player.xp}</b><span>XP</span></div>
         </div>
       )}
+      {!isNew && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
 
       <h2 className="section-title">Träna en del i taget</h2>
       <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>

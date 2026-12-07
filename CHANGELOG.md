@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 7 december 2026 – Din utveckling
+
+- Ny knapp på startsidan: **Se din utveckling**. Den visar hur din nivå i var och en av de åtta delarna har ändrats de senaste 30 dagarna.
+- Varje del får ett litet diagram med en punkt för varje dag du har spelat, och en kort mening, till exempel "Brons, upp från Nybörjare". Nivåernas namn står bredvid diagrammet, så du behöver inte förstå några siffror.
+- Utvecklingen sparas från och med nu. Har du spelat förut syns den första punkten efter ditt nästa pass.
+- Knappen visas inte för den som aldrig har spelat.
+- **Testa:** spela ett pass, tryck på "Se din utveckling" och kontrollera att det finns en punkt för i dag. Spela igen i morgon och se att en ny punkt kommer till. Säg till om diagrammen är svåra att läsa på telefonen eller om meningarna låter konstiga.
+
 ## 6 december 2026 – Spara på hemskärmen och spela utan nät
 
 - Testlänken kan nu läggas på telefonens hemskärm. Den får en egen ikon (en vit bock på blå botten) och öppnas i helskärm, som en vanlig app.

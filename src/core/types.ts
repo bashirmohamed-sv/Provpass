@@ -206,6 +206,12 @@ export interface PlayerState {
   archive: Record<string, DailyResult>;
   /** Strategikort: antal fel per kort och vilka kort som har låsts upp (i ordning). */
   strategy: { errors: Record<string, number>; unlocked: string[] };
+  /**
+   * Nivån (avrundad förmåga) per del vid slutet av varje dag med ett avslutat pass,
+   * nyckel = dag (YYYY-MM-DD, lokal tid). Bara delar som har tränats finns med.
+   * Används av skärmen "Din utveckling". Äldre dagar än HISTORY_KEEP_DAYS rensas.
+   */
+  history: Record<string, Partial<Record<Delprov, number>>>;
 }
 
 export interface DailyProgress {

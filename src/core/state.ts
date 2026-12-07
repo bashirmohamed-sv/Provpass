@@ -21,6 +21,7 @@ export function initialState(): PlayerState {
     tipCounts: {},
     archive: {},
     strategy: { errors: {}, unlocked: [] },
+    history: {},
   };
 }
 
@@ -58,12 +59,32 @@ export function localDay(ms: number): string {
 export function finishSession(state: PlayerState, summary: SessionSummary, now: number): PlayerState {
   const today = localDay(now);
   const playedDays = state.playedDays.includes(today) ? state.playedDays : [...state.playedDays, today];
-  return {
+  return recordHistory({
     ...state,
     xp: state.xp + summary.xp,
     playedDays,
     bestCombo: Math.max(state.bestCombo, summary.bestCombo),
-  };
+  }, now);
+}
+
+// ---------- Din utveckling ----------
+
+/** Hur många dagar bakåt som sparas. Skärmen visar 30, resten är marginal. */
+export const HISTORY_KEEP_DAYS = 60;
+
+/**
+ * Sparar dagens nivå i varje del som har tränats. Spelas flera pass samma dag
+ * skrivs dagens punkt över, så det blir en punkt per dag (nivån vid dagens slut).
+ */
+export function recordHistory(state: PlayerState, now: number): PlayerState {
+  const today = localDay(now);
+  const point: Partial<Record<Delprov, number>> = {};
+  for (const d of DELPROV) if (state.answered[d] > 0) point[d] = Math.round(state.rating[d]);
+  const oldest = addDays(today, -HISTORY_KEEP_DAYS);
+  const history: PlayerState['history'] = {};
+  for (const [day, p] of Object.entries(state.history)) if (day > oldest && day !== today) history[day] = p;
+  history[today] = point;
+  return { ...state, history };
 }
 
 /** Sparar ett slutfört Dagens HP. Ett pussel kan bara slutföras en gång per dag. */
@@ -164,7 +185,8 @@ export function streak(playedDays: string[], now: number): number {
   return count;
 }
 
-const LEVELS: Array<[string, number]> = [
+/** Nivåernas namn och var de börjar (förmåga). */
+export const LEVELS: ReadonlyArray<readonly [string, number]> = [
   ['Nybörjare', 0],
   ['Brons', 1050],
   ['Silver', 1150],
@@ -253,6 +275,7 @@ export function parseState(raw: string | null | undefined): PlayerState {
       tipCounts: { ...(parsed.tipCounts ?? {}) },
       archive: { ...(parsed.archive ?? {}) },
       strategy: { errors: { ...(parsed.strategy?.errors ?? {}) }, unlocked: [...(parsed.strategy?.unlocked ?? [])] },
+      history: parsed.history && typeof parsed.history === 'object' ? { ...parsed.history } : {},
     } as PlayerState;
   } catch {
     return initialState();
