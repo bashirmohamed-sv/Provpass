@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 8 december 2026 – Testlista för tillgänglighet
+
+- Inget nytt i spelet den här gången.
+- I backloggen, under "Frågor till ägaren", finns nu en lista över hur du provar spelet med skärmläsare (VoiceOver på iPhone, TalkBack på Android), med största textstorleken och med "minska rörelse". Det kan bara testas på en riktig telefon.
+- Två nya punkter står först i kön: fler meningar med luckor och fler ordfrågor.
+- **Testa:** följ listan i backloggen på din telefon och berätta vad som inte fungerade och på vilken skärm.
+
 ## 7 december 2026 – Din utveckling
 
 - Ny knapp på startsidan: **Se din utveckling**. Den visar hur din nivå i var och en av de åtta delarna har ändrats de senaste 30 dagarna.
