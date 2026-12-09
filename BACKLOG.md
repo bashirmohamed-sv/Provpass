@@ -6,8 +6,7 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
-1. **Fler meningar med luckor (MEK).** Delen har minst uppgifter per fråga (78). Skriv 40 nya meningar, varav minst 12 med två luckor, sist i `scripts/mek-source.ts` med `since` = dagen efter körningen. Läs varje distraktor: kan den försvaras som rätt? Byt i så fall.
-2. **Fler ordfrågor (ORD).** 80 nya ord, sist i `scripts/ord-source.ts` inom `withSince(...)`. Undvik ord som redan finns.
+1. **Fler ordfrågor (ORD).** 80 nya ord, sist i `scripts/ord-source.ts` inom `withSince(...)`. Undvik ord som redan finns.
 
 ## Frågor till ägaren
 
@@ -49,3 +48,4 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 - Spara på hemskärmen och spela utan nät (bara webben; appen installeras redan som app). `npm run web-prototype` bygger `dist/site/` med `index.html`, `manifest.webmanifest`, ikoner (PNG ritas i `web/pwa.mjs` utan extra paket) och `sw.js`. Service workern sparar alla filer och visar dem från minnet; versionen är en kontrollsumma, så en ny publicering ersätter den gamla vid nästa start. GitHub Pages publicerar hela `dist/site/`. Speltestet startar en lokal server, kontrollerar manifest och ikonstorlekar, stänger av nätet och servern och spelar vidare.
 - Din utveckling (webb och app): skärm med nivån i varje del de senaste 30 dagarna. `finishSession` sparar en punkt per dag i `player.history` (avrundad förmåga för tränade delar, äldre än 60 dagar rensas). `progressLines` i `src/core/progress.ts` räknar fram linjerna (nivån från före perioden blir startpunkt), `layoutProgress` i `src/game/progressLayout.ts` ritar dem med nivånamn i stället för siffror, och `progressSummary` i `copy.ts` ger en saklig mening. Webb och app delar ritaren `LayoutSvg` med DTK-diagrammen.
 - Tillgänglighet, del 2: en lista över vad som ska testas med VoiceOver, TalkBack, största textstorleken och "minska rörelse" ligger under "Frågor till ägaren". Testet kräver en riktig telefon och görs av ägaren.
+- 40 nya meningar med luckor, varav 14 med två luckor (nu 118), `since` = 2026-12-10, sist i `scripts/mek-source.ts`. Bygget stoppar nu om samma mening finns två gånger, och minsta antal MEK är 110. Test i `game.test.ts` kontrollerar antal, dubbletter och att alternativen har lika många delar som luckor.

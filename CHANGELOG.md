@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 9 december 2026 – Fler meningar med luckor
+
+- 40 nya meningar i Meningar med luckor, varav 14 med två luckor. Nu finns 118 meningar, så det dröjer längre innan du känner igen dem.
+- De nya meningarna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- **Testa:** träna Meningar med luckor några gånger. Säg till om någon mening låter konstig, om något fel svar faktiskt går att försvara, eller om en förklaring är otydlig.
+
 ## 8 december 2026 – Testlista för tillgänglighet
 
 - Inget nytt i spelet den här gången.
