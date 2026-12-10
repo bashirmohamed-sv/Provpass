@@ -166,3 +166,18 @@ test('meningar med luckor: tillräckligt många, med två luckor ibland, utan du
   // Nya meningar (från 2026-12-09) ska inte komma i gamla dagspussel.
   assert.equal(mek.filter((m) => m.since === '2026-12-10').length, 40);
 });
+
+test('ordfrågor: tillräckligt många, unika ord och fem olika alternativ', () => {
+  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { id: string; word: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(ord.length >= 396, `bara ${ord.length}`);
+  assert.equal(new Set(ord.map((o) => o.word)).size, ord.length);
+  for (const o of ord) {
+    assert.equal(o.options.length, 5, o.word);
+    assert.equal(new Set(o.options.map((x) => x.toLowerCase())).size, 5, o.word);
+    assert.ok(!o.options.some((x) => x.toLowerCase() === o.word.toLowerCase()), o.word);
+  }
+  // De 80 nya orden ligger sist, så att äldre id:n (och gamla dagspussel) inte flyttas.
+  const fresh = ord.filter((o) => o.since === '2026-12-11');
+  assert.equal(fresh.length, 80);
+  assert.deepEqual(fresh.map((o) => o.id), ord.slice(-80).map((o) => o.id));
+});

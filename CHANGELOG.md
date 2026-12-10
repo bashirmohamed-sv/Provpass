@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 10 december 2026 – Fler ord
+
+- 80 nya ord i Ordförståelse. Nu finns 396 ord, så det dröjer längre innan du känner igen dem.
+- Flera av de nya orden har en fälla, till exempel ord som liknar ett engelskt ord men betyder något annat. Förklaringen efter svaret säger då vilken fällan var.
+- De nya orden dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- **Testa:** träna Ordförståelse några gånger. Säg till om något fel svar faktiskt går att försvara, eller om en förklaring är otydlig.
+
 ## 9 december 2026 – Fler meningar med luckor
 
 - 40 nya meningar i Meningar med luckor, varav 14 med två luckor. Nu finns 118 meningar, så det dröjer längre innan du känner igen dem.

@@ -5798,5 +5798,1525 @@
       "ord"
     ],
     "since": "2026-12-01"
+  },
+  {
+    "id": "ord-317",
+    "delprov": "ORD",
+    "word": "absurd",
+    "options": [
+      "orimlig och meningslös",
+      "abstrakt",
+      "förnuftig",
+      "avlägsen",
+      "fullständig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Absurd betyder orimlig och meningslös.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-318",
+    "delprov": "ORD",
+    "word": "acceleration",
+    "options": [
+      "ökning av hastigheten",
+      "inbromsning",
+      "godkännande",
+      "tillträde",
+      "bokföring"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Acceleration betyder ökning av hastigheten.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-319",
+    "delprov": "ORD",
+    "word": "ackumulera",
+    "options": [
+      "samla på hög",
+      "ackompanjera",
+      "sprida ut",
+      "anpassa",
+      "beräkna"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Ackumulera betyder samla på hög.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-320",
+    "delprov": "ORD",
+    "word": "adoptera",
+    "options": [
+      "ta upp som sitt eget",
+      "anpassa",
+      "beundra",
+      "förkasta",
+      "adressera"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Adoptera betyder ta upp som sitt eget. Fällan är adaptera, som betyder anpassa.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-321",
+    "delprov": "ORD",
+    "word": "aggressiv",
+    "options": [
+      "angripande och fientlig",
+      "aktiv",
+      "fridsam",
+      "ängslig",
+      "agerande"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Aggressiv betyder angripande och fientlig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-322",
+    "delprov": "ORD",
+    "word": "akut",
+    "options": [
+      "plötslig och brådskande",
+      "långvarig",
+      "skarpsinnig",
+      "noggrann",
+      "akustisk"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Akut betyder plötslig och brådskande. Fällan är engelskans acute, som också kan betyda skarp.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-323",
+    "delprov": "ORD",
+    "word": "allegori",
+    "options": [
+      "bildlig framställning med dold innebörd",
+      "allergi",
+      "glädjeyttring",
+      "ordagrann beskrivning",
+      "släktträd"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Allegori betyder bildlig framställning med dold innebörd.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-324",
+    "delprov": "ORD",
+    "word": "altruism",
+    "options": [
+      "osjälviskhet",
+      "egoism",
+      "höjdskräck",
+      "gammaldags tro",
+      "skrytsamhet"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Altruism betyder osjälviskhet. Av latin alter, den andre. Motsatsen är egoism.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-325",
+    "delprov": "ORD",
+    "word": "ambulerande",
+    "options": [
+      "kringflyttande",
+      "akut sjuk",
+      "stillasittande",
+      "ambitiös",
+      "avvaktande"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Ambulerande betyder kringflyttande. En ambulerande tjänst flyttar mellan olika orter.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-326",
+    "delprov": "ORD",
+    "word": "amnesti",
+    "options": [
+      "straffrihet som staten beslutar",
+      "minnesförlust",
+      "vänskap",
+      "skuldkänsla",
+      "förbud"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Amnesti betyder straffrihet som staten beslutar. Fällan är amnesi, som betyder minnesförlust.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-327",
+    "delprov": "ORD",
+    "word": "apropå",
+    "options": [
+      "på tal om",
+      "med avsikt",
+      "i förväg",
+      "tvärtom",
+      "nästan"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Apropå betyder på tal om.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-328",
+    "delprov": "ORD",
+    "word": "arrogant",
+    "options": [
+      "högdragen",
+      "ödmjuk",
+      "aromatisk",
+      "arg",
+      "ängslig"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Arrogant betyder högdragen.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-329",
+    "delprov": "ORD",
+    "word": "artikulera",
+    "options": [
+      "uttala tydligt",
+      "mumla",
+      "tillverka",
+      "ordna",
+      "anklaga"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Artikulera betyder uttala tydligt.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-330",
+    "delprov": "ORD",
+    "word": "asketisk",
+    "options": [
+      "försakande och enkel",
+      "överdådig",
+      "estetisk",
+      "ängslig",
+      "askgrå"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Asketisk betyder försakande och enkel.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-331",
+    "delprov": "ORD",
+    "word": "autentisk",
+    "options": [
+      "äkta",
+      "förfalskad",
+      "automatisk",
+      "självständig",
+      "bestämd"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Autentisk betyder äkta.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-332",
+    "delprov": "ORD",
+    "word": "avvärja",
+    "options": [
+      "förhindra",
+      "avvakta",
+      "värdera",
+      "framkalla",
+      "avsluta"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Avvärja betyder förhindra.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-333",
+    "delprov": "ORD",
+    "word": "brysk",
+    "options": [
+      "ovänlig och kort i tonen",
+      "bräcklig",
+      "artig",
+      "brådskande",
+      "blyg"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Brysk betyder ovänlig och kort i tonen.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-334",
+    "delprov": "ORD",
+    "word": "charmant",
+    "options": [
+      "förtjusande",
+      "motbjudande",
+      "chockerande",
+      "slarvig",
+      "blyg"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Charmant betyder förtjusande.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-335",
+    "delprov": "ORD",
+    "word": "debut",
+    "options": [
+      "första framträdande",
+      "sista föreställning",
+      "skuld",
+      "debatt",
+      "motgång"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Debut betyder första framträdande.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-336",
+    "delprov": "ORD",
+    "word": "delegera",
+    "options": [
+      "lämna över uppgifter till någon annan",
+      "samla in",
+      "ta tillbaka",
+      "förhandla",
+      "delta"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Delegera betyder lämna över uppgifter till någon annan.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-337",
+    "delprov": "ORD",
+    "word": "desperat",
+    "options": [
+      "förtvivlad",
+      "hoppfull",
+      "avskild",
+      "separat",
+      "bortskämd"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Desperat betyder förtvivlad.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-338",
+    "delprov": "ORD",
+    "word": "diagnos",
+    "options": [
+      "fastställande av sjukdom",
+      "behandling",
+      "tvärsnitt",
+      "diagram",
+      "utskrivning"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Diagnos betyder fastställande av sjukdom.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-339",
+    "delprov": "ORD",
+    "word": "diplomatisk",
+    "options": [
+      "taktfull och smidig",
+      "utbildad",
+      "klumpig",
+      "rättfram",
+      "dramatisk"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Diplomatisk betyder taktfull och smidig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-340",
+    "delprov": "ORD",
+    "word": "disciplin",
+    "options": [
+      "ordning och självbehärskning",
+      "oordning",
+      "lärjunge",
+      "diskussion",
+      "avsky"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Disciplin betyder ordning och självbehärskning.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-341",
+    "delprov": "ORD",
+    "word": "diskvalificera",
+    "options": [
+      "utesluta från tävling",
+      "godkänna",
+      "kvalificera sig",
+      "diskutera",
+      "utnämna"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Diskvalificera betyder utesluta från tävling.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-342",
+    "delprov": "ORD",
+    "word": "dynamisk",
+    "options": [
+      "kraftfull och föränderlig",
+      "stillastående",
+      "dimmig",
+      "dyster",
+      "dämpad"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Dynamisk betyder kraftfull och föränderlig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-343",
+    "delprov": "ORD",
+    "word": "eliminera",
+    "options": [
+      "avlägsna helt",
+      "tillföra",
+      "belysa",
+      "välja ut",
+      "förklara"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Eliminera betyder avlägsna helt.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-344",
+    "delprov": "ORD",
+    "word": "elokvent",
+    "options": [
+      "vältalig",
+      "tystlåten",
+      "elegant",
+      "lärd",
+      "elak"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Elokvent betyder vältalig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-345",
+    "delprov": "ORD",
+    "word": "emigrera",
+    "options": [
+      "utvandra",
+      "invandra",
+      "förvandla",
+      "flytta inom landet",
+      "förbättra"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Emigrera betyder utvandra.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-346",
+    "delprov": "ORD",
+    "word": "enigmatisk",
+    "options": [
+      "gåtfull",
+      "energisk",
+      "entydig",
+      "enig",
+      "enkel"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Enigmatisk betyder gåtfull.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-347",
+    "delprov": "ORD",
+    "word": "epidemi",
+    "options": [
+      "snabbt spridd smittsam sjukdom",
+      "hudsjukdom",
+      "botemedel",
+      "dikt",
+      "vaccin"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Epidemi betyder snabbt spridd smittsam sjukdom.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-348",
+    "delprov": "ORD",
+    "word": "etablera",
+    "options": [
+      "grunda och upprätta",
+      "avveckla",
+      "förvåna",
+      "etikettera",
+      "utvärdera"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Etablera betyder grunda och upprätta.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-349",
+    "delprov": "ORD",
+    "word": "evakuera",
+    "options": [
+      "utrymma",
+      "fylla",
+      "utvärdera",
+      "avdunsta",
+      "undvika"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Evakuera betyder utrymma.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-350",
+    "delprov": "ORD",
+    "word": "exklusiv",
+    "options": [
+      "utsökt och förbehållen få",
+      "inkluderande",
+      "utlånad",
+      "billig",
+      "extra"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Exklusiv betyder utsökt och förbehållen få.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-351",
+    "delprov": "ORD",
+    "word": "expandera",
+    "options": [
+      "utvidga",
+      "krympa",
+      "förklara",
+      "exportera",
+      "skicka"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Expandera betyder utvidga.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-352",
+    "delprov": "ORD",
+    "word": "extrovert",
+    "options": [
+      "utåtriktad",
+      "inåtvänd",
+      "extrem",
+      "utländsk",
+      "överdriven"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Extrovert betyder utåtriktad.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-353",
+    "delprov": "ORD",
+    "word": "fascinera",
+    "options": [
+      "fängsla och tjusa",
+      "tråka ut",
+      "förfära",
+      "fasa",
+      "fastställa"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Fascinera betyder fängsla och tjusa.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-354",
+    "delprov": "ORD",
+    "word": "fiasko",
+    "options": [
+      "misslyckande",
+      "succé",
+      "fest",
+      "flaska",
+      "avsked"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Fiasko betyder misslyckande.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-355",
+    "delprov": "ORD",
+    "word": "finess",
+    "options": [
+      "förfining och skicklighet",
+      "slut",
+      "grovhet",
+      "finansiering",
+      "fräckhet"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Finess betyder förfining och skicklighet.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-356",
+    "delprov": "ORD",
+    "word": "fobi",
+    "options": [
+      "sjuklig rädsla",
+      "stark förkärlek",
+      "förkylning",
+      "svaghet",
+      "ilska"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Fobi betyder sjuklig rädsla.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-357",
+    "delprov": "ORD",
+    "word": "fragil",
+    "options": [
+      "skör",
+      "robust",
+      "flyktig",
+      "doftande",
+      "frågvis"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Fragil betyder skör. Fällan är engelskans fragrant, doftande.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-358",
+    "delprov": "ORD",
+    "word": "frustrerad",
+    "options": [
+      "uppgiven och irriterad",
+      "förvånad",
+      "nöjd",
+      "frusen",
+      "fruktsam"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Frustrerad betyder uppgiven och irriterad.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-359",
+    "delprov": "ORD",
+    "word": "förakt",
+    "options": [
+      "ringaktning",
+      "beundran",
+      "fruktan",
+      "förtvivlan",
+      "förbud"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Förakt betyder ringaktning.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-360",
+    "delprov": "ORD",
+    "word": "förebrå",
+    "options": [
+      "klandra",
+      "berömma",
+      "förutse",
+      "förbereda",
+      "förebygga"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Förebrå betyder klandra.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-361",
+    "delprov": "ORD",
+    "word": "förgänglig",
+    "options": [
+      "som inte varar",
+      "evig",
+      "förgiftad",
+      "framkomlig",
+      "förlåtande"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Förgänglig betyder som inte varar.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-362",
+    "delprov": "ORD",
+    "word": "förhastad",
+    "options": [
+      "alltför snabb och obetänksam",
+      "försenad",
+      "genomtänkt",
+      "förhatlig",
+      "förhöjd"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Förhastad betyder alltför snabb och obetänksam.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-363",
+    "delprov": "ORD",
+    "word": "försonlig",
+    "options": [
+      "benägen att förlåta",
+      "långsint",
+      "förbluffad",
+      "försiktig",
+      "förtjust"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Försonlig betyder benägen att förlåta.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-364",
+    "delprov": "ORD",
+    "word": "gemytlig",
+    "options": [
+      "trivsam och godmodig",
+      "gemensam",
+      "surmulen",
+      "genomtänkt",
+      "gammalmodig"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Gemytlig betyder trivsam och godmodig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-365",
+    "delprov": "ORD",
+    "word": "glorifiera",
+    "options": [
+      "förhärliga",
+      "förringa",
+      "förklara",
+      "gnälla",
+      "glömma"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Glorifiera betyder förhärliga.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-366",
+    "delprov": "ORD",
+    "word": "grotesk",
+    "options": [
+      "förvrängd och motbjudande",
+      "storslagen",
+      "grottlik",
+      "tacksam",
+      "grönaktig"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Grotesk betyder förvrängd och motbjudande.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-367",
+    "delprov": "ORD",
+    "word": "heroisk",
+    "options": [
+      "hjältemodig",
+      "feg",
+      "hetsig",
+      "herrelös",
+      "hednisk"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Heroisk betyder hjältemodig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-368",
+    "delprov": "ORD",
+    "word": "homogen",
+    "options": [
+      "enhetlig",
+      "blandad",
+      "hemtrevlig",
+      "hemvant",
+      "hemlig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Homogen betyder enhetlig. Motsatsen är heterogen.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-369",
+    "delprov": "ORD",
+    "word": "hyckleri",
+    "options": [
+      "skenhelighet",
+      "uppriktighet",
+      "hysteri",
+      "hälsning",
+      "hån"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Hyckleri betyder skenhelighet.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-370",
+    "delprov": "ORD",
+    "word": "illusion",
+    "options": [
+      "inbillning",
+      "insikt",
+      "antydan",
+      "belysning",
+      "besvikelse"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Illusion betyder inbillning.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-371",
+    "delprov": "ORD",
+    "word": "imponera",
+    "options": [
+      "göra starkt intryck",
+      "påtvinga",
+      "importera",
+      "ifrågasätta",
+      "förolämpa"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Imponera betyder göra starkt intryck.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-372",
+    "delprov": "ORD",
+    "word": "inflation",
+    "options": [
+      "allmän prisstegring",
+      "prisfall",
+      "infektion",
+      "räntesänkning",
+      "arbetslöshet"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Inflation betyder allmän prisstegring.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-373",
+    "delprov": "ORD",
+    "word": "inspektera",
+    "options": [
+      "granska och kontrollera",
+      "inspirera",
+      "förstöra",
+      "förbjuda",
+      "installera"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Inspektera betyder granska och kontrollera.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-374",
+    "delprov": "ORD",
+    "word": "integritet",
+    "options": [
+      "okränkbarhet",
+      "intelligens",
+      "fientlighet",
+      "integration",
+      "ängslighet"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Integritet betyder okränkbarhet.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-375",
+    "delprov": "ORD",
+    "word": "intensiv",
+    "options": [
+      "stark och koncentrerad",
+      "avsiktlig",
+      "svag",
+      "intresserad",
+      "invecklad"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Intensiv betyder stark och koncentrerad.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-376",
+    "delprov": "ORD",
+    "word": "karismatisk",
+    "options": [
+      "personligt dragningskraftig",
+      "karikatyrisk",
+      "barmhärtig",
+      "tråkig",
+      "kritisk"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Karismatisk betyder personligt dragningskraftig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-377",
+    "delprov": "ORD",
+    "word": "konkret",
+    "options": [
+      "påtaglig och verklig",
+      "abstrakt",
+      "betongliknande",
+      "konkurrerande",
+      "komplicerad"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Konkret betyder påtaglig och verklig. Fällan är engelskans concrete, som också betyder betong.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-378",
+    "delprov": "ORD",
+    "word": "konservativ",
+    "options": [
+      "bevarande och försiktig mot förändring",
+      "nyskapande",
+      "konserverad",
+      "konstruktiv",
+      "samvetsgrann"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Konservativ betyder bevarande och försiktig mot förändring.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-379",
+    "delprov": "ORD",
+    "word": "konsultera",
+    "options": [
+      "rådfråga",
+      "trösta",
+      "konstatera",
+      "förbjuda",
+      "kontrollera"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Konsultera betyder rådfråga. Fällan är engelskans console, trösta.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-380",
+    "delprov": "ORD",
+    "word": "labil",
+    "options": [
+      "ostadig",
+      "stabil",
+      "arbetsam",
+      "läglig",
+      "lämplig"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Labil betyder ostadig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-381",
+    "delprov": "ORD",
+    "word": "letargisk",
+    "options": [
+      "slö och håglös",
+      "livlig",
+      "dödlig",
+      "lärorik",
+      "lagstiftande"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Letargisk betyder slö och håglös. Fällan är engelskans lethal, dödlig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-382",
+    "delprov": "ORD",
+    "word": "metamorfos",
+    "options": [
+      "förvandling",
+      "bildspråk",
+      "mätmetod",
+      "stillastående",
+      "formel"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Metamorfos betyder förvandling.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-383",
+    "delprov": "ORD",
+    "word": "minutiös",
+    "options": [
+      "ytterst noggrann",
+      "kortvarig",
+      "mycket liten",
+      "slarvig",
+      "minnesgod"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Minutiös betyder ytterst noggrann. En minutiös undersökning tar hänsyn till varje detalj.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-384",
+    "delprov": "ORD",
+    "word": "negligera",
+    "options": [
+      "försumma",
+      "nalkas",
+      "förneka",
+      "betona",
+      "skvallra"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Negligera betyder försumma.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-385",
+    "delprov": "ORD",
+    "word": "obskyr",
+    "options": [
+      "dunkel och okänd",
+      "oanständig",
+      "välkänd",
+      "observant",
+      "obekväm"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Obskyr betyder dunkel och okänd.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-386",
+    "delprov": "ORD",
+    "word": "optimal",
+    "options": [
+      "bästa möjliga",
+      "optimistisk",
+      "valfri",
+      "genomsnittlig",
+      "synlig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Optimal betyder bästa möjliga.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-387",
+    "delprov": "ORD",
+    "word": "patriotisk",
+    "options": [
+      "fosterländsk",
+      "faderlig",
+      "patrullerande",
+      "utländsk",
+      "förrädisk"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Patriotisk betyder fosterländsk.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-388",
+    "delprov": "ORD",
+    "word": "portabel",
+    "options": [
+      "bärbar",
+      "fast monterad",
+      "portionerad",
+      "öppningsbar",
+      "populär"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Portabel betyder bärbar.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-389",
+    "delprov": "ORD",
+    "word": "provocera",
+    "options": [
+      "utmana och reta",
+      "förse",
+      "blidka",
+      "profetera",
+      "producera"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Provocera betyder utmana och reta. Fällan är engelskans provide, förse.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-390",
+    "delprov": "ORD",
+    "word": "rekreation",
+    "options": [
+      "vila och avkoppling",
+      "nyskapelse",
+      "rekrytering",
+      "reklam",
+      "arbete"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Rekreation betyder vila och avkoppling.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-391",
+    "delprov": "ORD",
+    "word": "resolut",
+    "options": [
+      "beslutsam",
+      "tveksam",
+      "resignerad",
+      "resonlig",
+      "rostfri"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Resolut betyder beslutsam.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-392",
+    "delprov": "ORD",
+    "word": "sabotera",
+    "options": [
+      "förstöra med avsikt",
+      "sammanfoga",
+      "smaksätta",
+      "sanera",
+      "stödja"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Sabotera betyder förstöra med avsikt.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-393",
+    "delprov": "ORD",
+    "word": "simultan",
+    "options": [
+      "samtidig",
+      "efterföljande",
+      "simulerad",
+      "enkel",
+      "sinnlig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Simultan betyder samtidig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-394",
+    "delprov": "ORD",
+    "word": "turbulent",
+    "options": [
+      "stormig och orolig",
+      "lugn",
+      "turistisk",
+      "tursam",
+      "tvärsäker"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Turbulent betyder stormig och orolig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-395",
+    "delprov": "ORD",
+    "word": "återhållsam",
+    "options": [
+      "måttfull",
+      "slösaktig",
+      "återkommande",
+      "återstående",
+      "hållbar"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Återhållsam betyder måttfull.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
+  },
+  {
+    "id": "ord-396",
+    "delprov": "ORD",
+    "word": "översvallande",
+    "options": [
+      "överdrivet hjärtlig",
+      "översvämmad",
+      "återhållsam",
+      "överlägsen",
+      "översiktlig"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Översvallande betyder överdrivet hjärtlig.",
+    "tags": [
+      "ord"
+    ],
+    "since": "2026-12-11"
   }
 ]

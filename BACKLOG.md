@@ -6,7 +6,7 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
-1. **Fler ordfrågor (ORD).** 80 nya ord, sist i `scripts/ord-source.ts` inom `withSince(...)`. Undvik ord som redan finns.
+1. **Fler engelska lästexter (ELF).** 6 nya engelska texter med 3 frågor var, sist i `scripts/reading-source.ts` med `since`. Rätt svar får inte oftast vara det längsta alternativet.
 
 ## Frågor till ägaren
 
@@ -17,7 +17,7 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
   4. **Diagram och kartor.** I Diagram och tabeller: går det att få reda på värdena i diagrammet och vilka kommuner som gränsar till varandra bara genom att lyssna?
   5. **Största textstorleken.** Stäng av skärmläsaren och ställ in största textstorleken (iPhone: Hjälpmedel → Skärm och textstorlek → Större text, dra reglaget längst till höger; Android: Skärm → Teckenstorlek). Gå igenom samma skärmar. Hamnar någon text utanför skärmen, blir avklippt eller täcker en knapp?
   6. **Minska rörelse.** Slå på "Minska rörelse" (iPhone) eller "Ta bort animationer" (Android) och svara rätt på en fråga. Bocken ska då visas direkt utan att ritas upp.
-- **Vad ska komma härnäst?** Backloggen hade bara en punkt kvar. Jag har lagt till två punkter med fler uppgifter (meningar med luckor och ord), eftersom backloggen säger att mängden uppgifter är den största risken. Stryk eller flytta dem om du vill något annat.
+- **Vad ska komma härnäst?** Punkterna om fler meningar med luckor och fler ord är klara. Jag har lagt till en punkt om fler engelska lästexter, eftersom backloggen säger att mängden uppgifter är den största risken. Stryk eller flytta den om du vill något annat.
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 - Ska appen få ett annat namn än "Provpass"? Namnet behöver kontrolleras mot varumärken och appbutikerna.
 - Vilka datum har högskoleproven 2027? Behövs för nedräkning och säsonger.
@@ -49,3 +49,4 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 - Din utveckling (webb och app): skärm med nivån i varje del de senaste 30 dagarna. `finishSession` sparar en punkt per dag i `player.history` (avrundad förmåga för tränade delar, äldre än 60 dagar rensas). `progressLines` i `src/core/progress.ts` räknar fram linjerna (nivån från före perioden blir startpunkt), `layoutProgress` i `src/game/progressLayout.ts` ritar dem med nivånamn i stället för siffror, och `progressSummary` i `copy.ts` ger en saklig mening. Webb och app delar ritaren `LayoutSvg` med DTK-diagrammen.
 - Tillgänglighet, del 2: en lista över vad som ska testas med VoiceOver, TalkBack, största textstorleken och "minska rörelse" ligger under "Frågor till ägaren". Testet kräver en riktig telefon och görs av ägaren.
 - 40 nya meningar med luckor, varav 14 med två luckor (nu 118), `since` = 2026-12-10, sist i `scripts/mek-source.ts`. Bygget stoppar nu om samma mening finns två gånger, och minsta antal MEK är 110. Test i `game.test.ts` kontrollerar antal, dubbletter och att alternativen har lika många delar som luckor.
+- 80 nya ordfrågor (nu 396), `since` = 2026-12-11, sist i `scripts/ord-source.ts`. Minsta antal ORD är nu 390. Test i `game.test.ts` kontrollerar antal, unika ord, fem olika alternativ och att de nya orden ligger sist.
