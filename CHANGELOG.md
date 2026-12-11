@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 11 december 2026 – Fler engelska texter
+
+- 6 nya texter i Engelsk läsförståelse, med 3 frågor var. Nu finns 24 engelska texter, så det dröjer längre innan du känner igen dem.
+- Ämnena är sand som håller på att ta slut, sockerpiller som ändå hjälper, vem som bestämmer vad ett ord betyder, lådan som förändrade handeln, fågelräkning hemifrån och varför tristess kan vara bra.
+- Det rätta svaret är sällan det längsta, så det lönar sig inte att gissa på det längsta alternativet.
+- De nya texterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- **Testa:** träna Engelsk läsförståelse några gånger. Säg till om något fel svar faktiskt går att försvara, eller om en text är svår att förstå.
+
 ## 10 december 2026 – Fler ord
 
 - 80 nya ord i Ordförståelse. Nu finns 396 ord, så det dröjer längre innan du känner igen dem.

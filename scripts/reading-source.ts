@@ -750,4 +750,131 @@ Salt lost much of its value in the twentieth century, as new methods of extracti
         'Third paragraph: there is "little evidence for such payments", but the word "does seem to be related" to the Latin word for salt.'],
     ],
   },
+  // ---------------- Tillagda 2026-12-11 (since: inte i pussel före 2026-12-12) ----------------
+  {
+    id: 'elf-sand',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'Running out of sand',
+    text: `Sand seems like one of the most plentiful materials on Earth. Yet in recent years, several reports have warned that the world could face a shortage of it. The reason is that not all sand is equally useful.
+
+Most of the sand that people use goes into concrete, glass and the building of new land along coasts. For concrete, builders need grains with sharp edges that lock together. Such sand is mostly taken from rivers, lakes and the sea floor. Desert sand, by contrast, has been blown around by the wind for so long that its grains have become smooth and round, and engineers generally consider it poorly suited to ordinary concrete.
+
+As cities have grown, the demand for suitable sand has risen sharply. In some places, digging in rivers has been so intense that riverbanks have collapsed and the habitats of fish and birds have been damaged. Because sand is cheap and heavy, it is usually taken from as close to the building site as possible, which means that the damage is often local.
+
+Possible solutions include recycling crushed concrete from demolished buildings and developing methods to make desert sand usable. So far, however, neither has come close to replacing sand dug from rivers and seas.`,
+    questions: [
+      ['Why is desert sand generally not used for ordinary concrete?', 'Its grains are too smooth and round.', 'It is more expensive than river sand, which is cheaper to dig up.', 'It contains too much salt.', 'Its grains have sharp edges that do not lock together.', 1,
+        'Second paragraph: desert grains have become smooth and round, and engineers consider them poorly suited to ordinary concrete.'],
+      ['Why is the damage from digging sand often local?', 'Sand is usually taken close to where it is used.', 'Rivers carry the damage away to the sea, where it spreads out over a large area.', 'Only a few countries use sand for building.', 'Desert sand is used in most places instead.', 2,
+        'Third paragraph: because sand is cheap and heavy, it is taken as close to the building site as possible, so the damage is often local.'],
+      ['What does the last paragraph say about the possible solutions?', 'They have not yet replaced sand from rivers and seas.', 'They have already solved the shortage in most countries around the world.', 'They are more harmful than digging in rivers.', 'They have only been tried with glass.', 2,
+        'Last paragraph: "neither has come close to replacing sand dug from rivers and seas".'],
+    ],
+  },
+  {
+    id: 'elf-placebo',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'The power of a sugar pill',
+    text: `When new medicines are tested, some patients are usually given a dummy pill that looks exactly like the real one but contains no active ingredient. Neither the patients nor, ideally, the doctors know who receives which. This arrangement exists because of a curious fact: people who take a dummy pill often report feeling better.
+
+This is known as the placebo effect. It seems to be strongest for symptoms that people experience and report themselves, such as pain, nausea or tiredness. It is much weaker, or absent, for things that can be measured directly, like the size of a tumour or the level of sugar in the blood. Part of the improvement may also have nothing to do with the pill. Many illnesses get better on their own, and patients who join a study often receive more attention than usual.
+
+Even the appearance of a treatment can matter. In some studies, people rated an expensive-looking pill as more effective than an identical cheap one.
+
+Surprisingly, a few small studies suggest that placebos can help even when patients are told openly that the pill contains nothing. Researchers are cautious about these findings, however, since the studies have been small and it is hard to rule out that patients simply hoped to feel better.`,
+    questions: [
+      ['Why are dummy pills used when new medicines are tested?', 'Patients may improve even without an active ingredient.', 'They are cheaper than giving the real medicine to every patient in the study.', 'Doctors want to find out which patients are not telling the truth.', 'The real medicine is often dangerous.', 2,
+        'First paragraph: the arrangement exists because people who take a dummy pill often report feeling better.'],
+      ['For which kind of problem does the placebo effect seem to be weakest?', 'Things that can be measured directly, such as blood sugar.', 'Pain that the patient reports.', 'Nausea or tiredness that patients describe in their own words.', 'Symptoms that the patients themselves experience.', 2,
+        'Second paragraph: the effect is much weaker, or absent, for things that can be measured directly, like the level of sugar in the blood.'],
+      ['What does the text say about the studies where patients knew the pill was a placebo?', 'Their results are interesting but should be treated with caution.', 'They prove that placebos only work when patients are deceived about the pill.', 'They were carried out with expensive-looking pills.', 'They involved very large numbers of patients.', 3,
+        'Last paragraph: researchers are cautious, since the studies have been small and patients may simply have hoped to feel better.'],
+    ],
+  },
+  {
+    id: 'elf-dictionary',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'Who decides what a word means?',
+    text: `Many people think of a dictionary as a rulebook: if a word is not in it, it is not a real word, and if a word is used in a way the dictionary does not describe, it is being used wrongly. Most modern dictionary makers see their work quite differently.
+
+Their aim is to describe how a language is actually used, not to tell people how they ought to use it. Editors collect huge numbers of examples from books, newspapers, websites and recorded speech. A new word is usually added only when it has been used widely, by many different people, over a period of time. A word that is popular for a single summer may never make it in.
+
+This approach means that dictionaries sometimes record uses that many readers dislike. When a common word gradually takes on a new meaning, the dictionary will eventually include it, often with a note saying that some people consider it incorrect. Critics complain that this means giving up any standard at all. Editors reply that a dictionary that ignored how people really speak and write would soon become useless.
+
+Advice about correct usage has not disappeared, however. It is mostly found in style guides, which publishers, newspapers and schools use to decide which forms they prefer.`,
+    questions: [
+      ['How do most modern dictionary makers see their task?', 'To record how people really use the language.', 'To decide which words are real.', 'To stop words from changing.', 'To collect words from books only.', 1,
+        'Second paragraph: their aim is "to describe how a language is actually used, not to tell people how they ought to use it".'],
+      ['When is a new word usually added to a dictionary?', 'When many people have used it over some time.', 'As soon as it becomes popular, even for a single summer.', 'When a newspaper or a school asks the editors to include it.', 'When the critics agree that it is correct.', 2,
+        'Second paragraph: a word is added only when it has been used widely, by many different people, over a period of time.'],
+      ['How do the editors answer their critics?', 'A dictionary that ignored real usage would not be useful.', 'Style guides have already given up on standards.', 'Critics should stop using dictionaries.', 'Every new meaning is first marked as incorrect for several years before it is accepted.', 3,
+        'Third paragraph: editors reply that a dictionary that ignored how people really speak and write "would soon become useless".'],
+    ],
+  },
+  {
+    id: 'elf-container',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'The box that changed trade',
+    text: `Until the middle of the twentieth century, loading a cargo ship was slow and expensive work. Goods arrived at the port in sacks, barrels and crates of every size, and teams of dock workers carried them on board piece by piece. A ship could spend more time in port being loaded and unloaded than at sea.
+
+In the 1950s, an American trucking businessman tried a different approach. Instead of moving individual goods, he put them in large steel boxes of a standard size that could be lifted straight from a lorry onto a ship by crane. The idea was not completely new, but he and others developed it into a complete system of boxes, cranes, ships and lorries designed to fit together.
+
+The results took years to appear. Ports had to be rebuilt, and many shipping companies and unions resisted the change, since it meant far fewer jobs on the docks. Once the standard box had spread, however, the cost of moving goods across the oceans fell dramatically.
+
+Some economists argue that the container did more to increase world trade than many trade agreements. Cheap transport made it possible to produce parts in one country, assemble them in another and sell the finished product almost anywhere.`,
+    questions: [
+      ['What does the second paragraph say about the idea of using steel boxes?', 'Similar ideas existed, but it was turned into a complete system.', 'It was completely new, and nobody had thought of it before.', 'It worked only for goods that were moved by lorry.', 'It was accepted at once by all ports and unions, which saw its advantages immediately.', 3,
+        'Second paragraph: "The idea was not completely new", but it was developed into a complete system of boxes, cranes, ships and lorries.'],
+      ['Why did many unions resist the change?', 'It meant far fewer jobs on the docks.', 'The boxes were too heavy.', 'Ports refused to pay for cranes.', 'The idea was not new.', 1,
+        'Third paragraph: unions resisted the change, "since it meant far fewer jobs on the docks".'],
+      ['How did cheap transport affect production, according to the last paragraph?', 'Different stages could be carried out in different countries.', 'Products had to be assembled where they were sold.', 'Trade agreements became more important for world trade than ever before.', 'Fewer parts were needed for each product.', 2,
+        'Last paragraph: parts could be produced in one country, assembled in another and sold almost anywhere.'],
+    ],
+  },
+  {
+    id: 'elf-birdcount',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'Science from the kitchen window',
+    text: `Every winter, thousands of people in several countries spend an hour counting the birds that visit their gardens or local parks, and then report what they have seen. These volunteers are taking part in what is often called citizen science: research in which members of the public help to collect data.
+
+For scientists, the main attraction is scale. No research team could watch gardens across a whole country at the same moment, but thousands of volunteers can. Over the years, such counts have revealed changes that would otherwise have been hard to notice, for example that some once-common species have become rarer, or that certain birds now spend the winter further north than before.
+
+The method has obvious weaknesses. Volunteers differ in skill, and some species are easily confused. People are also more likely to count in gardens where they feed birds, which may not be typical of the wider landscape. Researchers try to deal with these problems by giving clear instructions, asking for photos of unusual sightings and using statistical methods that take such biases into account.
+
+Many participants say that the counting has changed how they see their surroundings. Having learnt to tell species apart, they notice birds they had walked past for years.`,
+    questions: [
+      ['What is the main advantage of citizen science for researchers, according to the text?', 'Data can be collected over a large area at the same time.', 'Volunteers are better than most professional researchers at spotting rare birds.', 'Volunteers never confuse different species.', 'Birds are easier to count in winter.', 1,
+        'Second paragraph: the main attraction is scale; thousands of volunteers can watch gardens across a whole country at the same moment.'],
+      ['Why might counts from gardens give a misleading picture?', 'Gardens where birds are fed may differ from other places.', 'Volunteers only count the birds they like best.', 'Birds avoid gardens in winter and spend that season in the countryside instead.', 'Photos of unusual birds are not accepted.', 2,
+        'Third paragraph: people often count in gardens where they feed birds, which may not be typical of the wider landscape.'],
+      ['What does the last paragraph suggest about taking part?', 'It can make people more aware of the birds around them.', 'It mainly attracts experts.', 'It makes people want to become professional scientists.', 'It is too difficult for most people.', 2,
+        'Last paragraph: having learnt to tell species apart, participants notice birds they had walked past for years.'],
+    ],
+  },
+  {
+    id: 'elf-boredom',
+    lang: 'en',
+    since: '2026-12-12',
+    title: 'In defence of boredom',
+    text: `Few people would describe boredom as pleasant. It is the restless feeling of wanting to do something while finding nothing that seems worth doing. Today it may also be rarer than ever: whenever a moment feels empty, a phone offers something to look at.
+
+Some psychologists think that is a pity. They argue that boredom works as a signal, much like hunger. Hunger tells us to look for food; boredom tells us that what we are doing is not satisfying and that we should look for something else. Seen this way, boredom is not a problem in itself but a push towards change.
+
+A few experiments have also suggested that people who first do a dull task, such as copying numbers from a telephone directory, afterwards come up with more ideas in a creative test. These results have only partly been repeated, and nobody claims that boredom automatically makes people creative.
+
+If the signal is always silenced at once, however, it may never lead anywhere. A person who reaches for the phone at every pause may avoid the discomfort, but also the moment in which they might have decided to do something different. That, the psychologists say, is a reason to let boredom last a little longer before escaping it.`,
+    questions: [
+      ['Why do some psychologists compare boredom with hunger?', 'Both are signals that push us to look for something.', 'Both are unpleasant feelings that should be removed as quickly as possible.', 'Both become rarer when people use their phones.', 'Both make people more creative.', 2,
+        'Second paragraph: hunger tells us to look for food, and boredom tells us to look for something else; both work as signals.'],
+      ['What does the text say about the experiments with dull tasks?', 'They suggest a link to creativity, but the results are uncertain.', 'They prove that boredom always makes people creative.', 'They show that phones make people less creative.', 'They used copying tasks only, so they say nothing at all about creativity.', 3,
+        'Third paragraph: the results "have only partly been repeated", and nobody claims that boredom automatically makes people creative.'],
+      ['What advice does the last paragraph imply?', 'Do not always escape boredom immediately.', 'Always keep busy.', 'Use the phone to find new ideas.', 'Stop doing dull tasks.', 2,
+        'Last paragraph: the psychologists see it as a reason "to let boredom last a little longer before escaping it".'],
+    ],
+  },
 ];

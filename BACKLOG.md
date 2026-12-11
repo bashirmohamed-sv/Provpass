@@ -6,7 +6,7 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
-1. **Fler engelska lästexter (ELF).** 6 nya engelska texter med 3 frågor var, sist i `scripts/reading-source.ts` med `since`. Rätt svar får inte oftast vara det längsta alternativet.
+Kön är tom. Ägaren väljer nästa punkt (se "Vad ska komma härnäst?" under "Frågor till ägaren").
 
 ## Frågor till ägaren
 
@@ -17,7 +17,7 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
   4. **Diagram och kartor.** I Diagram och tabeller: går det att få reda på värdena i diagrammet och vilka kommuner som gränsar till varandra bara genom att lyssna?
   5. **Största textstorleken.** Stäng av skärmläsaren och ställ in största textstorleken (iPhone: Hjälpmedel → Skärm och textstorlek → Större text, dra reglaget längst till höger; Android: Skärm → Teckenstorlek). Gå igenom samma skärmar. Hamnar någon text utanför skärmen, blir avklippt eller täcker en knapp?
   6. **Minska rörelse.** Slå på "Minska rörelse" (iPhone) eller "Ta bort animationer" (Android) och svara rätt på en fråga. Bocken ska då visas direkt utan att ritas upp.
-- **Vad ska komma härnäst?** Punkterna om fler meningar med luckor och fler ord är klara. Jag har lagt till en punkt om fler engelska lästexter, eftersom backloggen säger att mängden uppgifter är den största risken. Stryk eller flytta den om du vill något annat.
+- **Vad ska komma härnäst?** Kön under "Nästa" är tom. Förslag: fler svenska lästexter (i dag 18 texter, färre än de engelska), fler uppgifter i Diagram och tabeller, eller att besluta om prognosen nedan. Skriv vilken du vill ha, så tar nästa körning den.
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 - Ska appen få ett annat namn än "Provpass"? Namnet behöver kontrolleras mot varumärken och appbutikerna.
 - Vilka datum har högskoleproven 2027? Behövs för nedräkning och säsonger.
@@ -50,3 +50,4 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 - Tillgänglighet, del 2: en lista över vad som ska testas med VoiceOver, TalkBack, största textstorleken och "minska rörelse" ligger under "Frågor till ägaren". Testet kräver en riktig telefon och görs av ägaren.
 - 40 nya meningar med luckor, varav 14 med två luckor (nu 118), `since` = 2026-12-10, sist i `scripts/mek-source.ts`. Bygget stoppar nu om samma mening finns två gånger, och minsta antal MEK är 110. Test i `game.test.ts` kontrollerar antal, dubbletter och att alternativen har lika många delar som luckor.
 - 80 nya ordfrågor (nu 396), `since` = 2026-12-11, sist i `scripts/ord-source.ts`. Minsta antal ORD är nu 390. Test i `game.test.ts` kontrollerar antal, unika ord, fem olika alternativ och att de nya orden ligger sist.
+- 6 nya engelska lästexter med 3 frågor var (nu 24 engelska texter, 72 frågor), `since` = 2026-12-12, sist i `scripts/reading-source.ts`. Rätt svar är längst i 4 av de 18 nya frågorna. Minsta antal ELF är nu 70. Test i `game.test.ts` kontrollerar antal, 3 frågor per text, att de nya ligger sist och regeln om längsta svaret.

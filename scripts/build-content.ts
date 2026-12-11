@@ -132,7 +132,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 390, KVA: 200, MEK: 110, LÄS: 50, ELF: 50, XYZ: 130, NOG: 100, DTK: 65 };
+const MIN: Record<Delprov, number> = { ORD: 390, KVA: 200, MEK: 110, LÄS: 50, ELF: 70, XYZ: 130, NOG: 100, DTK: 65 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

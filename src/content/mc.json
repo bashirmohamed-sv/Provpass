@@ -4104,6 +4104,348 @@
     "since": "2026-12-06"
   },
   {
+    "id": "elf-055",
+    "delprov": "ELF",
+    "prompt": "Why is desert sand generally not used for ordinary concrete?",
+    "options": [
+      "It is more expensive than river sand, which is cheaper to dig up.",
+      "Its grains are too smooth and round.",
+      "It contains too much salt.",
+      "Its grains have sharp edges that do not lock together."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Second paragraph: desert grains have become smooth and round, and engineers consider them poorly suited to ordinary concrete.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-sand",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-056",
+    "delprov": "ELF",
+    "prompt": "Why is the damage from digging sand often local?",
+    "options": [
+      "Sand is usually taken close to where it is used.",
+      "Only a few countries use sand for building.",
+      "Desert sand is used in most places instead.",
+      "Rivers carry the damage away to the sea, where it spreads out over a large area."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: because sand is cheap and heavy, it is taken as close to the building site as possible, so the damage is often local.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-sand",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-057",
+    "delprov": "ELF",
+    "prompt": "What does the last paragraph say about the possible solutions?",
+    "options": [
+      "They are more harmful than digging in rivers.",
+      "They have only been tried with glass.",
+      "They have already solved the shortage in most countries around the world.",
+      "They have not yet replaced sand from rivers and seas."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Last paragraph: \"neither has come close to replacing sand dug from rivers and seas\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-sand",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-058",
+    "delprov": "ELF",
+    "prompt": "Why are dummy pills used when new medicines are tested?",
+    "options": [
+      "They are cheaper than giving the real medicine to every patient in the study.",
+      "The real medicine is often dangerous.",
+      "Patients may improve even without an active ingredient.",
+      "Doctors want to find out which patients are not telling the truth."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "First paragraph: the arrangement exists because people who take a dummy pill often report feeling better.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-placebo",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-059",
+    "delprov": "ELF",
+    "prompt": "For which kind of problem does the placebo effect seem to be weakest?",
+    "options": [
+      "Nausea or tiredness that patients describe in their own words.",
+      "Symptoms that the patients themselves experience.",
+      "Pain that the patient reports.",
+      "Things that can be measured directly, such as blood sugar."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Second paragraph: the effect is much weaker, or absent, for things that can be measured directly, like the level of sugar in the blood.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-placebo",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-060",
+    "delprov": "ELF",
+    "prompt": "What does the text say about the studies where patients knew the pill was a placebo?",
+    "options": [
+      "They were carried out with expensive-looking pills.",
+      "Their results are interesting but should be treated with caution.",
+      "They involved very large numbers of patients.",
+      "They prove that placebos only work when patients are deceived about the pill."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Last paragraph: researchers are cautious, since the studies have been small and patients may simply have hoped to feel better.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-placebo",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-061",
+    "delprov": "ELF",
+    "prompt": "How do most modern dictionary makers see their task?",
+    "options": [
+      "To decide which words are real.",
+      "To record how people really use the language.",
+      "To stop words from changing.",
+      "To collect words from books only."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Second paragraph: their aim is \"to describe how a language is actually used, not to tell people how they ought to use it\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-dictionary",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-062",
+    "delprov": "ELF",
+    "prompt": "When is a new word usually added to a dictionary?",
+    "options": [
+      "When many people have used it over some time.",
+      "When a newspaper or a school asks the editors to include it.",
+      "As soon as it becomes popular, even for a single summer.",
+      "When the critics agree that it is correct."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Second paragraph: a word is added only when it has been used widely, by many different people, over a period of time.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-dictionary",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-063",
+    "delprov": "ELF",
+    "prompt": "How do the editors answer their critics?",
+    "options": [
+      "Every new meaning is first marked as incorrect for several years before it is accepted.",
+      "Style guides have already given up on standards.",
+      "Critics should stop using dictionaries.",
+      "A dictionary that ignored real usage would not be useful."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Third paragraph: editors reply that a dictionary that ignored how people really speak and write \"would soon become useless\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-dictionary",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-064",
+    "delprov": "ELF",
+    "prompt": "What does the second paragraph say about the idea of using steel boxes?",
+    "options": [
+      "It was accepted at once by all ports and unions, which saw its advantages immediately.",
+      "It was completely new, and nobody had thought of it before.",
+      "Similar ideas existed, but it was turned into a complete system.",
+      "It worked only for goods that were moved by lorry."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Second paragraph: \"The idea was not completely new\", but it was developed into a complete system of boxes, cranes, ships and lorries.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-container",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-065",
+    "delprov": "ELF",
+    "prompt": "Why did many unions resist the change?",
+    "options": [
+      "The idea was not new.",
+      "The boxes were too heavy.",
+      "Ports refused to pay for cranes.",
+      "It meant far fewer jobs on the docks."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Third paragraph: unions resisted the change, \"since it meant far fewer jobs on the docks\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-container",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-066",
+    "delprov": "ELF",
+    "prompt": "How did cheap transport affect production, according to the last paragraph?",
+    "options": [
+      "Fewer parts were needed for each product.",
+      "Products had to be assembled where they were sold.",
+      "Different stages could be carried out in different countries.",
+      "Trade agreements became more important for world trade than ever before."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Last paragraph: parts could be produced in one country, assembled in another and sold almost anywhere.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-container",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-067",
+    "delprov": "ELF",
+    "prompt": "What is the main advantage of citizen science for researchers, according to the text?",
+    "options": [
+      "Data can be collected over a large area at the same time.",
+      "Volunteers never confuse different species.",
+      "Volunteers are better than most professional researchers at spotting rare birds.",
+      "Birds are easier to count in winter."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the main attraction is scale; thousands of volunteers can watch gardens across a whole country at the same moment.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-birdcount",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-068",
+    "delprov": "ELF",
+    "prompt": "Why might counts from gardens give a misleading picture?",
+    "options": [
+      "Gardens where birds are fed may differ from other places.",
+      "Volunteers only count the birds they like best.",
+      "Photos of unusual birds are not accepted.",
+      "Birds avoid gardens in winter and spend that season in the countryside instead."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: people often count in gardens where they feed birds, which may not be typical of the wider landscape.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-birdcount",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-069",
+    "delprov": "ELF",
+    "prompt": "What does the last paragraph suggest about taking part?",
+    "options": [
+      "It can make people more aware of the birds around them.",
+      "It is too difficult for most people.",
+      "It makes people want to become professional scientists.",
+      "It mainly attracts experts."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Last paragraph: having learnt to tell species apart, participants notice birds they had walked past for years.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-birdcount",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-070",
+    "delprov": "ELF",
+    "prompt": "Why do some psychologists compare boredom with hunger?",
+    "options": [
+      "Both make people more creative.",
+      "Both are unpleasant feelings that should be removed as quickly as possible.",
+      "Both become rarer when people use their phones.",
+      "Both are signals that push us to look for something."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Second paragraph: hunger tells us to look for food, and boredom tells us to look for something else; both work as signals.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-boredom",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-071",
+    "delprov": "ELF",
+    "prompt": "What does the text say about the experiments with dull tasks?",
+    "options": [
+      "They show that phones make people less creative.",
+      "They used copying tasks only, so they say nothing at all about creativity.",
+      "They suggest a link to creativity, but the results are uncertain.",
+      "They prove that boredom always makes people creative."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Third paragraph: the results \"have only partly been repeated\", and nobody claims that boredom automatically makes people creative.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-boredom",
+    "since": "2026-12-12"
+  },
+  {
+    "id": "elf-072",
+    "delprov": "ELF",
+    "prompt": "What advice does the last paragraph imply?",
+    "options": [
+      "Use the phone to find new ideas.",
+      "Stop doing dull tasks.",
+      "Do not always escape boredom immediately.",
+      "Always keep busy."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Last paragraph: the psychologists see it as a reason \"to let boredom last a little longer before escaping it\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-boredom",
+    "since": "2026-12-12"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",
