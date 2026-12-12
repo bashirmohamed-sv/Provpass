@@ -182,6 +182,22 @@ test('ordfrågor: tillräckligt många, unika ord och fem olika alternativ', () 
   assert.deepEqual(fresh.map((o) => o.id), ord.slice(-80).map((o) => o.id));
 });
 
+test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(las.length >= 72, `bara ${las.length}`);
+  const perText = new Map<string, number>();
+  for (const e of las) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
+  assert.ok(perText.size >= 24, `bara ${perText.size} texter`);
+  for (const [id, n] of perText) assert.equal(n, 3, id);
+  // De 18 nya frågorna (6 texter) ligger sist, så att äldre id:n och gamla dagspussel inte flyttas.
+  const fresh = las.filter((e) => e.since === '2026-12-13');
+  assert.equal(fresh.length, 18);
+  assert.deepEqual(fresh.map((e) => e.id), las.slice(-18).map((e) => e.id));
+  // Rätt svar ska inte oftast vara det längsta alternativet.
+  const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
+  assert.ok(longest <= 18 * 0.4, `rätt svar längst i ${longest} av 18`);
+});
+
 test('engelska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
   const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(elf.length >= 72, `bara ${elf.length}`);

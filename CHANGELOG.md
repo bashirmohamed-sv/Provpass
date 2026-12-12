@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 12 december 2026 – Fler svenska texter
+
+- 6 nya texter i Läsförståelse, med 3 frågor var. Nu finns 24 svenska texter, lika många som de engelska.
+- Ämnena är allemansrätten, barn som växer upp med två språk, skog som behöver brinna, varför kön känns längre än den är, året då februari fick 30 dagar och burkar med pant.
+- Det rätta svaret är sällan det längsta, så det lönar sig inte att gissa på det längsta alternativet.
+- De nya texterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Kön av uppgifter var tom, så jag valde den här punkten från förslagen i backloggen. Skriv där om du hellre vill något annat.
+- **Testa:** träna Läsförståelse några gånger. Säg till om något fel svar faktiskt går att försvara, eller om en text är svår att förstå.
+
 ## 11 december 2026 – Fler engelska texter
 
 - 6 nya texter i Engelsk läsförståelse, med 3 frågor var. Nu finns 24 engelska texter, så det dröjer längre innan du känner igen dem.

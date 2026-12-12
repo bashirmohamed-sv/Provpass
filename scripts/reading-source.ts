@@ -877,4 +877,131 @@ If the signal is always silenced at once, however, it may never lead anywhere. A
         'Last paragraph: the psychologists see it as a reason "to let boredom last a little longer before escaping it".'],
     ],
   },
+  // ---------------- Tillagda 2026-12-12 (since: inte i pussel före 2026-12-13) ----------------
+  {
+    id: 'las-allemansratt',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Rätten att gå på någon annans mark',
+    text: `I Sverige får man vandra i skogen, plocka bär och svamp och tälta en natt även på mark som någon annan äger. Den här friheten kallas allemansrätten. Många tror att den är en gammal lag, men så är det inte. Allemansrätten har vuxit fram som en sedvänja, och det finns ingen enskild lag som räknar upp exakt vad man får och inte får göra. I stället nämns den i grundlagen, medan gränserna framgår av andra lagar och av domstolarnas beslut.
+
+Friheten är förenad med ansvar. Den sammanfattas ofta med orden "inte störa, inte förstöra". Man får inte gå över en tomt nära ett bostadshus, inte skada växande träd och inte lämna skräp efter sig. Den som vill stanna längre än någon natt på samma plats bör fråga markägaren.
+
+Under senare år har allemansrätten blivit omdiskuterad. Företag som ordnar paddling, ridning och klättring tar ibland med sig stora grupper till samma platser. Markägare har klagat på slitage och nedskräpning och undrar varför andra ska få tjäna pengar på deras mark. Frågan om hur långt allemansrätten sträcker sig för sådan verksamhet har prövats i domstol, men något enkelt svar finns inte.
+
+Samtidigt påpekar många att allemansrätten bygger på att de flesta sköter sig. Om missbruket ökar kan det leda till krav på hårdare regler, och då riskerar alla att förlora en del av friheten.`,
+    questions: [
+      ['Vad säger texten om allemansrätten och lagen?', 'Den nämns i grundlagen, men ingen enskild lag räknar upp vad som gäller.', 'Den infördes som en ny lag för några årtionden sedan.', 'Den gäller bara på mark som staten äger.', 'Den är en gammal lag som räknar upp allt i detalj.', 2,
+        'Första stycket: allemansrätten har vuxit fram som en sedvänja och nämns i grundlagen, men ingen enskild lag räknar upp vad man får göra.'],
+      ['Vad bör man enligt texten göra om man vill tälta flera nätter på samma plats?', 'Fråga markägaren.', 'Välja en plats nära ett bostadshus.', 'Anmäla det till kommunen.', 'Ingenting, eftersom allemansrätten gäller så länge man inte lämnar skräp efter sig.', 1,
+        'Andra stycket: den som vill stanna längre än någon natt på samma plats bör fråga markägaren.'],
+      ['Varför kan missbruk av allemansrätten drabba alla enligt texten?', 'Det kan leda till hårdare regler som begränsar friheten.', 'Markägarna får då ta betalt av alla som vandrar.', 'Domstolarna har redan beslutat att friheten ska tas bort.', 'Företagen kan då förbjudas att ordna paddling, ridning och klättring i naturen.', 3,
+        'Sista stycket: om missbruket ökar kan det leda till krav på hårdare regler, och då riskerar alla att förlora en del av friheten.'],
+    ],
+  },
+  {
+    id: 'las-tvasprak',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Två språk i samma huvud',
+    text: `Länge fick föräldrar höra att barn som växer upp med två språk riskerar att bli förvirrade. Rådet var ofta att välja ett språk och hålla sig till det. I dag ser forskningen annorlunda på saken.
+
+Det stämmer att tvåspråkiga barn ibland har ett mindre ordförråd i vart och ett av språken än barn som bara talar ett. Men om man räknar ihop orden i båda språken är skillnaden ofta liten eller obefintlig. Barnet kan alltså lika många ord, men kunskapen är fördelad på två språk. Ett barn kan till exempel kunna orden för köksredskap på det språk som talas hemma och orden för skolämnen på det språk som används i skolan.
+
+Det som en gång tolkades som förvirring, att barnet blandar språken i samma mening, ses i dag oftast som något annat. Även vuxna tvåspråkiga byter språk mitt i en mening, och de gör det sällan slumpmässigt. Bytet följer ofta tydliga mönster och kan användas för att markera känslor eller visa vem man talar till.
+
+Forskare har också undersökt om tvåspråkighet ger andra fördelar, till exempel bättre förmåga att växla mellan olika uppgifter. Här är resultaten oeniga. Vissa studier har funnit sådana fördelar, medan andra, ofta större, studier inte har gjort det.`,
+    questions: [
+      ['Hur förklarar texten att tvåspråkiga barn kan ha ett mindre ordförråd i varje språk?', 'Orden är fördelade mellan två språk.', 'Barnen lär sig ord långsammare än andra barn.', 'Barnen blir förvirrade av att höra två språk.', 'Föräldrarna talar oftast för lite med barnen i hemmet.', 2,
+        'Andra stycket: räknar man ihop orden i båda språken är skillnaden liten eller obefintlig – kunskapen är fördelad på två språk.'],
+      ['Hur ser forskningen i dag på att barn blandar språken i samma mening?', 'Som något normalt som ofta följer mönster.', 'Som ett tecken på att barnet är förvirrat.', 'Som något som bara förekommer hos små barn.', 'Som en ovana som bör rättas så att barnet lär sig hålla isär språken.', 2,
+        'Tredje stycket: även vuxna tvåspråkiga byter språk mitt i en mening, och bytet följer ofta tydliga mönster.'],
+      ['Vad säger texten om tvåspråkighet och förmågan att växla mellan uppgifter?', 'Studierna har kommit till olika resultat.', 'Tvåspråkiga är tydligt bättre på det.', 'De största studierna har visat en tydlig fördel för tvåspråkiga.', 'Det har aldrig undersökts.', 3,
+        'Sista stycket: resultaten är oeniga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.'],
+    ],
+  },
+  {
+    id: 'las-skogsbrand',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Skogen som behöver brinna',
+    text: `Skogsbränder förknippas med förstörelse, och det är inte konstigt. En stor brand kan hota hus och människor och förstöra virke värt miljoner. Ändå är elden en naturlig del av den svenska skogens historia. Innan människan började släcka bränder effektivt brann en del av skogen med jämna mellanrum, ofta efter blixtnedslag.
+
+Många arter är anpassade till detta. Tallen har tjock bark som skyddar stammen, så att äldre träd ofta överlever en brand som bara bränner marken. Vissa skalbaggar söker sig till och med till nyss brända områden, eftersom deras larver utvecklas i nyligen döda träd. När bränderna blev ovanliga blev också de här arterna sällsynta, och flera av dem är i dag hotade.
+
+Därför bränner man i dag ibland skog med avsikt, så kallad naturvårdsbränning. Bränningen görs under noga kontrollerade former, när vädret är lämpligt och med personal och utrustning på plats. Målet är inte att skapa så stora bränder som möjligt, utan att återskapa de miljöer som bränderna tidigare gav upphov till.
+
+Metoden har kritiker. Röken kan störa dem som bor i närheten, och det finns alltid en liten risk att elden sprider sig. Förespråkarna menar att risken är liten jämfört med nyttan, och att alternativet är att vissa arter försvinner helt.`,
+    questions: [
+      ['Varför överlever äldre tallar ofta en brand enligt texten?', 'De har tjock bark som skyddar stammen.', 'De står oftast så glest att elden inte når fram till dem.', 'De växer bara där det sällan blixtrar.', 'Skalbaggar skyddar dem mot elden.', 1,
+        'Andra stycket: tallen har tjock bark som skyddar stammen, så äldre träd överlever ofta en brand som bara bränner marken.'],
+      ['Varför har vissa skalbaggar blivit sällsynta?', 'Det finns färre nyss brända områden.', 'Naturvårdsbränningarna har förstört deras larver.', 'De dör när tallarnas bark brinner.', 'De har inte kunnat anpassa sig till att skogen ofta brann efter blixtnedslag.', 2,
+        'Andra stycket: skalbaggarna söker sig till nyss brända områden; när bränderna blev ovanliga blev arterna sällsynta.'],
+      ['Vad är syftet med naturvårdsbränning enligt texten?', 'Att återskapa miljöer som bränder tidigare skapade.', 'Att skapa så stora bränder som möjligt.', 'Att ta fram virke som kan säljas efter branden.', 'Att öva personalen i att släcka bränder.', 2,
+        'Tredje stycket: målet är "att återskapa de miljöer som bränderna tidigare gav upphov till", inte att skapa stora bränder.'],
+    ],
+  },
+  {
+    id: 'las-koer',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Varför kön känns längre än den är',
+    text: `Den som har stått i kö vet att tio minuter kan kännas som en evighet. Forskare som studerar väntan har funnit att upplevelsen ofta har mindre att göra med hur lång tid det faktiskt tar än med hur väntan är ordnad.
+
+En iakttagelse är att sysslolös tid känns längre än tid då man har något att göra. Ett ofta återberättat exempel handlar om ett hotell där gästerna klagade på att hissarna var långsamma. I stället för att bygga om hissarna satte man upp speglar vid dem. Klagomålen minskade, trots att väntetiden var densamma. Gästerna hade fått något att titta på.
+
+Osäker väntan känns också längre än väntan vars längd man känner till. Därför visar många busshållplatser och vårdcentraler i dag hur lång tid det är kvar. Även ett besked om att väntan blir lång kan göra den lättare att stå ut med, eftersom man kan planera efter det.
+
+Slutligen spelar rättvisa en stor roll. Många blir mer irriterade av att se någon som kom senare bli betjänad först än av att vänta några minuter extra. Det är ett skäl till att vissa butiker har gått över från flera köer, en framför varje kassa, till en enda gemensam kö. Den gemensamma kön är inte alltid snabbare för den enskilda kunden, men ingen behöver se grannkön röra sig fortare.`,
+    questions: [
+      ['Varför minskade klagomålen på hotellet enligt texten?', 'Gästerna fick något att göra medan de väntade.', 'Hissarna blev snabbare efter ombyggnaden.', 'Väntetiden blev kortare.', 'Gästerna kunde se hur lång tid det var kvar tills hissen skulle komma.', 1,
+        'Andra stycket: speglarna gav gästerna något att titta på. Väntetiden var densamma, och hissarna byggdes inte om.'],
+      ['Varför kan ett besked om lång väntan göra den lättare enligt texten?', 'Man kan planera efter det.', 'Väntan blir då kortare.', 'Man blir betjänad före andra.', 'Man slipper stå i den gemensamma kön tillsammans med alla andra kunder.', 2,
+        'Tredje stycket: ett besked om att väntan blir lång kan göra den lättare, "eftersom man kan planera efter det".'],
+      ['Vilken fördel med en gemensam kö lyfter texten fram?', 'Ingen behöver se en annan kö gå snabbare.', 'Varje kund kommer alltid fram snabbare.', 'Butiken behöver färre kassor.', 'Kunderna kan se exakt hur lång tid det är kvar tills det blir deras tur.', 3,
+        'Sista stycket: den gemensamma kön är inte alltid snabbare, "men ingen behöver se grannkön röra sig fortare".'],
+    ],
+  },
+  {
+    id: 'las-kalender',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Året då februari fick 30 dagar',
+    text: `De flesta länder i Europa använde länge den julianska kalendern. Den hade ett litet fel: kalenderåret var några minuter längre än det verkliga solåret. Felet var obetydligt från år till år men växte med tiden, och på 1500-talet låg kalendern omkring tio dagar efter årstiderna. Därför infördes den gregorianska kalendern, som rättade felet genom att stryka ett antal dagar och ändra reglerna för skottår.
+
+Sverige valde en egen väg. I stället för att stryka alla dagar på en gång skulle övergången ske långsamt: under fyrtio år skulle man hoppa över alla skottdagar, så att kalendern steg för steg kom ikapp. Planen började år 1700, då skottdagen ströks. Men de följande skottdagarna, 1704 och 1708, togs inte bort, möjligen därför att landet var upptaget av krig.
+
+Resultatet blev att Sverige hade en kalender som inte stämde med någon annans. Den låg en dag före den julianska och tio dagar efter den gregorianska. För att komma ur det läget beslöt man att återgå till den julianska kalendern. År 1712 lades därför en extra skottdag till, och februari det året fick 30 dagar.
+
+Först 1753 gick Sverige över till den gregorianska kalendern, och då gjordes det på det vanliga sättet: elva dagar ströks på en gång.`,
+    questions: [
+      ['Hur skulle Sverige enligt den första planen gå över till den nya kalendern?', 'Genom att hoppa över skottdagarna under en lång period.', 'Genom att stryka elva dagar på en gång år 1700.', 'Genom att lägga till en extra dag i februari.', 'Genom att göra varje år några minuter kortare än det verkliga solåret.', 2,
+        'Andra stycket: under fyrtio år skulle man hoppa över alla skottdagar, så att kalendern steg för steg kom ikapp.'],
+      ['Varför fick februari 30 dagar år 1712?', 'Sverige ville återgå till den julianska kalendern.', 'Man ville ta igen skottdagarna 1704 och 1708, som hade strukits.', 'Det var ett vanligt skottår enligt den gregorianska kalendern.', 'Kriget gjorde att man glömde att stryka dagen.', 3,
+        'Tredje stycket: för att komma ur läget beslöt man att återgå till den julianska kalendern, och därför lades en extra skottdag till 1712. Skottdagarna 1704 och 1708 hade inte strukits.'],
+      ['Vilket påstående om Sveriges kalender mellan 1700 och 1712 stämmer med texten?', 'Den skilde sig från både den julianska och den gregorianska.', 'Den stämde med den julianska kalendern.', 'Den låg tio dagar före den gregorianska kalendern.', 'Den var densamma som i resten av Europa.', 3,
+        'Tredje stycket: kalendern låg en dag före den julianska och tio dagar efter den gregorianska, så den stämde inte med någon annans.'],
+    ],
+  },
+  {
+    id: 'las-pant',
+    lang: 'sv',
+    since: '2026-12-13',
+    title: 'Burken som kommer tillbaka',
+    text: `I många länder hamnar tomma burkar och flaskor i soporna eller i naturen. I Sverige lämnas de flesta tillbaka. Förklaringen är till stor del pantsystemet, som för aluminiumburkar infördes på 1980-talet och senare utvidgades till plastflaskor.
+
+Idén är enkel. När man köper en dryck betalar man en liten extra summa, panten, som man får tillbaka när förpackningen lämnas in. Pengarna gör att det lönar sig att ta vara på burken. Även om man själv inte bryr sig om att panta finns det ofta någon annan som gör det: burkar som lämnas på en parkbänk brukar inte bli liggande länge.
+
+Ett pantsystem gör också att materialet blir renare. Burkar som samlas in för sig, i stället för att blandas med annat avfall, går att smälta ned och göra nya burkar av. På så sätt kan samma aluminium användas om och om igen, och det krävs mycket mindre energi än att framställa nytt.
+
+Systemet har ändå begränsningar. Det omfattar främst förpackningar för drycker, medan till exempel plastförpackningar för mat inte har pant. Dessutom kräver systemet att butikerna tar emot förpackningarna, något som kostar plats och personaltid. Några forskare har därför föreslagit att pant ska prövas för fler sorters förpackningar, medan andra menar att det blir för krångligt för både konsumenter och butiker.`,
+    questions: [
+      ['Varför blir burkar som lämnas på en parkbänk sällan liggande länge enligt texten?', 'Någon annan tar dem för att få panten.', 'Kommunen samlar in dem varje dag.', 'De flesta bryr sig om miljön och plockar upp skräp som andra har lämnat.', 'Butikerna betalar extra för burkar som hittas ute.', 1,
+        'Andra stycket: pengarna gör att det lönar sig att ta vara på burken, så även om ägaren inte pantar gör ofta någon annan det.'],
+      ['Vilken fördel med att samla in burkar för sig nämns i texten?', 'Materialet blir renare och kan bli nya burkar.', 'Burkarna blir billigare att köpa.', 'Butikerna slipper ta emot dem.', 'Aluminiumet kan bli matförpackningar.', 2,
+        'Tredje stycket: burkar som samlas in för sig blir renare och går att smälta ned och göra nya burkar av.'],
+      ['Vilken invändning mot pant på fler sorters förpackningar tar texten upp?', 'Att det skulle bli för krångligt.', 'Att drycker skulle bli dyrare att köpa.', 'Att materialet skulle bli smutsigare.', 'Att färre skulle lämna tillbaka sina burkar och flaskor.', 3,
+        'Sista stycket: några menar att det "blir för krångligt för både konsumenter och butiker".'],
+    ],
+  },
 ];

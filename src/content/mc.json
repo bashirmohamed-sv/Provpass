@@ -4446,6 +4446,348 @@
     "since": "2026-12-12"
   },
   {
+    "id": "las-055",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om allemansrätten och lagen?",
+    "options": [
+      "Den infördes som en ny lag för några årtionden sedan.",
+      "Den nämns i grundlagen, men ingen enskild lag räknar upp vad som gäller.",
+      "Den är en gammal lag som räknar upp allt i detalj.",
+      "Den gäller bara på mark som staten äger."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Första stycket: allemansrätten har vuxit fram som en sedvänja och nämns i grundlagen, men ingen enskild lag räknar upp vad man får göra.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-allemansratt",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-056",
+    "delprov": "LÄS",
+    "prompt": "Vad bör man enligt texten göra om man vill tälta flera nätter på samma plats?",
+    "options": [
+      "Anmäla det till kommunen.",
+      "Fråga markägaren.",
+      "Ingenting, eftersom allemansrätten gäller så länge man inte lämnar skräp efter sig.",
+      "Välja en plats nära ett bostadshus."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Andra stycket: den som vill stanna längre än någon natt på samma plats bör fråga markägaren.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-allemansratt",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-057",
+    "delprov": "LÄS",
+    "prompt": "Varför kan missbruk av allemansrätten drabba alla enligt texten?",
+    "options": [
+      "Företagen kan då förbjudas att ordna paddling, ridning och klättring i naturen.",
+      "Markägarna får då ta betalt av alla som vandrar.",
+      "Domstolarna har redan beslutat att friheten ska tas bort.",
+      "Det kan leda till hårdare regler som begränsar friheten."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: om missbruket ökar kan det leda till krav på hårdare regler, och då riskerar alla att förlora en del av friheten.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-allemansratt",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-058",
+    "delprov": "LÄS",
+    "prompt": "Hur förklarar texten att tvåspråkiga barn kan ha ett mindre ordförråd i varje språk?",
+    "options": [
+      "Barnen lär sig ord långsammare än andra barn.",
+      "Barnen blir förvirrade av att höra två språk.",
+      "Föräldrarna talar oftast för lite med barnen i hemmet.",
+      "Orden är fördelade mellan två språk."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: räknar man ihop orden i båda språken är skillnaden liten eller obefintlig – kunskapen är fördelad på två språk.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tvasprak",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-059",
+    "delprov": "LÄS",
+    "prompt": "Hur ser forskningen i dag på att barn blandar språken i samma mening?",
+    "options": [
+      "Som något som bara förekommer hos små barn.",
+      "Som en ovana som bör rättas så att barnet lär sig hålla isär språken.",
+      "Som ett tecken på att barnet är förvirrat.",
+      "Som något normalt som ofta följer mönster."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: även vuxna tvåspråkiga byter språk mitt i en mening, och bytet följer ofta tydliga mönster.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tvasprak",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-060",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om tvåspråkighet och förmågan att växla mellan uppgifter?",
+    "options": [
+      "Tvåspråkiga är tydligt bättre på det.",
+      "Det har aldrig undersökts.",
+      "De största studierna har visat en tydlig fördel för tvåspråkiga.",
+      "Studierna har kommit till olika resultat."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: resultaten är oeniga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-tvasprak",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-061",
+    "delprov": "LÄS",
+    "prompt": "Varför överlever äldre tallar ofta en brand enligt texten?",
+    "options": [
+      "De har tjock bark som skyddar stammen.",
+      "De växer bara där det sällan blixtrar.",
+      "De står oftast så glest att elden inte når fram till dem.",
+      "Skalbaggar skyddar dem mot elden."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: tallen har tjock bark som skyddar stammen, så äldre träd överlever ofta en brand som bara bränner marken.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skogsbrand",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-062",
+    "delprov": "LÄS",
+    "prompt": "Varför har vissa skalbaggar blivit sällsynta?",
+    "options": [
+      "Det finns färre nyss brända områden.",
+      "Naturvårdsbränningarna har förstört deras larver.",
+      "De dör när tallarnas bark brinner.",
+      "De har inte kunnat anpassa sig till att skogen ofta brann efter blixtnedslag."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: skalbaggarna söker sig till nyss brända områden; när bränderna blev ovanliga blev arterna sällsynta.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skogsbrand",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-063",
+    "delprov": "LÄS",
+    "prompt": "Vad är syftet med naturvårdsbränning enligt texten?",
+    "options": [
+      "Att återskapa miljöer som bränder tidigare skapade.",
+      "Att öva personalen i att släcka bränder.",
+      "Att skapa så stora bränder som möjligt.",
+      "Att ta fram virke som kan säljas efter branden."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: målet är \"att återskapa de miljöer som bränderna tidigare gav upphov till\", inte att skapa stora bränder.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skogsbrand",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-064",
+    "delprov": "LÄS",
+    "prompt": "Varför minskade klagomålen på hotellet enligt texten?",
+    "options": [
+      "Hissarna blev snabbare efter ombyggnaden.",
+      "Gästerna fick något att göra medan de väntade.",
+      "Väntetiden blev kortare.",
+      "Gästerna kunde se hur lång tid det var kvar tills hissen skulle komma."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Andra stycket: speglarna gav gästerna något att titta på. Väntetiden var densamma, och hissarna byggdes inte om.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-koer",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-065",
+    "delprov": "LÄS",
+    "prompt": "Varför kan ett besked om lång väntan göra den lättare enligt texten?",
+    "options": [
+      "Man slipper stå i den gemensamma kön tillsammans med alla andra kunder.",
+      "Väntan blir då kortare.",
+      "Man blir betjänad före andra.",
+      "Man kan planera efter det."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: ett besked om att väntan blir lång kan göra den lättare, \"eftersom man kan planera efter det\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-koer",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-066",
+    "delprov": "LÄS",
+    "prompt": "Vilken fördel med en gemensam kö lyfter texten fram?",
+    "options": [
+      "Butiken behöver färre kassor.",
+      "Ingen behöver se en annan kö gå snabbare.",
+      "Varje kund kommer alltid fram snabbare.",
+      "Kunderna kan se exakt hur lång tid det är kvar tills det blir deras tur."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Sista stycket: den gemensamma kön är inte alltid snabbare, \"men ingen behöver se grannkön röra sig fortare\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-koer",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-067",
+    "delprov": "LÄS",
+    "prompt": "Hur skulle Sverige enligt den första planen gå över till den nya kalendern?",
+    "options": [
+      "Genom att göra varje år några minuter kortare än det verkliga solåret.",
+      "Genom att lägga till en extra dag i februari.",
+      "Genom att hoppa över skottdagarna under en lång period.",
+      "Genom att stryka elva dagar på en gång år 1700."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: under fyrtio år skulle man hoppa över alla skottdagar, så att kalendern steg för steg kom ikapp.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kalender",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-068",
+    "delprov": "LÄS",
+    "prompt": "Varför fick februari 30 dagar år 1712?",
+    "options": [
+      "Det var ett vanligt skottår enligt den gregorianska kalendern.",
+      "Sverige ville återgå till den julianska kalendern.",
+      "Man ville ta igen skottdagarna 1704 och 1708, som hade strukits.",
+      "Kriget gjorde att man glömde att stryka dagen."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: för att komma ur läget beslöt man att återgå till den julianska kalendern, och därför lades en extra skottdag till 1712. Skottdagarna 1704 och 1708 hade inte strukits.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kalender",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-069",
+    "delprov": "LÄS",
+    "prompt": "Vilket påstående om Sveriges kalender mellan 1700 och 1712 stämmer med texten?",
+    "options": [
+      "Den låg tio dagar före den gregorianska kalendern.",
+      "Den skilde sig från både den julianska och den gregorianska.",
+      "Den stämde med den julianska kalendern.",
+      "Den var densamma som i resten av Europa."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: kalendern låg en dag före den julianska och tio dagar efter den gregorianska, så den stämde inte med någon annans.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kalender",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-070",
+    "delprov": "LÄS",
+    "prompt": "Varför blir burkar som lämnas på en parkbänk sällan liggande länge enligt texten?",
+    "options": [
+      "Någon annan tar dem för att få panten.",
+      "Butikerna betalar extra för burkar som hittas ute.",
+      "De flesta bryr sig om miljön och plockar upp skräp som andra har lämnat.",
+      "Kommunen samlar in dem varje dag."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: pengarna gör att det lönar sig att ta vara på burken, så även om ägaren inte pantar gör ofta någon annan det.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-pant",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-071",
+    "delprov": "LÄS",
+    "prompt": "Vilken fördel med att samla in burkar för sig nämns i texten?",
+    "options": [
+      "Materialet blir renare och kan bli nya burkar.",
+      "Aluminiumet kan bli matförpackningar.",
+      "Butikerna slipper ta emot dem.",
+      "Burkarna blir billigare att köpa."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: burkar som samlas in för sig blir renare och går att smälta ned och göra nya burkar av.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-pant",
+    "since": "2026-12-13"
+  },
+  {
+    "id": "las-072",
+    "delprov": "LÄS",
+    "prompt": "Vilken invändning mot pant på fler sorters förpackningar tar texten upp?",
+    "options": [
+      "Att drycker skulle bli dyrare att köpa.",
+      "Att färre skulle lämna tillbaka sina burkar och flaskor.",
+      "Att materialet skulle bli smutsigare.",
+      "Att det skulle bli för krångligt."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: några menar att det \"blir för krångligt för både konsumenter och butiker\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-pant",
+    "since": "2026-12-13"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",
