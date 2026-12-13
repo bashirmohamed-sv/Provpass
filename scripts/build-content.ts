@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAUNCH_DAY, addDays, puzzleDay, selectDaily } from '../src/core/daily';
 import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
-import { CHARTS, CHARTS_EXTRA, generateDtk, generateDtkExtra, generateMapItems, generateMapItemsExtra, MAPS, MAPS_EXTRA } from './gen-dtk';
+import { CHARTS, CHARTS_EXTRA, CHARTS_EXTRA2, generateDtk, generateDtkExtra, generateDtkExtra2, generateMapItems, generateMapItemsExtra, generateMapItemsExtra2, MAPS, MAPS_EXTRA, MAPS_EXTRA2 } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog, generateNogExtra } from './gen-nog';
 import { generateXyz, generateXyzExtra } from './gen-xyz';
@@ -106,10 +106,10 @@ for (const d of [...generateNog(), ...generateNogExtra()]) {
   addMc('NOG', item);
 }
 
-const charts: ChartSpec[] = [...CHARTS, ...MAPS, ...CHARTS_EXTRA, ...MAPS_EXTRA];
+const charts: ChartSpec[] = [...CHARTS, ...MAPS, ...CHARTS_EXTRA, ...MAPS_EXTRA, ...CHARTS_EXTRA2, ...MAPS_EXTRA2];
 if (new Set(charts.map((c) => c.id)).size !== charts.length) fail('DTK: två diagram har samma id');
 // Kartorna och de nya diagrammen läggs sist så att de äldre uppgifternas id:n inte ändras.
-for (const d of [...generateDtk(), ...generateMapItems(), ...generateDtkExtra(), ...generateMapItemsExtra()]) {
+for (const d of [...generateDtk(), ...generateMapItems(), ...generateDtkExtra(), ...generateMapItemsExtra(), ...generateDtkExtra2(), ...generateMapItemsExtra2()]) {
   if (!d.check()) fail(`DTK: kontrollen misslyckades för "${d.prompt}"`);
   const { check: _c, ...item } = d;
   addMc('DTK', item);
@@ -132,7 +132,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 390, KVA: 200, MEK: 110, LÄS: 70, ELF: 70, XYZ: 130, NOG: 100, DTK: 65 };
+const MIN: Record<Delprov, number> = { ORD: 390, KVA: 200, MEK: 110, LÄS: 70, ELF: 70, XYZ: 130, NOG: 100, DTK: 115 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

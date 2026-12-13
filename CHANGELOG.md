@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 13 december 2026 – Fler diagram och kartor
+
+- 6 nya diagram och tabeller och 2 nya kartor i Diagram och tabeller. Nu finns 120 frågor i stället för 83, så det dröjer längre innan du känner igen dem.
+- Ämnena är glassförsäljning i en kiosk, besök i två simhallar, mat i en skolmatsal, kajakuthyrning, sökande till fyra utbildningar och vattenförbrukning. Kartorna visar laddstolpar för elbilar och villor med solceller. Allt är påhittat och märkt "Fiktiva data".
+- I de nya diagrammen frågar spelet bara om skillnader som syns tydligt, så att svaret inte hänger på att man läser av en millimeter rätt.
+- De nya frågorna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Kön av uppgifter var tom, så jag valde den här punkten från förslagen i backloggen. Skriv där om du hellre vill något annat.
+- **Testa:** träna Diagram och tabeller några gånger. Säg till om ett diagram är svårt att läsa på telefonen, eller om en fråga går att förstå på två sätt.
+
 ## 12 december 2026 – Fler svenska texter
 
 - 6 nya texter i Läsförståelse, med 3 frågor var. Nu finns 24 svenska texter, lika många som de engelska.

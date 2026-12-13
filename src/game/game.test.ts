@@ -213,3 +213,17 @@ test('engelska lästexter: tillräckligt många, tre frågor per text, nya texte
   const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
   assert.ok(longest <= 18 * 0.4, `rätt svar längst i ${longest} av 18`);
 });
+
+test('diagram: tredje omgången (2026-12-14) ligger sist och har tydliga skillnader', () => {
+  const all = charts as { id: string }[];
+  const newIds = ['dtk-glass', 'dtk-simhall', 'dtk-matsal', 'dtk-kajak', 'dtk-sokande', 'dtk-vatten', 'dtk-karta-laddning', 'dtk-karta-solceller'];
+  assert.deepEqual(all.slice(-newIds.length).map((c) => c.id), newIds);
+  const dtk = (mcItems as { id: string; delprov: string; since?: string; tags: string[]; options: string[] }[]).filter((m) => m.delprov === 'DTK');
+  const fresh = dtk.filter((m) => m.since === '2026-12-14');
+  assert.ok(fresh.length >= 35, `bara ${fresh.length} nya frågor`);
+  assert.ok(dtk.length >= 115);
+  // De nya frågorna ligger sist, så att äldre id:n inte flyttas.
+  assert.deepEqual(dtk.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  // Summor av heltal ska inte ha decimala alternativ.
+  for (const m of fresh.filter((x) => x.tags.includes('summa'))) assert.ok(m.options.every((o) => !o.includes(',')), `${m.id}: ${m.options.join(' / ')}`);
+});

@@ -55,7 +55,7 @@ interface ChartMeta {
 }
 
 /** Substantiv som tar "vilken" i stället för "vilket". */
-const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning']);
+const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning', 'utbildning']);
 const which = (noun: string) => `${EN_NOUNS.has(noun) ? 'Vilken' : 'Vilket'} ${noun}`;
 
 const META: Record<string, ChartMeta> = {
@@ -84,10 +84,12 @@ function cells(c: ChartSpec): { cat: string; series: string; v: number }[] {
  * inte ger två rimliga svar. Det rätta svarets plats i den sorterade listan slumpas,
  * så att man inte kan gissa sig till svaret utifrån placeringen.
  */
-function pickSpaced(correct: number, candidates: number[], minGap: number, rng: Rng, show: (v: number) => string, allowNegative: boolean, min = -Infinity) {
+function pickSpaced(correct: number, candidates: number[], minGap: number, rng: Rng, show: (v: number) => string, allowNegative: boolean, min = -Infinity, wholeFill = false) {
   const ok = (c: number, vals: number[]) => vals.every((v) => Math.abs(v - c) >= minGap) && show(c) !== show(correct);
-  // Fyll på med jämnt fördelade värden om kandidaterna inte räcker.
-  const extra = [1, 2, 3, 4].flatMap((k) => [correct - k * minGap * 1.5, correct + k * minGap * 1.5]);
+  // Fyll på med jämnt fördelade värden om kandidaterna inte räcker. wholeFill (bara nya diagram):
+  // avrunda utfyllnaden till heltal när det rätta svaret är ett heltal, så att en summa inte får decimala alternativ.
+  const fill = (v: number) => (wholeFill && Number.isInteger(correct) ? Math.round(v) : v);
+  const extra = [1, 2, 3, 4].flatMap((k) => [fill(correct - k * minGap * 1.5), fill(correct + k * minGap * 1.5)]);
   const pool = shuffle(candidates, rng).concat(extra).filter((c) => (allowNegative || c >= 0) && c >= min);
   const below = pool.filter((c) => c < correct);
   const above = pool.filter((c) => c > correct);
@@ -109,8 +111,8 @@ function pickSpaced(correct: number, candidates: number[], minGap: number, rng: 
 }
 
 /** Alternativ för mängder (summa, skillnad): inga negativa tal. */
-function spaced(correct: number, candidates: number[], minGap: number, rng: Rng, show: (v: number) => string) {
-  return pickSpaced(correct, candidates, minGap, rng, show, false);
+function spaced(correct: number, candidates: number[], minGap: number, rng: Rng, show: (v: number) => string, wholeFill = false) {
+  return pickSpaced(correct, candidates, minGap, rng, show, false, -Infinity, wholeFill);
 }
 
 /** Som spaced, men tillåter negativa alternativ (förändringar och temperaturer). */
@@ -133,7 +135,12 @@ export function generateDtk(): Draft[] {
 }
 
 /** Frågorna till ett diagram eller en tabell. Samma slumpkälla används i tur och ordning. */
-function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefined, rng: Rng): Draft[] {
+/**
+ * strict (bara diagram från 2026-12-13): skillnadsfrågan väljer bara skillnader som är minst en tiondel
+ * av diagrammets största värde, så att svaret inte hänger på en exakt avläsning, och alternativen till
+ * summor blir heltal. Äldre diagram använder strict = false så att deras uppgifter inte ändras.
+ */
+function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefined, rng: Rng, strict = false): Draft[] {
   const out: Draft[] = [];
   const u = (c: ChartSpec) => c.unit;
   {
@@ -166,7 +173,12 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
     // Fråga 2: skillnad mellan första och sista serien för en kategori (eller mellan två kategorier).
     {
       // En kategori där skillnaden inte är noll.
-      const usable = multi ? cats.filter((x) => get(x, sLast) !== get(x, s0)) : cats;
+      const minDiff = strict ? Math.max(...all.map((x) => Math.abs(x.v))) / 10 : 0;
+      const clear = (x: number, y: number) => x !== y && Math.abs(x - y) >= minDiff;
+      const usable = multi
+        ? cats.filter((x) => clear(get(x, sLast), get(x, s0)))
+        : cats.filter((x) => !strict || cats.some((y) => clear(get(x, s0), get(y, s0))));
+      if (!usable.length) throw new Error(`DTK: ${c.id} saknar en tydlig skillnad`);
       const cat = usable[Math.floor(rng() * usable.length)];
       let a: number, b: number, prompt: string, expl: string;
       if (multi) {
@@ -175,7 +187,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         prompt = `Hur stor är skillnaden mellan ${sLast} och ${s0} för ${cat}?`;
         expl = `${cat}: ${fmt(a)} (${sLast}) och ${fmt(b)} (${s0}). Skillnaden är ${fmt(Math.abs(a - b))} ${u(c)}.`;
       } else {
-        const other = cats.find((x) => x !== cat && get(x, s0) !== get(cat, s0))!;
+        const other = cats.find((x) => x !== cat && clear(get(x, s0), get(cat, s0)))!;
         a = get(cat, s0);
         b = get(other, s0);
         prompt = `Hur stor är skillnaden mellan ${cat} och ${other}?`;
@@ -233,7 +245,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         const sum = vals.reduce((x, y) => x + y, 0);
         out.push({
           prompt: `Vad är summan av alla värden för ${row}? Svara i ${u(c)}.`,
-          ...spaced(sum, [sum + 10, sum - 10, sum + 20, sum - 20, sum + 30, sum - 5], Math.max(4, Math.round(sum * 0.02)), rng, (v) => fmt(v)),
+          ...spaced(sum, [sum + 10, sum - 10, sum + 20, sum - 20, sum + 30, sum - 5], Math.max(4, Math.round(sum * 0.02)), rng, (v) => fmt(v), strict),
           difficulty: 2, chartId: c.id, tags: ['dtk', 'summa'],
           explanation: `${row}: ${vals.map((v) => fmt(v)).join(' + ')} = ${fmt(sum)} ${u(c)}.`,
           check: () => vals.reduce((x, y) => x + y, 0) === sum,
@@ -251,7 +263,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
           prompt: isLine
             ? `Vad är medelvärdet${where(s)} för alla ${vals.length} ${c.categories[0].length === 4 ? 'åren' : 'månaderna'}? Svara i ${u(c)}.`
             : `Vad är summan av alla staplar${where(s)}? Svara i ${u(c)}.`,
-          ...(isLine ? spacedSigned : spaced)(Math.round(value * 10 ** dec) / 10 ** dec, [value + unitStep, value - unitStep, value + 2 * unitStep, value - 2 * unitStep, value * 1.5].map((v) => Math.round(v * 10 ** dec) / 10 ** dec), isLine ? Math.max(0.5, Math.abs(value) * 0.1) : Math.max(4, Math.round(value * 0.06)), rng, show),
+          ...(isLine ? spacedSigned : (v: number, cs: number[], g: number, r: Rng, sh: (v: number) => string) => spaced(v, cs, g, r, sh, strict))(Math.round(value * 10 ** dec) / 10 ** dec, [value + unitStep, value - unitStep, value + 2 * unitStep, value - 2 * unitStep, value * 1.5].map((v) => Math.round(v * 10 ** dec) / 10 ** dec), isLine ? Math.max(0.5, Math.abs(value) * 0.1) : Math.max(4, Math.round(value * 0.06)), rng, show),
           difficulty: isLine ? 3 : 2, chartId: c.id, tags: ['dtk', isLine ? 'medelvärde' : 'summa'],
           explanation: isLine
             ? `Summan är ${vals.map((v) => fmt(v)).join(' + ')} = ${fmt(total)}. Dela med ${vals.length}: ${show(value)} ${u(c)}.`
@@ -553,4 +565,80 @@ export function generateMapItemsExtra(): Draft[] {
   }
   const rng = createRng(1205);
   return MAPS_EXTRA.flatMap((m) => mapQuestions(m, MAP_META_EXTRA[m.id], EXTRA_SINCE, rng));
+}
+
+// ---------- Fler diagram och kartor (tillagda 2026-12-13) ----------
+// Egna startdatum och egna slumpkällor, så att äldre uppgifter och dagspussel inte ändras.
+
+/** Första pusseldag då den tredje omgången diagram och kartor får komma i dagens pussel. */
+export const EXTRA2_SINCE = '2026-12-14';
+
+export const CHARTS_EXTRA2: Exclude<ChartSpec, MapSpec>[] = [
+  { id: 'dtk-glass', kind: 'bar', title: 'Glassförsäljning per månad i en kiosk', unit: 'tusental kronor', source: SOURCE,
+    categories: ['maj', 'jun', 'jul', 'aug', 'sep'], series: [{ name: 'Försäljning', values: [120, 260, 410, 330, 90] }] },
+  { id: 'dtk-simhall', kind: 'line', title: 'Besök i två simhallar per år', unit: 'tusental besök', source: SOURCE,
+    categories: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Norrbadet', values: [85, 40, 52, 78, 90, 94, 104] }, { name: 'Söderbadet', values: [70, 35, 60, 72, 74, 80, 79] }] },
+  { id: 'dtk-matsal', kind: 'table', title: 'Serverade portioner i en skolmatsal per dag och rätt', unit: 'antal portioner', source: SOURCE,
+    columns: ['Kött', 'Fisk', 'Vegetariskt'], rows: [{ label: 'Måndag', values: [180, 60, 110] }, { label: 'Tisdag', values: [150, 90, 130] }, { label: 'Onsdag', values: [210, 40, 80] }, { label: 'Torsdag', values: [120, 140, 125] }, { label: 'Fredag', values: [160, 75, 150] }] },
+  { id: 'dtk-kajak', kind: 'bar', title: 'Uthyrda kajaker per månad vid två sjöar', unit: 'antal uthyrningar', source: SOURCE,
+    categories: ['maj', 'jun', 'jul', 'aug', 'sep'], series: [{ name: 'Storsjön', values: [40, 95, 160, 120, 30] }, { name: 'Lillsjön', values: [25, 70, 105, 95, 15] }] },
+  { id: 'dtk-sokande', kind: 'table', title: 'Antal sökande till fyra utbildningar', unit: 'antal sökande', source: SOURCE,
+    columns: ['2021', '2023', '2025'], rows: [{ label: 'Sjuksköterska', values: [820, 760, 910] }, { label: 'Lärare', values: [640, 520, 480] }, { label: 'Ingenjör', values: [700, 750, 690] }, { label: 'Jurist', values: [950, 1010, 1100] }] },
+  { id: 'dtk-vatten', kind: 'line', title: 'Vattenförbrukning per person och dygn i en kommun', unit: 'liter', source: SOURCE,
+    categories: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Förbrukning', values: [165, 162, 158, 160, 152, 148, 144, 140] }] },
+];
+
+const META_EXTRA2: Record<string, ChartMeta> = {
+  'dtk-glass': { noun: 'månad', pct: 'categories',
+    share: { cat: 'jul', series: 'Försäljning', whole: 'series', prompt: 'Hur stor andel av kioskens glassförsäljning under de fem månaderna kom i juli?' } },
+  'dtk-simhall': { noun: 'år', pct: 'categories', gap: true },
+  'dtk-matsal': { noun: 'dag', pct: null,
+    share: { cat: 'Onsdag', series: 'Vegetariskt', whole: 'category', prompt: 'Hur stor andel av portionerna på onsdagen var vegetariska?' } },
+  'dtk-kajak': { noun: 'månad', pct: 'categories', gap: true,
+    share: { cat: 'jul', series: 'Lillsjön', whole: 'category', prompt: 'Hur stor andel av kajakerna som hyrdes ut i juli hyrdes ut vid Lillsjön?' } },
+  'dtk-sokande': { noun: 'utbildning', pct: 'columns',
+    share: { cat: 'Lärare', series: '2025', whole: 'series', prompt: 'Hur stor andel av de sökande år 2025 sökte till lärarutbildningen?' } },
+  'dtk-vatten': { noun: 'år', pct: 'categories' },
+};
+
+export function generateDtkExtra2(): Draft[] {
+  const rng = createRng(1213);
+  return CHARTS_EXTRA2.flatMap((c) => chartQuestions(c, META_EXTRA2[c.id], rng, true)).map((d) => ({ ...d, since: EXTRA2_SINCE }));
+}
+
+export const MAPS_EXTRA2: MapSpec[] = [
+  {
+    id: 'dtk-karta-laddning', kind: 'map', title: 'Laddstolpar för elbilar per kommun', unit: 'antal laddstolpar', source: SOURCE,
+    grid: ['AAABBB.', 'AAABBBC', 'DDEEECC', 'DDEEECC', '.DFFFCC', '..FFF..'],
+    regions: [
+      { key: 'A', name: 'Brattås', value: 46 }, { key: 'B', name: 'Sörvik', value: 28 }, { key: 'C', name: 'Hultsby', value: 64 },
+      { key: 'D', name: 'Ravnås', value: 19 }, { key: 'E', name: 'Mellby', value: 85 }, { key: 'F', name: 'Skoga', value: 37 },
+    ],
+    classes: [30, 50, 70],
+  },
+  {
+    id: 'dtk-karta-solceller', kind: 'map', title: 'Andel av villorna som har solceller på taket', unit: 'procent', source: SOURCE,
+    grid: ['PPQQQ..', 'PPQQRRR', 'SPTTTRR', 'SSTTUUR', '.SVVUUU', '..VVVU.'],
+    regions: [
+      { key: 'P', name: 'Lervik', value: 18 }, { key: 'Q', name: 'Östby', value: 9 }, { key: 'R', name: 'Nyhamn', value: 25 },
+      { key: 'S', name: 'Kullen', value: 14 }, { key: 'T', name: 'Mossby', value: 31 }, { key: 'U', name: 'Vretå', value: 6 },
+      { key: 'V', name: 'Hagsta', value: 21 },
+    ],
+    classes: [10, 20, 30],
+  },
+];
+
+const MAP_META_EXTRA2: Record<string, MapMeta> = {
+  'dtk-karta-laddning': { countNeighbors: true },
+  'dtk-karta-solceller': { lowest: true, countNeighbors: true,
+    pctWhat: { prompt: 'Hur många procentenheter större är andelen villor med solceller i den kommun där andelen är störst än i den där den är minst?', most: 'Störst andel', least: 'minst' } },
+};
+
+export function generateMapItemsExtra2(): Draft[] {
+  for (const m of MAPS_EXTRA2) {
+    const bad = cornerOnlyContacts(m);
+    if (bad.length) throw new Error(`DTK: ${m.id} har kommuner som bara möts i ett hörn: ${bad.join(', ')}`);
+  }
+  const rng = createRng(1214);
+  return MAPS_EXTRA2.flatMap((m) => mapQuestions(m, MAP_META_EXTRA2[m.id], EXTRA2_SINCE, rng));
 }
