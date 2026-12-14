@@ -1,6 +1,6 @@
 import type { Difficulty, McItem } from '../src/core/types';
 import { NOG_OPTIONS } from '../src/core/types';
-import { createRng, fmt, shuffle, type Rng } from './gen-helpers';
+import { createRng, fmt, gcd, shuffle, type Rng } from './gen-helpers';
 
 // NOG – kvantitativa resonemang. Facit räknas fram genom att alla möjliga
 // värden på variablerna gås igenom: ett påstående "räcker" om det bara finns
@@ -291,6 +291,144 @@ const EXTRA_SCENARIOS: Scenario[] = [
   },
 ];
 
+// ---------- Mallar som lades till 2026-12-14 ----------
+// Samma princip som ovan: alla likheter är linjära, så att heltalsdomänen inte avgör svaret.
+
+const EXTRA2_SCENARIOS: Scenario[] = [
+  {
+    name: 'biljetter',
+    question: 'En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?',
+    // a = antal vuxenbiljetter, c = antal barnbiljetter.
+    domain: grid2('a', range(0, 400), 'c', range(0, 400)),
+    truthOk: (v) => v.a >= 10 && v.a <= 120 && v.c >= 10 && v.c <= 120 && v.a !== v.c,
+    answerOf: (v) => v.a + v.c,
+    answerText: (x) => `${x} biljetter`,
+    statements: (t) => {
+      const income = 120 * t.a + 60 * t.c;
+      const s: Statement[] = [
+        { kind: 'income', text: `Biljetterna gav sammanlagt ${fmt(income)} kr.`, holds: (v) => 120 * v.a + 60 * v.c === income },
+        { kind: 'a', text: `Det såldes ${t.a} vuxenbiljetter.`, holds: (v) => v.a === t.a },
+        { kind: 'c', text: `Det såldes ${t.c} barnbiljetter.`, holds: (v) => v.c === t.c },
+        // Samma upplysning som 'a' och 'c' i kronor, därför samma sort.
+        { kind: 'a', text: `Vuxenbiljetterna gav ${fmt(120 * t.a)} kr.`, holds: (v) => 120 * v.a === 120 * t.a },
+        { kind: 'c', text: `Barnbiljetterna gav ${fmt(60 * t.c)} kr.`, holds: (v) => 60 * v.c === 60 * t.c },
+        {
+          kind: 'diff',
+          text: t.c > t.a ? `Det såldes ${t.c - t.a} fler barnbiljetter än vuxenbiljetter.` : `Det såldes ${t.a - t.c} fler vuxenbiljetter än barnbiljetter.`,
+          holds: (v) => v.c - v.a === t.c - t.a,
+        },
+        { kind: 'majority', uses: ['diff'], text: t.c > t.a ? 'Det såldes fler barnbiljetter än vuxenbiljetter.' : 'Det såldes fler vuxenbiljetter än barnbiljetter.', holds: (v) => (t.c > t.a ? v.c > v.a : v.a > v.c) },
+        { kind: 'more', text: `Om 8 biljetter till hade sålts hade det blivit ${t.a + t.c + 8} biljetter.`, holds: (v) => v.a + v.c === t.a + t.c },
+        { kind: 'flat', text: `Om alla biljetter hade kostat 100 kr styck hade de gett ${fmt(100 * (t.a + t.c))} kr.`, holds: (v) => 100 * (v.a + v.c) === 100 * (t.a + t.c) },
+      ];
+      const rev = 120 * t.a - 60 * t.c;
+      if (rev !== 0) {
+        s.push({
+          kind: 'revDiff',
+          text: rev > 0 ? `Vuxenbiljetterna gav ${fmt(rev)} kr mer än barnbiljetterna.` : `Vuxenbiljetterna gav ${fmt(-rev)} kr mindre än barnbiljetterna.`,
+          holds: (v) => 120 * v.a - 60 * v.c === rev,
+          hard: true,
+        });
+      }
+      if (t.c % t.a === 0) s.push({ kind: 'ratio', text: `Det såldes ${t.c / t.a} gånger så många barnbiljetter som vuxenbiljetter.`, holds: (v) => v.c === (t.c / t.a) * v.a, hard: true });
+      if (t.a % t.c === 0) s.push({ kind: 'ratio', text: `Det såldes ${t.a / t.c} gånger så många vuxenbiljetter som barnbiljetter.`, holds: (v) => v.a === (t.a / t.c) * v.c, hard: true });
+      return s;
+    },
+  },
+  {
+    name: 'mynt',
+    question: 'I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?',
+    // f = antal femkronor, t = antal tiokronor.
+    domain: grid2('f', range(0, 300), 't', range(0, 300)),
+    truthOk: (v) => v.f >= 4 && v.f <= 30 && v.t >= 4 && v.t <= 30 && v.f !== v.t,
+    answerOf: (v) => 5 * v.f + 10 * v.t,
+    answerText: (x) => `${fmt(x)} kr`,
+    statements: (t) => {
+      const value = 5 * t.f + 10 * t.t;
+      const s: Statement[] = [
+        { kind: 'count', text: `Det finns ${t.f + t.t} mynt i spargrisen.`, holds: (v) => v.f + v.t === t.f + t.t },
+        { kind: 'f', text: `Det finns ${t.f} femkronor i spargrisen.`, holds: (v) => v.f === t.f },
+        { kind: 't', text: `Det finns ${t.t} tiokronor i spargrisen.`, holds: (v) => v.t === t.t },
+        { kind: 'f', text: `Femkronorna är värda ${5 * t.f} kr tillsammans.`, holds: (v) => 5 * v.f === 5 * t.f },
+        { kind: 't', text: `Tiokronorna är värda ${10 * t.t} kr tillsammans.`, holds: (v) => 10 * v.t === 10 * t.t },
+        {
+          kind: 'diff',
+          text: t.t > t.f ? `Det finns ${t.t - t.f} fler tiokronor än femkronor.` : `Det finns ${t.f - t.t} fler femkronor än tiokronor.`,
+          holds: (v) => v.t - v.f === t.t - t.f,
+        },
+        { kind: 'majority', uses: ['diff'], text: t.t > t.f ? 'Det finns fler tiokronor än femkronor i spargrisen.' : 'Det finns fler femkronor än tiokronor i spargrisen.', holds: (v) => (t.t > t.f ? v.t > v.f : v.f > v.t) },
+        { kind: 'add', text: `Om man lägger i två tiokronor till finns det ${fmt(value + 20)} kr i spargrisen.`, holds: (v) => 5 * v.f + 10 * v.t === value },
+        { kind: 'take', text: `Om man tar ut tre femkronor finns det ${fmt(value - 15)} kr kvar i spargrisen.`, holds: (v) => 5 * v.f + 10 * v.t === value },
+      ];
+      if (t.t % t.f === 0) s.push({ kind: 'ratio', text: `Det finns ${t.t / t.f} gånger så många tiokronor som femkronor.`, holds: (v) => v.t === (t.t / t.f) * v.f, hard: true });
+      if (t.f % t.t === 0) s.push({ kind: 'ratio', text: `Det finns ${t.f / t.t} gånger så många femkronor som tiokronor.`, holds: (v) => v.f === (t.f / t.t) * v.t, hard: true });
+      return s;
+    },
+  },
+  {
+    name: 'spara',
+    question: 'Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?',
+    // s = pengar från början (kr), w = pengar per vecka (kr).
+    domain: grid2('s', range(0, 1500), 'w', range(1, 200)),
+    truthOk: (v) => v.s >= 20 && v.s <= 400 && v.s % 10 === 0 && v.w >= 10 && v.w <= 80 && v.w % 5 === 0,
+    answerOf: (v) => v.s + 10 * v.w,
+    answerText: (x) => `${fmt(x)} kr`,
+    statements: (t) => {
+      const ans = t.s + 10 * t.w;
+      const s: Statement[] = [
+        { kind: 'w', text: `Leo lägger undan ${t.w} kr i veckan.`, holds: (v) => v.w === t.w },
+        { kind: 'w', text: `På fyra veckor lägger Leo undan ${4 * t.w} kr.`, holds: (v) => 4 * v.w === 4 * t.w },
+        { kind: 's', text: `Från början hade Leo ${t.s} kr.`, holds: (v) => v.s === t.s },
+        { kind: 'sLow', uses: ['s'], text: t.s < 100 ? 'Från början hade Leo mindre än 100 kr.' : 'Från början hade Leo minst 100 kr.', holds: (v) => (t.s < 100 ? v.s < 100 : v.s >= 100) },
+        { kind: 'after4', text: `Efter 4 veckor har Leo ${fmt(t.s + 4 * t.w)} kr.`, holds: (v) => v.s + 4 * v.w === t.s + 4 * t.w },
+        { kind: 'after6', text: `Efter 6 veckor har Leo ${fmt(t.s + 6 * t.w)} kr.`, holds: (v) => v.s + 6 * v.w === t.s + 6 * t.w },
+        { kind: 'ten', text: `Efter 10 veckor köper Leo en bok för 80 kr och har då ${fmt(ans - 80)} kr kvar.`, holds: (v) => v.s + 10 * v.w === ans },
+        // ans är alltid delbart med 10 (s och w är multipler av 10 och 5).
+        { kind: 'half', text: `Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för ${fmt(ans / 2)} kr styck.`, holds: (v) => v.s + 10 * v.w === ans },
+      ];
+      if (t.s % t.w === 0 && t.s / t.w <= 10) s.push({ kind: 'ratio', text: `Från början hade Leo lika mycket som han lägger undan på ${t.s / t.w} veckor.`, holds: (v) => v.s === (t.s / t.w) * v.w, hard: true });
+      return s;
+    },
+  },
+  {
+    name: 'kulor',
+    question: 'I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?',
+    // r = antal röda, b = antal blå.
+    domain: grid2('r', range(0, 300), 'b', range(0, 300), (v) => v.r + v.b > 0),
+    truthOk: (v) => v.r >= 3 && v.r <= 30 && v.b >= 3 && v.b <= 30 && v.r !== v.b && (v.r + v.b) / gcd(v.r, v.r + v.b) <= 8,
+    answerOf: (v) => v.r + v.b,
+    answerText: (x) => `${x} kulor`,
+    statements: (t) => {
+      const n = t.r + t.b;
+      const g = gcd(t.r, n);
+      const num = t.r / g;
+      const den = n / g;
+      const s: Statement[] = [
+        { kind: 'r', text: `Det finns ${t.r} röda kulor i påsen.`, holds: (v) => v.r === t.r },
+        { kind: 'b', text: `Det finns ${t.b} blå kulor i påsen.`, holds: (v) => v.b === t.b },
+        {
+          kind: 'diff',
+          text: t.b > t.r ? `Det finns ${t.b - t.r} fler blå kulor än röda.` : `Det finns ${t.r - t.b} fler röda kulor än blå.`,
+          holds: (v) => v.b - v.r === t.b - t.r,
+        },
+        // Samma upplysning som 'diff' i annan form, därför samma sort.
+        {
+          kind: 'diff',
+          text: t.b > t.r ? `Om man lägger i ${t.b - t.r} röda kulor till blir det lika många röda som blå.` : `Om man lägger i ${t.r - t.b} blå kulor till blir det lika många röda som blå.`,
+          holds: (v) => v.b - v.r === t.b - t.r,
+          hard: true,
+        },
+        { kind: 'majority', uses: ['diff'], text: t.b > t.r ? 'Det finns fler blå kulor än röda i påsen.' : 'Det finns fler röda kulor än blå i påsen.', holds: (v) => (t.b > t.r ? v.b > v.r : v.r > v.b) },
+        { kind: 'p', text: `Om man drar en kula utan att titta är sannolikheten ${num}/${den} att den är röd.`, holds: (v) => v.r * den === num * (v.r + v.b), hard: true },
+        { kind: 'p', text: `Om man drar en kula utan att titta är sannolikheten ${den - num}/${den} att den är blå.`, holds: (v) => v.b * den === (den - num) * (v.r + v.b), hard: true },
+        { kind: 'less', text: `Om man tar ut 2 kulor finns det ${n - 2} kulor kvar i påsen.`, holds: (v) => v.r + v.b === n },
+        { kind: 'add', text: `Om man lägger i 5 kulor till finns det ${n + 5} kulor i påsen.`, holds: (v) => v.r + v.b === n },
+      ];
+      return s;
+    },
+  },
+];
+
 function overlaps(s1: Statement, s2: Statement): boolean {
   const u2 = s2.uses ?? [s2.kind];
   return (s1.uses ?? [s1.kind]).some((u) => u2.includes(u));
@@ -355,6 +493,15 @@ export function generateNog(target = 60): NogDraft[] {
 export const NOG_EXTRA_SINCE = '2026-12-02';
 export function generateNogExtra(target = 40): NogDraft[] {
   return generateFrom(EXTRA_SCENARIOS, 5151, target).map((d) => ({ ...d, since: NOG_EXTRA_SINCE }));
+}
+
+/**
+ * Uppgifter som lades till 2026-12-14: biljetter, mynt, sparande och sannolikhet.
+ * Egen slump och egna mallar, så att äldre uppgifter och dagspussel inte påverkas.
+ */
+export const NOG_EXTRA2_SINCE = '2026-12-15';
+export function generateNogExtra2(target = 40): NogDraft[] {
+  return generateFrom(EXTRA2_SCENARIOS, 6262, target).map((d) => ({ ...d, since: NOG_EXTRA2_SINCE }));
 }
 
 function generateFrom(scenarios: Scenario[], seed: number, target: number): NogDraft[] {

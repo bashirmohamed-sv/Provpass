@@ -227,3 +227,18 @@ test('diagram: tredje omgången (2026-12-14) ligger sist och har tydliga skillna
   // Summor av heltal ska inte ha decimala alternativ.
   for (const m of fresh.filter((x) => x.tags.includes('summa'))) assert.ok(m.options.every((o) => !o.includes(',')), `${m.id}: ${m.options.join(' / ')}`);
 });
+
+test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har alla fem svar', () => {
+  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; tags: string[]; statements?: string[]; since?: string }[];
+  const fresh = nog.filter((m) => m.since === '2026-12-15');
+  assert.equal(fresh.length, 40);
+  assert.ok(nog.length >= 140);
+  // De nya uppgifterna ligger sist, så att äldre id:n inte flyttas.
+  assert.deepEqual(nog.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  // Varje svar A–E förekommer lika ofta, och alla fyra nya mallar används.
+  for (let a = 0; a < 5; a++) assert.equal(fresh.filter((m) => m.answer === a).length, 8, `svar ${'ABCDE'[a]}`);
+  for (const name of ['biljetter', 'mynt', 'spara', 'kulor']) assert.ok(fresh.some((m) => m.tags.includes(name)), name);
+  // Samma par av påståenden får inte finnas två gånger.
+  const keys = nog.map((m) => `${m.tags.join(',')}|${m.statements?.join('|')}`);
+  assert.equal(new Set(keys).size, keys.length);
+});

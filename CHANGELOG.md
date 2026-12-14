@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 14 december 2026 – Fler uppgifter i Räcker informationen?
+
+- 40 nya uppgifter i Räcker informationen?. Nu finns 140 uppgifter i stället för 100, så det dröjer längre innan du känner igen dem.
+- De nya handlar om teaterbiljetter, mynt i en spargris, att spara pengar varje vecka och sannolikheten att dra en röd kula ur en påse.
+- Alla fem svaren (A–E) är rätt lika ofta bland de nya uppgifterna, så det lönar sig inte att gissa på ett visst svar.
+- De nya uppgifterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Kön av uppgifter var tom, så jag valde den här punkten från förslagen i backloggen. Skriv där om du hellre vill något annat.
+- **Testa:** träna Räcker informationen? några gånger. Säg till om en uppgift går att förstå på två sätt, eller om förklaringen efter svaret är svår att följa.
+
 ## 13 december 2026 – Fler diagram och kartor
 
 - 6 nya diagram och tabeller och 2 nya kartor i Diagram och tabeller. Nu finns 120 frågor i stället för 83, så det dröjer längre innan du känner igen dem.

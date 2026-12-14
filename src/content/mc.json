@@ -9571,6 +9571,966 @@
     "since": "2026-12-02"
   },
   {
+    "id": "nog-101",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Det finns 9 fler tiokronor än femkronor.",
+      "Det finns 29 tiokronor i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 375 kr eller 390 kr. (2) ensamt räcker inte: svaret kan till exempel vara 385 kr eller 390 kr. Tillsammans räcker de: svaret blir 390 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-102",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 6 veckor har Leo 480 kr.",
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 560 kr kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 636 kr eller 640 kr. (2) ensamt räcker: svaret blir 640 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-103",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Det såldes 116 barnbiljetter.",
+      "Vuxenbiljetterna gav 4680 kr mindre än barnbiljetterna."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 134 biljetter eller 135 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 132 biljetter eller 135 biljetter. Tillsammans räcker de: svaret blir 135 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-104",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Det finns 15 fler femkronor än tiokronor.",
+      "Det finns 25 mynt i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 135 kr eller 150 kr. (2) ensamt räcker inte: svaret kan till exempel vara 145 kr eller 150 kr. Tillsammans räcker de: svaret blir 150 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-105",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "På fyra veckor lägger Leo undan 140 kr.",
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 220 kr styck."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 439 kr eller 440 kr. (2) ensamt räcker: svaret blir 440 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-106",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Det finns 12 fler blå kulor än röda.",
+      "Om man drar en kula utan att titta är sannolikheten 1/4 att den är röd."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 kulor eller 24 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 24 kulor. Tillsammans räcker de: svaret blir 24 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-107",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Det finns 18 röda kulor i påsen.",
+      "Om man lägger i 15 blå kulor till blir det lika många röda som blå."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 21 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 21 kulor. Tillsammans räcker de: svaret blir 21 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-108",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 350 kr styck.",
+      "Från början hade Leo 400 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 700 kr. (2) ensamt räcker inte: svaret kan till exempel vara 690 kr eller 700 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-109",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Om man drar en kula utan att titta är sannolikheten 2/5 att den är röd.",
+      "Det finns 12 blå kulor i påsen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 kulor eller 20 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 20 kulor. Tillsammans räcker de: svaret blir 20 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-110",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Det såldes 38 vuxenbiljetter.",
+      "Det såldes fler barnbiljetter än vuxenbiljetter."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 124 biljetter eller 125 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 124 biljetter eller 125 biljetter. Inte ens tillsammans räcker de: svaret kan vara 124 biljetter eller 125 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-111",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Det finns 18 mynt i spargrisen.",
+      "Det finns 4 femkronor i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 155 kr eller 160 kr. (2) ensamt räcker inte: svaret kan till exempel vara 150 kr eller 160 kr. Tillsammans räcker de: svaret blir 160 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-112",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Leo lägger undan 45 kr i veckan.",
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 680 kr kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 759 kr eller 760 kr. (2) ensamt räcker: svaret blir 760 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-113",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 4 veckor har Leo 350 kr.",
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 205 kr styck."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 404 kr eller 410 kr. (2) ensamt räcker: svaret blir 410 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-114",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Det finns 20 femkronor i spargrisen.",
+      "Det finns 14 tiokronor i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 230 kr eller 240 kr. (2) ensamt räcker inte: svaret kan till exempel vara 235 kr eller 240 kr. Tillsammans räcker de: svaret blir 240 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-115",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 4 veckor har Leo 270 kr.",
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 270 kr styck."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 534 kr eller 540 kr. (2) ensamt räcker: svaret blir 540 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-116",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Vuxenbiljetterna gav 2820 kr mindre än barnbiljetterna.",
+      "Om alla biljetter hade kostat 100 kr styck hade de gett 9500 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 92 biljetter eller 95 biljetter. (2) ensamt räcker: svaret blir 95 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-117",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Från början hade Leo minst 100 kr.",
+      "Efter 4 veckor har Leo 450 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 809 kr eller 810 kr. (2) ensamt räcker inte: svaret kan till exempel vara 804 kr eller 810 kr. Inte ens tillsammans räcker de: svaret kan vara 804 kr eller 810 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-118",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Om alla biljetter hade kostat 100 kr styck hade de gett 8000 kr.",
+      "Det såldes 42 fler barnbiljetter än vuxenbiljetter."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 80 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 78 biljetter eller 80 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-119",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Från början hade Leo minst 100 kr.",
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 460 kr kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 539 kr eller 540 kr. (2) ensamt räcker: svaret blir 540 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-120",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Det finns fler röda kulor än blå i påsen.",
+      "Om man drar en kula utan att titta är sannolikheten 1/6 att den är blå."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 35 kulor eller 36 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 30 kulor eller 36 kulor. Inte ens tillsammans räcker de: svaret kan vara 30 kulor eller 36 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-121",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Det finns fler femkronor än tiokronor i spargrisen.",
+      "Om man lägger i två tiokronor till finns det 205 kr i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 180 kr eller 185 kr. (2) ensamt räcker: svaret blir 185 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-122",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Om man lägger i 5 kulor till finns det 37 kulor i påsen.",
+      "Om man drar en kula utan att titta är sannolikheten 1/8 att den är blå."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 32 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 24 kulor eller 32 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-123",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Om man lägger i två tiokronor till finns det 345 kr i spargrisen.",
+      "Tiokronorna är värda 190 kr tillsammans."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 325 kr. (2) ensamt räcker inte: svaret kan till exempel vara 320 kr eller 325 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-124",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Om man tar ut tre femkronor finns det 335 kr kvar i spargrisen.",
+      "Om man lägger i två tiokronor till finns det 370 kr i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 350 kr. (2) ensamt räcker: svaret blir 350 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-125",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Om man lägger i två tiokronor till finns det 450 kr i spargrisen.",
+      "Om man tar ut tre femkronor finns det 415 kr kvar i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 430 kr. (2) ensamt räcker: svaret blir 430 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-126",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 325 kr styck.",
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 570 kr kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 650 kr. (2) ensamt räcker: svaret blir 650 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-127",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Om alla biljetter hade kostat 100 kr styck hade de gett 13 700 kr.",
+      "Barnbiljetterna gav 5820 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 137 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 136 biljetter eller 137 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-128",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Från början hade Leo mindre än 100 kr.",
+      "Efter 6 veckor har Leo 510 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 829 kr eller 830 kr. (2) ensamt räcker inte: svaret kan till exempel vara 826 kr eller 830 kr. Inte ens tillsammans räcker de: svaret kan vara 826 kr eller 830 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-129",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Vuxenbiljetterna gav 780 kr mer än barnbiljetterna.",
+      "Det såldes fler barnbiljetter än vuxenbiljetter."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 80 biljetter eller 83 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 82 biljetter eller 83 biljetter. Inte ens tillsammans räcker de: svaret kan vara 80 biljetter eller 83 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-130",
+    "delprov": "NOG",
+    "prompt": "I en spargris finns bara femkronor och tiokronor. Hur mycket pengar finns det i spargrisen?",
+    "statements": [
+      "Om man lägger i två tiokronor till finns det 245 kr i spargrisen.",
+      "Det finns 21 femkronor i spargrisen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 225 kr. (2) ensamt räcker inte: svaret kan till exempel vara 215 kr eller 225 kr.",
+    "tags": [
+      "nog",
+      "mynt"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-131",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 330 kr styck.",
+      "Från början hade Leo minst 100 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 660 kr. (2) ensamt räcker inte: svaret kan till exempel vara 659 kr eller 660 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-132",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 860 kr kvar.",
+      "Efter 4 veckor har Leo 520 kr."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 940 kr. (2) ensamt räcker inte: svaret kan till exempel vara 934 kr eller 940 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-133",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Det finns fler blå kulor än röda i påsen.",
+      "Det finns 24 blå kulor i påsen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 27 kulor eller 28 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 27 kulor eller 28 kulor. Inte ens tillsammans räcker de: svaret kan vara 27 kulor eller 28 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-134",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Om man drar en kula utan att titta är sannolikheten 1/3 att den är blå.",
+      "Det finns fler röda kulor än blå i påsen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 12 kulor eller 15 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 14 kulor eller 15 kulor. Inte ens tillsammans räcker de: svaret kan vara 12 kulor eller 15 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-135",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Det såldes fler barnbiljetter än vuxenbiljetter.",
+      "Det såldes 113 barnbiljetter."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 125 biljetter eller 126 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 125 biljetter eller 126 biljetter. Inte ens tillsammans räcker de: svaret kan vara 125 biljetter eller 126 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-136",
+    "delprov": "NOG",
+    "prompt": "En teater säljer vuxenbiljetter för 120 kr och barnbiljetter för 60 kr. Hur många biljetter såldes till en föreställning?",
+    "statements": [
+      "Om alla biljetter hade kostat 100 kr styck hade de gett 14 800 kr.",
+      "Om 8 biljetter till hade sålts hade det blivit 156 biljetter."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 148 biljetter. (2) ensamt räcker: svaret blir 148 biljetter.",
+    "tags": [
+      "nog",
+      "biljetter"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-137",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 130 kr styck.",
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 180 kr kvar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 260 kr. (2) ensamt räcker: svaret blir 260 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-138",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Om man lägger i 5 kulor till finns det 40 kulor i påsen.",
+      "Om man tar ut 2 kulor finns det 33 kulor kvar i påsen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 35 kulor. (2) ensamt räcker: svaret blir 35 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-139",
+    "delprov": "NOG",
+    "prompt": "Leo hade lite pengar från början och lägger sedan undan lika mycket varje vecka. Hur mycket pengar har han efter 10 veckor?",
+    "statements": [
+      "Efter 10 veckor köper Leo en bok för 80 kr och har då 790 kr kvar.",
+      "Efter 10 veckor räcker Leos pengar precis till två likadana tröjor för 435 kr styck."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 870 kr. (2) ensamt räcker: svaret blir 870 kr.",
+    "tags": [
+      "nog",
+      "spara"
+    ],
+    "since": "2026-12-15"
+  },
+  {
+    "id": "nog-140",
+    "delprov": "NOG",
+    "prompt": "I en påse finns bara röda och blå kulor. Hur många kulor finns det i påsen?",
+    "statements": [
+      "Om man lägger i 5 kulor till finns det 25 kulor i påsen.",
+      "Om man tar ut 2 kulor finns det 18 kulor kvar i påsen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 20 kulor. (2) ensamt räcker: svaret blir 20 kulor.",
+    "tags": [
+      "nog",
+      "kulor"
+    ],
+    "since": "2026-12-15"
+  },
+  {
     "id": "dtk-001",
     "delprov": "DTK",
     "prompt": "Vilken månad har det högsta värdet?",
