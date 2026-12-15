@@ -154,9 +154,9 @@ for (const [name, palette] of [['ljust', LIGHT], ['mörkt', DARK]] as const) {
 
 test('meningar med luckor: tillräckligt många, med två luckor ibland, utan dubbletter', () => {
   const mek = ALL_ITEMS.filter((i) => i.delprov === 'MEK') as { prompt: string; options: string[]; since?: string }[];
-  assert.ok(mek.length >= 118, `bara ${mek.length}`);
+  assert.ok(mek.length >= 158, `bara ${mek.length}`);
   const two = mek.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2);
-  assert.ok(two.length >= 26, `bara ${two.length} med två luckor`);
+  assert.ok(two.length >= 40, `bara ${two.length} med två luckor`);
   assert.equal(new Set(mek.map((m) => m.prompt)).size, mek.length);
   // Varje alternativ har lika många delar som meningen har luckor.
   for (const m of mek) {
@@ -165,6 +165,13 @@ test('meningar med luckor: tillräckligt många, med två luckor ibland, utan du
   }
   // Nya meningar (från 2026-12-09) ska inte komma i gamla dagspussel.
   assert.equal(mek.filter((m) => m.since === '2026-12-10').length, 40);
+  // Meningarna från 2026-12-16 ligger sist, så att äldre id:n inte flyttas.
+  const fresh = mek.filter((m) => m.since === '2026-12-16');
+  assert.equal(fresh.length, 40);
+  assert.deepEqual(mek.slice(-40), fresh);
+  assert.equal(fresh.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2).length, 14);
+  // Alla fyra alternativ är olika.
+  for (const m of mek) assert.equal(new Set(m.options).size, m.options.length, m.prompt);
 });
 
 test('ordfrågor: tillräckligt många, unika ord och fem olika alternativ', () => {
