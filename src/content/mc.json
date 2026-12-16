@@ -5508,6 +5508,348 @@
     "since": "2026-12-13"
   },
   {
+    "id": "elf-073",
+    "delprov": "ELF",
+    "prompt": "Why were the lighthouse keepers gradually withdrawn?",
+    "options": [
+      "Most keepers preferred to move to the cities, where the work was easier and better paid.",
+      "Automatic lights made them unnecessary, and staff were costly.",
+      "The lamps had become too dangerous for people to handle.",
+      "The keepers refused to live at remote stations."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Second paragraph: lamps that switched on by themselves meant a lighthouse could run without anyone on site, and keeping staff at remote stations was expensive.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-lighthouses",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-074",
+    "delprov": "ELF",
+    "prompt": "Why do most authorities still keep lighthouses running?",
+    "options": [
+      "Tourists want to visit them, and the income pays for the lamps and the repairs.",
+      "Electronic systems are not always reliable.",
+      "Lighthouses are cheaper to run than electronic systems.",
+      "Ships are not allowed to use satellite navigation near the coast."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: \"Electronic systems can fail\", and sailors can check a light on the coast with their own eyes.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-lighthouses",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-075",
+    "delprov": "ELF",
+    "prompt": "What does the last paragraph say about the old keepers' houses?",
+    "options": [
+      "Keepers still live in them all year round.",
+      "Some are now used by visitors.",
+      "They are rented only to former keepers and their families, who know the buildings well.",
+      "Most of them have been torn down."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Last paragraph: some have become museums or holiday homes, and some are rented out for weekends.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-lighthouses",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-076",
+    "delprov": "ELF",
+    "prompt": "According to the text, why does Greenland look so large on many maps?",
+    "options": [
+      "Africa is drawn too small on purpose.",
+      "Greenland's ice makes the island look bigger than it really is when seen from the air.",
+      "The mapmaker measured Greenland incorrectly.",
+      "The map stretches areas that lie far from the equator."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Third paragraph: areas far from the equator are stretched more and more, which is why Greenland looks enormous.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-maps",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-077",
+    "delprov": "ELF",
+    "prompt": "What was the main advantage of the sixteenth-century map?",
+    "options": [
+      "It showed the sizes of all countries correctly.",
+      "It made it easy for sailors to plan a course.",
+      "It was the first map to include Greenland.",
+      "It could be printed on smaller sheets of paper than earlier maps, which saved money."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: a line of constant compass direction appears as a straight line, \"which made it easy to plan a course\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-maps",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-078",
+    "delprov": "ELF",
+    "prompt": "How do some people answer the critics?",
+    "options": [
+      "Every map should show sizes correctly, even if shapes become bent near the edges.",
+      "Schools have already stopped using the map.",
+      "The map works well for its original purpose.",
+      "Greenland really is about as large as Africa."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Last paragraph: others reply that the problem is \"using it for something it was never meant to do\", not the map itself.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-maps",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-079",
+    "delprov": "ELF",
+    "prompt": "What does the pension example show?",
+    "options": [
+      "Plans that employees must join are better than automatic ones.",
+      "What happens if people do nothing affects their choices.",
+      "Most employees prefer not to save for a pension.",
+      "The form for leaving a plan was hard to understand and took a long time to fill in."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "First paragraph: far more people save when they are placed in the plan automatically, even though the plan is exactly the same.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-defaults",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-080",
+    "delprov": "ELF",
+    "prompt": "Which explanation for the effect of defaults is mentioned in the text?",
+    "options": [
+      "People are not allowed to change the default.",
+      "Defaults are always the cheapest option, so people save money by keeping them.",
+      "People do not trust their employers.",
+      "People may see the default as advice."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Second paragraph: some see the default as \"a quiet recommendation\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-defaults",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-081",
+    "delprov": "ELF",
+    "prompt": "What is the critics' main concern?",
+    "options": [
+      "Defaults rarely change what people actually do.",
+      "People are forced to make far too many active choices every single day of their lives.",
+      "Paperless bills are harder to read than paper ones.",
+      "Defaults can be used to serve the interests of companies."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Last paragraph: the technique can be used to push people towards choices that benefit a company rather than themselves.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-defaults",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-082",
+    "delprov": "ELF",
+    "prompt": "How can beaver ponds reduce flooding?",
+    "options": [
+      "They carry water away from farmland and roads into larger rivers further downstream.",
+      "Beavers eat the plants that block rivers.",
+      "They drain the wet meadows along the streams.",
+      "They slow down the flow of water."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the ponds slow the flow of water, which can reduce flooding further downstream.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-beavers",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-083",
+    "delprov": "ELF",
+    "prompt": "How do some people stop the water from rising too high?",
+    "options": [
+      "They build their own dams further downstream.",
+      "They put pipes through the dams.",
+      "They plant trees that beavers do not like to eat along the riverbanks.",
+      "They release more beavers."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Third paragraph: people put pipes through the dams so that the water level cannot rise too high.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-beavers",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-084",
+    "delprov": "ELF",
+    "prompt": "What is the main point of the last paragraph?",
+    "options": [
+      "The benefits of beaver dams are greater in dry summers than after heavy rain.",
+      "Scientists want more beavers to be hunted.",
+      "Beavers do more harm than good.",
+      "Whether a dam is good or bad depends on where it is."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Last paragraph: whether a dam is \"a disaster or a gift depends largely on where it happens to be built\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-beavers",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-085",
+    "delprov": "ELF",
+    "prompt": "What does the first paragraph say about Russian?",
+    "options": [
+      "It has two basic words for shades that English calls blue.",
+      "It uses a single word for blue and green, and speakers add other words to be precise.",
+      "Its speakers cannot tell light and dark blue apart.",
+      "It has no basic word for green."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "First paragraph: Russian has two common basic words for what English calls blue, one for lighter and one for darker shades.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-colours",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-086",
+    "delprov": "ELF",
+    "prompt": "What did the experiments show?",
+    "options": [
+      "Language had no effect at all on how fast people could tell two shades of a colour apart.",
+      "Different names made people slightly quicker at telling shades apart.",
+      "Remembering numbers made people better at telling shades apart.",
+      "The effect of language on colour was large."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: people were slightly faster when their language gave the shades different names, but the effect was small.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-colours",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-087",
+    "delprov": "ELF",
+    "prompt": "What does the result with the numbers suggest?",
+    "options": [
+      "People silently used words to tell the shades apart.",
+      "Remembering numbers improves colour vision.",
+      "Numbers and colours are stored in the same part of the brain, so they disturb each other.",
+      "The colours looked different to each language group."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Third paragraph: the effect weakened during the number task, which suggests that people were \"silently using the words\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-colours",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-088",
+    "delprov": "ELF",
+    "prompt": "Why does the text mention the electric drill?",
+    "options": [
+      "To prove that drills break after a few minutes.",
+      "To explain that most households now borrow their tools instead of buying them.",
+      "To show that drills are the items borrowed most often.",
+      "To show that many things are owned but rarely used."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "First paragraph: the drill shows that \"a lot of the things we buy spend most of their lives in a cupboard\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-thingslibrary",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-089",
+    "delprov": "ELF",
+    "prompt": "Which advantage of libraries of things is mentioned?",
+    "options": [
+      "They make new tools cheaper in the shops.",
+      "Members can keep the items they borrow for as long as they like, without paying.",
+      "They pay members who repair broken items.",
+      "They can help neighbours meet."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Third paragraph: a library of things \"can also bring neighbours into contact with each other\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-thingslibrary",
+    "since": "2026-12-17"
+  },
+  {
+    "id": "elf-090",
+    "delprov": "ELF",
+    "prompt": "According to the text, which libraries of things tend to last?",
+    "options": [
+      "Those where members repair the items themselves before returning them to the library.",
+      "Those that lend out the most expensive items.",
+      "Those run only by volunteers.",
+      "Those connected to an existing organisation."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Last paragraph: the ones that last are often linked to an existing organisation that can provide a room and paid staff.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-thingslibrary",
+    "since": "2026-12-17"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",

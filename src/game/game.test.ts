@@ -212,13 +212,28 @@ test('engelska lästexter: tillräckligt många, tre frågor per text, nya texte
   for (const e of elf) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
   assert.ok(perText.size >= 24, `bara ${perText.size} texter`);
   for (const [id, n] of perText) assert.equal(n, 3, id);
-  // De 18 nya frågorna (6 texter) ligger sist, så att äldre id:n och gamla dagspussel inte flyttas.
+  // De 18 frågorna från 2026-12-12 (6 texter) ligger i följd direkt före den senare omgången (2026-12-17),
+  // så att äldre id:n och gamla dagspussel inte flyttas.
   const fresh = elf.filter((e) => e.since === '2026-12-12');
   assert.equal(fresh.length, 18);
-  assert.deepEqual(fresh.map((e) => e.id), elf.slice(-18).map((e) => e.id));
+  assert.deepEqual(fresh.map((e) => e.id), elf.slice(-36, -18).map((e) => e.id));
   // Rätt svar ska inte oftast vara det längsta alternativet.
   const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
   assert.ok(longest <= 18 * 0.4, `rätt svar längst i ${longest} av 18`);
+});
+
+test('engelska lästexter: omgången 2026-12-17 ligger sist och har 6 texter med 3 frågor', () => {
+  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(elf.length >= 90, `bara ${elf.length}`);
+  assert.ok(new Set(elf.map((e) => e.passageId)).size >= 30);
+  const fresh = elf.filter((e) => e.since === '2026-12-17');
+  assert.equal(fresh.length, 18);
+  assert.equal(new Set(fresh.map((e) => e.passageId)).size, 6);
+  assert.deepEqual(fresh.map((e) => e.id), elf.slice(-18).map((e) => e.id));
+  // Rätt svar ska inte oftast vara det längsta alternativet, och alla alternativ ska vara olika.
+  const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
+  assert.ok(longest <= 18 * 0.25, `rätt svar längst i ${longest} av 18`);
+  for (const e of fresh) assert.equal(new Set(e.options).size, 4, e.id);
 });
 
 test('diagram: tredje omgången (2026-12-14) ligger sist och har tydliga skillnader', () => {

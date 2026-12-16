@@ -1004,4 +1004,131 @@ Systemet har ändå begränsningar. Det omfattar främst förpackningar för dry
         'Sista stycket: några menar att det "blir för krångligt för både konsumenter och butiker".'],
     ],
   },
+  // ---------------- Tillagda 2026-12-16 (since: inte i pussel före 2026-12-17) ----------------
+  {
+    id: 'elf-lighthouses',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'The last lighthouse keepers',
+    text: `For centuries, lighthouses depended on people. A keeper, often living with a family in a small house beside the tower, had to light the lamp every evening, keep the glass clean and make sure that the light never went out during the night. In bad weather this could mean climbing the stairs many times before dawn.
+
+During the twentieth century, this way of life gradually disappeared. Electric lamps that switched on by themselves, and later systems that could be checked from far away, meant that a lighthouse could run for months without anyone on site. Keeping staff at remote stations was expensive, and one by one the keepers were withdrawn.
+
+Today, satellite navigation tells ships exactly where they are, and some people ask whether lighthouses are needed at all. Most authorities still keep them running. Electronic systems can fail, and a light on the coast is something sailors can check with their own eyes.
+
+Many of the old keepers' houses have found new uses. Some have become museums or holiday homes, and a few are rented out to people who want to experience, for a weekend, the isolation that the keepers lived with all year.`,
+    questions: [
+      ['Why were the lighthouse keepers gradually withdrawn?', 'Automatic lights made them unnecessary, and staff were costly.', 'The keepers refused to live at remote stations.', 'Most keepers preferred to move to the cities, where the work was easier and better paid.', 'The lamps had become too dangerous for people to handle.', 1,
+        'Second paragraph: lamps that switched on by themselves meant a lighthouse could run without anyone on site, and keeping staff at remote stations was expensive.'],
+      ['Why do most authorities still keep lighthouses running?', 'Electronic systems are not always reliable.', 'Ships are not allowed to use satellite navigation near the coast.', 'Lighthouses are cheaper to run than electronic systems.', 'Tourists want to visit them, and the income pays for the lamps and the repairs.', 2,
+        'Third paragraph: "Electronic systems can fail", and sailors can check a light on the coast with their own eyes.'],
+      ['What does the last paragraph say about the old keepers\' houses?', 'Some are now used by visitors.', 'Most of them have been torn down.', 'Keepers still live in them all year round.', 'They are rented only to former keepers and their families, who know the buildings well.', 1,
+        'Last paragraph: some have become museums or holiday homes, and some are rented out for weekends.'],
+    ],
+  },
+  {
+    id: 'elf-maps',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'Why Greenland looks so big',
+    text: `On many world maps, Greenland appears roughly as large as Africa. In reality, Africa is about fourteen times larger. The reason is not a mistake by the mapmaker but a problem that no flat map can avoid.
+
+The Earth is close to a sphere, and the surface of a sphere cannot be flattened without being stretched or torn somewhere. Every flat map therefore has to give something up. Some maps keep the shapes of small areas correct but distort sizes; others show sizes correctly but bend shapes, especially near the edges.
+
+The map that makes Greenland look so large was designed in the sixteenth century for sailors. Its great advantage is that a line of constant compass direction appears as a straight line, which made it easy to plan a course. The price is that areas far from the equator are stretched more and more, which is why Greenland, northern Canada and Russia look enormous.
+
+Because this map became so common in schools and later on websites, some critics argue that it has given many people a distorted picture of the world. Others reply that the problem is not the map itself but using it for something it was never meant to do.`,
+    questions: [
+      ['According to the text, why does Greenland look so large on many maps?', 'The map stretches areas that lie far from the equator.', 'The mapmaker measured Greenland incorrectly.', 'Greenland\'s ice makes the island look bigger than it really is when seen from the air.', 'Africa is drawn too small on purpose.', 1,
+        'Third paragraph: areas far from the equator are stretched more and more, which is why Greenland looks enormous.'],
+      ['What was the main advantage of the sixteenth-century map?', 'It made it easy for sailors to plan a course.', 'It showed the sizes of all countries correctly.', 'It was the first map to include Greenland.', 'It could be printed on smaller sheets of paper than earlier maps, which saved money.', 2,
+        'Third paragraph: a line of constant compass direction appears as a straight line, "which made it easy to plan a course".'],
+      ['How do some people answer the critics?', 'The map works well for its original purpose.', 'Schools have already stopped using the map.', 'Greenland really is about as large as Africa.', 'Every map should show sizes correctly, even if shapes become bent near the edges.', 3,
+        'Last paragraph: others reply that the problem is "using it for something it was never meant to do", not the map itself.'],
+    ],
+  },
+  {
+    id: 'elf-defaults',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'The power of doing nothing',
+    text: `When people are asked to make a choice, the option that applies if they do nothing, the default, has a surprisingly strong influence. Imagine a company where new employees are automatically placed in a pension savings plan but can leave it by filling in a short form. In such companies, far more people end up saving than in companies where employees must fill in a form to join, even though the plan is exactly the same.
+
+Researchers have suggested several explanations. Making an active choice takes effort, and many people put it off. Some see the default as a quiet recommendation: if the employer has chosen it, it is probably sensible. Others simply do not notice that there is a choice at all.
+
+Because defaults work so well, governments and companies have started to use them on purpose, for example to make paperless bills or energy-saving settings the standard. Supporters say that this helps people do what they would want to do anyway, while leaving them free to choose differently.
+
+Critics are less enthusiastic. They point out that whoever sets the default is making a decision on behalf of others, and that the same technique can just as easily be used to push people towards choices that benefit a company rather than themselves.`,
+    questions: [
+      ['What does the pension example show?', 'What happens if people do nothing affects their choices.', 'Most employees prefer not to save for a pension.', 'Plans that employees must join are better than automatic ones.', 'The form for leaving a plan was hard to understand and took a long time to fill in.', 2,
+        'First paragraph: far more people save when they are placed in the plan automatically, even though the plan is exactly the same.'],
+      ['Which explanation for the effect of defaults is mentioned in the text?', 'People may see the default as advice.', 'People do not trust their employers.', 'Defaults are always the cheapest option, so people save money by keeping them.', 'People are not allowed to change the default.', 2,
+        'Second paragraph: some see the default as "a quiet recommendation".'],
+      ['What is the critics\' main concern?', 'Defaults can be used to serve the interests of companies.', 'Defaults rarely change what people actually do.', 'Paperless bills are harder to read than paper ones.', 'People are forced to make far too many active choices every single day of their lives.', 3,
+        'Last paragraph: the technique can be used to push people towards choices that benefit a company rather than themselves.'],
+    ],
+  },
+  {
+    id: 'elf-beavers',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'Engineers with teeth',
+    text: `By the end of the nineteenth century, beavers had been hunted almost to extinction in Europe, mainly for their fur. In the twentieth century, the few remaining populations were protected, and animals were released in several countries. Today beavers are once again common in many rivers and streams.
+
+Their return has changed the landscape. Beavers build dams of branches and mud that turn streams into ponds and wet meadows. These ponds slow the flow of water, which can reduce flooding further downstream after heavy rain and keep some water in the landscape during dry summers. The still water also creates homes for frogs, insects and birds that would not otherwise be found there.
+
+Not everyone welcomes the animals. A dam can flood farmland, forest or roads, and beavers sometimes cut down trees that landowners want to keep. In some areas, the animals are hunted to keep their numbers down, and in others, people put pipes through the dams so that the water level cannot rise too high.
+
+Scientists who study beavers point out that the problems and the benefits often come from the same behaviour. Whether a dam is seen as a disaster or a gift depends largely on where it happens to be built.`,
+    questions: [
+      ['How can beaver ponds reduce flooding?', 'They slow down the flow of water.', 'Beavers eat the plants that block rivers.', 'They drain the wet meadows along the streams.', 'They carry water away from farmland and roads into larger rivers further downstream.', 1,
+        'Second paragraph: the ponds slow the flow of water, which can reduce flooding further downstream.'],
+      ['How do some people stop the water from rising too high?', 'They put pipes through the dams.', 'They release more beavers.', 'They plant trees that beavers do not like to eat along the riverbanks.', 'They build their own dams further downstream.', 1,
+        'Third paragraph: people put pipes through the dams so that the water level cannot rise too high.'],
+      ['What is the main point of the last paragraph?', 'Whether a dam is good or bad depends on where it is.', 'Beavers do more harm than good.', 'Scientists want more beavers to be hunted.', 'The benefits of beaver dams are greater in dry summers than after heavy rain.', 2,
+        'Last paragraph: whether a dam is "a disaster or a gift depends largely on where it happens to be built".'],
+    ],
+  },
+  {
+    id: 'elf-colours',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'Where does blue end?',
+    text: `English speakers usually tell blue and green apart without thinking about it. Yet not all languages draw the line in the same place. Some languages use a single basic word that covers both, and speakers add other words when they need to be more precise. Russian, on the other hand, has two common basic words for what English calls blue: one for lighter shades and one for darker ones.
+
+Such differences have made colour a favourite topic for researchers who ask whether language affects thought. If a language has separate words for two shades, do its speakers actually see them differently?
+
+The answer seems to be: a little. In some experiments, people were slightly faster at telling two shades apart when their language gave the shades different names. The effect was small, however, and it weakened when the participants had to remember a string of numbers at the same time. This suggests that people were silently using the words, rather than seeing the colours in a new way.
+
+None of this means that speakers of a language without a separate word for blue cannot see the difference. Everyone with normal vision can. What the language changes, at most, is how quickly and easily the difference is noticed.`,
+    questions: [
+      ['What does the first paragraph say about Russian?', 'It has two basic words for shades that English calls blue.', 'It has no basic word for green.', 'It uses a single word for blue and green, and speakers add other words to be precise.', 'Its speakers cannot tell light and dark blue apart.', 1,
+        'First paragraph: Russian has two common basic words for what English calls blue, one for lighter and one for darker shades.'],
+      ['What did the experiments show?', 'Different names made people slightly quicker at telling shades apart.', 'Remembering numbers made people better at telling shades apart.', 'Language had no effect at all on how fast people could tell two shades of a colour apart.', 'The effect of language on colour was large.', 2,
+        'Third paragraph: people were slightly faster when their language gave the shades different names, but the effect was small.'],
+      ['What does the result with the numbers suggest?', 'People silently used words to tell the shades apart.', 'The colours looked different to each language group.', 'Remembering numbers improves colour vision.', 'Numbers and colours are stored in the same part of the brain, so they disturb each other.', 3,
+        'Third paragraph: the effect weakened during the number task, which suggests that people were "silently using the words".'],
+    ],
+  },
+  {
+    id: 'elf-thingslibrary',
+    lang: 'en',
+    since: '2026-12-17',
+    title: 'Borrowing a drill',
+    text: `An electric drill is often given as an example of something most households own but rarely use. Many drills are said to be used for only a few minutes in their whole lifetime. Whether or not the figure is exact, the point is easy to understand: a lot of the things we buy spend most of their lives in a cupboard.
+
+This is the idea behind so-called libraries of things. Instead of books, they lend out tools, camping equipment, sewing machines, games and other objects that people need only now and then. Some are run by public libraries, others by volunteers or local associations. Members borrow an item for a few days and then return it, just as they would a book.
+
+Supporters see several advantages. Borrowing saves money and space at home, and if fewer items are produced, less material and energy are used. A library of things can also bring neighbours into contact with each other.
+
+Running one is not always easy, however. Items break or are returned dirty, and someone has to check and repair them. Many libraries of things depend on a small group of volunteers, and some have closed when those volunteers ran out of time or energy. The ones that last are often linked to an existing organisation that can provide a room and some paid staff.`,
+    questions: [
+      ['Why does the text mention the electric drill?', 'To show that many things are owned but rarely used.', 'To prove that drills break after a few minutes.', 'To show that drills are the items borrowed most often.', 'To explain that most households now borrow their tools instead of buying them.', 1,
+        'First paragraph: the drill shows that "a lot of the things we buy spend most of their lives in a cupboard".'],
+      ['Which advantage of libraries of things is mentioned?', 'They can help neighbours meet.', 'They make new tools cheaper in the shops.', 'They pay members who repair broken items.', 'Members can keep the items they borrow for as long as they like, without paying.', 2,
+        'Third paragraph: a library of things "can also bring neighbours into contact with each other".'],
+      ['According to the text, which libraries of things tend to last?', 'Those connected to an existing organisation.', 'Those run only by volunteers.', 'Those that lend out the most expensive items.', 'Those where members repair the items themselves before returning them to the library.', 2,
+        'Last paragraph: the ones that last are often linked to an existing organisation that can provide a room and paid staff.'],
+    ],
+  },
 ];
