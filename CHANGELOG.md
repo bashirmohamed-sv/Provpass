@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 17 december 2026 – Fler svenska lästexter
+
+- 6 nya svenska texter i Svensk läsförståelse, med 3 frågor var. Nu finns 30 svenska texter i stället för 24, så det dröjer längre innan du känner igen dem.
+- Texterna handlar om fjällräven, hur minnet kan lura oss, varför hyllorna töms när folk hamstrar, kräftorna i svenska sjöar, när byarna delades upp i ensamma gårdar och varför förnamn kommer tillbaka efter hundra år.
+- Det rätta svaret är aldrig det längsta alternativet i de nya frågorna, så det lönar sig inte att gissa på det längsta.
+- De nya texterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nu är både de svenska och de engelska texterna klara. Kön är tom och du hade inte svarat, så nästa körning gör 80 nya ordfrågor. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Svensk läsförståelse några gånger. Säg till om en text är svår att läsa på telefonen, eller om ett fel svar faktiskt går att försvara.
+
 ## 16 december 2026 – Fler engelska lästexter
 
 - 6 nya engelska texter i Engelsk läsförståelse, med 3 frågor var. Nu finns 30 engelska texter i stället för 24, så det dröjer längre innan du känner igen dem.

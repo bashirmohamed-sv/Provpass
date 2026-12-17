@@ -1131,4 +1131,131 @@ Running one is not always easy, however. Items break or are returned dirty, and 
         'Last paragraph: the ones that last are often linked to an existing organisation that can provide a room and paid staff.'],
     ],
   },
+  // ---------------- Tillagda 2026-12-17 (since: inte i pussel före 2026-12-18) ----------------
+  {
+    id: 'las-fjallrav',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'Räven på kalfjället',
+    text: `Fjällräven är ett av få däggdjur som har levt i Skandinavien ända sedan istiden. Med sin tjocka vinterpäls klarar den en kyla som få andra djur tål. Just pälsen blev dock nästan dess undergång. I början av 1900-talet var skinnen så eftertraktade att jakten nästan utrotade arten. År 1928 blev fjällräven fridlyst i Sverige.
+
+Många väntade sig att stammen skulle återhämta sig när jakten upphörde, men så blev det inte. I flera årtionden låg antalet kvar på en mycket låg nivå. En förklaring är att fjällräven är beroende av smågnagare, framför allt lämlar. Lämlarna blir talrika med några års mellanrum, och det är främst under sådana år som fjällrävarna får många ungar. När lämmelåren uteblev under långa perioder fick rävarna svårt att föröka sig.
+
+En annan förklaring är rödräven. Den har under 1900-talet spridit sig högre upp på fjället, bland annat till platser där det finns mat som människor har lämnat efter sig, som slaktrester och sopor. Rödräven är större och kan ta över fjällrävens lyor och ibland döda dess ungar.
+
+Sedan början av 2000-talet arbetar man därför på flera sätt. Man ställer ut foder i lådor som är byggda så att fjällräven men inte rödräven kommer åt maten, och på vissa platser jagas rödräv. Fjällrävarna har sedan dess blivit fler, men arten räknas fortfarande som hotad.`,
+    questions: [
+      ['Hur gick det för fjällrävarna efter att de blev fridlysta?', 'De förblev få under lång tid.', 'De ökade snabbt när jakten hade upphört helt.', 'De flyttade längre ned från kalfjället.', 'De försvann från Sverige men kom tillbaka från Norge.', 1,
+        'Andra stycket: stammen återhämtade sig inte, och i flera årtionden låg antalet kvar på en mycket låg nivå.'],
+      ['Varför är lämlarna viktiga för fjällrävarna enligt texten?', 'Rävarna får flest ungar under år med många lämlar.', 'Lämlarna håller rödrävarna borta från fjällrävens lyor.', 'Lämlarna gräver de lyor som fjällrävarna sedan bor i.', 'Fjällrävarna äter bara lämlar under de kallaste vintrarna.', 2,
+        'Andra stycket: det är främst under år med många lämlar som fjällrävarna får många ungar.'],
+      ['Vad har rödrävens spridning upp på fjället enligt texten delvis hängt ihop med?', 'Mat som människor har lämnat efter sig.', 'Att fjällrävens päls blev mindre eftertraktad.', 'Att lämlarna har blivit fler på fjället.', 'Fodret i lådorna som ställs ut åt fjällrävarna.', 2,
+        'Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Fodret är byggt så att rödräven inte kommer åt det.'],
+    ],
+  },
+  {
+    id: 'las-minne',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'När minnet hittar på',
+    text: `Många tänker på minnet som en inspelning som man kan spola tillbaka. Forskningen ger en annan bild. När vi minns något spelar vi inte upp en kopia, utan bygger upp händelsen på nytt av bitar som har sparats. Det gör att minnen kan förändras utan att vi märker det.
+
+I ett välkänt experiment fick deltagare se en film av en trafikolycka. Efteråt fick de frågan hur fort bilarna körde när de "stötte ihop" eller när de "krockade våldsamt" med varandra. De som fick den senare formuleringen uppskattade farten som högre. En vecka senare var de också mer benägna att minnas krossat glas, trots att det inte fanns något sådant i filmen.
+
+Sådana resultat har betydelse i rättssalen. Ett vittne som är helt säkert på vad hon har sett kan ändå ha fel, och säkerheten växer ofta ju fler gånger hon berättar. Därför rekommenderar forskare att vittnen förhörs så tidigt som möjligt, med öppna frågor som inte antyder något svar.
+
+Det betyder inte att minnet är opålitligt i största allmänhet. Det mesta vi minns stämmer i stora drag. Det är detaljerna, och särskilt detaljer som någon annan har föreslagit, som lätt blir fel.`,
+    questions: [
+      ['Hur beskriver texten vad som händer när vi minns något?', 'Vi bygger upp händelsen på nytt.', 'Vi spelar upp en exakt kopia av det vi upplevde.', 'Vi minns bara det som andra har berättat för oss.', 'Vi glömmer först detaljerna och sedan helheten.', 1,
+        'Första stycket: vi spelar inte upp en kopia, utan bygger upp händelsen på nytt av bitar som har sparats.'],
+      ['Vad visade experimentet med trafikolyckan?', 'Ordvalet i en fråga kunde påverka minnet.', 'Deltagarna mindes farten bättre efter en vecka.', 'Deltagarna mindes det krossade glaset i filmen.', 'De som såg filmen flera gånger mindes fler detaljer.', 2,
+        'Andra stycket: formuleringen "krockade våldsamt" gav högre uppskattad fart och fler falska minnen av krossat glas, som inte fanns i filmen.'],
+      ['Vad menar texten om hur pålitligt minnet är?', 'Detaljer blir lättare fel än helheten.', 'Det mesta vi tror att vi minns är fel.', 'Ett vittne som är säkert har nästan alltid rätt.', 'Minnet blir mer exakt ju oftare vi berättar.', 3,
+        'Sista stycket: det mesta vi minns stämmer i stora drag; det är detaljerna som lätt blir fel. Tredje stycket: säkerheten växer när man berättar, men vittnet kan ändå ha fel.'],
+    ],
+  },
+  {
+    id: 'las-hamstring',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'När hyllorna töms',
+    text: `När det sprids rykten om att en vara ska ta slut händer ofta något märkligt: varan tar slut, trots att det från början fanns gott om den. Fenomenet kallas hamstring, och det kan förklaras utan att någon behöver bete sig orimligt.
+
+Tänk dig att du hör att det kanske blir brist på toalettpapper. Du tror inte själv på ryktet, men du misstänker att andra gör det och kommer att köpa extra. Då är det klokt av dig att också köpa lite mer än vanligt, för säkerhets skull. När många resonerar på samma sätt ökar efterfrågan kraftigt under några dagar, och butikernas lager räcker inte. De tomma hyllorna, som kanske visas i nyheterna, får ännu fler att handla.
+
+Det är alltså sällan tillverkningen som är problemet. Fabrikerna producerar ungefär lika mycket som vanligt, men varorna hinner inte fram till butikerna i samma takt som de köps. Efter några veckor brukar läget lugna sig, eftersom hushållen har fyllt sina förråd och köper mindre än vanligt en tid.
+
+Vissa butiker har försökt dämpa hamstring genom att begränsa hur många förpackningar varje kund får köpa. En sådan regel kan också lugna kunderna, eftersom de vet att ingen annan kan tömma hyllan.`,
+    questions: [
+      ['Varför kan det enligt texten vara klokt att köpa extra, även om man inte tror på ryktet?', 'Man tror att andra kommer att köpa mycket.', 'Varan brukar bli mycket dyrare efter ett sådant rykte.', 'Fabrikerna har slutat att tillverka varan.', 'Butikerna har ofta mindre i lager än de brukar ha.', 2,
+        'Andra stycket: du misstänker att andra tror på ryktet och köper extra, och då är det klokt att också köpa lite mer.'],
+      ['Vad är enligt texten oftast orsaken till att hyllorna blir tomma?', 'Varorna köps fortare än de hinner levereras.', 'Fabrikerna tillverkar mindre än de brukar.', 'Butikerna håller inne varor för att kunna höja priset.', 'Hushållen gör av med mer av varan än vanligt.', 2,
+        'Tredje stycket: fabrikerna producerar som vanligt, men varorna hinner inte fram till butikerna i samma takt som de köps.'],
+      ['Vad händer enligt texten några veckor efter en våg av hamstring?', 'Hushållen köper mindre än vanligt en tid.', 'Fabrikerna ökar sin tillverkning kraftigt.', 'Butikerna inför gränser för hur mycket man får köpa.', 'Nyheterna börjar visa de fulla hyllorna i butikerna.', 2,
+        'Tredje stycket: läget lugnar sig, eftersom hushållen har fyllt sina förråd och köper mindre än vanligt en tid.'],
+    ],
+  },
+  {
+    id: 'las-kraftor',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'Kräftan som bar på smitta',
+    text: `Under lång tid var flodkräftan vanlig i svenska sjöar och vattendrag, och kräftfisket var en viktig inkomst på många håll. I början av 1900-talet kom en sjukdom, kräftpesten, som snabbt spred sig mellan vattnen. I de sjöar där den slog till dog nästan alla flodkräftor.
+
+För att rädda kräftfisket började man på 1960-talet att plantera ut signalkräftor, en art från Nordamerika. Den liknar flodkräftan och växer snabbt. Signalkräftan har dessutom en stor fördel: den dör sällan av kräftpest.
+
+Det visade sig senare att fördelen också var ett problem. Signalkräftan kan bära på kräftpest utan att bli sjuk, och den kan därför föra smittan vidare till nya vatten. På så sätt bidrog den till att flodkräftan försvann från ännu fler platser. I dag är flodkräftan akut hotad, och i stora delar av landet finns den bara kvar i ett fåtal isolerade sjöar.
+
+För att skydda de sista bestånden är det förbjudet att utan tillstånd sätta ut kräftor i nya vatten. Den som har fiskat kräftor rekommenderas också att torka eller rengöra redskapen innan de används i en annan sjö, eftersom smittan kan följa med.`,
+    questions: [
+      ['Varför började man plantera ut signalkräftor?', 'För att kräftfisket skulle kunna fortsätta.', 'För att signalkräftan smakar bättre än flodkräftan.', 'För att få fram en ny art genom att korsa dem.', 'För att tränga undan flodkräftan i de sjöar där den fanns.', 1,
+        'Andra stycket: man planterade ut signalkräftor "för att rädda kräftfisket".'],
+      ['Varför blev signalkräftans motståndskraft mot kräftpest ett problem?', 'Den kunde sprida smittan utan att själv dö.', 'Den åt upp maten för flodkräftorna i sjöarna.', 'Den gjorde kräftpesten farligare för människor.', 'Den gjorde att man slutade söka efter ett botemedel.', 2,
+        'Tredje stycket: signalkräftan kan bära på kräftpest utan att bli sjuk och kan därför föra smittan vidare till nya vatten.'],
+      ['Vilket påstående stämmer med texten?', 'Flodkräftan finns kvar på vissa platser.', 'Flodkräftan har försvunnit helt från Sverige.', 'Signalkräftan dör ofta av kräftpest.', 'Kräftpesten kom till Sverige med signalkräftan.', 3,
+        'Tredje stycket: flodkräftan finns kvar i ett fåtal isolerade sjöar. Kräftpesten kom i början av 1900-talet, långt innan signalkräftan planterades ut på 1960-talet.'],
+    ],
+  },
+  {
+    id: 'las-skifte',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'När byarna splittrades',
+    text: `Den som reser genom det svenska jordbrukslandskapet ser ofta gårdar som ligger ensamma, en bit från varandra. Så har det inte alltid sett ut. Förr låg gårdarna oftast samlade i byar, och åkrarna runt byn var uppdelade i många smala remsor. Varje gård hade remsor på flera olika ställen, så att alla skulle få del av både bra och dålig jord.
+
+Systemet var rättvist, men det var opraktiskt. En bonde kunde ha tiotals remsor utspridda över byns mark, och mycket tid gick åt till att ta sig mellan dem. Eftersom remsorna låg så tätt måste alla i byn dessutom så och skörda vid samma tid. Den som ville pröva en ny gröda eller ett nytt arbetssätt kunde inte göra det på egen hand.
+
+Under 1700- och 1800-talen genomfördes därför flera reformer, så kallade skiften. Marken fördelades om så att varje gård fick sin jord samlad i ett fåtal större stycken. För att komma nära sin jord fick många gårdar flytta ut från byn, och husen revs och byggdes upp på nytt.
+
+Reformerna gjorde jordbruket effektivare och bidrog till att skördarna ökade. Men de hade också ett pris. Den gamla bygemenskapen, där grannar hjälptes åt och fattade beslut tillsammans, försvagades när gårdarna spreds ut i landskapet.`,
+    questions: [
+      ['Varför hade varje gård remsor på flera olika ställen?', 'Alla skulle få del av både bra och dålig jord.', 'Bönderna ville kunna pröva nya grödor på egen hand.', 'Det gjorde det lättare att ta sig mellan åkrarna.', 'Byarna låg så tätt att marken inte räckte till större åkrar.', 1,
+        'Första stycket: remsorna låg på flera ställen "så att alla skulle få del av både bra och dålig jord".'],
+      ['Vilken nackdel med de smala remsorna tar texten upp?', 'Alla måste så och skörda samtidigt.', 'Jorden blev sämre för varje år som gick.', 'Gårdarna fick för lite mark att bruka.', 'Grannarna slutade att hjälpa varandra.', 2,
+        'Andra stycket: eftersom remsorna låg så tätt måste alla i byn så och skörda vid samma tid. Att gemenskapen försvagades hände först efter skiftena.'],
+      ['Vad säger texten om följderna av skiftena?', 'De gav större skördar men försvagade gemenskapen.', 'De gjorde jordbruket mindre effektivt än tidigare.', 'De samlade gårdarna närmare varandra i byarna.', 'De ledde till att de flesta bönderna flyttade in till städerna.', 3,
+        'Sista stycket: reformerna gjorde jordbruket effektivare och skördarna ökade, men bygemenskapen försvagades när gårdarna spreds ut.'],
+    ],
+  },
+  {
+    id: 'las-fornamn',
+    lang: 'sv',
+    since: '2026-12-18',
+    title: 'Namn som kommer tillbaka',
+    text: `Varje år publiceras listor över de vanligaste namnen på nyfödda barn. Den som läser dem under flera år märker att namn kommer och går i mönster. Ett namn kan vara sällsynt i årtionden, bli populärt under några år och sedan långsamt bli ovanligt igen.
+
+Ett ofta nämnt mönster är att namn kommer tillbaka efter ungefär hundra år. Förklaringen brukar vara att föräldrar undviker namn som påminner om deras egen generation eller om deras föräldrar. Ett namn som bärs av ens far- och morföräldrar känns gammaldags. Däremot kan ett namn som mest bärs av människor man aldrig har träffat, som ens farföräldrars föräldrar, kännas fräscht och samtidigt tryggt.
+
+Hundraårsregeln är ändå bara en tumregel. Många namn kommer aldrig tillbaka, och andra blir populära utan att ha varit vanliga tidigare. Namn kan också få fart av en känd person, en tv-serie eller en bok.
+
+Intressant nog tycks många föräldrar välja ett namn i tron att det är ovanligt, för att sedan upptäcka att samma namn har valts av många andra samma år. Det beror på att smaken sprids mellan människor på sätt som är svåra att märka. Ett namn som man har hört några gånger på sistone kan kännas både bekant och fint, utan att man tänker på att andra har hört det också.`,
+    questions: [
+      ['Vilka namn kan enligt texten kännas både fräscha och trygga?', 'Namn från ens farföräldrars föräldrar.', 'Namn som ens egna föräldrar och deras vänner bär.', 'Namn som är populära i ens egen generation.', 'Namn som aldrig tidigare har varit vanliga i landet.', 2,
+        'Andra stycket: namn som mest bärs av människor man aldrig har träffat, som farföräldrarnas föräldrar, kan kännas fräscha och trygga.'],
+      ['Hur ser texten på hundraårsregeln?', 'Den stämmer ibland men inte alltid.', 'Den gäller för nästan alla svenska namn.', 'Den har visat sig vara helt felaktig.', 'Den gäller bara namn som kända personer har haft.', 2,
+        'Tredje stycket: regeln är "bara en tumregel" – många namn kommer aldrig tillbaka, och andra blir populära utan att ha varit vanliga.'],
+      ['Varför väljer många föräldrar enligt texten samma namn utan att veta om det?', 'Smaken sprids mellan människor utan att det märks.', 'Det finns bara ett fåtal namn att välja mellan.', 'De vill att barnet ska ha ett vanligt namn.', 'Myndigheterna föreslår namn till alla nyblivna föräldrar.', 3,
+        'Sista stycket: föräldrarna tror att namnet är ovanligt, men smaken sprids mellan människor på sätt som är svåra att märka.'],
+    ],
+  },
 ];

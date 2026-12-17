@@ -5850,6 +5850,348 @@
     "since": "2026-12-17"
   },
   {
+    "id": "las-073",
+    "delprov": "LÄS",
+    "prompt": "Hur gick det för fjällrävarna efter att de blev fridlysta?",
+    "options": [
+      "De förblev få under lång tid.",
+      "De försvann från Sverige men kom tillbaka från Norge.",
+      "De ökade snabbt när jakten hade upphört helt.",
+      "De flyttade längre ned från kalfjället."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: stammen återhämtade sig inte, och i flera årtionden låg antalet kvar på en mycket låg nivå.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fjallrav",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-074",
+    "delprov": "LÄS",
+    "prompt": "Varför är lämlarna viktiga för fjällrävarna enligt texten?",
+    "options": [
+      "Lämlarna gräver de lyor som fjällrävarna sedan bor i.",
+      "Rävarna får flest ungar under år med många lämlar.",
+      "Fjällrävarna äter bara lämlar under de kallaste vintrarna.",
+      "Lämlarna håller rödrävarna borta från fjällrävens lyor."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: det är främst under år med många lämlar som fjällrävarna får många ungar.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fjallrav",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-075",
+    "delprov": "LÄS",
+    "prompt": "Vad har rödrävens spridning upp på fjället enligt texten delvis hängt ihop med?",
+    "options": [
+      "Att fjällrävens päls blev mindre eftertraktad.",
+      "Mat som människor har lämnat efter sig.",
+      "Att lämlarna har blivit fler på fjället.",
+      "Fodret i lådorna som ställs ut åt fjällrävarna."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Fodret är byggt så att rödräven inte kommer åt det.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fjallrav",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-076",
+    "delprov": "LÄS",
+    "prompt": "Hur beskriver texten vad som händer när vi minns något?",
+    "options": [
+      "Vi spelar upp en exakt kopia av det vi upplevde.",
+      "Vi bygger upp händelsen på nytt.",
+      "Vi glömmer först detaljerna och sedan helheten.",
+      "Vi minns bara det som andra har berättat för oss."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Första stycket: vi spelar inte upp en kopia, utan bygger upp händelsen på nytt av bitar som har sparats.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-minne",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-077",
+    "delprov": "LÄS",
+    "prompt": "Vad visade experimentet med trafikolyckan?",
+    "options": [
+      "Deltagarna mindes farten bättre efter en vecka.",
+      "De som såg filmen flera gånger mindes fler detaljer.",
+      "Deltagarna mindes det krossade glaset i filmen.",
+      "Ordvalet i en fråga kunde påverka minnet."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: formuleringen \"krockade våldsamt\" gav högre uppskattad fart och fler falska minnen av krossat glas, som inte fanns i filmen.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-minne",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-078",
+    "delprov": "LÄS",
+    "prompt": "Vad menar texten om hur pålitligt minnet är?",
+    "options": [
+      "Ett vittne som är säkert har nästan alltid rätt.",
+      "Detaljer blir lättare fel än helheten.",
+      "Det mesta vi tror att vi minns är fel.",
+      "Minnet blir mer exakt ju oftare vi berättar."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Sista stycket: det mesta vi minns stämmer i stora drag; det är detaljerna som lätt blir fel. Tredje stycket: säkerheten växer när man berättar, men vittnet kan ändå ha fel.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-minne",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-079",
+    "delprov": "LÄS",
+    "prompt": "Varför kan det enligt texten vara klokt att köpa extra, även om man inte tror på ryktet?",
+    "options": [
+      "Man tror att andra kommer att köpa mycket.",
+      "Butikerna har ofta mindre i lager än de brukar ha.",
+      "Fabrikerna har slutat att tillverka varan.",
+      "Varan brukar bli mycket dyrare efter ett sådant rykte."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: du misstänker att andra tror på ryktet och köper extra, och då är det klokt att också köpa lite mer.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-hamstring",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-080",
+    "delprov": "LÄS",
+    "prompt": "Vad är enligt texten oftast orsaken till att hyllorna blir tomma?",
+    "options": [
+      "Fabrikerna tillverkar mindre än de brukar.",
+      "Butikerna håller inne varor för att kunna höja priset.",
+      "Hushållen gör av med mer av varan än vanligt.",
+      "Varorna köps fortare än de hinner levereras."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: fabrikerna producerar som vanligt, men varorna hinner inte fram till butikerna i samma takt som de köps.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-hamstring",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-081",
+    "delprov": "LÄS",
+    "prompt": "Vad händer enligt texten några veckor efter en våg av hamstring?",
+    "options": [
+      "Hushållen köper mindre än vanligt en tid.",
+      "Butikerna inför gränser för hur mycket man får köpa.",
+      "Fabrikerna ökar sin tillverkning kraftigt.",
+      "Nyheterna börjar visa de fulla hyllorna i butikerna."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: läget lugnar sig, eftersom hushållen har fyllt sina förråd och köper mindre än vanligt en tid.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-hamstring",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-082",
+    "delprov": "LÄS",
+    "prompt": "Varför började man plantera ut signalkräftor?",
+    "options": [
+      "För att signalkräftan smakar bättre än flodkräftan.",
+      "För att få fram en ny art genom att korsa dem.",
+      "För att kräftfisket skulle kunna fortsätta.",
+      "För att tränga undan flodkräftan i de sjöar där den fanns."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Andra stycket: man planterade ut signalkräftor \"för att rädda kräftfisket\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraftor",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-083",
+    "delprov": "LÄS",
+    "prompt": "Varför blev signalkräftans motståndskraft mot kräftpest ett problem?",
+    "options": [
+      "Den kunde sprida smittan utan att själv dö.",
+      "Den gjorde att man slutade söka efter ett botemedel.",
+      "Den gjorde kräftpesten farligare för människor.",
+      "Den åt upp maten för flodkräftorna i sjöarna."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: signalkräftan kan bära på kräftpest utan att bli sjuk och kan därför föra smittan vidare till nya vatten.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraftor",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-084",
+    "delprov": "LÄS",
+    "prompt": "Vilket påstående stämmer med texten?",
+    "options": [
+      "Signalkräftan dör ofta av kräftpest.",
+      "Flodkräftan finns kvar på vissa platser.",
+      "Flodkräftan har försvunnit helt från Sverige.",
+      "Kräftpesten kom till Sverige med signalkräftan."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: flodkräftan finns kvar i ett fåtal isolerade sjöar. Kräftpesten kom i början av 1900-talet, långt innan signalkräftan planterades ut på 1960-talet.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kraftor",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-085",
+    "delprov": "LÄS",
+    "prompt": "Varför hade varje gård remsor på flera olika ställen?",
+    "options": [
+      "Bönderna ville kunna pröva nya grödor på egen hand.",
+      "Byarna låg så tätt att marken inte räckte till större åkrar.",
+      "Alla skulle få del av både bra och dålig jord.",
+      "Det gjorde det lättare att ta sig mellan åkrarna."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Första stycket: remsorna låg på flera ställen \"så att alla skulle få del av både bra och dålig jord\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skifte",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-086",
+    "delprov": "LÄS",
+    "prompt": "Vilken nackdel med de smala remsorna tar texten upp?",
+    "options": [
+      "Gårdarna fick för lite mark att bruka.",
+      "Jorden blev sämre för varje år som gick.",
+      "Grannarna slutade att hjälpa varandra.",
+      "Alla måste så och skörda samtidigt."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: eftersom remsorna låg så tätt måste alla i byn så och skörda vid samma tid. Att gemenskapen försvagades hände först efter skiftena.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skifte",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-087",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om följderna av skiftena?",
+    "options": [
+      "De gjorde jordbruket mindre effektivt än tidigare.",
+      "De ledde till att de flesta bönderna flyttade in till städerna.",
+      "De gav större skördar men försvagade gemenskapen.",
+      "De samlade gårdarna närmare varandra i byarna."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sista stycket: reformerna gjorde jordbruket effektivare och skördarna ökade, men bygemenskapen försvagades när gårdarna spreds ut.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-skifte",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-088",
+    "delprov": "LÄS",
+    "prompt": "Vilka namn kan enligt texten kännas både fräscha och trygga?",
+    "options": [
+      "Namn som är populära i ens egen generation.",
+      "Namn från ens farföräldrars föräldrar.",
+      "Namn som aldrig tidigare har varit vanliga i landet.",
+      "Namn som ens egna föräldrar och deras vänner bär."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: namn som mest bärs av människor man aldrig har träffat, som farföräldrarnas föräldrar, kan kännas fräscha och trygga.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fornamn",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-089",
+    "delprov": "LÄS",
+    "prompt": "Hur ser texten på hundraårsregeln?",
+    "options": [
+      "Den gäller för nästan alla svenska namn.",
+      "Den gäller bara namn som kända personer har haft.",
+      "Den har visat sig vara helt felaktig.",
+      "Den stämmer ibland men inte alltid."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: regeln är \"bara en tumregel\" – många namn kommer aldrig tillbaka, och andra blir populära utan att ha varit vanliga.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fornamn",
+    "since": "2026-12-18"
+  },
+  {
+    "id": "las-090",
+    "delprov": "LÄS",
+    "prompt": "Varför väljer många föräldrar enligt texten samma namn utan att veta om det?",
+    "options": [
+      "Smaken sprids mellan människor utan att det märks.",
+      "Det finns bara ett fåtal namn att välja mellan.",
+      "Myndigheterna föreslår namn till alla nyblivna föräldrar.",
+      "De vill att barnet ska ha ett vanligt namn."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sista stycket: föräldrarna tror att namnet är ovanligt, men smaken sprids mellan människor på sätt som är svåra att märka.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-fornamn",
+    "since": "2026-12-18"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",

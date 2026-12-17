@@ -196,13 +196,28 @@ test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter
   for (const e of las) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
   assert.ok(perText.size >= 24, `bara ${perText.size} texter`);
   for (const [id, n] of perText) assert.equal(n, 3, id);
-  // De 18 nya frågorna (6 texter) ligger sist, så att äldre id:n och gamla dagspussel inte flyttas.
+  // De 18 frågorna från 2026-12-13 (6 texter) ligger i följd direkt före den senare omgången (2026-12-18),
+  // så att äldre id:n och gamla dagspussel inte flyttas.
   const fresh = las.filter((e) => e.since === '2026-12-13');
   assert.equal(fresh.length, 18);
-  assert.deepEqual(fresh.map((e) => e.id), las.slice(-18).map((e) => e.id));
+  assert.deepEqual(fresh.map((e) => e.id), las.slice(-36, -18).map((e) => e.id));
   // Rätt svar ska inte oftast vara det längsta alternativet.
   const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
   assert.ok(longest <= 18 * 0.4, `rätt svar längst i ${longest} av 18`);
+});
+
+test('svenska lästexter: omgången 2026-12-18 ligger sist och har 6 texter med 3 frågor', () => {
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(las.length >= 90, `bara ${las.length}`);
+  assert.ok(new Set(las.map((e) => e.passageId)).size >= 30);
+  const fresh = las.filter((e) => e.since === '2026-12-18');
+  assert.equal(fresh.length, 18);
+  assert.equal(new Set(fresh.map((e) => e.passageId)).size, 6);
+  assert.deepEqual(fresh.map((e) => e.id), las.slice(-18).map((e) => e.id));
+  // Rätt svar får vara det längsta alternativet i högst 4 av 18 frågor, och alla alternativ ska vara olika.
+  const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
+  assert.ok(longest <= 4, `rätt svar längst i ${longest} av 18`);
+  for (const e of fresh) assert.equal(new Set(e.options).size, 4, e.id);
 });
 
 test('engelska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
