@@ -176,7 +176,7 @@ test('meningar med luckor: tillräckligt många, med två luckor ibland, utan du
 
 test('ordfrågor: tillräckligt många, unika ord och fem olika alternativ', () => {
   const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { id: string; word: string; options: string[]; answer: number; since?: string }[];
-  assert.ok(ord.length >= 396, `bara ${ord.length}`);
+  assert.ok(ord.length >= 476, `bara ${ord.length}`);
   assert.equal(new Set(ord.map((o) => o.word)).size, ord.length);
   for (const o of ord) {
     assert.equal(o.options.length, 5, o.word);
@@ -186,7 +186,22 @@ test('ordfrågor: tillräckligt många, unika ord och fem olika alternativ', () 
   // De 80 nya orden ligger sist, så att äldre id:n (och gamla dagspussel) inte flyttas.
   const fresh = ord.filter((o) => o.since === '2026-12-11');
   assert.equal(fresh.length, 80);
+  // Omgången 2026-12-11 ligger direkt före omgången 2026-12-19.
+  const start = ord.findIndex((o) => o.since === '2026-12-11');
+  assert.deepEqual(fresh.map((o) => o.id), ord.slice(start, start + 80).map((o) => o.id));
+});
+
+test('ordfrågor: 80 nya ord från 2026-12-19 ligger sist och har rimliga alternativ', () => {
+  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { id: string; word: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(ord.length >= 476, `bara ${ord.length}`);
+  const fresh = ord.filter((o) => o.since === '2026-12-19');
+  assert.equal(fresh.length, 80);
   assert.deepEqual(fresh.map((o) => o.id), ord.slice(-80).map((o) => o.id));
+  for (const o of fresh) {
+    assert.equal(o.options.length, 5, o.word);
+    assert.ok(o.answer >= 0 && o.answer < 5, o.word);
+    assert.ok(o.options.every((x) => x.trim().length > 0), o.word);
+  }
 });
 
 test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {

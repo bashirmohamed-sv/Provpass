@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 18 december 2026 – Fler ordfrågor
+
+- 80 nya ord i Ordförståelse. Nu finns 476 ordfrågor i stället för 396, så det dröjer längre innan du känner igen dem.
+- Många av de nya orden har en fälla: ett fel alternativ som liknar ordet, eller som är vad ett liknande engelskt ord betyder (till exempel *konsensus* och engelskans *census*). Efter svaret förklarar en kort text fällan.
+- De nya orden dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler uppgifter i Matteproblem. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Ordförståelse några gånger. Säg till om ett fel alternativ faktiskt går att försvara, eller om en förklaring är konstig.
+
 ## 17 december 2026 – Fler svenska lästexter
 
 - 6 nya svenska texter i Svensk läsförståelse, med 3 frågor var. Nu finns 30 svenska texter i stället för 24, så det dröjer längre innan du känner igen dem.
