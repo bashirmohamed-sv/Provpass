@@ -8,7 +8,7 @@ import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov
 import { CHARTS, CHARTS_EXTRA, CHARTS_EXTRA2, generateDtk, generateDtkExtra, generateDtkExtra2, generateMapItems, generateMapItemsExtra, generateMapItemsExtra2, MAPS, MAPS_EXTRA, MAPS_EXTRA2 } from './gen-dtk';
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog, generateNogExtra, generateNogExtra2 } from './gen-nog';
-import { generateXyz, generateXyzExtra } from './gen-xyz';
+import { generateXyz, generateXyzExtra, generateXyzExtra2 } from './gen-xyz';
 import { decide, generateDrafts, generateDraftsExtra } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
 import { ORD_ROWS } from './ord-source';
@@ -92,7 +92,7 @@ PASSAGES.forEach((p, pi) => {
 });
 
 // De nya uppgifterna (med startdatum) läggs sist så att de äldres id:n inte ändras.
-for (const d of [...generateXyz(), ...generateXyzExtra()]) {
+for (const d of [...generateXyz(), ...generateXyzExtra(), ...generateXyzExtra2()]) {
   if (!d.check()) fail(`XYZ: kontrollen misslyckades för "${d.prompt}"`);
   const { check: _c, ...item } = d;
   addMc('XYZ', item);
@@ -132,7 +132,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 470, KVA: 200, MEK: 150, LÄS: 88, ELF: 88, XYZ: 130, NOG: 140, DTK: 115 };
+const MIN: Record<Delprov, number> = { ORD: 470, KVA: 200, MEK: 150, LÄS: 88, ELF: 88, XYZ: 190, NOG: 140, DTK: 115 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

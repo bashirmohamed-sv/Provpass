@@ -294,3 +294,22 @@ test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har 
   const keys = nog.map((m) => `${m.tags.join(',')}|${m.statements?.join('|')}`);
   assert.equal(new Set(keys).size, keys.length);
 });
+
+test('Matteproblem: tredje omgången (2026-12-20) ligger sist, har tio nya mallar och sprider rätt svar', () => {
+  const xyz = ALL_ITEMS.filter((i) => i.delprov === 'XYZ') as { id: string; prompt: string; options: string[]; answer: number; tags: string[]; since?: string }[];
+  assert.ok(xyz.length >= 190, `bara ${xyz.length}`);
+  const fresh = xyz.filter((m) => m.since === '2026-12-20');
+  assert.equal(fresh.length, 56);
+  // De nya uppgifterna ligger sist, så att äldre id:n och gamla dagspussel inte flyttas.
+  assert.deepEqual(xyz.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  const tags = new Set(fresh.flatMap((m) => m.tags));
+  for (const t of ['arbete tillsammans', 'blandning', 'ålder', 'kvadreringsregler', 'talföljder', 'andel', 'koordinatsystem', 'räta linjen', 'vinklar', 'volym']) assert.ok(tags.has(t), `mallen ${t} saknas`);
+  // Fyra olika alternativ, och rätt svar står inte för ofta på samma plats (alla fyra platser används).
+  for (const m of fresh) assert.equal(new Set(m.options).size, 4, m.id);
+  const pos = [0, 0, 0, 0];
+  for (const m of fresh) pos[m.answer]++;
+  assert.ok(Math.max(...pos) <= fresh.length * 0.45, JSON.stringify(pos));
+  assert.ok(pos.every((n) => n > 0), JSON.stringify(pos));
+  // En talföljd som minskar ska inte beskrivas som att den ökar.
+  for (const m of fresh.filter((x) => x.tags.includes('talföljder'))) assert.ok(!m.prompt.includes('ökar'), m.id);
+});

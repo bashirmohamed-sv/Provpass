@@ -338,3 +338,162 @@ export function generateXyzExtra(): Draft[] {
 
   return out;
 }
+
+/**
+ * Tredje omgången (2026-12-19): arbete tillsammans, blandningar, åldrar, kvadreringsregler,
+ * talföljder, andel av andel, avstånd och lutning i koordinatsystem, vinklar i likbent
+ * triangel, sänkning följd av höjning och volym i liter. Läggs sist så att äldre id:n
+ * och gamla dagspussel inte ändras. Varje kontroll räknar på ett annat sätt än formeln.
+ */
+export const XYZ_EXTRA2_SINCE = '2026-12-20';
+export function generateXyzExtra2(): Draft[] {
+  const out: Draft[] = [];
+  const add = (d: Difficulty, prompt: string, o: { options: string[]; answer: number }, explanation: string, tags: string[], check: () => boolean) =>
+    out.push({ prompt, options: o.options, answer: o.answer, difficulty: d, explanation, tags, check, since: XYZ_EXTRA2_SINCE });
+  const signed = (n: number) => (n < 0 ? `− ${fmt(-n)}` : `+ ${fmt(n)}`);
+  const fracOptions = (correct: string, wrongs: string[]) => {
+    const opts = [correct];
+    for (const w of wrongs) if (!opts.includes(w) && opts.length < 4) opts.push(w);
+    if (opts.length < 4) throw new Error(`XYZ: för få bråkalternativ för ${correct}`);
+    const vals = opts.map((o) => { const [n, dd] = o.replace('−', '-').split('/').map(Number); return dd ? n / dd : n; });
+    return sortNumericOptions(opts, 0, vals);
+  };
+
+  // 29. Arbete tillsammans: två pumpar tömmer en bassäng
+  for (const [i, [a, b]] of ([[3, 6], [4, 12], [6, 12], [10, 15], [12, 24], [20, 30]] as const).entries()) {
+    const t = (a * b) / (a + b);
+    // Kontroll: simulera minut för minut hur stor del som är tömd.
+    const minutes = Math.round(t * 60);
+    let done = 0;
+    for (let m = 0; m < minutes; m++) done += 1 / (a * 60) + 1 / (b * 60);
+    add(3, `En pump tömmer en bassäng på ${a} timmar. En annan pump tömmer samma bassäng på ${b} timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?`,
+      numeric(t, i % 2 === 0 ? [(a + b) / 2, a + b, a / 2, t + 1] : [(a + b) / 2, b - a, a + b, t + 1], (v) => `${fmt(v)} timmar`),
+      `Den första pumpen tömmer 1/${a} av bassängen per timme och den andra 1/${b}. Tillsammans 1/${a} + 1/${b} = ${frac(a + b, a * b)} per timme, så hela bassängen tar ${fmt(t)} timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.`,
+      ['proportionalitet', 'arbete tillsammans'], () => Number.isInteger(t) && Math.abs(done - 1) < 1e-9 && t < a);
+  }
+
+  // 30. Blandning: halt i en blandad lösning
+  for (const [x, p, y, q] of [[2, 10, 3, 20], [1, 40, 4, 15], [3, 30, 1, 50], [4, 5, 6, 25], [5, 12, 15, 32], [6, 20, 2, 60]] as const) {
+    const mix = (x * p + y * q) / (x + y);
+    add(3, `${x} liter sockerlösning med ${p} % socker blandas med ${y} liter sockerlösning med ${q} % socker. Hur många procent socker har blandningen?`,
+      numeric(mix, [(p + q) / 2, p + q, (y * p + x * q) / (x + y), mix + 5], (v) => `${fmt(v)} %`),
+      `Sockret är ${fmt(x * p / 100)} + ${fmt(y * q / 100)} = ${fmt((x * p + y * q) / 100)} liter i ${x + y} liter: ${fmt((x * p + y * q) / 100)} / ${x + y} = ${fmt(mix / 100)} = ${fmt(mix)} %. Fällan är att ta medelvärdet av ${p} % och ${q} % fast mängderna är olika.`,
+      ['procent', 'blandning', 'viktat medelvärde'], () => Number.isInteger(mix) && Math.abs((x + y) * mix - (x * p + y * q)) < 1e-9);
+  }
+
+  // 31. Åldersproblem: m gånger så gammal nu, n gånger så gammal om k år
+  for (const [i, [m, n, k]] of ([[4, 2, 14], [5, 3, 10], [5, 3, 8], [4, 3, 4], [3, 2, 12]] as const).entries()) {
+    const child = (k * (n - 1)) / (m - n);
+    const parent = m * child;
+    // Kontroll: pröva alla åldrar 1–100 och kräv exakt en lösning.
+    const sols = Array.from({ length: 100 }, (_, i) => i + 1).filter((c) => m * c + k === n * (c + k));
+    add(3, `Lisa är ${m} gånger så gammal som sin dotter. Om ${k} år är Lisa ${n} gånger så gammal som dottern. Hur gammal är dottern nu?`,
+      numeric(child, i % 2 === 0 ? [parent, child - 2, child + k, k, child * 2] : [parent, child + k, child * 2, k, child + 1]),
+      `Kalla dotterns ålder x. Då gäller ${m}x + ${k} = ${n}(x + ${k}), alltså ${m - n}x = ${n * k - k} och x = ${fmt(child)}. Kontroll: ${fmt(parent)} + ${k} = ${fmt(parent + k)} och ${n} · ${fmt(child + k)} = ${fmt(n * (child + k))}.`,
+      ['algebra', 'ekvationer', 'ålder'], () => sols.length === 1 && sols[0] === child);
+  }
+
+  // 32. Kvadreringsregler: (x + a)² − (x − a)²
+  for (const [i, a] of [3, 5, 2, 7].entries()) {
+    const coef = 4 * a;
+    // Varannan uppgift har "0" (allt tar ut varandra) i stället för det längsta felsvaret.
+    const opts = [`${coef}x`, `${2 * a}x`, `${2 * a * a}`, i % 2 === 0 ? `${coef}x + ${2 * a * a}` : '0'];
+    const order = [...opts].sort((s, t) => s.length - t.length || s.localeCompare(t));
+    add(3, `Förenkla (x + ${a})² − (x − ${a})².`,
+      { options: order, answer: order.indexOf(`${coef}x`) },
+      `(x + ${a})² = x² + ${2 * a}x + ${a * a} och (x − ${a})² = x² − ${2 * a}x + ${a * a}. Skillnaden är ${2 * a}x − (−${2 * a}x) = ${coef}x. Fällan är att glömma dubbla produkten.`,
+      ['algebra', 'kvadreringsregler'],
+      () => [-3, 0, 1, 2.5, 10].every((x) => Math.abs((x + a) ** 2 - (x - a) ** 2 - coef * x) < 1e-9)
+        && opts.slice(1).every((w) => [1, 2].some((x) => Math.abs(evalLinear(w, x) - coef * x) > 1e-9)));
+  }
+
+  // 33. Aritmetisk talföljd: det n:te talet
+  for (const [a, d, n] of [[5, 4, 20], [3, 7, 15], [100, -6, 12], [2, 9, 30], [-8, 5, 25]] as const) {
+    const term = a + (n - 1) * d;
+    let v = a;
+    for (let i = 1; i < n; i++) v += d;
+    add(2, `En talföljd börjar ${fmt(a)}, ${fmt(a + d)}, ${fmt(a + 2 * d)}, ${fmt(a + 3 * d)}, … och ändras med lika mycket varje gång. Vilket är det ${n}:e talet?`,
+      numeric(term, [a + n * d, n * d, a + (n - 2) * d, term + a]),
+      `Från första talet tar man ${n - 1} steg om ${fmt(d)}: ${fmt(a)} ${signed((n - 1) * d)} = ${fmt(term)}. Fällan är att ta ${n} steg.`,
+      ['talföljder'], () => v === term);
+  }
+
+  // 34. Andel av en andel
+  for (const [a, b, c, d] of [[3, 5, 2, 3], [3, 4, 1, 6], [2, 5, 3, 4], [5, 8, 2, 5], [4, 7, 1, 2]] as const) {
+    const correct = frac(a * c, b * d);
+    add(3, `${a}/${b} av eleverna i en skola åker buss. Av dem som åker buss har ${c}/${d} månadskort. Hur stor andel av alla elever åker buss och har månadskort?`,
+      fracOptions(correct, [frac(c, d), frac(a, b), frac(a + c, b + d), frac(a * d, b * c)]),
+      `Andel av andel multipliceras: ${a}/${b} · ${c}/${d} = ${a * c}/${b * d}${gcd(a * c, b * d) > 1 ? ` = ${correct}` : ''}.`,
+      ['bråk', 'andel'], () => {
+        // Kontroll: räkna på en skola med b · d · 10 elever.
+        const total = b * d * 10;
+        const buss = (total * a) / b;
+        const kort = (buss * c) / d;
+        return Math.abs(kort / total - (a * c) / (b * d)) < 1e-12;
+      });
+  }
+
+  // 35. Avstånd mellan två punkter i ett koordinatsystem
+  for (const [i, [x1, y1, dx, dy]] of ([[1, 2, 6, 8], [-2, 3, 5, 12], [0, -4, 9, 12], [3, 1, 8, 15], [-5, -1, 12, 9]] as const).entries()) {
+    const x2 = x1 + dx;
+    const y2 = y1 + dy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    add(3, `Hur långt är det mellan punkterna (${fmt(x1)}, ${fmt(y1)}) och (${fmt(x2)}, ${fmt(y2)}) i ett koordinatsystem?`,
+      numeric(dist, i % 2 === 0 ? [dx + dy, dist - 2, dx * dx + dy * dy] : [dx + dy, dx * dx + dy * dy, dist + 2]),
+      `Skillnaden i x är ${dx} och i y ${dy}. Pythagoras sats: ${dx}² + ${dy}² = ${dx * dx + dy * dy}, så avståndet är ${dist}. Fällan är att lägga ihop ${dx} och ${dy}, eller att glömma roten.`,
+      ['geometri', 'koordinatsystem', 'pythagoras'], () => Number.isInteger(dist) && (x2 - x1) ** 2 + (y2 - y1) ** 2 === dist * dist);
+  }
+
+  // 36. Lutning för en rät linje genom två punkter
+  for (const [x1, y1, x2, y2] of [[1, 3, 4, 9], [2, 7, 6, -1], [-1, 4, 3, 6], [0, 5, 5, -10], [2, 1, 8, -3]] as const) {
+    const k = (y2 - y1) / (x2 - x1);
+    const kInv = (x2 - x1) / (y2 - y1);
+    add(3, `En rät linje går genom punkterna (${fmt(x1)}, ${fmt(y1)}) och (${fmt(x2)}, ${fmt(y2)}). Vad är linjens lutning (k-värde)?`,
+      fracOptions(frac(y2 - y1, x2 - x1), [frac(x2 - x1, y2 - y1), frac(y1 - y2, x2 - x1), frac(y2 + y1, x2 + x1), frac(x1 - x2, y2 - y1)]),
+      `k = (y₂ − y₁) / (x₂ − x₁) = (${fmt(y2)} − ${fmt(y1)}) / (${fmt(x2)} − ${fmt(x1)}) = ${fmt(y2 - y1)} / ${fmt(x2 - x1)} = ${frac(y2 - y1, x2 - x1)}. Fällan är att dela x-skillnaden med y-skillnaden (${frac(x2 - x1, y2 - y1)}).`,
+      ['funktioner', 'räta linjen'], () => Math.abs(y1 + k * (x2 - x1) - y2) < 1e-9 && Math.abs(k - 1 / kInv) < 1e-12);
+  }
+
+  // 37. Likbent triangel: basvinklarna
+  for (const top of [40, 70, 100, 24, 130]) {
+    const base = (180 - top) / 2;
+    add(2, `I en likbent triangel är vinkeln mellan de två lika långa sidorna ${top}°. Hur stor är var och en av de andra två vinklarna?`,
+      numeric(base, [180 - top, top, top / 2, base + 10], (v) => `${fmt(v)}°`),
+      `Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − ${top}°) / 2 = ${fmt(base)}°.`,
+      ['geometri', 'vinklar'], () => top + 2 * base === 180);
+  }
+
+  // 38. Sänkning följd av lika stor höjning
+  for (const [i, [price, p]] of ([[500, 20], [1000, 10], [800, 50], [200, 30], [2000, 40]] as const).entries()) {
+    const after = price * (1 - p / 100) * (1 + p / 100);
+    add(4, `En vara kostar ${fmt(price)} kr. Priset sänks med ${p} % och höjs sedan med ${p} %. Vad kostar varan nu?`,
+      numeric(after, i % 2 === 0 ? [price, price * (1 - p / 100), price + (p * p * price) / 10000] : [price, price * (1 - p / 100), after - price / 10], (v) => `${fmt(v)} kr`),
+      `Efter sänkningen kostar varan ${fmt(price)} · ${fmt(1 - p / 100)} = ${fmt(price * (1 - p / 100))} kr. Höjningen räknas på det lägre priset: ${fmt(price * (1 - p / 100))} · ${fmt(1 + p / 100)} = ${fmt(after)} kr. Fällan är att tro att priset blir som förut.`,
+      ['procent', 'förändringsfaktor'], () => {
+        let v = price;
+        v -= (v * p) / 100;
+        v += (v * p) / 100;
+        return Math.abs(v - after) < 1e-9 && after < price;
+      });
+  }
+
+  // 39. Volym i liter
+  for (const [i, [l, w, h]] of ([[50, 30, 40], [80, 40, 50], [60, 25, 30], [120, 50, 40], [40, 40, 25]] as const).entries()) {
+    const cm3 = l * w * h;
+    const liter = cm3 / 1000;
+    add(2, `Ett akvarium är ${l} cm långt, ${w} cm brett och ${h} cm högt. Hur många liter rymmer det?`,
+      numeric(liter, i % 2 === 0 ? [liter * 10, liter / 10, liter * 100] : [liter / 10, liter / 100, liter / 1000], (v) => `${fmt(v)} liter`),
+      `Volymen är ${l} · ${w} · ${h} = ${fmt(cm3)} cm³. En liter är 1 dm³ = 1 000 cm³, så det blir ${fmt(cm3)} / 1 000 = ${fmt(liter)} liter.`,
+      ['geometri', 'volym', 'enheter'], () => Math.abs((l / 10) * (w / 10) * (h / 10) - liter) < 1e-9);
+  }
+
+  return out;
+}
+
+/** Räknar ut ett enkelt uttryck som "12x", "18" eller "12x + 18" för ett givet x (bara för kontroller). */
+function evalLinear(expr: string, x: number): number {
+  return expr.split('+').reduce((s, part) => {
+    const t = part.trim();
+    return s + (t.endsWith('x') ? Number(t.slice(0, -1)) * x : Number(t));
+  }, 0);
+}

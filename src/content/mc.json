@@ -8635,6 +8635,1086 @@
     "since": "2026-12-03"
   },
   {
+    "id": "xyz-137",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 3 timmar. En annan pump tömmer samma bassäng på 6 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "1,5 timmar",
+      "2 timmar",
+      "4,5 timmar",
+      "9 timmar"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/3 av bassängen per timme och den andra 1/6. Tillsammans 1/3 + 1/6 = 1/2 per timme, så hela bassängen tar 2 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-138",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 4 timmar. En annan pump tömmer samma bassäng på 12 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "3 timmar",
+      "4 timmar",
+      "8 timmar",
+      "16 timmar"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/4 av bassängen per timme och den andra 1/12. Tillsammans 1/4 + 1/12 = 1/3 per timme, så hela bassängen tar 3 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-139",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 6 timmar. En annan pump tömmer samma bassäng på 12 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "3 timmar",
+      "4 timmar",
+      "9 timmar",
+      "18 timmar"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/6 av bassängen per timme och den andra 1/12. Tillsammans 1/6 + 1/12 = 1/4 per timme, så hela bassängen tar 4 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-140",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 10 timmar. En annan pump tömmer samma bassäng på 15 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "5 timmar",
+      "6 timmar",
+      "12,5 timmar",
+      "25 timmar"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/10 av bassängen per timme och den andra 1/15. Tillsammans 1/10 + 1/15 = 1/6 per timme, så hela bassängen tar 6 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-141",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 12 timmar. En annan pump tömmer samma bassäng på 24 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "6 timmar",
+      "8 timmar",
+      "18 timmar",
+      "36 timmar"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/12 av bassängen per timme och den andra 1/24. Tillsammans 1/12 + 1/24 = 1/8 per timme, så hela bassängen tar 8 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-142",
+    "delprov": "XYZ",
+    "prompt": "En pump tömmer en bassäng på 20 timmar. En annan pump tömmer samma bassäng på 30 timmar. Hur lång tid tar det om båda pumparna arbetar samtidigt?",
+    "options": [
+      "10 timmar",
+      "12 timmar",
+      "25 timmar",
+      "50 timmar"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den första pumpen tömmer 1/20 av bassängen per timme och den andra 1/30. Tillsammans 1/20 + 1/30 = 1/12 per timme, så hela bassängen tar 12 timmar. Fällan är att ta medelvärdet; två pumpar måste gå fortare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-143",
+    "delprov": "XYZ",
+    "prompt": "2 liter sockerlösning med 10 % socker blandas med 3 liter sockerlösning med 20 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "14 %",
+      "15 %",
+      "16 %",
+      "30 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sockret är 0,2 + 0,6 = 0,8 liter i 5 liter: 0,8 / 5 = 0,16 = 16 %. Fällan är att ta medelvärdet av 10 % och 20 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-144",
+    "delprov": "XYZ",
+    "prompt": "1 liter sockerlösning med 40 % socker blandas med 4 liter sockerlösning med 15 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "20 %",
+      "27,5 %",
+      "35 %",
+      "55 %"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sockret är 0,4 + 0,6 = 1 liter i 5 liter: 1 / 5 = 0,2 = 20 %. Fällan är att ta medelvärdet av 40 % och 15 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-145",
+    "delprov": "XYZ",
+    "prompt": "3 liter sockerlösning med 30 % socker blandas med 1 liter sockerlösning med 50 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "35 %",
+      "40 %",
+      "45 %",
+      "80 %"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sockret är 0,9 + 0,5 = 1,4 liter i 4 liter: 1,4 / 4 = 0,35 = 35 %. Fällan är att ta medelvärdet av 30 % och 50 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-146",
+    "delprov": "XYZ",
+    "prompt": "4 liter sockerlösning med 5 % socker blandas med 6 liter sockerlösning med 25 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "13 %",
+      "15 %",
+      "17 %",
+      "30 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sockret är 0,2 + 1,5 = 1,7 liter i 10 liter: 1,7 / 10 = 0,17 = 17 %. Fällan är att ta medelvärdet av 5 % och 25 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-147",
+    "delprov": "XYZ",
+    "prompt": "5 liter sockerlösning med 12 % socker blandas med 15 liter sockerlösning med 32 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "17 %",
+      "22 %",
+      "27 %",
+      "44 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sockret är 0,6 + 4,8 = 5,4 liter i 20 liter: 5,4 / 20 = 0,27 = 27 %. Fällan är att ta medelvärdet av 12 % och 32 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-148",
+    "delprov": "XYZ",
+    "prompt": "6 liter sockerlösning med 20 % socker blandas med 2 liter sockerlösning med 60 % socker. Hur många procent socker har blandningen?",
+    "options": [
+      "30 %",
+      "40 %",
+      "50 %",
+      "80 %"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sockret är 1,2 + 1,2 = 2,4 liter i 8 liter: 2,4 / 8 = 0,3 = 30 %. Fällan är att ta medelvärdet av 20 % och 60 % fast mängderna är olika.",
+    "tags": [
+      "procent",
+      "blandning",
+      "viktat medelvärde"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-149",
+    "delprov": "XYZ",
+    "prompt": "Lisa är 4 gånger så gammal som sin dotter. Om 14 år är Lisa 2 gånger så gammal som dottern. Hur gammal är dottern nu?",
+    "options": [
+      "5",
+      "7",
+      "21",
+      "28"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Kalla dotterns ålder x. Då gäller 4x + 14 = 2(x + 14), alltså 2x = 14 och x = 7. Kontroll: 28 + 14 = 42 och 2 · 21 = 42.",
+    "tags": [
+      "algebra",
+      "ekvationer",
+      "ålder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-150",
+    "delprov": "XYZ",
+    "prompt": "Lisa är 5 gånger så gammal som sin dotter. Om 10 år är Lisa 3 gånger så gammal som dottern. Hur gammal är dottern nu?",
+    "options": [
+      "10",
+      "11",
+      "20",
+      "50"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Kalla dotterns ålder x. Då gäller 5x + 10 = 3(x + 10), alltså 2x = 20 och x = 10. Kontroll: 50 + 10 = 60 och 3 · 20 = 60.",
+    "tags": [
+      "algebra",
+      "ekvationer",
+      "ålder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-151",
+    "delprov": "XYZ",
+    "prompt": "Lisa är 5 gånger så gammal som sin dotter. Om 8 år är Lisa 3 gånger så gammal som dottern. Hur gammal är dottern nu?",
+    "options": [
+      "6",
+      "8",
+      "16",
+      "40"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Kalla dotterns ålder x. Då gäller 5x + 8 = 3(x + 8), alltså 2x = 16 och x = 8. Kontroll: 40 + 8 = 48 och 3 · 16 = 48.",
+    "tags": [
+      "algebra",
+      "ekvationer",
+      "ålder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-152",
+    "delprov": "XYZ",
+    "prompt": "Lisa är 4 gånger så gammal som sin dotter. Om 4 år är Lisa 3 gånger så gammal som dottern. Hur gammal är dottern nu?",
+    "options": [
+      "8",
+      "12",
+      "16",
+      "32"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Kalla dotterns ålder x. Då gäller 4x + 4 = 3(x + 4), alltså 1x = 8 och x = 8. Kontroll: 32 + 4 = 36 och 3 · 12 = 36.",
+    "tags": [
+      "algebra",
+      "ekvationer",
+      "ålder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-153",
+    "delprov": "XYZ",
+    "prompt": "Lisa är 3 gånger så gammal som sin dotter. Om 12 år är Lisa 2 gånger så gammal som dottern. Hur gammal är dottern nu?",
+    "options": [
+      "10",
+      "12",
+      "24",
+      "36"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Kalla dotterns ålder x. Då gäller 3x + 12 = 2(x + 12), alltså 1x = 12 och x = 12. Kontroll: 36 + 12 = 48 och 2 · 24 = 48.",
+    "tags": [
+      "algebra",
+      "ekvationer",
+      "ålder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-154",
+    "delprov": "XYZ",
+    "prompt": "Förenkla (x + 3)² − (x − 3)².",
+    "options": [
+      "18",
+      "6x",
+      "12x",
+      "12x + 18"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(x + 3)² = x² + 6x + 9 och (x − 3)² = x² − 6x + 9. Skillnaden är 6x − (−6x) = 12x. Fällan är att glömma dubbla produkten.",
+    "tags": [
+      "algebra",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-155",
+    "delprov": "XYZ",
+    "prompt": "Förenkla (x + 5)² − (x − 5)².",
+    "options": [
+      "0",
+      "50",
+      "10x",
+      "20x"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(x + 5)² = x² + 10x + 25 och (x − 5)² = x² − 10x + 25. Skillnaden är 10x − (−10x) = 20x. Fällan är att glömma dubbla produkten.",
+    "tags": [
+      "algebra",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-156",
+    "delprov": "XYZ",
+    "prompt": "Förenkla (x + 2)² − (x − 2)².",
+    "options": [
+      "8",
+      "4x",
+      "8x",
+      "8x + 8"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(x + 2)² = x² + 4x + 4 och (x − 2)² = x² − 4x + 4. Skillnaden är 4x − (−4x) = 8x. Fällan är att glömma dubbla produkten.",
+    "tags": [
+      "algebra",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-157",
+    "delprov": "XYZ",
+    "prompt": "Förenkla (x + 7)² − (x − 7)².",
+    "options": [
+      "0",
+      "98",
+      "14x",
+      "28x"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(x + 7)² = x² + 14x + 49 och (x − 7)² = x² − 14x + 49. Skillnaden är 14x − (−14x) = 28x. Fällan är att glömma dubbla produkten.",
+    "tags": [
+      "algebra",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-158",
+    "delprov": "XYZ",
+    "prompt": "En talföljd börjar 5, 9, 13, 17, … och ändras med lika mycket varje gång. Vilket är det 20:e talet?",
+    "options": [
+      "77",
+      "80",
+      "81",
+      "85"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Från första talet tar man 19 steg om 4: 5 + 76 = 81. Fällan är att ta 20 steg.",
+    "tags": [
+      "talföljder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-159",
+    "delprov": "XYZ",
+    "prompt": "En talföljd börjar 3, 10, 17, 24, … och ändras med lika mycket varje gång. Vilket är det 15:e talet?",
+    "options": [
+      "94",
+      "101",
+      "105",
+      "108"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Från första talet tar man 14 steg om 7: 3 + 98 = 101. Fällan är att ta 15 steg.",
+    "tags": [
+      "talföljder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-160",
+    "delprov": "XYZ",
+    "prompt": "En talföljd börjar 100, 94, 88, 82, … och ändras med lika mycket varje gång. Vilket är det 12:e talet?",
+    "options": [
+      "−72",
+      "28",
+      "34",
+      "40"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Från första talet tar man 11 steg om −6: 100 − 66 = 34. Fällan är att ta 12 steg.",
+    "tags": [
+      "talföljder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-161",
+    "delprov": "XYZ",
+    "prompt": "En talföljd börjar 2, 11, 20, 29, … och ändras med lika mycket varje gång. Vilket är det 30:e talet?",
+    "options": [
+      "254",
+      "263",
+      "270",
+      "272"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Från första talet tar man 29 steg om 9: 2 + 261 = 263. Fällan är att ta 30 steg.",
+    "tags": [
+      "talföljder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-162",
+    "delprov": "XYZ",
+    "prompt": "En talföljd börjar −8, −3, 2, 7, … och ändras med lika mycket varje gång. Vilket är det 25:e talet?",
+    "options": [
+      "107",
+      "112",
+      "117",
+      "125"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Från första talet tar man 24 steg om 5: −8 + 120 = 112. Fällan är att ta 25 steg.",
+    "tags": [
+      "talföljder"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-163",
+    "delprov": "XYZ",
+    "prompt": "3/5 av eleverna i en skola åker buss. Av dem som åker buss har 2/3 månadskort. Hur stor andel av alla elever åker buss och har månadskort?",
+    "options": [
+      "2/5",
+      "3/5",
+      "5/8",
+      "2/3"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andel av andel multipliceras: 3/5 · 2/3 = 6/15 = 2/5.",
+    "tags": [
+      "bråk",
+      "andel"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-164",
+    "delprov": "XYZ",
+    "prompt": "3/4 av eleverna i en skola åker buss. Av dem som åker buss har 1/6 månadskort. Hur stor andel av alla elever åker buss och har månadskort?",
+    "options": [
+      "1/8",
+      "1/6",
+      "2/5",
+      "3/4"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andel av andel multipliceras: 3/4 · 1/6 = 3/24 = 1/8.",
+    "tags": [
+      "bråk",
+      "andel"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-165",
+    "delprov": "XYZ",
+    "prompt": "2/5 av eleverna i en skola åker buss. Av dem som åker buss har 3/4 månadskort. Hur stor andel av alla elever åker buss och har månadskort?",
+    "options": [
+      "3/10",
+      "2/5",
+      "5/9",
+      "3/4"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andel av andel multipliceras: 2/5 · 3/4 = 6/20 = 3/10.",
+    "tags": [
+      "bråk",
+      "andel"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-166",
+    "delprov": "XYZ",
+    "prompt": "5/8 av eleverna i en skola åker buss. Av dem som åker buss har 2/5 månadskort. Hur stor andel av alla elever åker buss och har månadskort?",
+    "options": [
+      "1/4",
+      "2/5",
+      "7/13",
+      "5/8"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andel av andel multipliceras: 5/8 · 2/5 = 10/40 = 1/4.",
+    "tags": [
+      "bråk",
+      "andel"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-167",
+    "delprov": "XYZ",
+    "prompt": "4/7 av eleverna i en skola åker buss. Av dem som åker buss har 1/2 månadskort. Hur stor andel av alla elever åker buss och har månadskort?",
+    "options": [
+      "2/7",
+      "1/2",
+      "5/9",
+      "4/7"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andel av andel multipliceras: 4/7 · 1/2 = 4/14 = 2/7.",
+    "tags": [
+      "bråk",
+      "andel"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-168",
+    "delprov": "XYZ",
+    "prompt": "Hur långt är det mellan punkterna (1, 2) och (7, 10) i ett koordinatsystem?",
+    "options": [
+      "8",
+      "10",
+      "14",
+      "100"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Skillnaden i x är 6 och i y 8. Pythagoras sats: 6² + 8² = 100, så avståndet är 10. Fällan är att lägga ihop 6 och 8, eller att glömma roten.",
+    "tags": [
+      "geometri",
+      "koordinatsystem",
+      "pythagoras"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-169",
+    "delprov": "XYZ",
+    "prompt": "Hur långt är det mellan punkterna (−2, 3) och (3, 15) i ett koordinatsystem?",
+    "options": [
+      "13",
+      "15",
+      "17",
+      "169"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Skillnaden i x är 5 och i y 12. Pythagoras sats: 5² + 12² = 169, så avståndet är 13. Fällan är att lägga ihop 5 och 12, eller att glömma roten.",
+    "tags": [
+      "geometri",
+      "koordinatsystem",
+      "pythagoras"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-170",
+    "delprov": "XYZ",
+    "prompt": "Hur långt är det mellan punkterna (0, −4) och (9, 8) i ett koordinatsystem?",
+    "options": [
+      "13",
+      "15",
+      "21",
+      "225"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Skillnaden i x är 9 och i y 12. Pythagoras sats: 9² + 12² = 225, så avståndet är 15. Fällan är att lägga ihop 9 och 12, eller att glömma roten.",
+    "tags": [
+      "geometri",
+      "koordinatsystem",
+      "pythagoras"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-171",
+    "delprov": "XYZ",
+    "prompt": "Hur långt är det mellan punkterna (3, 1) och (11, 16) i ett koordinatsystem?",
+    "options": [
+      "17",
+      "19",
+      "23",
+      "289"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Skillnaden i x är 8 och i y 15. Pythagoras sats: 8² + 15² = 289, så avståndet är 17. Fällan är att lägga ihop 8 och 15, eller att glömma roten.",
+    "tags": [
+      "geometri",
+      "koordinatsystem",
+      "pythagoras"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-172",
+    "delprov": "XYZ",
+    "prompt": "Hur långt är det mellan punkterna (−5, −1) och (7, 8) i ett koordinatsystem?",
+    "options": [
+      "13",
+      "15",
+      "21",
+      "225"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Skillnaden i x är 12 och i y 9. Pythagoras sats: 12² + 9² = 225, så avståndet är 15. Fällan är att lägga ihop 12 och 9, eller att glömma roten.",
+    "tags": [
+      "geometri",
+      "koordinatsystem",
+      "pythagoras"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-173",
+    "delprov": "XYZ",
+    "prompt": "En rät linje går genom punkterna (1, 3) och (4, 9). Vad är linjens lutning (k-värde)?",
+    "options": [
+      "−2",
+      "1/2",
+      "2",
+      "12/5"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (9 − 3) / (4 − 1) = 6 / 3 = 2. Fällan är att dela x-skillnaden med y-skillnaden (1/2).",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-174",
+    "delprov": "XYZ",
+    "prompt": "En rät linje går genom punkterna (2, 7) och (6, −1). Vad är linjens lutning (k-värde)?",
+    "options": [
+      "−2",
+      "−1/2",
+      "3/4",
+      "2"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (−1 − 7) / (6 − 2) = −8 / 4 = −2. Fällan är att dela x-skillnaden med y-skillnaden (−1/2).",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-175",
+    "delprov": "XYZ",
+    "prompt": "En rät linje går genom punkterna (−1, 4) och (3, 6). Vad är linjens lutning (k-värde)?",
+    "options": [
+      "−1/2",
+      "1/2",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (6 − 4) / (3 − −1) = 2 / 4 = 1/2. Fällan är att dela x-skillnaden med y-skillnaden (2).",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-176",
+    "delprov": "XYZ",
+    "prompt": "En rät linje går genom punkterna (0, 5) och (5, −10). Vad är linjens lutning (k-värde)?",
+    "options": [
+      "−3",
+      "−1",
+      "−1/3",
+      "3"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (−10 − 5) / (5 − 0) = −15 / 5 = −3. Fällan är att dela x-skillnaden med y-skillnaden (−1/3).",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-177",
+    "delprov": "XYZ",
+    "prompt": "En rät linje går genom punkterna (2, 1) och (8, −3). Vad är linjens lutning (k-värde)?",
+    "options": [
+      "−3/2",
+      "−2/3",
+      "−1/5",
+      "2/3"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (−3 − 1) / (8 − 2) = −4 / 6 = −2/3. Fällan är att dela x-skillnaden med y-skillnaden (−3/2).",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-178",
+    "delprov": "XYZ",
+    "prompt": "I en likbent triangel är vinkeln mellan de två lika långa sidorna 40°. Hur stor är var och en av de andra två vinklarna?",
+    "options": [
+      "20°",
+      "40°",
+      "70°",
+      "140°"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − 40°) / 2 = 70°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-179",
+    "delprov": "XYZ",
+    "prompt": "I en likbent triangel är vinkeln mellan de två lika långa sidorna 70°. Hur stor är var och en av de andra två vinklarna?",
+    "options": [
+      "35°",
+      "55°",
+      "70°",
+      "110°"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − 70°) / 2 = 55°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-180",
+    "delprov": "XYZ",
+    "prompt": "I en likbent triangel är vinkeln mellan de två lika långa sidorna 100°. Hur stor är var och en av de andra två vinklarna?",
+    "options": [
+      "40°",
+      "50°",
+      "80°",
+      "100°"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − 100°) / 2 = 40°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-181",
+    "delprov": "XYZ",
+    "prompt": "I en likbent triangel är vinkeln mellan de två lika långa sidorna 24°. Hur stor är var och en av de andra två vinklarna?",
+    "options": [
+      "12°",
+      "24°",
+      "78°",
+      "156°"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − 24°) / 2 = 78°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-182",
+    "delprov": "XYZ",
+    "prompt": "I en likbent triangel är vinkeln mellan de två lika långa sidorna 130°. Hur stor är var och en av de andra två vinklarna?",
+    "options": [
+      "25°",
+      "50°",
+      "65°",
+      "130°"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Vinkelsumman i en triangel är 180°. De två basvinklarna är lika stora: (180° − 130°) / 2 = 25°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-183",
+    "delprov": "XYZ",
+    "prompt": "En vara kostar 500 kr. Priset sänks med 20 % och höjs sedan med 20 %. Vad kostar varan nu?",
+    "options": [
+      "400 kr",
+      "480 kr",
+      "500 kr",
+      "520 kr"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Efter sänkningen kostar varan 500 · 0,8 = 400 kr. Höjningen räknas på det lägre priset: 400 · 1,2 = 480 kr. Fällan är att tro att priset blir som förut.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-184",
+    "delprov": "XYZ",
+    "prompt": "En vara kostar 1000 kr. Priset sänks med 10 % och höjs sedan med 10 %. Vad kostar varan nu?",
+    "options": [
+      "890 kr",
+      "900 kr",
+      "990 kr",
+      "1000 kr"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Efter sänkningen kostar varan 1000 · 0,9 = 900 kr. Höjningen räknas på det lägre priset: 900 · 1,1 = 990 kr. Fällan är att tro att priset blir som förut.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-185",
+    "delprov": "XYZ",
+    "prompt": "En vara kostar 800 kr. Priset sänks med 50 % och höjs sedan med 50 %. Vad kostar varan nu?",
+    "options": [
+      "400 kr",
+      "600 kr",
+      "800 kr",
+      "1000 kr"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Efter sänkningen kostar varan 800 · 0,5 = 400 kr. Höjningen räknas på det lägre priset: 400 · 1,5 = 600 kr. Fällan är att tro att priset blir som förut.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-186",
+    "delprov": "XYZ",
+    "prompt": "En vara kostar 200 kr. Priset sänks med 30 % och höjs sedan med 30 %. Vad kostar varan nu?",
+    "options": [
+      "140 kr",
+      "162 kr",
+      "182 kr",
+      "200 kr"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Efter sänkningen kostar varan 200 · 0,7 = 140 kr. Höjningen räknas på det lägre priset: 140 · 1,3 = 182 kr. Fällan är att tro att priset blir som förut.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-187",
+    "delprov": "XYZ",
+    "prompt": "En vara kostar 2000 kr. Priset sänks med 40 % och höjs sedan med 40 %. Vad kostar varan nu?",
+    "options": [
+      "1200 kr",
+      "1680 kr",
+      "2000 kr",
+      "2320 kr"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Efter sänkningen kostar varan 2000 · 0,6 = 1200 kr. Höjningen räknas på det lägre priset: 1200 · 1,4 = 1680 kr. Fällan är att tro att priset blir som förut.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-188",
+    "delprov": "XYZ",
+    "prompt": "Ett akvarium är 50 cm långt, 30 cm brett och 40 cm högt. Hur många liter rymmer det?",
+    "options": [
+      "6 liter",
+      "60 liter",
+      "600 liter",
+      "6000 liter"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Volymen är 50 · 30 · 40 = 60 000 cm³. En liter är 1 dm³ = 1 000 cm³, så det blir 60 000 / 1 000 = 60 liter.",
+    "tags": [
+      "geometri",
+      "volym",
+      "enheter"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-189",
+    "delprov": "XYZ",
+    "prompt": "Ett akvarium är 80 cm långt, 40 cm brett och 50 cm högt. Hur många liter rymmer det?",
+    "options": [
+      "0,16 liter",
+      "1,6 liter",
+      "16 liter",
+      "160 liter"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Volymen är 80 · 40 · 50 = 160 000 cm³. En liter är 1 dm³ = 1 000 cm³, så det blir 160 000 / 1 000 = 160 liter.",
+    "tags": [
+      "geometri",
+      "volym",
+      "enheter"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-190",
+    "delprov": "XYZ",
+    "prompt": "Ett akvarium är 60 cm långt, 25 cm brett och 30 cm högt. Hur många liter rymmer det?",
+    "options": [
+      "4,5 liter",
+      "45 liter",
+      "450 liter",
+      "4500 liter"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Volymen är 60 · 25 · 30 = 45 000 cm³. En liter är 1 dm³ = 1 000 cm³, så det blir 45 000 / 1 000 = 45 liter.",
+    "tags": [
+      "geometri",
+      "volym",
+      "enheter"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-191",
+    "delprov": "XYZ",
+    "prompt": "Ett akvarium är 120 cm långt, 50 cm brett och 40 cm högt. Hur många liter rymmer det?",
+    "options": [
+      "0,24 liter",
+      "2,4 liter",
+      "24 liter",
+      "240 liter"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Volymen är 120 · 50 · 40 = 240 000 cm³. En liter är 1 dm³ = 1 000 cm³, så det blir 240 000 / 1 000 = 240 liter.",
+    "tags": [
+      "geometri",
+      "volym",
+      "enheter"
+    ],
+    "since": "2026-12-20"
+  },
+  {
+    "id": "xyz-192",
+    "delprov": "XYZ",
+    "prompt": "Ett akvarium är 40 cm långt, 40 cm brett och 25 cm högt. Hur många liter rymmer det?",
+    "options": [
+      "4 liter",
+      "40 liter",
+      "400 liter",
+      "4000 liter"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Volymen är 40 · 40 · 25 = 40 000 cm³. En liter är 1 dm³ = 1 000 cm³, så det blir 40 000 / 1 000 = 40 liter.",
+    "tags": [
+      "geometri",
+      "volym",
+      "enheter"
+    ],
+    "since": "2026-12-20"
+  },
+  {
     "id": "nog-001",
     "delprov": "NOG",
     "prompt": "Vad är x?",

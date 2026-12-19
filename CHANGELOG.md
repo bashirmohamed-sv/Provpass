@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 19 december 2026 – Fler uppgifter i Matteproblem
+
+- 56 nya uppgifter i Matteproblem. Nu finns 192 uppgifter i stället för 136, så det dröjer längre innan du känner igen dem.
+- Tio nya sorters uppgifter: två pumpar som arbetar samtidigt, blandning av två lösningar, åldersgåtor, förenkling med kvadreringsreglerna, talföljder, andel av en andel, avstånd och lutning mellan två punkter, vinklar i en likbent triangel, ett pris som först sänks och sedan höjs, och hur många liter ett akvarium rymmer.
+- Alla svar är uträknade och dubbelkollade av datorn. Felsvaren bygger på vanliga misstag, och förklaringen efter svaret säger vilken fälla det var.
+- De nya uppgifterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler uppgifter i Jämför storlekar. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Matteproblem några gånger. Säg till om en fråga är oklar, om ett felsvar faktiskt går att försvara, eller om en förklaring är svår att följa.
+
 ## 18 december 2026 – Fler ordfrågor
 
 - 80 nya ord i Ordförståelse. Nu finns 476 ordfrågor i stället för 396, så det dröjer längre innan du känner igen dem.
