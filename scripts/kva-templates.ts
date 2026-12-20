@@ -586,3 +586,231 @@ export function generateDraftsExtra(): KvaDraft[] {
 
   return out;
 }
+
+/**
+ * Tredje omgången (tillagd 2026-12-20): kvadrerings- och konjugatregeln i huvudräkning,
+ * absolutbelopp, medelhastighet, arbete och omvänd proportionalitet, ränta på ränta,
+ * potens- och rotregler, vinklar i månghörningar och på klockan, skalning av area och
+ * volym, andelar i grupper av okänd storlek, heltal i följd, sannolikhet, funktioner och
+ * bråkräkning. Läggs sist så att äldre id:n inte flyttas. Alla svar räknas fram av koden,
+ * och mallens förväntade svar kontrolleras där det finns.
+ */
+export const KVA_EXTRA2_SINCE = '2026-12-21';
+export function generateDraftsExtra2(): KvaDraft[] {
+  const out: KvaDraft[] = [];
+  const add = (d: Omit<KvaDraft, 'since'>) => out.push({ ...d, since: KVA_EXTRA2_SINCE });
+  const range = (lo: number, hi: number) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  const g: number[] = [];
+  for (let v = -6; v <= 6; v += 0.25) g.push(v);
+  const onGrid = (ok: (x: number, y: number) => boolean, f: (x: number, y: number) => [number, number]) => {
+    const s: Array<[number, number]> = [];
+    for (const x of g) for (const y of g) if (ok(x, y)) s.push(f(x, y));
+    return s;
+  };
+
+  // 27. Konjugat- och kvadreringsregeln i huvudräkning.
+  const sq: Array<[string, number, string, number, string, KvaAnswer]> = [
+    ['99 · 101', 99 * 101, '100²', 100 ** 2, `(100 − 1)(100 + 1) = 100² − 1² = ${fmt(99 * 101)}.`, 'B'],
+    ['51²', 51 ** 2, '50² + 100', 50 ** 2 + 100, `(50 + 1)² = 50² + 2 · 50 · 1 + 1 = ${fmt(51 ** 2)}, alltså 1 mer än 50² + 100 = ${fmt(50 ** 2 + 100)}.`, 'A'],
+    ['48 · 52', 48 * 52, '2 496', 2496, `(50 − 2)(50 + 2) = 50² − 2² = 2 500 − 4 = ${fmt(48 * 52)}.`, 'C'],
+    ['29²', 29 ** 2, '30² − 60', 30 ** 2 - 60, `(30 − 1)² = 30² − 2 · 30 · 1 + 1 = ${fmt(29 ** 2)}, alltså 1 mer än 30² − 60 = ${fmt(30 ** 2 - 60)}.`, 'A'],
+    ['75² − 25²', 75 ** 2 - 25 ** 2, '5 000', 5000, `a² − b² = (a − b)(a + b), så 75² − 25² = 50 · 100 = ${fmt(75 ** 2 - 25 ** 2)}.`, 'C'],
+    ['201² − 199²', 201 ** 2 - 199 ** 2, '1 000', 1000, `(201 − 199)(201 + 199) = 2 · 400 = ${fmt(201 ** 2 - 199 ** 2)}.`, 'B'],
+  ];
+  for (const [i1, v1, i2, v2, ex, exp] of sq) add({ premise: '', quantityI: i1, quantityII: i2, difficulty: 3, explanation: ex, tags: ['aritmetik', 'kvadreringsregler'], samples: [[v1, v2]], expected: exp });
+
+  // 28. Absolutbelopp. Facit räknas fram på ett rutnät eller för alla lösningar.
+  add({ premise: 'x < 3', quantityI: '|x − 3|', quantityII: '3 − x', difficulty: 3, explanation: 'När x < 3 är x − 3 negativt. Absolutbeloppet byter då tecken: |x − 3| = −(x − 3) = 3 − x.', tags: ['algebra', 'absolutbelopp'], samples: realSamples(-10, 3).map((x) => [Math.abs(x - 3), 3 - x]), expected: 'C' });
+  add({ premise: '', quantityI: '|x + y|', quantityII: '|x| + |y|', difficulty: 4, explanation: 'x = 2, y = 3 ger 5 mot 5, men x = 2, y = −3 ger 1 mot 5. I kan aldrig bli större, men både "mindre" och "lika" är möjligt.', tags: ['algebra', 'absolutbelopp'], samples: onGrid(() => true, (x, y) => [Math.abs(x + y), Math.abs(x) + Math.abs(y)]), expected: 'D' });
+  add({ premise: 'x < 0', quantityI: '|x|', quantityII: 'x', difficulty: 2, explanation: 'Absolutbeloppet är aldrig negativt, men x är negativt. Till exempel |−2| = 2 > −2.', tags: ['algebra', 'absolutbelopp'], samples: realSamples(-10, 0).map((x) => [Math.abs(x), x]), expected: 'A' });
+  add({ premise: '|x| < 2', quantityI: 'x²', quantityII: '4', difficulty: 3, explanation: 'x ligger mellan −2 och 2, så x² är mindre än 2² = 4.', tags: ['algebra', 'absolutbelopp'], samples: realSamples(-2, 2).map((x) => [x * x, 4]), expected: 'B' });
+  add({ premise: '|x − 1| = 3', quantityI: 'x', quantityII: '0', difficulty: 3, explanation: 'Avståndet från x till 1 är 3, så x = 4 eller x = −2.', tags: ['algebra', 'absolutbelopp'], samples: [4, -2].map((x) => { if (Math.abs(x - 1) !== 3) throw new Error('Fel i absolutbeloppsmallen'); return [x, 0] as [number, number]; }), expected: 'D' });
+  add({ premise: '|x| > |y|', quantityI: 'x', quantityII: 'y', difficulty: 4, explanation: 'x = 3, y = 1 ger I större, men x = −3, y = 1 ger II större. Absolutbeloppet säger bara hur långt från noll talen ligger.', tags: ['algebra', 'absolutbelopp'], samples: onGrid((x, y) => Math.abs(x) > Math.abs(y), (x, y) => [x, y]), expected: 'D' });
+  add({ premise: '|x| > |y|', quantityI: 'x²', quantityII: 'y²', difficulty: 3, explanation: 'x² = |x|² och y² = |y|². Eftersom |x| > |y| ≥ 0 är x² > y².', tags: ['algebra', 'absolutbelopp'], samples: onGrid((x, y) => Math.abs(x) > Math.abs(y), (x, y) => [x * x, y * y]), expected: 'A' });
+
+  // 29. Medelhastighet = hela sträckan / hela tiden (inte medelvärdet av farterna).
+  {
+    const t = 30 / 15 + 30 / 10;
+    add({ premise: 'Lisa cyklar 30 km till sjön med farten 15 km/h och lika långt hem med farten 10 km/h.', quantityI: 'Medelhastigheten för hela resan i km/h', quantityII: '12,5', difficulty: 4, explanation: `Dit tar 2 h och hem 3 h. Hela resan är 60 km på ${fmt(t)} h, alltså ${fmt(60 / t)} km/h. Hon cyklar längre tid med den lägre farten, så medelhastigheten blir under 12,5.`, tags: ['hastighet', 'medelvärde'], samples: [[60 / t, 12.5]], expected: 'B' });
+  }
+  add({ premise: 'En bil kör i 1 timme med farten 60 km/h och sedan i 1 timme med farten 100 km/h.', quantityI: 'Medelhastigheten i km/h', quantityII: '80', difficulty: 3, explanation: `Bilen kör 60 + 100 = 160 km på 2 timmar: ${fmt(160 / 2)} km/h. Här blir det medelvärdet av farterna, eftersom bilen kör lika lång tid med båda.`, tags: ['hastighet', 'medelvärde'], samples: [[(60 + 100) / 2, 80]], expected: 'C' });
+  {
+    const t = 60 / 60 + 60 / 100;
+    add({ premise: 'En bil kör 60 km med farten 60 km/h och sedan 60 km till med farten 100 km/h.', quantityI: 'Medelhastigheten i km/h', quantityII: '80', difficulty: 4, explanation: `Första delen tar 1 h och andra ${fmt(60 / 100)} h. 120 km på ${fmt(t)} h ger ${fmt(120 / t)} km/h. Bilen kör längre tid med den lägre farten.`, tags: ['hastighet', 'medelvärde'], samples: [[120 / t, 80]], expected: 'B' });
+  }
+  {
+    // Simulera mötet minut för minut för att kontrollera formeln 300 / (80 + 70).
+    let min = 0;
+    while (80 * (min / 60) + 70 * (min / 60) < 300) min++;
+    add({ premise: 'Två tåg kör mot varandra från två städer som ligger 300 km isär. Det ena kör 80 km/h och det andra 70 km/h.', quantityI: 'Antal timmar tills tågen möts', quantityII: '2', difficulty: 3, explanation: 'Avståndet minskar med 80 + 70 = 150 km varje timme. 300 km tar då 300/150 = 2 timmar.', tags: ['hastighet', 'textuppgift'], samples: [[min / 60, 2]], expected: 'C' });
+  }
+
+  // 30. Arbete och omvänd proportionalitet.
+  add({ premise: '6 personer målar ett staket på 4 timmar. Alla arbetar lika fort.', quantityI: 'Antal timmar det tar för 8 personer', quantityII: '3', difficulty: 2, explanation: `Jobbet är 6 · 4 = 24 persontimmar. 8 personer behöver 24/8 = ${fmt(24 / 8)} timmar.`, tags: ['proportionalitet', 'textuppgift'], samples: [[(6 * 4) / 8, 3]], expected: 'C' });
+  {
+    const perMachine = 3 / (3 * 3); // skruvar per maskin och minut
+    add({ premise: '3 maskiner tillverkar tillsammans 3 skruvar på 3 minuter.', quantityI: 'Antal minuter det tar för 6 maskiner att tillverka 6 skruvar', quantityII: '6', difficulty: 4, explanation: `Varje maskin gör en skruv på 3 minuter. 6 maskiner gör då 6 skruvar på ${fmt(6 / (6 * perMachine))} minuter.`, tags: ['proportionalitet', 'textuppgift'], samples: [[6 / (6 * perMachine), 6]], expected: 'B' });
+  }
+  add({ premise: 'En kran fyller ett badkar på 6 minuter. En annan kran fyller det på 3 minuter.', quantityI: 'Antal minuter det tar med båda kranarna öppna', quantityII: '4,5', difficulty: 3, explanation: `På en minut fylls 1/6 + 1/3 = 1/2 av karet, så det tar ${fmt(1 / (1 / 6 + 1 / 3))} minuter. 4,5 är medelvärdet av tiderna, men två kranar går snabbare än den snabbaste ensam.`, tags: ['proportionalitet', 'arbete tillsammans'], samples: [[1 / (1 / 6 + 1 / 3), 4.5]], expected: 'B' });
+  add({ premise: '4 personer bär 120 stolar på 30 minuter. Alla bär lika fort.', quantityI: 'Antal stolar som 2 personer bär på 60 minuter', quantityII: '120', difficulty: 3, explanation: `En person bär 120/4 = 30 stolar på 30 minuter, alltså 60 stolar på en timme. 2 personer bär ${fmt(2 * 60)} stolar på 60 minuter.`, tags: ['proportionalitet', 'textuppgift'], samples: [[(120 / 4 / 30) * 2 * 60, 120]], expected: 'C' });
+
+  // 31. Ränta på ränta. Saldot räknas fram år för år.
+  const grow = (start: number, rate: number, years: number) => { let s = start; for (let y = 0; y < years; y++) s += s * rate; return s; };
+  add({ premise: 'Du sätter in 1 000 kr på ett konto med 5 % ränta per år. Räntan läggs till på kontot varje år.', quantityI: 'Saldot efter 2 år i kronor', quantityII: '1 100', difficulty: 3, explanation: `Första året blir det 1 050 kr. Andra årets ränta räknas på 1 050 kr: 1 050 · 1,05 = ${fmt(grow(1000, 0.05, 2))} kr.`, tags: ['procent', 'ränta'], samples: [[grow(1000, 0.05, 2), 1100]], expected: 'A' });
+  {
+    let years = 0;
+    while (grow(1000, 0.1, years) < 2000) years++;
+    add({ premise: '1 000 kr växer med 10 % per år, och räntan läggs till varje år.', quantityI: 'Antal hela år tills beloppet är minst 2 000 kr', quantityII: '7', difficulty: 4, explanation: `Efter 7 år är beloppet ${fmt(Math.round(grow(1000, 0.1, 7)))} kr (avrundat), efter 8 år ${fmt(Math.round(grow(1000, 0.1, 8)))} kr. Det tar alltså ${years} år.`, tags: ['procent', 'ränta'], samples: [[years, 7]], expected: 'A' });
+  }
+  add({ premise: 'Ett belopp minskar med 20 % per år i två år.', quantityI: 'Den sammanlagda minskningen i procent', quantityII: '40', difficulty: 3, explanation: `Kvar blir 0,8 · 0,8 = ${fmt(0.8 * 0.8)} av beloppet, alltså en minskning med ${fmt(100 - 64)} %. Andra årets minskning räknas på ett mindre belopp.`, tags: ['procent', 'förändringsfaktor'], samples: [100, 500, 2000].map((s) => [((s - grow(s, -0.2, 2)) / s) * 100, 40] as [number, number]), expected: 'B' });
+  {
+    const samples: Array<[number, number]> = [];
+    for (const x of range(1, 60)) for (const y of range(1, 60)) samples.push([100 - 100 * (1 - x / 100) * (1 - y / 100), x + y]);
+    add({ premise: 'En vara får först x % rabatt och sedan y % rabatt på det nya priset. x och y är positiva.', quantityI: 'Den sammanlagda rabatten i procent', quantityII: 'x + y', difficulty: 4, explanation: 'Den andra rabatten räknas på ett lägre pris och ger därför färre kronor. Till exempel ger 10 % och 10 % sammanlagt 100 − 90 · 0,9 = 19 %, inte 20 %.', tags: ['procent', 'förändringsfaktor'], samples, expected: 'B' });
+  }
+
+  // 32. Potens- och rotregler.
+  const pw: Array<[string, number, string, number, string, KvaAnswer, Difficulty]> = [
+    ['√16 + √9', Math.sqrt(16) + Math.sqrt(9), '√(16 + 9)', Math.sqrt(16 + 9), '√16 + √9 = 4 + 3 = 7, men √(16 + 9) = √25 = 5. Roten av en summa är inte summan av rötterna.', 'A', 2],
+    ['√2 · √8', Math.sqrt(2) * Math.sqrt(8), '4', 4, '√2 · √8 = √16 = 4.', 'C', 2],
+    ['3²⁰', 3 ** 20, '9¹⁰', 9 ** 10, '9¹⁰ = (3²)¹⁰ = 3²⁰.', 'C', 3],
+    ['2³⁰', 2 ** 30, '3²⁰', 3 ** 20, '2³⁰ = (2³)¹⁰ = 8¹⁰ och 3²⁰ = (3²)¹⁰ = 9¹⁰. Samma exponent, så den större basen ger störst värde.', 'B', 4],
+    ['0,9²', 0.9 ** 2, '0,9', 0.9, '0,9² = 0,81. Ett tal mellan 0 och 1 blir mindre när det multipliceras med sig självt.', 'B', 2],
+    ['(−0,5)³', (-0.5) ** 3, '(−0,5)²', (-0.5) ** 2, '(−0,5)³ = −0,125 är negativt och (−0,5)² = 0,25 är positivt.', 'B', 3],
+    ['5⁰', 5 ** 0, '0⁵', 0 ** 5, 'Varje tal skilt från noll upphöjt till 0 är 1. 0⁵ = 0.', 'A', 2],
+    ['√0,09', Math.sqrt(0.09), '0,03', 0.03, '0,3 · 0,3 = 0,09, så √0,09 = 0,3.', 'A', 3],
+    ['2⁻¹ + 2⁻¹', 2 ** -1 + 2 ** -1, '2⁰', 2 ** 0, '2⁻¹ = 1/2, och 1/2 + 1/2 = 1 = 2⁰.', 'C', 3],
+    ['2¹⁰⁰ + 2¹⁰⁰', 2 ** 100 + 2 ** 100, '2¹⁰¹', 2 ** 101, '2¹⁰⁰ + 2¹⁰⁰ = 2 · 2¹⁰⁰ = 2¹⁰¹.', 'C', 4],
+    ['10⁵ − 10⁴', 10 ** 5 - 10 ** 4, '10¹', 10, '10⁵ − 10⁴ = 100 000 − 10 000 = 90 000. Exponenter subtraheras bara vid division.', 'A', 3],
+    ['3√2', 3 * Math.sqrt(2), '2√3', 2 * Math.sqrt(3), 'Jämför kvadraterna: (3√2)² = 9 · 2 = 18 och (2√3)² = 4 · 3 = 12.', 'A', 4],
+    ['√50', Math.sqrt(50), '5√2', 5 * Math.sqrt(2), '√50 = √(25 · 2) = √25 · √2 = 5√2.', 'C', 3],
+    ['∛27 + ∛8', Math.cbrt(27) + Math.cbrt(8), '∛35', Math.cbrt(35), '∛27 + ∛8 = 3 + 2 = 5, men ∛35 ligger mellan 3 och 4 eftersom 3³ = 27 och 4³ = 64.', 'A', 4],
+  ];
+  for (const [i1, v1, i2, v2, ex, exp, d] of pw) add({ premise: '', quantityI: i1, quantityII: i2, difficulty: d, explanation: ex, tags: ['potenser', 'rötter'], samples: [[v1, v2]], expected: exp });
+
+  // 33. Vinklar i månghörningar och mellan klockans visare.
+  const angleSum = (n: number) => (n - 2) * 180;
+  add({ premise: '', quantityI: 'Vinkelsumman i en femhörning, i grader', quantityII: '500', difficulty: 3, explanation: `En femhörning kan delas i 3 trianglar: 3 · 180° = ${angleSum(5)}°.`, tags: ['geometri', 'vinklar'], samples: [[angleSum(5), 500]], expected: 'A' });
+  add({ premise: '', quantityI: 'Varje vinkel i en regelbunden sexhörning, i grader', quantityII: '120', difficulty: 3, explanation: `Vinkelsumman är 4 · 180° = 720°, och 720°/6 = ${angleSum(6) / 6}°.`, tags: ['geometri', 'vinklar'], samples: [[angleSum(6) / 6, 120]], expected: 'C' });
+  add({ premise: '', quantityI: 'Varje vinkel i en regelbunden åttahörning, i grader', quantityII: '140', difficulty: 4, explanation: `Vinkelsumman är 6 · 180° = 1 080°, och 1 080°/8 = ${angleSum(8) / 8}°.`, tags: ['geometri', 'vinklar'], samples: [[angleSum(8) / 8, 140]], expected: 'B' });
+  const clock = (h: number, m: number) => { const d = Math.abs((30 * (h % 12) + 0.5 * m) - 6 * m); return Math.min(d, 360 - d); };
+  add({ premise: '', quantityI: 'Den minsta vinkeln mellan klockans visare kl. 15.30, i grader', quantityII: '90', difficulty: 4, explanation: `Minutvisaren pekar på 6 (180°). Timvisaren har gått halvvägs från 3 till 4: 90° + 15° = 105°. Skillnaden är ${clock(15, 30)}°.`, tags: ['geometri', 'vinklar'], samples: [[clock(15, 30), 90]], expected: 'B' });
+  add({ premise: '', quantityI: 'Den minsta vinkeln mellan klockans visare kl. 9.00, i grader', quantityII: '90', difficulty: 2, explanation: `Mellan två siffror på urtavlan är det 360°/12 = 30°. Från 9 till 12 är det 3 steg: ${clock(9, 0)}°.`, tags: ['geometri', 'vinklar'], samples: [[clock(9, 0), 90]], expected: 'C' });
+
+  // 34. Skalning av längd, area och volym.
+  add({ premise: 'En kvadrats sida fördubblas.', quantityI: 'Den nya arean delat med den gamla', quantityII: '3', difficulty: 3, explanation: 'Arean växer med kvadraten på skalan: 2² = 4.', tags: ['geometri', 'skala'], samples: realSamples(0, 20).map((s) => [(2 * s) ** 2 / s ** 2, 3]), expected: 'A' });
+  add({ premise: 'En kubs sida tredubblas.', quantityI: 'Den nya volymen delat med den gamla', quantityII: '9', difficulty: 3, explanation: 'Volymen växer med kuben på skalan: 3³ = 27.', tags: ['geometri', 'skala'], samples: realSamples(0, 20).map((s) => [(3 * s) ** 3 / s ** 3, 9]), expected: 'A' });
+  add({ premise: 'En cirkels radie ökar med 10 %.', quantityI: 'Antal procent som arean ökar', quantityII: '20', difficulty: 4, explanation: `Arean multipliceras med 1,1² = ${fmt(1.1 * 1.1)}, alltså en ökning med 21 %.`, tags: ['geometri', 'skala'], samples: realSamples(0, 10).map((r) => [((Math.PI * (1.1 * r) ** 2) / (Math.PI * r * r) - 1) * 100, 20]), expected: 'A' });
+  add({ premise: 'En rektangels längd ökar med 20 % och bredden minskar med 20 %.', quantityI: 'Den nya arean i procent av den gamla', quantityII: '100', difficulty: 3, explanation: `Arean multipliceras med 1,2 · 0,8 = ${fmt(1.2 * 0.8)}, alltså 96 % av den gamla.`, tags: ['geometri', 'area'], samples: [[3, 5], [10, 2], [7, 7]].map(([l, b]) => [((1.2 * l * 0.8 * b) / (l * b)) * 100, 100] as [number, number]), expected: 'B' });
+  add({ premise: '', quantityI: 'Arean av en triangel med basen 8 cm och höjden 5 cm', quantityII: 'Arean av en rektangel med sidorna 4 cm och 5 cm', difficulty: 2, explanation: `Triangeln: 8 · 5 / 2 = ${(8 * 5) / 2} cm². Rektangeln: 4 · 5 = ${4 * 5} cm².`, tags: ['geometri', 'area'], samples: [[(8 * 5) / 2, 4 * 5]], expected: 'C' });
+
+  // 35. Andelar i grupper vars storlek inte är känd.
+  {
+    const sizes = range(1, 8).map((k) => k * 5);
+    const count: Array<[number, number]> = [];
+    const mix: Array<[number, number]> = [];
+    for (const a of sizes) for (const b of sizes) {
+      count.push([0.6 * a, 0.4 * b]);
+      mix.push([((0.6 * a + 0.4 * b) / (a + b)) * 100, 50]);
+    }
+    add({ premise: 'I klass A är 60 % av eleverna flickor. I klass B är 40 % flickor.', quantityI: 'Antalet flickor i klass A', quantityII: 'Antalet flickor i klass B', difficulty: 3, explanation: 'Vi vet inte hur stora klasserna är. 20 elever i varje klass ger 12 mot 8 flickor, men 10 elever i A och 30 i B ger 6 mot 12.', tags: ['procent', 'andel'], samples: count, expected: 'D' });
+    add({ premise: 'I klass A är 60 % av eleverna flickor och i klass B 40 %.', quantityI: 'Andelen flickor i de två klasserna tillsammans, i procent', quantityII: '50', difficulty: 4, explanation: 'Det beror på klassernas storlek. Lika stora klasser ger 50 %. Om A har 30 elever och B 10 blir det (18 + 4)/40 = 55 %.', tags: ['procent', 'andel'], samples: mix, expected: 'D' });
+    add({ premise: 'I klass A är 60 % av eleverna flickor och i klass B 40 %. Klasserna har lika många elever.', quantityI: 'Andelen flickor i de två klasserna tillsammans, i procent', quantityII: '50', difficulty: 3, explanation: 'Med n elever i varje klass finns 0,6n + 0,4n = n flickor bland 2n elever, alltså 50 %.', tags: ['procent', 'andel'], samples: sizes.map((n) => [((0.6 * n + 0.4 * n) / (2 * n)) * 100, 50] as [number, number]), expected: 'C' });
+  }
+  {
+    const samples: Array<[number, number]> = [];
+    for (const k of [20, 40, 60, 80]) for (const t of [20, 40, 60, 80]) samples.push([0.1 * k, 0.2 * t]);
+    add({ premise: 'Priset på en påse kaffe höjs med 10 % och priset på en påse te med 20 %.', quantityI: 'Kaffets prisökning i kronor', quantityII: 'Teets prisökning i kronor', difficulty: 3, explanation: 'Ökningen i kronor beror på vad varorna kostade från början. Kaffe för 80 kr ökar med 8 kr, te för 20 kr bara med 4 kr. Te för 80 kr ökar däremot med 16 kr.', tags: ['procent', 'andel'], samples, expected: 'D' });
+  }
+
+  // 36. Heltal. Facit räknas fram genom uppräkning.
+  {
+    const s: Array<[number, number]> = [];
+    for (const x of range(-30, 30)) { const y = 7 - x; if (x > y) s.push([x, 4]); }
+    add({ premise: 'x och y är heltal, x + y = 7 och x > y.', quantityI: 'x', quantityII: '4', difficulty: 4, explanation: 'x är större än hälften av 7, alltså minst 4. x = 4 och y = 3 ger lika, men x = 5 och y = 2 ger I större.', tags: ['heltal', 'olikheter'], samples: s, expected: 'D' });
+  }
+  add({ premise: 'a, b och c är tre heltal i följd och a < b < c.', quantityI: 'a + c', quantityII: '2b', difficulty: 3, explanation: 'a = b − 1 och c = b + 1, så a + c = 2b.', tags: ['heltal', 'algebra'], samples: range(-20, 20).map((b) => [(b - 1) + (b + 1), 2 * b]), expected: 'C' });
+  {
+    const s: Array<[number, number]> = [];
+    for (const n of range(-50, 50)) if (n + (n + 1) + (n + 2) === 48) s.push([n + 2, 17]);
+    add({ premise: 'Summan av tre heltal i följd är 48.', quantityI: 'Det största av talen', quantityII: '17', difficulty: 2, explanation: 'Det mittersta talet är 48/3 = 16, så talen är 15, 16 och 17.', tags: ['heltal', 'algebra'], samples: s, expected: 'C' });
+  }
+  {
+    const s: Array<[number, number]> = [];
+    for (const n of range(-50, 50)) if (4 * n + 6 === 50) s.push([n, 12]);
+    add({ premise: 'Summan av fyra heltal i följd är 50.', quantityI: 'Det minsta av talen', quantityII: '12', difficulty: 3, explanation: 'n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 = 50 ger n = 11. Talen är 11, 12, 13 och 14.', tags: ['heltal', 'algebra'], samples: s, expected: 'B' });
+  }
+  add({ premise: 'n är ett heltal och 2n + 1 ligger mellan 8 och 14.', quantityI: 'n', quantityII: '5', difficulty: 3, explanation: '2n + 1 kan vara 9, 11 eller 13, så n kan vara 4, 5 eller 6.', tags: ['heltal', 'olikheter'], samples: range(-20, 20).filter((n) => 2 * n + 1 > 8 && 2 * n + 1 < 14).map((n) => [n, 5]), expected: 'D' });
+  add({ premise: 'x är ett heltal och x² < 10.', quantityI: 'x', quantityII: '3', difficulty: 3, explanation: 'x kan vara −3, −2, −1, 0, 1, 2 eller 3. x = 3 ger lika, alla andra ger mindre.', tags: ['heltal', 'olikheter'], samples: range(-20, 20).filter((x) => x * x < 10).map((x) => [x, 3]), expected: 'D' });
+  {
+    const isPrime = (n: number) => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+    const primes = range(2, 40).filter(isPrime);
+    const s: Array<[number, number]> = [];
+    for (const p of primes) for (const q of primes) if (p !== q) s.push([p + q, 5]);
+    add({ premise: 'p och q är två olika primtal.', quantityI: 'p + q', quantityII: '5', difficulty: 4, explanation: 'De två minsta primtalen är 2 och 3, som ger summan 5. Alla andra par ger en större summa.', tags: ['talteori', 'primtal'], samples: s, expected: 'D' });
+  }
+  add({ premise: 'Kim är 3 år äldre än Sam.', quantityI: 'Kims ålder om 5 år', quantityII: 'Sams ålder om 8 år', difficulty: 2, explanation: 'Skillnaden i ålder är alltid 3 år. Om 8 år har Sam kommit ikapp den ålder Kim har om 5 år.', tags: ['ålder', 'textuppgift'], samples: range(0, 60).map((sam) => [sam + 3 + 5, sam + 8]), expected: 'C' });
+
+  // 37. Sannolikhet. Gynnsamma utfall räknas genom uppräkning.
+  {
+    const die = range(1, 6);
+    const pairs: Array<[number, number]> = [];
+    for (const a of die) for (const b of die) pairs.push([a, b]);
+    const share = (f: (p: [number, number]) => boolean) => pairs.filter(f).length / pairs.length;
+    const even = die.filter((d) => d % 2 === 0).length / 6;
+    const prime = die.filter((d) => [2, 3, 5].includes(d)).length / 6;
+    add({ premise: 'Du kastar en vanlig tärning.', quantityI: 'Sannolikheten att få ett jämnt tal', quantityII: 'Sannolikheten att få ett primtal', difficulty: 3, explanation: 'Jämna tal: 2, 4 och 6. Primtal: 2, 3 och 5 (1 är inget primtal). Båda har sannolikheten 3/6.', tags: ['sannolikhet'], samples: [[even, prime]], expected: 'C' });
+    add({ premise: 'Du kastar två vanliga tärningar.', quantityI: 'Sannolikheten att summan blir minst 10', quantityII: '1/5', difficulty: 4, explanation: `Summan 10 kan fås på 3 sätt, 11 på 2 och 12 på 1. Det är 6 av 36 utfall, alltså 1/6, som är mindre än 1/5.`, tags: ['sannolikhet'], samples: [[share(([a, b]) => a + b >= 10), 1 / 5]], expected: 'B' });
+    add({ premise: 'Du kastar två vanliga tärningar.', quantityI: 'Sannolikheten att få minst en sexa', quantityII: '1/3', difficulty: 4, explanation: `Ingen sexa alls: 5 · 5 = 25 av 36 utfall. Minst en sexa: ${pairs.filter(([a, b]) => a === 6 || b === 6).length}/36, som är mindre än 12/36 = 1/3.`, tags: ['sannolikhet'], samples: [[share(([a, b]) => a === 6 || b === 6), 1 / 3]], expected: 'B' });
+  }
+  {
+    // Två kort utan återläggning: räkna ordnade par av olika kort.
+    let red = 0; let all = 0;
+    for (let a = 0; a < 52; a++) for (let b = 0; b < 52; b++) if (a !== b) { all++; if (a < 26 && b < 26) red++; }
+    add({ premise: 'Du drar två kort ur en vanlig kortlek med 52 kort, utan att lägga tillbaka det första.', quantityI: 'Sannolikheten att båda korten är röda', quantityII: '1/4', difficulty: 4, explanation: 'Första kortet är rött med sannolikheten 26/52 = 1/2. Sedan finns 25 röda bland 51 kort, och 25/51 är mindre än 1/2. Alltså blir det mindre än 1/2 · 1/2 = 1/4.', tags: ['sannolikhet'], samples: [[red / all, 1 / 4]], expected: 'B' });
+  }
+  {
+    let three = 0;
+    for (let m = 0; m < 8; m++) if (m === 7) three++;
+    add({ premise: 'Du singlar slant tre gånger.', quantityI: 'Sannolikheten att få krona alla tre gånger', quantityII: '0,1', difficulty: 3, explanation: '1/2 · 1/2 · 1/2 = 1/8 = 0,125.', tags: ['sannolikhet'], samples: [[three / 8, 0.1]], expected: 'A' });
+  }
+
+  // 38. Funktioner och räta linjer.
+  {
+    const f = (x: number) => 2 * x + 3;
+    add({ premise: 'f(x) = 2x + 3', quantityI: 'f(5)', quantityII: 'f(2) + f(3)', difficulty: 3, explanation: `f(5) = ${f(5)}. f(2) + f(3) = ${f(2)} + ${f(3)} = ${f(2) + f(3)}. Konstanten 3 räknas två gånger i II.`, tags: ['funktioner'], samples: [[f(5), f(2) + f(3)]], expected: 'B' });
+  }
+  {
+    const f = (x: number) => x * x - 4 * x;
+    add({ premise: 'f(x) = x² − 4x', quantityI: 'f(1)', quantityII: 'f(3)', difficulty: 3, explanation: `f(1) = 1 − 4 = ${f(1)} och f(3) = 9 − 12 = ${f(3)}.`, tags: ['funktioner'], samples: [[f(1), f(3)]], expected: 'C' });
+  }
+  {
+    const k = (8 - 2) / (3 - 1);
+    const m = 2 - k * 1;
+    add({ premise: 'En rät linje går genom punkterna (1, 2) och (3, 8).', quantityI: 'y-värdet där linjen skär y-axeln', quantityII: '0', difficulty: 4, explanation: `Lutningen är (8 − 2)/(3 − 1) = ${k}. Från x = 1 till x = 0 minskar y med ${k}: 2 − ${k} = ${m}.`, tags: ['funktioner', 'räta linjen'], samples: [[m, 0]], expected: 'B' });
+  }
+  add({ premise: 'f(x) = 3x − 2', quantityI: 'f(a + 1)', quantityII: 'f(a) + 1', difficulty: 4, explanation: 'f(a + 1) = 3a + 3 − 2 = 3a + 1 och f(a) + 1 = 3a − 2 + 1 = 3a − 1. I är alltid 2 större.', tags: ['funktioner', 'algebra'], samples: realSamples(-10, 10, [0]).map((a) => [3 * (a + 1) - 2, 3 * a - 2 + 1]), expected: 'A' });
+  add({ premise: 'f(x) = x²', quantityI: 'f(a + b)', quantityII: 'f(a) + f(b)', difficulty: 4, explanation: '(a + b)² = a² + 2ab + b². Skillnaden är 2ab, som kan vara positiv, negativ eller noll beroende på a och b.', tags: ['funktioner', 'algebra'], samples: onGrid(() => true, (a, b) => [(a + b) ** 2, a * a + b * b]), expected: 'D' });
+
+  // 39. Bråk och division med decimaltal.
+  const fr: Array<[string, number, string, number, string, KvaAnswer, Difficulty]> = [
+    ['1/3 + 1/4', 1 / 3 + 1 / 4, '2/7', 2 / 7, '1/3 + 1/4 = 4/12 + 3/12 = 7/12. Man får inte addera täljare och nämnare var för sig.', 'A', 2],
+    ['0,1 % av 5 000', (0.1 / 100) * 5000, '5', 5, '0,1 % är en tusendel, och en tusendel av 5 000 är 5.', 'C', 3],
+    ['3 / 0,5', 3 / 0.5, '3 · 0,5', 3 * 0.5, 'Att dela med 0,5 är att multiplicera med 2: 3 / 0,5 = 6. 3 · 0,5 = 1,5.', 'A', 2],
+    ['0,2 / 0,04', 0.2 / 0.04, '50', 50, 'Förläng med 100: 20 / 4 = 5.', 'B', 3],
+    ['7/8 − 3/4', 7 / 8 - 3 / 4, '1/4', 1 / 4, '7/8 − 6/8 = 1/8, som är mindre än 2/8 = 1/4.', 'B', 2],
+    ['1/(1/2 + 1/3)', 1 / (1 / 2 + 1 / 3), '5', 5, '1/2 + 1/3 = 5/6, och 1/(5/6) = 6/5 = 1,2. Man får inte vända varje bråk för sig (2 + 3 = 5).', 'B', 4],
+  ];
+  for (const [i1, v1, i2, v2, ex, exp, d] of fr) add({ premise: '', quantityI: i1, quantityII: i2, difficulty: d, explanation: ex, tags: ['bråk', 'aritmetik'], samples: [[v1, v2]], expected: exp });
+
+  // 40. Fler fall där svaret beror på det som inte är givet.
+  {
+    const samples: Array<[number, number]> = [];
+    // Fyra tal med medelvärdet 6: välj tre fritt och räkna fram det fjärde.
+    for (const a of [2, 6, 8]) for (const b of [4, 6, 9]) for (const c of [1, 6, 10]) { const d = 24 - a - b - c; samples.push([Math.min(a, b, c, d), 6]); }
+    add({ premise: 'Fyra tal har medelvärdet 6.', quantityI: 'Det minsta av talen', quantityII: '6', difficulty: 4, explanation: 'Det minsta talet kan inte vara större än medelvärdet. Om alla fyra är 6 blir det lika, annars blir det mindre.', tags: ['medelvärde', 'resonemang'], samples, expected: 'D' });
+  }
+  add({ premise: 'En rektangel har arean 36 cm².', quantityI: 'Rektangelns omkrets i cm', quantityII: '24', difficulty: 4, explanation: 'En kvadrat med sidan 6 cm har omkretsen 24 cm. En rektangel med sidorna 4 cm och 9 cm har omkretsen 26 cm. Omkretsen kan aldrig bli mindre än 24.', tags: ['geometri', 'omkrets'], samples: realSamples(0.5, 36, [6]).map((w) => [2 * (w + 36 / w), 24]), expected: 'D' });
+
+  return out;
+}

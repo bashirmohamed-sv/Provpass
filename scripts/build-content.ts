@@ -9,7 +9,7 @@ import { CHARTS, CHARTS_EXTRA, CHARTS_EXTRA2, generateDtk, generateDtkExtra, gen
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog, generateNogExtra, generateNogExtra2 } from './gen-nog';
 import { generateXyz, generateXyzExtra, generateXyzExtra2 } from './gen-xyz';
-import { decide, generateDrafts, generateDraftsExtra } from './kva-templates';
+import { decide, generateDrafts, generateDraftsExtra, generateDraftsExtra2 } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
 import { ORD_ROWS } from './ord-source';
 import { PASSAGES } from './reading-source';
@@ -38,7 +38,7 @@ ORD_ROWS.forEach((row, i) => {
 const kva: KvaItem[] = [];
 const seenKva = new Set<string>();
 // Nya mallar läggs sist så att äldre id:n inte ändras.
-for (const d of [...generateDrafts(), ...generateDraftsExtra()]) {
+for (const d of [...generateDrafts(), ...generateDraftsExtra(), ...generateDraftsExtra2()]) {
   const key = `${d.premise}|${d.quantityI}|${d.quantityII}`;
   if (seenKva.has(key)) {
     if (d.since) fail(`Ny KVA-uppgift finns redan: "${key}"`);
@@ -132,7 +132,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 470, KVA: 200, MEK: 150, LÄS: 88, ELF: 88, XYZ: 190, NOG: 140, DTK: 115 };
+const MIN: Record<Delprov, number> = { ORD: 470, KVA: 285, MEK: 150, LÄS: 88, ELF: 88, XYZ: 190, NOG: 140, DTK: 115 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

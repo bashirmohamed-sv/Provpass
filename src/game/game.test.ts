@@ -313,3 +313,20 @@ test('Matteproblem: tredje omgången (2026-12-20) ligger sist, har tio nya malla
   // En talföljd som minskar ska inte beskrivas som att den ökar.
   for (const m of fresh.filter((x) => x.tags.includes('talföljder'))) assert.ok(!m.prompt.includes('ökar'), m.id);
 });
+
+test('Jämför storlekar: tredje omgången (2026-12-21) ligger sist, täcker alla mallar och har alla fyra svar', () => {
+  const kva = ALL_ITEMS.filter((i) => i.delprov === 'KVA') as { id: string; premise: string; quantityI: string; quantityII: string; answer: string; tags: string[]; since?: string }[];
+  assert.ok(kva.length >= 285, `bara ${kva.length}`);
+  const fresh = kva.filter((m) => m.since === '2026-12-21');
+  assert.ok(fresh.length >= 75, `bara ${fresh.length} nya`);
+  // De nya uppgifterna ligger sist, så att äldre id:n och gamla dagspussel inte flyttas.
+  assert.deepEqual(kva.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  const tags = new Set(fresh.flatMap((m) => m.tags));
+  for (const t of ['kvadreringsregler', 'absolutbelopp', 'hastighet', 'proportionalitet', 'ränta', 'potenser', 'vinklar', 'skala', 'andel', 'heltal', 'sannolikhet', 'funktioner', 'bråk']) assert.ok(tags.has(t), `mallen ${t} saknas`);
+  // Alla fyra svar förekommer, och "informationen räcker inte" (D) är inte för ovanligt.
+  for (const a of ['A', 'B', 'C', 'D']) assert.ok(fresh.filter((m) => m.answer === a).length >= fresh.length * 0.12, `svar ${a}`);
+  // Ingen uppgift finns två gånger, och de två storheterna är aldrig samma text.
+  const keys = kva.map((m) => `${m.premise}|${m.quantityI}|${m.quantityII}`);
+  assert.equal(new Set(keys).size, keys.length);
+  for (const m of fresh) assert.notEqual(m.quantityI, m.quantityII, m.id);
+});

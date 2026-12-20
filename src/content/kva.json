@@ -2977,5 +2977,1183 @@
       "kombinatorik"
     ],
     "since": "2026-12-04"
+  },
+  {
+    "id": "kva-213",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "99 · 101",
+    "quantityII": "100²",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "(100 − 1)(100 + 1) = 100² − 1² = 9999.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-214",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "51²",
+    "quantityII": "50² + 100",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "(50 + 1)² = 50² + 2 · 50 · 1 + 1 = 2601, alltså 1 mer än 50² + 100 = 2600.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-215",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "48 · 52",
+    "quantityII": "2 496",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "(50 − 2)(50 + 2) = 50² − 2² = 2 500 − 4 = 2496.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-216",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "29²",
+    "quantityII": "30² − 60",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "(30 − 1)² = 30² − 2 · 30 · 1 + 1 = 841, alltså 1 mer än 30² − 60 = 840.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-217",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "75² − 25²",
+    "quantityII": "5 000",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "a² − b² = (a − b)(a + b), så 75² − 25² = 50 · 100 = 5000.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-218",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "201² − 199²",
+    "quantityII": "1 000",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "(201 − 199)(201 + 199) = 2 · 400 = 800.",
+    "tags": [
+      "aritmetik",
+      "kvadreringsregler"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-219",
+    "delprov": "KVA",
+    "premise": "x < 3",
+    "quantityI": "|x − 3|",
+    "quantityII": "3 − x",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "När x < 3 är x − 3 negativt. Absolutbeloppet byter då tecken: |x − 3| = −(x − 3) = 3 − x.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-220",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "|x + y|",
+    "quantityII": "|x| + |y|",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x = 2, y = 3 ger 5 mot 5, men x = 2, y = −3 ger 1 mot 5. I kan aldrig bli större, men både \"mindre\" och \"lika\" är möjligt.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-221",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "|x|",
+    "quantityII": "x",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Absolutbeloppet är aldrig negativt, men x är negativt. Till exempel |−2| = 2 > −2.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-222",
+    "delprov": "KVA",
+    "premise": "|x| < 2",
+    "quantityI": "x²",
+    "quantityII": "4",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "x ligger mellan −2 och 2, så x² är mindre än 2² = 4.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-223",
+    "delprov": "KVA",
+    "premise": "|x − 1| = 3",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Avståndet från x till 1 är 3, så x = 4 eller x = −2.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-224",
+    "delprov": "KVA",
+    "premise": "|x| > |y|",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x = 3, y = 1 ger I större, men x = −3, y = 1 ger II större. Absolutbeloppet säger bara hur långt från noll talen ligger.",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-225",
+    "delprov": "KVA",
+    "premise": "|x| > |y|",
+    "quantityI": "x²",
+    "quantityII": "y²",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "x² = |x|² och y² = |y|². Eftersom |x| > |y| ≥ 0 är x² > y².",
+    "tags": [
+      "algebra",
+      "absolutbelopp"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-226",
+    "delprov": "KVA",
+    "premise": "Lisa cyklar 30 km till sjön med farten 15 km/h och lika långt hem med farten 10 km/h.",
+    "quantityI": "Medelhastigheten för hela resan i km/h",
+    "quantityII": "12,5",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Dit tar 2 h och hem 3 h. Hela resan är 60 km på 5 h, alltså 12 km/h. Hon cyklar längre tid med den lägre farten, så medelhastigheten blir under 12,5.",
+    "tags": [
+      "hastighet",
+      "medelvärde"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-227",
+    "delprov": "KVA",
+    "premise": "En bil kör i 1 timme med farten 60 km/h och sedan i 1 timme med farten 100 km/h.",
+    "quantityI": "Medelhastigheten i km/h",
+    "quantityII": "80",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Bilen kör 60 + 100 = 160 km på 2 timmar: 80 km/h. Här blir det medelvärdet av farterna, eftersom bilen kör lika lång tid med båda.",
+    "tags": [
+      "hastighet",
+      "medelvärde"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-228",
+    "delprov": "KVA",
+    "premise": "En bil kör 60 km med farten 60 km/h och sedan 60 km till med farten 100 km/h.",
+    "quantityI": "Medelhastigheten i km/h",
+    "quantityII": "80",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Första delen tar 1 h och andra 0,6 h. 120 km på 1,6 h ger 75 km/h. Bilen kör längre tid med den lägre farten.",
+    "tags": [
+      "hastighet",
+      "medelvärde"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-229",
+    "delprov": "KVA",
+    "premise": "Två tåg kör mot varandra från två städer som ligger 300 km isär. Det ena kör 80 km/h och det andra 70 km/h.",
+    "quantityI": "Antal timmar tills tågen möts",
+    "quantityII": "2",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Avståndet minskar med 80 + 70 = 150 km varje timme. 300 km tar då 300/150 = 2 timmar.",
+    "tags": [
+      "hastighet",
+      "textuppgift"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-230",
+    "delprov": "KVA",
+    "premise": "6 personer målar ett staket på 4 timmar. Alla arbetar lika fort.",
+    "quantityI": "Antal timmar det tar för 8 personer",
+    "quantityII": "3",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Jobbet är 6 · 4 = 24 persontimmar. 8 personer behöver 24/8 = 3 timmar.",
+    "tags": [
+      "proportionalitet",
+      "textuppgift"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-231",
+    "delprov": "KVA",
+    "premise": "3 maskiner tillverkar tillsammans 3 skruvar på 3 minuter.",
+    "quantityI": "Antal minuter det tar för 6 maskiner att tillverka 6 skruvar",
+    "quantityII": "6",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Varje maskin gör en skruv på 3 minuter. 6 maskiner gör då 6 skruvar på 3 minuter.",
+    "tags": [
+      "proportionalitet",
+      "textuppgift"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-232",
+    "delprov": "KVA",
+    "premise": "En kran fyller ett badkar på 6 minuter. En annan kran fyller det på 3 minuter.",
+    "quantityI": "Antal minuter det tar med båda kranarna öppna",
+    "quantityII": "4,5",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "På en minut fylls 1/6 + 1/3 = 1/2 av karet, så det tar 2 minuter. 4,5 är medelvärdet av tiderna, men två kranar går snabbare än den snabbaste ensam.",
+    "tags": [
+      "proportionalitet",
+      "arbete tillsammans"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-233",
+    "delprov": "KVA",
+    "premise": "4 personer bär 120 stolar på 30 minuter. Alla bär lika fort.",
+    "quantityI": "Antal stolar som 2 personer bär på 60 minuter",
+    "quantityII": "120",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "En person bär 120/4 = 30 stolar på 30 minuter, alltså 60 stolar på en timme. 2 personer bär 120 stolar på 60 minuter.",
+    "tags": [
+      "proportionalitet",
+      "textuppgift"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-234",
+    "delprov": "KVA",
+    "premise": "Du sätter in 1 000 kr på ett konto med 5 % ränta per år. Räntan läggs till på kontot varje år.",
+    "quantityI": "Saldot efter 2 år i kronor",
+    "quantityII": "1 100",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Första året blir det 1 050 kr. Andra årets ränta räknas på 1 050 kr: 1 050 · 1,05 = 1102,5 kr.",
+    "tags": [
+      "procent",
+      "ränta"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-235",
+    "delprov": "KVA",
+    "premise": "1 000 kr växer med 10 % per år, och räntan läggs till varje år.",
+    "quantityI": "Antal hela år tills beloppet är minst 2 000 kr",
+    "quantityII": "7",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "Efter 7 år är beloppet 1949 kr (avrundat), efter 8 år 2144 kr. Det tar alltså 8 år.",
+    "tags": [
+      "procent",
+      "ränta"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-236",
+    "delprov": "KVA",
+    "premise": "Ett belopp minskar med 20 % per år i två år.",
+    "quantityI": "Den sammanlagda minskningen i procent",
+    "quantityII": "40",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Kvar blir 0,8 · 0,8 = 0,64 av beloppet, alltså en minskning med 36 %. Andra årets minskning räknas på ett mindre belopp.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-237",
+    "delprov": "KVA",
+    "premise": "En vara får först x % rabatt och sedan y % rabatt på det nya priset. x och y är positiva.",
+    "quantityI": "Den sammanlagda rabatten i procent",
+    "quantityII": "x + y",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Den andra rabatten räknas på ett lägre pris och ger därför färre kronor. Till exempel ger 10 % och 10 % sammanlagt 100 − 90 · 0,9 = 19 %, inte 20 %.",
+    "tags": [
+      "procent",
+      "förändringsfaktor"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-238",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√16 + √9",
+    "quantityII": "√(16 + 9)",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "√16 + √9 = 4 + 3 = 7, men √(16 + 9) = √25 = 5. Roten av en summa är inte summan av rötterna.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-239",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√2 · √8",
+    "quantityII": "4",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "√2 · √8 = √16 = 4.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-240",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3²⁰",
+    "quantityII": "9¹⁰",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "9¹⁰ = (3²)¹⁰ = 3²⁰.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-241",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2³⁰",
+    "quantityII": "3²⁰",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "2³⁰ = (2³)¹⁰ = 8¹⁰ och 3²⁰ = (3²)¹⁰ = 9¹⁰. Samma exponent, så den större basen ger störst värde.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-242",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,9²",
+    "quantityII": "0,9",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "0,9² = 0,81. Ett tal mellan 0 och 1 blir mindre när det multipliceras med sig självt.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-243",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(−0,5)³",
+    "quantityII": "(−0,5)²",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "(−0,5)³ = −0,125 är negativt och (−0,5)² = 0,25 är positivt.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-244",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5⁰",
+    "quantityII": "0⁵",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Varje tal skilt från noll upphöjt till 0 är 1. 0⁵ = 0.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-245",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√0,09",
+    "quantityII": "0,03",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "0,3 · 0,3 = 0,09, så √0,09 = 0,3.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-246",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2⁻¹ + 2⁻¹",
+    "quantityII": "2⁰",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "2⁻¹ = 1/2, och 1/2 + 1/2 = 1 = 2⁰.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-247",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2¹⁰⁰ + 2¹⁰⁰",
+    "quantityII": "2¹⁰¹",
+    "answer": "C",
+    "difficulty": 4,
+    "explanation": "2¹⁰⁰ + 2¹⁰⁰ = 2 · 2¹⁰⁰ = 2¹⁰¹.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-248",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "10⁵ − 10⁴",
+    "quantityII": "10¹",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "10⁵ − 10⁴ = 100 000 − 10 000 = 90 000. Exponenter subtraheras bara vid division.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-249",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3√2",
+    "quantityII": "2√3",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "Jämför kvadraterna: (3√2)² = 9 · 2 = 18 och (2√3)² = 4 · 3 = 12.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-250",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "√50",
+    "quantityII": "5√2",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "√50 = √(25 · 2) = √25 · √2 = 5√2.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-251",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "∛27 + ∛8",
+    "quantityII": "∛35",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "∛27 + ∛8 = 3 + 2 = 5, men ∛35 ligger mellan 3 och 4 eftersom 3³ = 27 och 4³ = 64.",
+    "tags": [
+      "potenser",
+      "rötter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-252",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Vinkelsumman i en femhörning, i grader",
+    "quantityII": "500",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "En femhörning kan delas i 3 trianglar: 3 · 180° = 540°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-253",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Varje vinkel i en regelbunden sexhörning, i grader",
+    "quantityII": "120",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Vinkelsumman är 4 · 180° = 720°, och 720°/6 = 120°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-254",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Varje vinkel i en regelbunden åttahörning, i grader",
+    "quantityII": "140",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Vinkelsumman är 6 · 180° = 1 080°, och 1 080°/8 = 135°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-255",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den minsta vinkeln mellan klockans visare kl. 15.30, i grader",
+    "quantityII": "90",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Minutvisaren pekar på 6 (180°). Timvisaren har gått halvvägs från 3 till 4: 90° + 15° = 105°. Skillnaden är 75°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-256",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den minsta vinkeln mellan klockans visare kl. 9.00, i grader",
+    "quantityII": "90",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Mellan två siffror på urtavlan är det 360°/12 = 30°. Från 9 till 12 är det 3 steg: 90°.",
+    "tags": [
+      "geometri",
+      "vinklar"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-257",
+    "delprov": "KVA",
+    "premise": "En kvadrats sida fördubblas.",
+    "quantityI": "Den nya arean delat med den gamla",
+    "quantityII": "3",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Arean växer med kvadraten på skalan: 2² = 4.",
+    "tags": [
+      "geometri",
+      "skala"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-258",
+    "delprov": "KVA",
+    "premise": "En kubs sida tredubblas.",
+    "quantityI": "Den nya volymen delat med den gamla",
+    "quantityII": "9",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "Volymen växer med kuben på skalan: 3³ = 27.",
+    "tags": [
+      "geometri",
+      "skala"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-259",
+    "delprov": "KVA",
+    "premise": "En cirkels radie ökar med 10 %.",
+    "quantityI": "Antal procent som arean ökar",
+    "quantityII": "20",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "Arean multipliceras med 1,1² = 1,21, alltså en ökning med 21 %.",
+    "tags": [
+      "geometri",
+      "skala"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-260",
+    "delprov": "KVA",
+    "premise": "En rektangels längd ökar med 20 % och bredden minskar med 20 %.",
+    "quantityI": "Den nya arean i procent av den gamla",
+    "quantityII": "100",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Arean multipliceras med 1,2 · 0,8 = 0,96, alltså 96 % av den gamla.",
+    "tags": [
+      "geometri",
+      "area"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-261",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en triangel med basen 8 cm och höjden 5 cm",
+    "quantityII": "Arean av en rektangel med sidorna 4 cm och 5 cm",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Triangeln: 8 · 5 / 2 = 20 cm². Rektangeln: 4 · 5 = 20 cm².",
+    "tags": [
+      "geometri",
+      "area"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-262",
+    "delprov": "KVA",
+    "premise": "I klass A är 60 % av eleverna flickor. I klass B är 40 % flickor.",
+    "quantityI": "Antalet flickor i klass A",
+    "quantityII": "Antalet flickor i klass B",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Vi vet inte hur stora klasserna är. 20 elever i varje klass ger 12 mot 8 flickor, men 10 elever i A och 30 i B ger 6 mot 12.",
+    "tags": [
+      "procent",
+      "andel"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-263",
+    "delprov": "KVA",
+    "premise": "I klass A är 60 % av eleverna flickor och i klass B 40 %.",
+    "quantityI": "Andelen flickor i de två klasserna tillsammans, i procent",
+    "quantityII": "50",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Det beror på klassernas storlek. Lika stora klasser ger 50 %. Om A har 30 elever och B 10 blir det (18 + 4)/40 = 55 %.",
+    "tags": [
+      "procent",
+      "andel"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-264",
+    "delprov": "KVA",
+    "premise": "I klass A är 60 % av eleverna flickor och i klass B 40 %. Klasserna har lika många elever.",
+    "quantityI": "Andelen flickor i de två klasserna tillsammans, i procent",
+    "quantityII": "50",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Med n elever i varje klass finns 0,6n + 0,4n = n flickor bland 2n elever, alltså 50 %.",
+    "tags": [
+      "procent",
+      "andel"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-265",
+    "delprov": "KVA",
+    "premise": "Priset på en påse kaffe höjs med 10 % och priset på en påse te med 20 %.",
+    "quantityI": "Kaffets prisökning i kronor",
+    "quantityII": "Teets prisökning i kronor",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "Ökningen i kronor beror på vad varorna kostade från början. Kaffe för 80 kr ökar med 8 kr, te för 20 kr bara med 4 kr. Te för 80 kr ökar däremot med 16 kr.",
+    "tags": [
+      "procent",
+      "andel"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-266",
+    "delprov": "KVA",
+    "premise": "x och y är heltal, x + y = 7 och x > y.",
+    "quantityI": "x",
+    "quantityII": "4",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "x är större än hälften av 7, alltså minst 4. x = 4 och y = 3 ger lika, men x = 5 och y = 2 ger I större.",
+    "tags": [
+      "heltal",
+      "olikheter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-267",
+    "delprov": "KVA",
+    "premise": "a, b och c är tre heltal i följd och a < b < c.",
+    "quantityI": "a + c",
+    "quantityII": "2b",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "a = b − 1 och c = b + 1, så a + c = 2b.",
+    "tags": [
+      "heltal",
+      "algebra"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-268",
+    "delprov": "KVA",
+    "premise": "Summan av tre heltal i följd är 48.",
+    "quantityI": "Det största av talen",
+    "quantityII": "17",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Det mittersta talet är 48/3 = 16, så talen är 15, 16 och 17.",
+    "tags": [
+      "heltal",
+      "algebra"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-269",
+    "delprov": "KVA",
+    "premise": "Summan av fyra heltal i följd är 50.",
+    "quantityI": "Det minsta av talen",
+    "quantityII": "12",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 = 50 ger n = 11. Talen är 11, 12, 13 och 14.",
+    "tags": [
+      "heltal",
+      "algebra"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-270",
+    "delprov": "KVA",
+    "premise": "n är ett heltal och 2n + 1 ligger mellan 8 och 14.",
+    "quantityI": "n",
+    "quantityII": "5",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "2n + 1 kan vara 9, 11 eller 13, så n kan vara 4, 5 eller 6.",
+    "tags": [
+      "heltal",
+      "olikheter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-271",
+    "delprov": "KVA",
+    "premise": "x är ett heltal och x² < 10.",
+    "quantityI": "x",
+    "quantityII": "3",
+    "answer": "D",
+    "difficulty": 3,
+    "explanation": "x kan vara −3, −2, −1, 0, 1, 2 eller 3. x = 3 ger lika, alla andra ger mindre.",
+    "tags": [
+      "heltal",
+      "olikheter"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-272",
+    "delprov": "KVA",
+    "premise": "p och q är två olika primtal.",
+    "quantityI": "p + q",
+    "quantityII": "5",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "De två minsta primtalen är 2 och 3, som ger summan 5. Alla andra par ger en större summa.",
+    "tags": [
+      "talteori",
+      "primtal"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-273",
+    "delprov": "KVA",
+    "premise": "Kim är 3 år äldre än Sam.",
+    "quantityI": "Kims ålder om 5 år",
+    "quantityII": "Sams ålder om 8 år",
+    "answer": "C",
+    "difficulty": 2,
+    "explanation": "Skillnaden i ålder är alltid 3 år. Om 8 år har Sam kommit ikapp den ålder Kim har om 5 år.",
+    "tags": [
+      "ålder",
+      "textuppgift"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-274",
+    "delprov": "KVA",
+    "premise": "Du kastar en vanlig tärning.",
+    "quantityI": "Sannolikheten att få ett jämnt tal",
+    "quantityII": "Sannolikheten att få ett primtal",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "Jämna tal: 2, 4 och 6. Primtal: 2, 3 och 5 (1 är inget primtal). Båda har sannolikheten 3/6.",
+    "tags": [
+      "sannolikhet"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-275",
+    "delprov": "KVA",
+    "premise": "Du kastar två vanliga tärningar.",
+    "quantityI": "Sannolikheten att summan blir minst 10",
+    "quantityII": "1/5",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Summan 10 kan fås på 3 sätt, 11 på 2 och 12 på 1. Det är 6 av 36 utfall, alltså 1/6, som är mindre än 1/5.",
+    "tags": [
+      "sannolikhet"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-276",
+    "delprov": "KVA",
+    "premise": "Du kastar två vanliga tärningar.",
+    "quantityI": "Sannolikheten att få minst en sexa",
+    "quantityII": "1/3",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Ingen sexa alls: 5 · 5 = 25 av 36 utfall. Minst en sexa: 11/36, som är mindre än 12/36 = 1/3.",
+    "tags": [
+      "sannolikhet"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-277",
+    "delprov": "KVA",
+    "premise": "Du drar två kort ur en vanlig kortlek med 52 kort, utan att lägga tillbaka det första.",
+    "quantityI": "Sannolikheten att båda korten är röda",
+    "quantityII": "1/4",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Första kortet är rött med sannolikheten 26/52 = 1/2. Sedan finns 25 röda bland 51 kort, och 25/51 är mindre än 1/2. Alltså blir det mindre än 1/2 · 1/2 = 1/4.",
+    "tags": [
+      "sannolikhet"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-278",
+    "delprov": "KVA",
+    "premise": "Du singlar slant tre gånger.",
+    "quantityI": "Sannolikheten att få krona alla tre gånger",
+    "quantityII": "0,1",
+    "answer": "A",
+    "difficulty": 3,
+    "explanation": "1/2 · 1/2 · 1/2 = 1/8 = 0,125.",
+    "tags": [
+      "sannolikhet"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-279",
+    "delprov": "KVA",
+    "premise": "f(x) = 2x + 3",
+    "quantityI": "f(5)",
+    "quantityII": "f(2) + f(3)",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "f(5) = 13. f(2) + f(3) = 7 + 9 = 16. Konstanten 3 räknas två gånger i II.",
+    "tags": [
+      "funktioner"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-280",
+    "delprov": "KVA",
+    "premise": "f(x) = x² − 4x",
+    "quantityI": "f(1)",
+    "quantityII": "f(3)",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "f(1) = 1 − 4 = -3 och f(3) = 9 − 12 = -3.",
+    "tags": [
+      "funktioner"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-281",
+    "delprov": "KVA",
+    "premise": "En rät linje går genom punkterna (1, 2) och (3, 8).",
+    "quantityI": "y-värdet där linjen skär y-axeln",
+    "quantityII": "0",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "Lutningen är (8 − 2)/(3 − 1) = 3. Från x = 1 till x = 0 minskar y med 3: 2 − 3 = -1.",
+    "tags": [
+      "funktioner",
+      "räta linjen"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-282",
+    "delprov": "KVA",
+    "premise": "f(x) = 3x − 2",
+    "quantityI": "f(a + 1)",
+    "quantityII": "f(a) + 1",
+    "answer": "A",
+    "difficulty": 4,
+    "explanation": "f(a + 1) = 3a + 3 − 2 = 3a + 1 och f(a) + 1 = 3a − 2 + 1 = 3a − 1. I är alltid 2 större.",
+    "tags": [
+      "funktioner",
+      "algebra"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-283",
+    "delprov": "KVA",
+    "premise": "f(x) = x²",
+    "quantityI": "f(a + b)",
+    "quantityII": "f(a) + f(b)",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "(a + b)² = a² + 2ab + b². Skillnaden är 2ab, som kan vara positiv, negativ eller noll beroende på a och b.",
+    "tags": [
+      "funktioner",
+      "algebra"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-284",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/3 + 1/4",
+    "quantityII": "2/7",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "1/3 + 1/4 = 4/12 + 3/12 = 7/12. Man får inte addera täljare och nämnare var för sig.",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-285",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,1 % av 5 000",
+    "quantityII": "5",
+    "answer": "C",
+    "difficulty": 3,
+    "explanation": "0,1 % är en tusendel, och en tusendel av 5 000 är 5.",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-286",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3 / 0,5",
+    "quantityII": "3 · 0,5",
+    "answer": "A",
+    "difficulty": 2,
+    "explanation": "Att dela med 0,5 är att multiplicera med 2: 3 / 0,5 = 6. 3 · 0,5 = 1,5.",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-287",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,2 / 0,04",
+    "quantityII": "50",
+    "answer": "B",
+    "difficulty": 3,
+    "explanation": "Förläng med 100: 20 / 4 = 5.",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-288",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "7/8 − 3/4",
+    "quantityII": "1/4",
+    "answer": "B",
+    "difficulty": 2,
+    "explanation": "7/8 − 6/8 = 1/8, som är mindre än 2/8 = 1/4.",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-289",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/(1/2 + 1/3)",
+    "quantityII": "5",
+    "answer": "B",
+    "difficulty": 4,
+    "explanation": "1/2 + 1/3 = 5/6, och 1/(5/6) = 6/5 = 1,2. Man får inte vända varje bråk för sig (2 + 3 = 5).",
+    "tags": [
+      "bråk",
+      "aritmetik"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-290",
+    "delprov": "KVA",
+    "premise": "Fyra tal har medelvärdet 6.",
+    "quantityI": "Det minsta av talen",
+    "quantityII": "6",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "Det minsta talet kan inte vara större än medelvärdet. Om alla fyra är 6 blir det lika, annars blir det mindre.",
+    "tags": [
+      "medelvärde",
+      "resonemang"
+    ],
+    "since": "2026-12-21"
+  },
+  {
+    "id": "kva-291",
+    "delprov": "KVA",
+    "premise": "En rektangel har arean 36 cm².",
+    "quantityI": "Rektangelns omkrets i cm",
+    "quantityII": "24",
+    "answer": "D",
+    "difficulty": 4,
+    "explanation": "En kvadrat med sidan 6 cm har omkretsen 24 cm. En rektangel med sidorna 4 cm och 9 cm har omkretsen 26 cm. Omkretsen kan aldrig bli mindre än 24.",
+    "tags": [
+      "geometri",
+      "omkrets"
+    ],
+    "since": "2026-12-21"
   }
 ]

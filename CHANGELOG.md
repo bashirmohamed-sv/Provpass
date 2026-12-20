@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 20 december 2026 – Fler uppgifter i Jämför storlekar
+
+- 79 nya uppgifter i Jämför storlekar. Nu finns 291 uppgifter i stället för 212, så det dröjer längre innan du känner igen dem.
+- Nya sorters jämförelser: huvudräkning med kvadreringsreglerna, absolutbelopp, medelhastighet (som inte är medelvärdet av farterna), hur lång tid ett jobb tar med fler personer, ränta på ränta, räkneregler för potenser och rötter, vinklar i månghörningar och mellan klockans visare, vad som händer med arean när sidan fördubblas, andelar när man inte vet hur stora grupperna är, tal i följd, sannolikhet, funktioner och bråk.
+- Fler uppgifter där rätt svar är "Kan ej avgöras", så att det lönar sig att pröva olika tal innan man svarar.
+- Alla svar är uträknade och dubbelkollade av datorn.
+- De nya uppgifterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler uppgifter i Diagram och tabeller. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Jämför storlekar några gånger. Säg till om en uppgift är oklart formulerad, eller om förklaringen efter svaret är svår att följa.
+
 ## 19 december 2026 – Fler uppgifter i Matteproblem
 
 - 56 nya uppgifter i Matteproblem. Nu finns 192 uppgifter i stället för 136, så det dröjer längre innan du känner igen dem.
