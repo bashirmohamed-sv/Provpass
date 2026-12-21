@@ -15403,5 +15403,959 @@
       "grannar"
     ],
     "explanation": "Hagsta gränsar till Kullen, Mossby och Vretå, alltså 3 kommuner. Kommuner som bara möts i ett hörn räknas inte."
+  },
+  {
+    "id": "dtk-121",
+    "delprov": "DTK",
+    "prompt": "Vilket material har det högsta värdet?",
+    "options": [
+      "Metall",
+      "Plast",
+      "Papper",
+      "Textil"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "chartId": "dtk-atervinning",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Papper har 320 ton, mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-122",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Textil och Papper? Svara i ton.",
+    "options": [
+      "177",
+      "295",
+      "413",
+      "590"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-atervinning",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Textil: 25 och Papper: 320. Skillnaden är 295 ton.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-123",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar? Svara i ton.",
+    "options": [
+      "484",
+      "578",
+      "669",
+      "760"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "chartId": "dtk-atervinning",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "320 + 210 + 140 + 65 + 25 = 760 ton.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-124",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av allt insamlat material var glas? Avrunda till hela procent.",
+    "options": [
+      "10 %",
+      "18 %",
+      "23 %",
+      "28 %"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "chartId": "dtk-atervinning",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 320 + 210 + 140 + 65 + 25 = 760. Andelen är 210 / 760 ≈ 27,6 %, alltså 28 %.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-125",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många gånger så mycket papper som plast samlades in?",
+    "options": [
+      "2,3",
+      "2,8",
+      "3,3",
+      "3,8"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "chartId": "dtk-atervinning",
+    "tags": [
+      "dtk",
+      "jämförelse"
+    ],
+    "explanation": "320 / 140 ≈ 2,3. Dela det större värdet med det mindre.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-126",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet för Papper?",
+    "options": [
+      "2020",
+      "2018",
+      "2023",
+      "2021"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2018 har 62 tusental prenumeranter för Papper, mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-127",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Digitalt och Papper för 2024? Svara i tusental prenumeranter.",
+    "options": [
+      "10",
+      "16",
+      "22",
+      "82"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2024: 49 (Digitalt) och 33 (Papper). Skillnaden är 16 tusental prenumeranter.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-128",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Papper från 2018 till 2025?",
+    "options": [
+      "−72 %",
+      "−62 %",
+      "−52 %",
+      "−42 %"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Papper: från 62 (2018) till 30 (2025). Förändringen är (30 − 62) / 62 ≈ −52 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-129",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för Papper för alla 8 åren? Svara i tusental prenumeranter.",
+    "options": [
+      "22,7",
+      "34",
+      "38,6",
+      "45,4"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 62 + 58 + 53 + 47 + 42 + 38 + 33 + 30 = 363. Dela med 8: 45,4 tusental prenumeranter.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-130",
+    "delprov": "DTK",
+    "prompt": "Vilket år var skillnaden mellan Papper och Digitalt störst?",
+    "options": [
+      "2019",
+      "2020",
+      "2018",
+      "2022"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2018: 62 och 12, skillnad 50 tusental prenumeranter. Ingen annan skillnad är större än 42.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-131",
+    "delprov": "DTK",
+    "prompt": "Mellan vilka två år ökade antalet digitala prenumeranter mest?",
+    "options": [
+      "2020 och 2021",
+      "2022 och 2023",
+      "2019 och 2020",
+      "2024 och 2025"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "förändring"
+    ],
+    "explanation": "Mellan 2022 och 2023 gick värdet från 35 till 44, en ökning med 9. Den näst största ökningen är 7.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-132",
+    "delprov": "DTK",
+    "prompt": "Under hur många av åren hade tidningen fler prenumeranter på papper än digitalt?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-tidning",
+    "tags": [
+      "dtk",
+      "antal"
+    ],
+    "explanation": "Det stämmer för 2018, 2019, 2020, 2021 och 2022, alltså 5 av 8.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-133",
+    "delprov": "DTK",
+    "prompt": "Vilken mottagning har det högsta värdet (Kv 1)?",
+    "options": [
+      "Ögon",
+      "Akuten",
+      "Barn",
+      "Hud"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Akuten har 410 besök (Kv 1), mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-134",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Kv 4 och Kv 1 för Akuten? Svara i besök.",
+    "options": [
+      "12",
+      "36",
+      "60",
+      "880"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Akuten: 470 (Kv 4) och 410 (Kv 1). Skillnaden är 60 besök.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-135",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Ögon från Kv 1 till Kv 4?",
+    "options": [
+      "+13 %",
+      "+23 %",
+      "+28 %",
+      "+33 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Ögon: från 150 till 170. Förändringen är (170 − 150) / 150 ≈ +13 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-136",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Hud? Svara i besök.",
+    "options": [
+      "480",
+      "490",
+      "500",
+      "510"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Hud: 90 + 120 + 140 + 150 = 500 besök.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-137",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av besöken under kvartal 4 gällde barnmottagningen? Avrunda till hela procent.",
+    "options": [
+      "16 %",
+      "26 %",
+      "34 %",
+      "38 %"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 470 + 280 + 170 + 150 = 1070. Andelen är 280 / 1070 ≈ 26,2 %, alltså 26 %.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-138",
+    "delprov": "DTK",
+    "prompt": "Hur många av mottagningarna hade färre besök under kvartal 3 än under kvartal 1?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-mottagning",
+    "tags": [
+      "dtk",
+      "antal"
+    ],
+    "explanation": "Det stämmer för Akuten, Barn och Ögon, alltså 3 av 4.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-139",
+    "delprov": "DTK",
+    "prompt": "Vilket år har det högsta värdet för Lägenheter?",
+    "options": [
+      "2023",
+      "2024",
+      "2025",
+      "2022"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "2023 har 95 bostäder för Lägenheter, mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-140",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Villor och Lägenheter för 2023? Svara i bostäder.",
+    "options": [
+      "13",
+      "38",
+      "63",
+      "113"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2023: 32 (Villor) och 95 (Lägenheter). Skillnaden är 63 bostäder.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-141",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet för Villor från 2021 till 2025?",
+    "options": [
+      "−50 %",
+      "−43 %",
+      "−30 %",
+      "−20 %"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "Villor: från 40 (2021) till 28 (2025). Förändringen är (28 − 40) / 40 ≈ −30 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-142",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla staplar för Lägenheter? Svara i bostäder.",
+    "options": [
+      "269",
+      "355",
+      "398",
+      "533"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "85 + 60 + 95 + 45 + 70 = 355 bostäder.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-143",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av bostäderna som byggdes 2023 var villor? Avrunda till hela procent.",
+    "options": [
+      "15 %",
+      "20 %",
+      "25 %",
+      "35 %"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 95 + 32 = 127. Andelen är 32 / 127 ≈ 25,2 %, alltså 25 %.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-144",
+    "delprov": "DTK",
+    "prompt": "Vilket år var skillnaden mellan Lägenheter och Villor störst?",
+    "options": [
+      "2024",
+      "2025",
+      "2022",
+      "2023"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "2023: 95 och 32, skillnad 63 bostäder. Ingen annan skillnad är större än 45.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-145",
+    "delprov": "DTK",
+    "prompt": "Mellan vilka två år minskade antalet nybyggda lägenheter mest?",
+    "options": [
+      "2023 och 2024",
+      "2021 och 2022",
+      "2024 och 2025",
+      "2022 och 2023"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "förändring"
+    ],
+    "explanation": "Mellan 2023 och 2024 gick värdet från 95 till 45, en minskning med 50. Den näst största minskningen är 25.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-146",
+    "delprov": "DTK",
+    "prompt": "Under hur många av åren byggdes det mer än dubbelt så många lägenheter som villor?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-byggen",
+    "tags": [
+      "dtk",
+      "antal"
+    ],
+    "explanation": "Det stämmer för 2021, 2023 och 2025, alltså 3 av 5.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-147",
+    "delprov": "DTK",
+    "prompt": "Vilket museum har det högsta värdet (Barn)?",
+    "options": [
+      "Sjöfartsmuseet",
+      "Konstmuseet",
+      "Naturmuseet",
+      "Teknikmuseet"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "chartId": "dtk-museum",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "Teknikmuseet har 150 hundratal besökare (Barn), mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-148",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan Pensionärer och Barn för Naturmuseet? Svara i hundratal besökare.",
+    "options": [
+      "19",
+      "57",
+      "95",
+      "165"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-museum",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "Naturmuseet: 35 (Pensionärer) och 130 (Barn). Skillnaden är 95 hundratal besökare.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-149",
+    "delprov": "DTK",
+    "prompt": "Vad är summan av alla värden för Sjöfartsmuseet? Svara i hundratal besökare.",
+    "options": [
+      "195",
+      "205",
+      "215",
+      "225"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-museum",
+    "tags": [
+      "dtk",
+      "summa"
+    ],
+    "explanation": "Sjöfartsmuseet: 70 + 85 + 40 = 195 hundratal besökare.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-150",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av besökarna på Sjöfartsmuseet var barn? Avrunda till hela procent.",
+    "options": [
+      "36 %",
+      "41 %",
+      "46 %",
+      "56 %"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "chartId": "dtk-museum",
+    "tags": [
+      "dtk",
+      "procent",
+      "andel"
+    ],
+    "explanation": "Helheten är 70 + 85 + 40 = 195. Andelen är 70 / 195 ≈ 35,9 %, alltså 36 %.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-151",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många gånger så många vuxna som barn besökte Konstmuseet?",
+    "options": [
+      "1,8",
+      "2,6",
+      "3,1",
+      "3,6"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "chartId": "dtk-museum",
+    "tags": [
+      "dtk",
+      "jämförelse"
+    ],
+    "explanation": "160 / 45 ≈ 3,6. Dela det större värdet med det mindre.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-152",
+    "delprov": "DTK",
+    "prompt": "Vilken månad har det högsta värdet?",
+    "options": [
+      "apr",
+      "jun",
+      "jan",
+      "feb"
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "avläsning"
+    ],
+    "explanation": "jan har 95 öre per kWh, mer än alla andra.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-153",
+    "delprov": "DTK",
+    "prompt": "Hur stor är skillnaden mellan aug och jan? Svara i öre per kWh.",
+    "options": [
+      "9",
+      "28",
+      "37",
+      "47"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "skillnad"
+    ],
+    "explanation": "aug: 48 och jan: 95. Skillnaden är 47 öre per kWh.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-154",
+    "delprov": "DTK",
+    "prompt": "Med ungefär hur många procent förändrades värdet från jan till aug?",
+    "options": [
+      "−49 %",
+      "−39 %",
+      "−29 %",
+      "+49 %"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "procent"
+    ],
+    "explanation": "från 95 (jan) till 48 (aug). Förändringen är (48 − 95) / 95 ≈ −49 %. Räkna alltid på startvärdet.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-155",
+    "delprov": "DTK",
+    "prompt": "Vad är medelvärdet för alla 8 månaderna? Svara i öre per kWh.",
+    "options": [
+      "28,7",
+      "43",
+      "57,4",
+      "86,1"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "medelvärde"
+    ],
+    "explanation": "Summan är 95 + 88 + 66 + 52 + 41 + 36 + 33 + 48 = 459. Dela med 8: 57,4 öre per kWh.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-156",
+    "delprov": "DTK",
+    "prompt": "Mellan vilka två månader sjönk elpriset mest?",
+    "options": [
+      "jan och feb",
+      "jul och aug",
+      "feb och mar",
+      "apr och maj"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "förändring"
+    ],
+    "explanation": "Mellan feb och mar gick värdet från 88 till 66, en minskning med 22. Den näst största minskningen är 14.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-157",
+    "delprov": "DTK",
+    "prompt": "Under hur många av månaderna var elpriset lägre än 50 öre per kWh?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "chartId": "dtk-elpris",
+    "tags": [
+      "dtk",
+      "antal"
+    ],
+    "explanation": "Det stämmer för maj, jun, jul och aug, alltså 4 av 8.",
+    "since": "2026-12-22"
+  },
+  {
+    "id": "dtk-158",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-elever",
+    "since": "2026-12-22",
+    "prompt": "Vilken kommun har lägst värde på kartan?",
+    "options": [
+      "Tornvik",
+      "Backen",
+      "Storås",
+      "Lillby"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Backen har 19 (hundratal elever), lägst av alla kommuner."
+  },
+  {
+    "id": "dtk-159",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-elever",
+    "since": "2026-12-22",
+    "prompt": "Vilken av kommunerna gränsar inte till Storås?",
+    "options": [
+      "Tornvik",
+      "Hamra",
+      "Granby",
+      "Lillby"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Storås gränsar till Ramsnäs, Tornvik, Lillby, Backen och Hamra. Granby har ingen gemensam gräns med Storås."
+  },
+  {
+    "id": "dtk-160",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-elever",
+    "since": "2026-12-22",
+    "prompt": "Hur stort är det sammanlagda värdet för de kommuner som gränsar till Granby? (hundratal elever)",
+    "options": [
+      "67",
+      "118",
+      "142",
+      "169"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Granby gränsar till Ramsnäs och Lillby: 51 + 67 = 118. Granby själv räknas inte."
+  },
+  {
+    "id": "dtk-161",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-elever",
+    "since": "2026-12-22",
+    "prompt": "Hur många kommuner gränsar till Ramsnäs?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Ramsnäs gränsar till Granby, Tornvik, Lillby och Storås, alltså 4 kommuner. Kommuner som bara möts i ett hörn räknas inte."
+  },
+  {
+    "id": "dtk-162",
+    "delprov": "DTK",
+    "prompt": "Hur många av kommunerna har fler än 4 000 elever i grundskolan?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "chartId": "dtk-karta-elever",
+    "since": "2026-12-22",
+    "tags": [
+      "dtk",
+      "karta",
+      "antal"
+    ],
+    "explanation": "Det gäller Ramsnäs (51), Lillby (67), Storås (82) och Hamra (43), alltså 4 kommuner. Värdena på kartan anges i hundratal elever."
+  },
+  {
+    "id": "dtk-163",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-fiber",
+    "since": "2026-12-22",
+    "prompt": "Vilken kommun har högst värde på kartan?",
+    "options": [
+      "Sandby",
+      "Ljunga",
+      "Grytö",
+      "Älvsta"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "tags": [
+      "dtk",
+      "karta",
+      "avläsning"
+    ],
+    "explanation": "Älvsta har 94 (procent), högst av alla kommuner."
+  },
+  {
+    "id": "dtk-164",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-fiber",
+    "since": "2026-12-22",
+    "prompt": "Vilken av kommunerna gränsar inte till Björkö?",
+    "options": [
+      "Älvsta",
+      "Ljunga",
+      "Näsby",
+      "Sandby"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Björkö gränsar till Sandby, Älvsta och Näsby. Ljunga har ingen gemensam gräns med Björkö."
+  },
+  {
+    "id": "dtk-165",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-fiber",
+    "since": "2026-12-22",
+    "prompt": "Hur många procentenheter större är andelen hushåll med fiber i den kommun där andelen är störst än i den där den är minst?",
+    "options": [
+      "37",
+      "42",
+      "47",
+      "94"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "beräkning"
+    ],
+    "explanation": "Störst andel har Älvsta (94 procent) och minst har Ljunga (57 procent). 94 − 57 = 37 procentenheter."
+  },
+  {
+    "id": "dtk-166",
+    "delprov": "DTK",
+    "chartId": "dtk-karta-fiber",
+    "since": "2026-12-22",
+    "prompt": "Hur många kommuner gränsar till Grytö?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "tags": [
+      "dtk",
+      "karta",
+      "grannar"
+    ],
+    "explanation": "Grytö gränsar till Älvsta, Näsby och Ljunga, alltså 3 kommuner. Kommuner som bara möts i ett hörn räknas inte."
+  },
+  {
+    "id": "dtk-167",
+    "delprov": "DTK",
+    "prompt": "I hur många av kommunerna har mindre än 75 procent av hushållen fiber?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "chartId": "dtk-karta-fiber",
+    "since": "2026-12-22",
+    "tags": [
+      "dtk",
+      "karta",
+      "antal"
+    ],
+    "explanation": "Det gäller Sandby (72), Ljunga (57) och Grytö (66), alltså 3 kommuner. Värdena på kartan anges i procent."
   }
 ]

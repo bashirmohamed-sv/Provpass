@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 21 december 2026 – Fler diagram, tabeller och kartor
+
+- 47 nya frågor i Diagram och tabeller. Nu finns 167 frågor i stället för 120, så det dröjer längre innan du känner igen dem.
+- Sex nya diagram och tabeller: återvinning, tidningsprenumeranter, sjukhusbesök, nybyggda bostäder, museibesök och elpris. Dessutom två nya kartor: elever i grundskolan och hushåll med fiber. Alla siffror är påhittade.
+- Tre nya sorters frågor: mellan vilka två år eller månader något ökade eller minskade mest, hur många som uppfyller ett villkor, och ungefär hur många gånger så stort något är.
+- I diagram med en ensam linje går linjen inte längre rakt genom siffrorna när den är brant.
+- De nya frågorna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet har samma frågor som förut.
+- Nästa körning gör fler uppgifter i Räcker informationen?. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Diagram och tabeller några gånger. Säg till om en siffra är svår att läsa på din telefon, eller om en fråga går att tolka på två sätt.
+
 ## 20 december 2026 – Fler uppgifter i Jämför storlekar
 
 - 79 nya uppgifter i Jämför storlekar. Nu finns 291 uppgifter i stället för 212, så det dröjer längre innan du känner igen dem.

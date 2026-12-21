@@ -1279,5 +1279,350 @@
       20,
       30
     ]
+  },
+  {
+    "id": "dtk-atervinning",
+    "kind": "bar",
+    "title": "Insamlat material på en återvinningscentral under ett år",
+    "unit": "ton",
+    "source": "Fiktiva data",
+    "categories": [
+      "Papper",
+      "Glas",
+      "Plast",
+      "Metall",
+      "Textil"
+    ],
+    "series": [
+      {
+        "name": "Insamlat",
+        "values": [
+          320,
+          210,
+          140,
+          65,
+          25
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-tidning",
+    "kind": "line",
+    "title": "Prenumeranter på en tidning, på papper och digitalt",
+    "unit": "tusental prenumeranter",
+    "source": "Fiktiva data",
+    "categories": [
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "name": "Papper",
+        "values": [
+          62,
+          58,
+          53,
+          47,
+          42,
+          38,
+          33,
+          30
+        ]
+      },
+      {
+        "name": "Digitalt",
+        "values": [
+          12,
+          16,
+          22,
+          29,
+          35,
+          44,
+          49,
+          54
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-mottagning",
+    "kind": "table",
+    "title": "Besök per mottagning och kvartal på ett sjukhus",
+    "unit": "besök",
+    "source": "Fiktiva data",
+    "columns": [
+      "Kv 1",
+      "Kv 2",
+      "Kv 3",
+      "Kv 4"
+    ],
+    "rows": [
+      {
+        "label": "Akuten",
+        "values": [
+          410,
+          380,
+          350,
+          470
+        ]
+      },
+      {
+        "label": "Barn",
+        "values": [
+          220,
+          190,
+          130,
+          280
+        ]
+      },
+      {
+        "label": "Ögon",
+        "values": [
+          150,
+          160,
+          110,
+          170
+        ]
+      },
+      {
+        "label": "Hud",
+        "values": [
+          90,
+          120,
+          140,
+          150
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-byggen",
+    "kind": "bar",
+    "title": "Nybyggda bostäder per år i en kommun",
+    "unit": "bostäder",
+    "source": "Fiktiva data",
+    "categories": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025"
+    ],
+    "series": [
+      {
+        "name": "Lägenheter",
+        "values": [
+          85,
+          60,
+          95,
+          45,
+          70
+        ]
+      },
+      {
+        "name": "Villor",
+        "values": [
+          40,
+          35,
+          32,
+          25,
+          28
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-museum",
+    "kind": "table",
+    "title": "Besökare per museum och åldersgrupp under en månad",
+    "unit": "hundratal besökare",
+    "source": "Fiktiva data",
+    "columns": [
+      "Barn",
+      "Vuxna",
+      "Pensionärer"
+    ],
+    "rows": [
+      {
+        "label": "Konstmuseet",
+        "values": [
+          45,
+          160,
+          95
+        ]
+      },
+      {
+        "label": "Sjöfartsmuseet",
+        "values": [
+          70,
+          85,
+          40
+        ]
+      },
+      {
+        "label": "Naturmuseet",
+        "values": [
+          130,
+          110,
+          35
+        ]
+      },
+      {
+        "label": "Teknikmuseet",
+        "values": [
+          150,
+          120,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-elpris",
+    "kind": "line",
+    "title": "Elpris per månad i ett elområde",
+    "unit": "öre per kWh",
+    "source": "Fiktiva data",
+    "categories": [
+      "jan",
+      "feb",
+      "mar",
+      "apr",
+      "maj",
+      "jun",
+      "jul",
+      "aug"
+    ],
+    "series": [
+      {
+        "name": "Elpris",
+        "values": [
+          95,
+          88,
+          66,
+          52,
+          41,
+          36,
+          33,
+          48
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dtk-karta-elever",
+    "kind": "map",
+    "title": "Elever i grundskolan per kommun",
+    "unit": "hundratal elever",
+    "source": "Fiktiva data",
+    "grid": [
+      "AABBB..",
+      "AABBBCC",
+      "DDDEECC",
+      "DDDEECC",
+      ".FFFEGG",
+      "..FFGGG"
+    ],
+    "regions": [
+      {
+        "key": "A",
+        "name": "Granby",
+        "value": 24
+      },
+      {
+        "key": "B",
+        "name": "Ramsnäs",
+        "value": 51
+      },
+      {
+        "key": "C",
+        "name": "Tornvik",
+        "value": 38
+      },
+      {
+        "key": "D",
+        "name": "Lillby",
+        "value": 67
+      },
+      {
+        "key": "E",
+        "name": "Storås",
+        "value": 82
+      },
+      {
+        "key": "F",
+        "name": "Backen",
+        "value": 19
+      },
+      {
+        "key": "G",
+        "name": "Hamra",
+        "value": 43
+      }
+    ],
+    "classes": [
+      25,
+      40,
+      60
+    ]
+  },
+  {
+    "id": "dtk-karta-fiber",
+    "kind": "map",
+    "title": "Andel av hushållen som har fiber",
+    "unit": "procent",
+    "source": "Fiktiva data",
+    "grid": [
+      ".HHHII.",
+      "HHHIIII",
+      "JJKKKII",
+      "JJKKKLL",
+      "JMMKLLL",
+      ".MMMLL."
+    ],
+    "regions": [
+      {
+        "key": "H",
+        "name": "Björkö",
+        "value": 88
+      },
+      {
+        "key": "I",
+        "name": "Sandby",
+        "value": 72
+      },
+      {
+        "key": "J",
+        "name": "Älvsta",
+        "value": 94
+      },
+      {
+        "key": "K",
+        "name": "Näsby",
+        "value": 81
+      },
+      {
+        "key": "L",
+        "name": "Ljunga",
+        "value": 57
+      },
+      {
+        "key": "M",
+        "name": "Grytö",
+        "value": 66
+      }
+    ],
+    "classes": [
+      60,
+      75,
+      90
+    ]
   }
 ]

@@ -15,6 +15,9 @@ export type Shape =
 /** Minsta textstorlek i diagram (designregel: minst 12 px). Diagrammet ritas i ungefär naturlig storlek på mobil. */
 export const CHART_FONT = 12;
 
+/** Höjdskillnad i px mellan två punkter då linjen är så brant att den skär genom värdeetiketten. */
+const STEEP = 18;
+
 export interface Layout {
   width: number;
   height: number;
@@ -186,6 +189,14 @@ function layoutXY(c: Exclude<ChartSpec, { kind: 'table' } | { kind: 'map' }>, pa
         if (order.length > 1 && rank === order.length - 1) dy = 17;
         else if (rank > 0) { dx = 0; dy = 17; }
         if (order.length === 3 && rank === 1) { dy = 4; dx = 7; }
+        // En ensam brant linje skär annars genom etiketten: flytta den bort från linjen.
+        if (order.length === 1) {
+          const vals = c.series[si].values;
+          const fromAbove = i > 0 && py - y(vals[i - 1]) > STEEP;
+          const toAbove = i < n - 1 && py - y(vals[i + 1]) > STEEP;
+          if (fromAbove && !toAbove) dx = 8;
+          else if (toAbove && !fromAbove) dx = -8;
+        }
         shapes.push({ t: 'text', x: cx(i) + dx, y: py + dy, text: formatNumber(v), size: CHART_FONT, fill: SERIES_COLORS[si], anchor: order.length === 3 && rank === 1 ? 'start' : 'middle', bold: true });
       });
     }

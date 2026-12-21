@@ -55,7 +55,7 @@ interface ChartMeta {
 }
 
 /** Substantiv som tar "vilken" i stället för "vilket". */
-const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning', 'utbildning']);
+const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning', 'utbildning', 'mottagning']);
 const which = (noun: string) => `${EN_NOUNS.has(noun) ? 'Vilken' : 'Vilket'} ${noun}`;
 
 const META: Record<string, ChartMeta> = {
@@ -399,6 +399,8 @@ interface MapMeta {
   pctWhat?: { prompt: string; most: string; least: string };
   /** Fråga om hur många kommuner som gränsar till en kommun (bara nya kartor). */
   countNeighbors?: boolean;
+  /** Vilken kommun antalsfrågan gäller (nyckel). Utan värde väljs den med flest grannar, som kan vara samma som i fråga 2. */
+  countFor?: string;
 }
 
 const MAP_META: Record<string, MapMeta> = {
@@ -491,7 +493,7 @@ function mapQuestions(m: MapSpec, meta: MapMeta | undefined, since: string, rng:
     // 4. (Nya kartor) Hur många kommuner gränsar till en kommun? Välj en kommun som har minst tre
     // grannar men inte gränsar till alla, så att svaret inte alltid blir "alla andra".
     if (meta.countNeighbors) {
-      const z = regs.filter((r) => r.neighbors.length >= 3 && r.neighbors.length <= regs.length - 2).sort((a, b) => b.neighbors.length - a.neighbors.length || b.key.localeCompare(a.key))[0];
+      const z = regs.filter((r) => (!meta.countFor || r.key === meta.countFor) && r.neighbors.length >= 3 && r.neighbors.length <= regs.length - 2).sort((a, b) => b.neighbors.length - a.neighbors.length || b.key.localeCompare(a.key))[0];
       if (!z) throw new Error(`DTK: ${m.id} saknar en kommun för grannfrågan`);
       const n = z.neighbors.length;
       // Fyra heltal i följd som innehåller rätt svar, utan noll och utan fler än det finns andra kommuner.
@@ -641,4 +643,193 @@ export function generateMapItemsExtra2(): Draft[] {
   }
   const rng = createRng(1214);
   return MAPS_EXTRA2.flatMap((m) => mapQuestions(m, MAP_META_EXTRA2[m.id], EXTRA2_SINCE, rng));
+}
+
+// ---------- Fler diagram och kartor (tillagda 2026-12-21) ----------
+// Egna startdatum och egna slumpkällor, så att äldre uppgifter och dagspussel inte ändras.
+
+/** Första pusseldag då den fjärde omgången diagram och kartor får komma i dagens pussel. */
+export const EXTRA3_SINCE = '2026-12-22';
+
+export const CHARTS_EXTRA3: Exclude<ChartSpec, MapSpec>[] = [
+  { id: 'dtk-atervinning', kind: 'bar', title: 'Insamlat material på en återvinningscentral under ett år', unit: 'ton', source: SOURCE,
+    categories: ['Papper', 'Glas', 'Plast', 'Metall', 'Textil'], series: [{ name: 'Insamlat', values: [320, 210, 140, 65, 25] }] },
+  { id: 'dtk-tidning', kind: 'line', title: 'Prenumeranter på en tidning, på papper och digitalt', unit: 'tusental prenumeranter', source: SOURCE,
+    categories: ['2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Papper', values: [62, 58, 53, 47, 42, 38, 33, 30] }, { name: 'Digitalt', values: [12, 16, 22, 29, 35, 44, 49, 54] }] },
+  { id: 'dtk-mottagning', kind: 'table', title: 'Besök per mottagning och kvartal på ett sjukhus', unit: 'besök', source: SOURCE,
+    columns: ['Kv 1', 'Kv 2', 'Kv 3', 'Kv 4'], rows: [{ label: 'Akuten', values: [410, 380, 350, 470] }, { label: 'Barn', values: [220, 190, 130, 280] }, { label: 'Ögon', values: [150, 160, 110, 170] }, { label: 'Hud', values: [90, 120, 140, 150] }] },
+  { id: 'dtk-byggen', kind: 'bar', title: 'Nybyggda bostäder per år i en kommun', unit: 'bostäder', source: SOURCE,
+    categories: ['2021', '2022', '2023', '2024', '2025'], series: [{ name: 'Lägenheter', values: [85, 60, 95, 45, 70] }, { name: 'Villor', values: [40, 35, 32, 25, 28] }] },
+  { id: 'dtk-museum', kind: 'table', title: 'Besökare per museum och åldersgrupp under en månad', unit: 'hundratal besökare', source: SOURCE,
+    columns: ['Barn', 'Vuxna', 'Pensionärer'], rows: [{ label: 'Konstmuseet', values: [45, 160, 95] }, { label: 'Sjöfartsmuseet', values: [70, 85, 40] }, { label: 'Naturmuseet', values: [130, 110, 35] }, { label: 'Teknikmuseet', values: [150, 120, 30] }] },
+  { id: 'dtk-elpris', kind: 'line', title: 'Elpris per månad i ett elområde', unit: 'öre per kWh', source: SOURCE,
+    categories: ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug'], series: [{ name: 'Elpris', values: [95, 88, 66, 52, 41, 36, 33, 48] }] },
+];
+
+const META_EXTRA3: Record<string, ChartMeta> = {
+  'dtk-atervinning': { noun: 'material', pct: null,
+    share: { cat: 'Glas', series: 'Insamlat', whole: 'series', prompt: 'Hur stor andel av allt insamlat material var glas?' } },
+  'dtk-tidning': { noun: 'år', pct: 'categories', gap: true },
+  'dtk-mottagning': { noun: 'mottagning', pct: 'columns',
+    share: { cat: 'Barn', series: 'Kv 4', whole: 'series', prompt: 'Hur stor andel av besöken under kvartal 4 gällde barnmottagningen?' } },
+  'dtk-byggen': { noun: 'år', pct: 'categories', gap: true,
+    share: { cat: '2023', series: 'Villor', whole: 'category', prompt: 'Hur stor andel av bostäderna som byggdes 2023 var villor?' } },
+  'dtk-museum': { noun: 'museum', pct: null,
+    share: { cat: 'Sjöfartsmuseet', series: 'Barn', whole: 'category', prompt: 'Hur stor andel av besökarna på Sjöfartsmuseet var barn?' } },
+  'dtk-elpris': { noun: 'månad', pct: 'categories' },
+};
+
+/** Nya frågetyper från 2026-12-21. Texten skrivs för hand, men facit räknas alltid fram ur diagrammets data. */
+interface MoreMeta {
+  /** Mellan vilka två punkter i följd är ökningen eller minskningen störst? (Bara tidsserier.) */
+  step?: { series: string; dir: 'up' | 'down'; prompt: string };
+  /** Hur många kategorier uppfyller ett villkor? */
+  count?: { prompt: string; test: (v: Record<string, number>) => boolean };
+  /** Ungefär hur många gånger så stort är ett värde som ett annat? [kategori, serie]. */
+  ratio?: { num: [string, string]; den: [string, string]; prompt: string };
+}
+
+const MORE_EXTRA3: Record<string, MoreMeta> = {
+  'dtk-atervinning': {
+    ratio: { num: ['Papper', 'Insamlat'], den: ['Plast', 'Insamlat'], prompt: 'Ungefär hur många gånger så mycket papper som plast samlades in?' } },
+  'dtk-tidning': {
+    step: { series: 'Digitalt', dir: 'up', prompt: 'Mellan vilka två år ökade antalet digitala prenumeranter mest?' },
+    count: { prompt: 'Under hur många av åren hade tidningen fler prenumeranter på papper än digitalt?', test: (v) => v['Papper'] > v['Digitalt'] } },
+  'dtk-mottagning': {
+    count: { prompt: 'Hur många av mottagningarna hade färre besök under kvartal 3 än under kvartal 1?', test: (v) => v['Kv 3'] < v['Kv 1'] } },
+  'dtk-byggen': {
+    step: { series: 'Lägenheter', dir: 'down', prompt: 'Mellan vilka två år minskade antalet nybyggda lägenheter mest?' },
+    count: { prompt: 'Under hur många av åren byggdes det mer än dubbelt så många lägenheter som villor?', test: (v) => v['Lägenheter'] > 2 * v['Villor'] } },
+  'dtk-museum': {
+    ratio: { num: ['Konstmuseet', 'Vuxna'], den: ['Konstmuseet', 'Barn'], prompt: 'Ungefär hur många gånger så många vuxna som barn besökte Konstmuseet?' } },
+  'dtk-elpris': {
+    step: { series: 'Elpris', dir: 'down', prompt: 'Mellan vilka två månader sjönk elpriset mest?' },
+    count: { prompt: 'Under hur många av månaderna var elpriset lägre än 50 öre per kWh?', test: (v) => v['Elpris'] < 50 } },
+};
+
+/** Fyra heltal i följd som innehåller rätt antal. Går aldrig under noll eller över max. */
+function countOptions(n: number, max: number, rng: Rng) {
+  const lowStart = Math.max(0, Math.min(n - Math.floor(rng() * 4), max - 3));
+  const nums = [0, 1, 2, 3].map((i) => lowStart + i);
+  return { options: nums.map((v) => fmt(v)), answer: nums.indexOf(n) };
+}
+
+function moreQuestions(c: Exclude<ChartSpec, MapSpec>, more: MoreMeta | undefined, rng: Rng): Draft[] {
+  if (!more) throw new Error(`DTK: MORE saknas för ${c.id}`);
+  const out: Draft[] = [];
+  const all = cells(c);
+  const cats = c.kind === 'table' ? c.rows.map((r) => r.label) : c.categories;
+  const get = (cat: string, s: string) => {
+    const hit = all.find((x) => x.cat === cat && x.series === s);
+    if (!hit) throw new Error(`DTK: ${c.id} saknar ${cat}/${s}`);
+    return hit.v;
+  };
+
+  if (more.step) {
+    const { series, dir, prompt } = more.step;
+    const sign = dir === 'up' ? 1 : -1;
+    const steps = cats.slice(1)
+      .map((cat, i) => ({ name: `${cats[i]} och ${cat}`, from: get(cats[i], series), to: get(cat, series) }))
+      .map((x) => ({ ...x, d: sign * (x.to - x.from) }))
+      .sort((a, b) => b.d - a.d);
+    const [win, second] = steps;
+    out.push({
+      prompt,
+      ...labelOptions(win.name, steps.map((x) => x.name), rng),
+      difficulty: 3, chartId: c.id, tags: ['dtk', 'förändring'],
+      explanation: `Mellan ${win.name} gick värdet från ${fmt(win.from)} till ${fmt(win.to)}, en ${dir === 'up' ? 'ökning' : 'minskning'} med ${fmt(win.d)}. Den näst största ${dir === 'up' ? 'ökningen' : 'minskningen'} är ${fmt(second.d)}.`,
+      // Tydligt störst: minst två enheter mer än den näst största.
+      check: () => win.d > 0 && steps.filter((x) => x.d > win.d - 2).length === 1,
+    });
+  }
+
+  if (more.count) {
+    const { prompt, test } = more.count;
+    const row = (cat: string) => Object.fromEntries(all.filter((x) => x.cat === cat).map((x) => [x.series, x.v]));
+    const hits = cats.filter((cat) => test(row(cat)));
+    out.push({
+      prompt,
+      ...countOptions(hits.length, cats.length, rng),
+      difficulty: 2, chartId: c.id, tags: ['dtk', 'antal'],
+      explanation: `Det stämmer för ${listNames(hits)}, alltså ${hits.length} av ${cats.length}.`,
+      check: () => hits.length > 0 && hits.length < cats.length,
+    });
+  }
+
+  if (more.ratio) {
+    const { num, den, prompt } = more.ratio;
+    const [a, b] = [get(...num), get(...den)];
+    const exact = a / b;
+    const shown = Math.round(exact * 10) / 10;
+    // Vanligt fel: svara med hur många gånger MER (ett för lite).
+    const wrong = [shown - 1, shown + 1, shown - 0.5, shown + 0.5, shown + 1.5].map((v) => Math.round(v * 10) / 10).filter((v) => v > 1);
+    out.push({
+      prompt,
+      ...spaced(shown, wrong, 0.4, rng, (v) => fmt(v, 1)),
+      difficulty: 3, chartId: c.id, tags: ['dtk', 'jämförelse'],
+      explanation: `${fmt(a)} / ${fmt(b)} ≈ ${fmt(exact, 1)}. Dela det större värdet med det mindre.`,
+      check: () => shown > 1 && Math.abs(exact - shown) <= 0.05,
+    });
+  }
+  return out;
+}
+
+export function generateDtkExtra3(): Draft[] {
+  const rng = createRng(1221);
+  return CHARTS_EXTRA3.flatMap((c) => [...chartQuestions(c, META_EXTRA3[c.id], rng, true), ...moreQuestions(c, MORE_EXTRA3[c.id], rng)])
+    .map((d) => ({ ...d, since: EXTRA3_SINCE }));
+}
+
+export const MAPS_EXTRA3: MapSpec[] = [
+  {
+    id: 'dtk-karta-elever', kind: 'map', title: 'Elever i grundskolan per kommun', unit: 'hundratal elever', source: SOURCE,
+    grid: ['AABBB..', 'AABBBCC', 'DDDEECC', 'DDDEECC', '.FFFEGG', '..FFGGG'],
+    regions: [
+      { key: 'A', name: 'Granby', value: 24 }, { key: 'B', name: 'Ramsnäs', value: 51 }, { key: 'C', name: 'Tornvik', value: 38 },
+      { key: 'D', name: 'Lillby', value: 67 }, { key: 'E', name: 'Storås', value: 82 }, { key: 'F', name: 'Backen', value: 19 },
+      { key: 'G', name: 'Hamra', value: 43 },
+    ],
+    classes: [25, 40, 60],
+  },
+  {
+    id: 'dtk-karta-fiber', kind: 'map', title: 'Andel av hushållen som har fiber', unit: 'procent', source: SOURCE,
+    grid: ['.HHHII.', 'HHHIIII', 'JJKKKII', 'JJKKKLL', 'JMMKLLL', '.MMMLL.'],
+    regions: [
+      { key: 'H', name: 'Björkö', value: 88 }, { key: 'I', name: 'Sandby', value: 72 }, { key: 'J', name: 'Älvsta', value: 94 },
+      { key: 'K', name: 'Näsby', value: 81 }, { key: 'L', name: 'Ljunga', value: 57 }, { key: 'M', name: 'Grytö', value: 66 },
+    ],
+    classes: [60, 75, 90],
+  },
+];
+
+const MAP_META_EXTRA3: Record<string, MapMeta> = {
+  'dtk-karta-elever': { lowest: true, countNeighbors: true, countFor: 'B' },
+  'dtk-karta-fiber': { countNeighbors: true, countFor: 'M',
+    pctWhat: { prompt: 'Hur många procentenheter större är andelen hushåll med fiber i den kommun där andelen är störst än i den där den är minst?', most: 'Störst andel', least: 'minst' } },
+};
+
+/** Antalsfråga för de nya kartorna: i hur många kommuner är värdet över eller under en gräns? */
+const MAP_COUNT_EXTRA3: Record<string, { prompt: string; test: (v: number) => boolean }> = {
+  'dtk-karta-elever': { prompt: 'Hur många av kommunerna har fler än 4 000 elever i grundskolan?', test: (v) => v * 100 > 4000 },
+  'dtk-karta-fiber': { prompt: 'I hur många av kommunerna har mindre än 75 procent av hushållen fiber?', test: (v) => v < 75 },
+};
+
+export function generateMapItemsExtra3(): Draft[] {
+  for (const m of MAPS_EXTRA3) {
+    const bad = cornerOnlyContacts(m);
+    if (bad.length) throw new Error(`DTK: ${m.id} har kommuner som bara möts i ett hörn: ${bad.join(', ')}`);
+  }
+  const rng = createRng(1222);
+  return MAPS_EXTRA3.flatMap((m) => {
+    const { prompt, test } = MAP_COUNT_EXTRA3[m.id];
+    const hits = m.regions.filter((r) => test(r.value));
+    const count: Draft = {
+      prompt,
+      ...countOptions(hits.length, m.regions.length, rng),
+      difficulty: 2, chartId: m.id, since: EXTRA3_SINCE, tags: ['dtk', 'karta', 'antal'],
+      explanation: `Det gäller ${listNames(hits.map((r) => `${r.name} (${fmt(r.value)})`))}, alltså ${hits.length} kommuner. Värdena på kartan anges i ${m.unit}.`,
+      check: () => hits.length > 0 && hits.length < m.regions.length,
+    };
+    return [...mapQuestions(m, MAP_META_EXTRA3[m.id], EXTRA3_SINCE, rng), count];
+  });
 }

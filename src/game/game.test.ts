@@ -104,6 +104,26 @@ test('diagram: etiketterna under staplar och linjer får plats bredvid varandra'
   }
 });
 
+test('diagram: en ensam linje skär inte genom värdena', () => {
+  type Shape = ReturnType<typeof layoutAny>['shapes'][number];
+  const single = (charts as unknown as { id: string; kind: string; series?: unknown[] }[]).filter((c) => c.kind === 'line' && c.series!.length === 1);
+  assert.ok(single.length >= 3);
+  for (const c of single) {
+    const { shapes } = layoutAny(c as unknown as Parameters<typeof layoutAny>[0]);
+    const { points } = shapes.find((s) => s.t === 'path') as Extract<Shape, { t: 'path' }>;
+    const labels = shapes.filter((s) => s.t === 'text' && s.bold) as Extract<Shape, { t: 'text' }>[];
+    assert.equal(labels.length, points.length);
+    // Mitten av varje siffertext ska ligga fri från linjen (ungefärlig teckenbredd 0,55 × storleken).
+    for (const l of labels) for (let i = 1; i < points.length; i++) {
+      const [[x1, y1], [x2, y2]] = [points[i - 1], points[i]];
+      for (let x = Math.max(x1, l.x - l.text.length * 3.3 + 2); x <= Math.min(x2, l.x + l.text.length * 3.3 - 2); x += 0.5) {
+        const yy = y1 + ((y2 - y1) * (x - x1)) / (x2 - x1);
+        assert.ok(yy > l.y - 2 || yy < l.y - 9, `${c.id}: linjen skär genom "${l.text}"`);
+      }
+    }
+  }
+});
+
 test('diagram: varje diagram har frågor, och ett diagrams frågor har samma startdatum', () => {
   const dtk = (mcItems as { delprov: string; chartId?: string; since?: string }[]).filter((m) => m.delprov === 'DTK');
   for (const c of charts as { id: string }[]) {
@@ -266,18 +286,56 @@ test('engelska lästexter: omgången 2026-12-17 ligger sist och har 6 texter med
   for (const e of fresh) assert.equal(new Set(e.options).size, 4, e.id);
 });
 
-test('diagram: tredje omgången (2026-12-14) ligger sist och har tydliga skillnader', () => {
+test('diagram: tredje omgången (2026-12-14) ligger i ordning och har tydliga skillnader', () => {
   const all = charts as { id: string }[];
   const newIds = ['dtk-glass', 'dtk-simhall', 'dtk-matsal', 'dtk-kajak', 'dtk-sokande', 'dtk-vatten', 'dtk-karta-laddning', 'dtk-karta-solceller'];
-  assert.deepEqual(all.slice(-newIds.length).map((c) => c.id), newIds);
+  // Senare omgångar får läggas efter, men de här ska ligga i följd i samma ordning.
+  const start = all.findIndex((c) => c.id === newIds[0]);
+  assert.deepEqual(all.slice(start, start + newIds.length).map((c) => c.id), newIds);
   const dtk = (mcItems as { id: string; delprov: string; since?: string; tags: string[]; options: string[] }[]).filter((m) => m.delprov === 'DTK');
   const fresh = dtk.filter((m) => m.since === '2026-12-14');
   assert.ok(fresh.length >= 35, `bara ${fresh.length} nya frågor`);
   assert.ok(dtk.length >= 115);
-  // De nya frågorna ligger sist, så att äldre id:n inte flyttas.
-  assert.deepEqual(dtk.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  // Frågorna ligger före alla senare omgångar, så att äldre id:n inte flyttas.
+  const upTo = dtk.filter((m) => (m.since ?? '') <= '2026-12-14');
+  assert.deepEqual(dtk.slice(0, upTo.length).map((m) => m.id), upTo.map((m) => m.id));
+  assert.deepEqual(upTo.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
   // Summor av heltal ska inte ha decimala alternativ.
   for (const m of fresh.filter((x) => x.tags.includes('summa'))) assert.ok(m.options.every((o) => !o.includes(',')), `${m.id}: ${m.options.join(' / ')}`);
+});
+
+test('diagram: fjärde omgången (2026-12-22) ligger sist och har de nya frågetyperna', () => {
+  const all = charts as unknown as { id: string; categories?: string[]; series?: { name: string; values: number[] }[] }[];
+  const newIds = ['dtk-atervinning', 'dtk-tidning', 'dtk-mottagning', 'dtk-byggen', 'dtk-museum', 'dtk-elpris', 'dtk-karta-elever', 'dtk-karta-fiber'];
+  assert.deepEqual(all.slice(-newIds.length).map((c) => c.id), newIds);
+  const dtk = (mcItems as { id: string; delprov: string; since?: string; chartId?: string; prompt: string; tags: string[]; options: string[]; answer: number }[]).filter((m) => m.delprov === 'DTK');
+  const fresh = dtk.filter((m) => m.since === '2026-12-22');
+  assert.equal(fresh.length, 47);
+  assert.ok(dtk.length >= 160);
+  assert.deepEqual(dtk.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  for (const [tag, n] of [['förändring', 3], ['antal', 6], ['jämförelse', 2]] as const) {
+    assert.equal(fresh.filter((m) => m.tags.includes(tag)).length, n, tag);
+  }
+  for (const m of fresh.filter((x) => x.tags.includes('summa'))) assert.ok(m.options.every((o) => !o.includes(',')), m.id);
+  // Räkna om några svar direkt ur diagrammet, utan generatorns hjälp.
+  const answer = (chartId: string, tag: string) => {
+    const m = fresh.find((x) => x.chartId === chartId && x.tags.includes(tag))!;
+    return m.options[m.answer];
+  };
+  const chart = (id: string) => all.find((c) => c.id === id)!;
+  const pris = chart('dtk-elpris');
+  const p = pris.series![0].values;
+  let drop = 1;
+  for (let i = 2; i < p.length; i++) if (p[i - 1] - p[i] > p[drop - 1] - p[drop]) drop = i;
+  assert.equal(answer('dtk-elpris', 'förändring'), `${pris.categories![drop - 1]} och ${pris.categories![drop]}`);
+  assert.equal(answer('dtk-elpris', 'antal'), String(p.filter((v) => v < 50).length));
+  const [papper, digitalt] = chart('dtk-tidning').series!.map((s) => s.values);
+  assert.equal(answer('dtk-tidning', 'antal'), String(papper.filter((v, i) => v > digitalt[i]).length));
+  // De två grannfrågorna på samma karta gäller olika kommuner, så att den ena förklaringen inte avslöjar nästa svar.
+  for (const id of ['dtk-karta-elever', 'dtk-karta-fiber']) {
+    const places = fresh.filter((m) => m.chartId === id && m.tags.includes('grannar')).map((m) => m.prompt.match(/till (\S+)\?/)![1]);
+    assert.equal(new Set(places).size, 2, `${id}: ${places.join(', ')}`);
+  }
 });
 
 test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har alla fem svar', () => {
