@@ -13015,6 +13015,1206 @@
     "since": "2026-12-15"
   },
   {
+    "id": "nog-141",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Mira har läst 21 sidor mer än hon har kvar att läsa.",
+      "Om Mira läser 15 sidor till har hon läst 131 sidor."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. Tillsammans räcker de: svaret blir 95 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-142",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Mira har läst mer än halva boken.",
+      "Mira har läst 77 sidor."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 57 sidor eller 58 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 57 sidor eller 58 sidor. Inte ens tillsammans räcker de: svaret kan vara 57 sidor eller 58 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-143",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 10.35 och är tillbaka i Ankeby kl. 12.50.",
+      "Tåget avgår från Ankeby kl. 07.50."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 2 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 10 min eller 2 h 15 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-144",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 14.15 och är tillbaka i Ankeby kl. 16.20.",
+      "Om tåget hade varit 10 minuter försenat hade det kommit fram kl. 13.55."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 2 h 5 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-145",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Boken har 152 sidor.",
+      "Mira har läst 58 sidor mer än hon har kvar att läsa."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. Tillsammans räcker de: svaret blir 47 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-146",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 15 steg temperaturen 4 grader.",
+      "Kl. 6 var det minusgrader."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −8 °C eller −7 °C. (2) ensamt räcker inte: svaret kan till exempel vara −8 °C eller −7 °C. Inte ens tillsammans räcker de: svaret kan vara −8 °C eller −7 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-147",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Mira har läst 12 sidor mer än hon har kvar att läsa.",
+      "Om Mira läser 10 sidor om dagen har hon 72 sidor kvar efter två dagar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: svaret blir 92 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-148",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har spelat oavgjort 2 gånger.",
+      "Laget har vunnit 8 matcher."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 poäng eller 26 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 25 poäng eller 26 poäng. Tillsammans räcker de: svaret blir 26 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-149",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget avgår från Ankeby kl. 12.50.",
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 15.05 och är tillbaka i Ankeby kl. 16.50."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min. (2) ensamt räcker: svaret blir 1 h 45 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-150",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Entalssiffran är 3 större än tiotalssiffran.",
+      "Tiotalssiffran är 4."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 46 eller 47. Tillsammans räcker de: svaret blir 47.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-151",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 09.20 och är tillbaka i Ankeby kl. 11.05.",
+      "Tåget kommer fram före kl. 09.00."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 1 h 45 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-152",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Entalssiffran är 2 större än tiotalssiffran.",
+      "Entalssiffran är 9."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 68 eller 79. (2) ensamt räcker inte: svaret kan till exempel vara 69 eller 79. Tillsammans räcker de: svaret blir 79.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-153",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Entalssiffran är 7.",
+      "Om siffrorna byter plats blir talet 27 större."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 37 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. Tillsammans räcker de: svaret blir 47.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-154",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit fler matcher än det har spelat oavgjort.",
+      "Laget har förlorat 7 matcher."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 10 poäng eller 11 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 9 poäng eller 11 poäng. Inte ens tillsammans räcker de: svaret kan vara 11 poäng eller 13 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-155",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 15 steg temperaturen 23 grader.",
+      "Kl. 15 var det 13 °C."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. Tillsammans räcker de: svaret blir −10 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-156",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget kommer fram till Bodsjö kl. 11.55.",
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 12.25 och är tillbaka i Ankeby kl. 14.30."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min. (2) ensamt räcker: svaret blir 2 h 5 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-157",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Talet är större än 50.",
+      "Entalssiffran är 6 mindre än tiotalssiffran."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 92 eller 93. (2) ensamt räcker inte: svaret kan till exempel vara 82 eller 93. Inte ens tillsammans räcker de: svaret kan vara 82 eller 93.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-158",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 6 matcher och spelat oavgjort 5 gånger.",
+      "Laget har vunnit fler matcher än det har spelat oavgjort."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-159",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till −7 °C.",
+      "Kl. 15 var det 9 °C."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-160",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget avgår från Ankeby kl. 12.35.",
+      "En buss på samma sträcka tar 1 h 40 min, vilket är 30 minuter längre än tåget."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 5 min eller 1 h 10 min. (2) ensamt räcker: svaret blir 1 h 10 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-161",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har fått poäng i 6 matcher.",
+      "Laget har vunnit 5 matcher och spelat oavgjort 1 gång."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 14 poäng eller 16 poäng. (2) ensamt räcker: svaret blir 16 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-162",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Tiotalssiffran är 7.",
+      "Entalssiffran är 8."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 77 eller 78. (2) ensamt räcker inte: svaret kan till exempel vara 68 eller 78. Tillsammans räcker de: svaret blir 78.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-163",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 12.45 och är tillbaka i Ankeby kl. 14.00.",
+      "Tåget kommer fram före kl. 13.00."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 1 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 10 min eller 1 h 15 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-164",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Om Mira läser 10 sidor om dagen har hon 43 sidor kvar efter två dagar.",
+      "Mira har 14 sidor mer kvar att läsa än hon har läst."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 63 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 62 sidor eller 63 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-165",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Boken har 135 sidor, och Mira har läst 88 av dem.",
+      "Mira har läst 41 sidor mer än hon har kvar att läsa."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-166",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Mira har läst 103 sidor.",
+      "Mira har läst mer än halva boken."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 53 sidor eller 54 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 53 sidor eller 54 sidor. Inte ens tillsammans räcker de: svaret kan vara 53 sidor eller 54 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-167",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "En buss på samma sträcka tar 2 h 40 min, vilket är 30 minuter längre än tåget.",
+      "Tåget kommer fram före kl. 15.00."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker: svaret blir 2 h 10 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 5 min eller 2 h 10 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-168",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Boken har 130 sidor.",
+      "Om Mira läser 10 sidor om dagen har hon 89 sidor kvar efter två dagar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 108 sidor eller 109 sidor. (2) ensamt räcker: svaret blir 109 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-169",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har spelat oavgjort 5 gånger.",
+      "Laget har vunnit 2 matcher."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 8 poäng eller 11 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 10 poäng eller 11 poäng. Tillsammans räcker de: svaret blir 11 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-170",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Kl. 6 var det minusgrader.",
+      "Mellan kl. 15 och kl. 18 sjönk temperaturen 4 grader, till −7 °C."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −9 °C eller −8 °C. (2) ensamt räcker inte: svaret kan till exempel vara −9 °C eller −8 °C. Inte ens tillsammans räcker de: svaret kan vara −9 °C eller −8 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-171",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Boken har 123 sidor.",
+      "Om Mira läser 15 sidor till har hon läst 96 sidor."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. Tillsammans räcker de: svaret blir 42 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-172",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Talet är udda.",
+      "Entalssiffran är 3 mindre än tiotalssiffran."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 83 eller 85. (2) ensamt räcker inte: svaret kan till exempel vara 74 eller 85. Inte ens tillsammans räcker de: svaret kan vara 63 eller 85.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-173",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Boken har 164 sidor, och Mira har läst 46 av dem.",
+      "Om Mira läser 10 sidor om dagen har hon 98 sidor kvar efter två dagar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 118 sidor. (2) ensamt räcker: svaret blir 118 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-174",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Om Mira läser 15 sidor till har hon läst 57 sidor.",
+      "Om Mira läser 10 sidor om dagen har hon 72 sidor kvar efter två dagar."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: svaret blir 92 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-175",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget avgår från Ankeby kl. 10.05.",
+      "Tåget kommer fram före kl. 12.00."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 10 min eller 1 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 10 min eller 1 h 15 min. Inte ens tillsammans räcker de: svaret kan vara 1 h 10 min eller 1 h 15 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-176",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till −6 °C.",
+      "Om det hade varit 5 grader varmare kl. 6 hade det varit lika varmt som kl. 15."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir −9 °C. (2) ensamt räcker inte: svaret kan till exempel vara −10 °C eller −9 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-177",
+    "delprov": "NOG",
+    "prompt": "Mira läser en bok. Hur många sidor har hon kvar att läsa?",
+    "statements": [
+      "Mira har läst 51 sidor.",
+      "Mira har läst mindre än halva boken."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 103 sidor eller 104 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 103 sidor eller 104 sidor. Inte ens tillsammans räcker de: svaret kan vara 103 sidor eller 104 sidor.",
+    "tags": [
+      "nog",
+      "bok"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-178",
+    "delprov": "NOG",
+    "prompt": "Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?",
+    "statements": [
+      "Entalssiffran är 4 större än tiotalssiffran.",
+      "Talet är delbart med 3."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 4,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 eller 26. (2) ensamt räcker inte: svaret kan till exempel vara 12 eller 15. Inte ens tillsammans räcker de: svaret kan vara 15 eller 48.",
+    "tags": [
+      "nog",
+      "siffror"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-179",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 6 matcher.",
+      "Om laget hade vunnit en av de förlorade matcherna hade det haft 23 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker: svaret blir 20 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-180",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget kommer fram till Bodsjö kl. 06.50.",
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 07.20 och är tillbaka i Ankeby kl. 08.10."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 45 min eller 50 min. (2) ensamt räcker: svaret blir 50 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-181",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 8 och förlorat 3 matcher.",
+      "Om laget hade vunnit en av de förlorade matcherna hade det haft 28 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 25 poäng. (2) ensamt räcker: svaret blir 25 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-182",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 15 och kl. 18 sjönk temperaturen 4 grader, till 6 °C.",
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till 1 °C."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −3 °C eller −2 °C. (2) ensamt räcker: svaret blir −2 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-183",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 4 matcher och spelat oavgjort 1 gång.",
+      "Om laget hade vunnit en av de förlorade matcherna hade det haft 16 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 13 poäng. (2) ensamt räcker: svaret blir 13 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-184",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till −11 °C.",
+      "Dagen innan var det −12 °C kl. 6, alltså 2 grader varmare än den här morgonen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir −14 °C. (2) ensamt räcker: svaret blir −14 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-185",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 12.35 och är tillbaka i Ankeby kl. 14.30.",
+      "En buss på samma sträcka tar 2 h 25 min, vilket är 30 minuter längre än tåget."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 1 h 55 min. (2) ensamt räcker: svaret blir 1 h 55 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-186",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Dagen innan var det −1 °C kl. 6, alltså 2 grader varmare än den här morgonen.",
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till 0 °C."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir −3 °C. (2) ensamt räcker: svaret blir −3 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-187",
+    "delprov": "NOG",
+    "prompt": "Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?",
+    "statements": [
+      "En buss på samma sträcka tar 3 h 25 min, vilket är 30 minuter längre än tåget.",
+      "Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. 10.15 och är tillbaka i Ankeby kl. 13.10."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 2 h 55 min. (2) ensamt räcker: svaret blir 2 h 55 min.",
+    "tags": [
+      "nog",
+      "tåg"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-188",
+    "delprov": "NOG",
+    "prompt": "Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?",
+    "statements": [
+      "Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till −7 °C.",
+      "Dagen innan var det −8 °C kl. 6, alltså 2 grader varmare än den här morgonen."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir −10 °C. (2) ensamt räcker: svaret blir −10 °C.",
+    "tags": [
+      "nog",
+      "temperatur"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-189",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 4 och förlorat 3 matcher.",
+      "Om laget hade vunnit en av de förlorade matcherna hade det haft 20 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 17 poäng. (2) ensamt räcker: svaret blir 17 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
+    "id": "nog-190",
+    "delprov": "NOG",
+    "prompt": "Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?",
+    "statements": [
+      "Laget har vunnit 4 matcher och spelat oavgjort 6 gånger.",
+      "Om laget hade vunnit en av de förlorade matcherna hade det haft 21 poäng."
+    ],
+    "options": [
+      "i (1) men ej i (2)",
+      "i (2) men ej i (1)",
+      "i (1) tillsammans med (2)",
+      "i (1) och (2) var för sig",
+      "ej genom de båda påståendena"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "(1) ensamt räcker: svaret blir 18 poäng. (2) ensamt räcker: svaret blir 18 poäng.",
+    "tags": [
+      "nog",
+      "fotboll"
+    ],
+    "since": "2026-12-23"
+  },
+  {
     "id": "dtk-001",
     "delprov": "DTK",
     "prompt": "Vilken månad har det högsta värdet?",

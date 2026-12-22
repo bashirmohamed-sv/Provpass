@@ -429,6 +429,167 @@ const EXTRA2_SCENARIOS: Scenario[] = [
   },
 ];
 
+// ---------- Mallar som lades till 2026-12-22 ----------
+// Samma princip: likheterna är linjära, och domänen är mycket större än området för det
+// dolda scenariot. Undantag är fotbollen och siffrorna, där domänen är ändlig på riktigt
+// (12 matcher, siffrorna 1–9). Där är gränserna en del av uppgiften och står i frågan.
+
+/** Klockslag för tågmallen: enheten är 5 minuter räknat från kl. 05.00. */
+function clock(u: number): string {
+  const min = 5 * 60 + 5 * u;
+  return `${String(Math.floor(min / 60)).padStart(2, '0')}.${String(min % 60).padStart(2, '0')}`;
+}
+
+/** Restid för tågmallen (enheten är 5 minuter), t.ex. "1 h 35 min". */
+function dur(u: number): string {
+  const h = Math.floor((5 * u) / 60);
+  const m = (5 * u) % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
+const deg = (x: number) => `${fmt(x)} °C`;
+
+const EXTRA3_SCENARIOS: Scenario[] = [
+  {
+    name: 'temperatur',
+    question: 'Temperaturen mättes två gånger samma dag, kl. 6 och kl. 15. Hur varmt var det kl. 6?',
+    // m = temperaturen kl. 6, e = temperaturen kl. 15 (hela grader).
+    domain: grid2('m', range(-60, 60), 'e', range(-60, 60)),
+    truthOk: (v) => v.m >= -15 && v.m <= 10 && v.m !== 0 && v.e >= -5 && v.e <= 20 && v.e > v.m,
+    answerOf: (v) => v.m,
+    answerText: deg,
+    statements: (t) => {
+      const d = t.e - t.m;
+      const sum = t.m + t.e;
+      return [
+        { kind: 'e', text: `Kl. 15 var det ${deg(t.e)}.`, holds: (v) => v.e === t.e },
+        { kind: 'e', text: `Mellan kl. 15 och kl. 18 sjönk temperaturen 4 grader, till ${deg(t.e - 4)}.`, holds: (v) => v.e - 4 === t.e - 4 },
+        { kind: 'diff', text: `Mellan kl. 6 och kl. 15 steg temperaturen ${d} grader.`, holds: (v) => v.e - v.m === d },
+        // Samma upplysning som 'diff' i annan form, därför samma sort.
+        { kind: 'diff', text: `Om det hade varit ${d} grader varmare kl. 6 hade det varit lika varmt som kl. 15.`, holds: (v) => v.e - v.m === d, hard: true },
+        { kind: 'warmer', uses: ['diff'], text: 'Det var varmare kl. 15 än kl. 6.', holds: (v) => v.e > v.m },
+        { kind: 'mean', text: `Medelvärdet av de två mätningarna var ${deg(sum / 2)}.`, holds: (v) => v.m + v.e === sum, hard: true },
+        { kind: 'yest', text: `Dagen innan var det ${deg(t.m + 2)} kl. 6, alltså 2 grader varmare än den här morgonen.`, holds: (v) => v.m + 2 === t.m + 2 },
+        { kind: 'm9', text: `Mellan kl. 6 och kl. 9 steg temperaturen 3 grader, till ${deg(t.m + 3)}.`, holds: (v) => v.m + 3 === t.m + 3 },
+        { kind: 'sign', text: t.m < 0 ? 'Kl. 6 var det minusgrader.' : 'Kl. 6 var det plusgrader.', holds: (v) => (t.m < 0 ? v.m < 0 : v.m > 0) },
+      ];
+    },
+  },
+  {
+    name: 'tåg',
+    question: 'Ett tåg går från Ankeby till Bodsjö. Hur lång tid tar resan?',
+    // d = avgång, a = ankomst, båda i enheter om 5 minuter från kl. 05.00 (samma dag).
+    domain: grid2('d', range(0, 200), 'a', range(0, 220), (v) => v.a > v.d),
+    truthOk: (v) => v.d >= 12 && v.d <= 96 && v.a - v.d >= 6 && v.a - v.d <= 36,
+    answerOf: (v) => v.a - v.d,
+    answerText: dur,
+    statements: (t) => {
+      const len = t.a - t.d;
+      // Nästa hela timme efter ankomsten, och den hela timmen före avgången.
+      const before = Math.floor(t.a / 12) * 12 + 12;
+      const after = Math.floor(t.d / 12) * 12;
+      const s: Statement[] = [
+        { kind: 'dep', text: `Tåget avgår från Ankeby kl. ${clock(t.d)}.`, holds: (v) => v.d === t.d },
+        { kind: 'arr', text: `Tåget kommer fram till Bodsjö kl. ${clock(t.a)}.`, holds: (v) => v.a === t.a },
+        { kind: 'arr', text: `Om tåget hade varit 10 minuter försenat hade det kommit fram kl. ${clock(t.a + 2)}.`, holds: (v) => v.a + 2 === t.a + 2 },
+        { kind: 'arrBefore', uses: ['arr'], text: `Tåget kommer fram före kl. ${clock(before)}.`, holds: (v) => v.a < before },
+        { kind: 'bus', text: `En buss på samma sträcka tar ${dur(len + 6)}, vilket är 30 minuter längre än tåget.`, holds: (v) => v.a - v.d === len },
+        { kind: 'ret', text: `Tåget tillbaka tar lika lång tid. Det avgår från Bodsjö kl. ${clock(t.a + 6)} och är tillbaka i Ankeby kl. ${clock(t.a + 6 + len)}.`, holds: (v) => v.a - v.d === len },
+      ];
+      if (t.d > after) s.push({ kind: 'depAfter', uses: ['dep'], text: `Tåget avgår efter kl. ${clock(after)}.`, holds: (v) => v.d > after });
+      return s;
+    },
+  },
+  {
+    name: 'bok',
+    question: 'Mira läser en bok. Hur många sidor har hon kvar att läsa?',
+    // r = lästa sidor, l = sidor kvar.
+    domain: grid2('r', range(0, 300), 'l', range(0, 300), (v) => v.r + v.l > 0),
+    truthOk: (v) => v.r >= 20 && v.r <= 120 && v.l >= 30 && v.l <= 120 && Math.abs(v.r - v.l) >= 5,
+    answerOf: (v) => v.l,
+    answerText: (x) => `${x} sidor`,
+    statements: (t) => {
+      const n = t.r + t.l;
+      const s: Statement[] = [
+        { kind: 'r', text: `Mira har läst ${t.r} sidor.`, holds: (v) => v.r === t.r },
+        { kind: 'r', text: `Om Mira läser 15 sidor till har hon läst ${t.r + 15} sidor.`, holds: (v) => v.r + 15 === t.r + 15 },
+        { kind: 'n', text: `Boken har ${n} sidor.`, holds: (v) => v.r + v.l === n },
+        {
+          kind: 'diff',
+          text: t.r > t.l ? `Mira har läst ${t.r - t.l} sidor mer än hon har kvar att läsa.` : `Mira har ${t.l - t.r} sidor mer kvar att läsa än hon har läst.`,
+          holds: (v) => v.r - v.l === t.r - t.l,
+        },
+        { kind: 'half', uses: ['diff'], text: t.r > t.l ? 'Mira har läst mer än halva boken.' : 'Mira har läst mindre än halva boken.', holds: (v) => (t.r > t.l ? v.r > v.l : v.r < v.l) },
+        { kind: 'nr', uses: ['n', 'r'], text: `Boken har ${n} sidor, och Mira har läst ${t.r} av dem.`, holds: (v) => v.r + v.l === n && v.r === t.r },
+        { kind: 'l', text: `Om Mira läser 10 sidor om dagen har hon ${t.l - 20} sidor kvar efter två dagar.`, holds: (v) => v.l - 20 === t.l - 20 },
+      ];
+      const pct = (100 * t.r) / n;
+      if (Number.isInteger(pct)) s.push({ kind: 'share', text: `Mira har läst ${pct} procent av boken.`, holds: (v) => 100 * v.r === pct * (v.r + v.l), hard: true });
+      return s;
+    },
+  },
+  {
+    name: 'fotboll',
+    question: 'Ett fotbollslag har spelat 12 matcher. En vinst ger 3 poäng, oavgjort 1 poäng och förlust 0 poäng. Hur många poäng har laget?',
+    // w = vinster, d = oavgjorda. Förluster = 12 − w − d.
+    domain: grid2('w', range(0, 12), 'd', range(0, 12), (v) => v.w + v.d <= 12),
+    truthOk: (v) => v.w >= 2 && v.w <= 8 && v.d >= 1 && v.d <= 6 && 12 - v.w - v.d >= 1 && v.w !== v.d,
+    answerOf: (v) => 3 * v.w + v.d,
+    answerText: (x) => `${x} poäng`,
+    statements: (t) => {
+      const l = 12 - t.w - t.d;
+      const pts = 3 * t.w + t.d;
+      const c = t.w - l;
+      return [
+        { kind: 'w', text: `Laget har vunnit ${t.w} matcher.`, holds: (v) => v.w === t.w },
+        { kind: 'd', text: `Laget har spelat oavgjort ${t.d} ${t.d === 1 ? 'gång' : 'gånger'}.`, holds: (v) => v.d === t.d },
+        { kind: 'l', text: `Laget har förlorat ${l} ${l === 1 ? 'match' : 'matcher'}.`, holds: (v) => 12 - v.w - v.d === l },
+        // Samma upplysning som 'l' i annan form.
+        { kind: 'l', text: `Laget har fått poäng i ${t.w + t.d} matcher.`, holds: (v) => v.w + v.d === t.w + t.d },
+        { kind: 'wd', uses: ['w', 'd'], text: `Laget har vunnit ${t.w} matcher och spelat oavgjort ${t.d} ${t.d === 1 ? 'gång' : 'gånger'}.`, holds: (v) => v.w === t.w && v.d === t.d },
+        { kind: 'wl', uses: ['w', 'l'], text: `Laget har vunnit ${t.w} och förlorat ${l} ${l === 1 ? 'match' : 'matcher'}.`, holds: (v) => v.w === t.w && 12 - v.w - v.d === l },
+        {
+          kind: 'diffWL',
+          text: c > 0 ? `Laget har vunnit ${c} fler matcher än det har förlorat.` : c < 0 ? `Laget har förlorat ${-c} fler matcher än det har vunnit.` : 'Laget har vunnit lika många matcher som det har förlorat.',
+          holds: (v) => v.w - (12 - v.w - v.d) === c,
+        },
+        { kind: 'pts', text: `Om laget hade vunnit en av de förlorade matcherna hade det haft ${pts + 3} poäng.`, holds: (v) => 3 * v.w + v.d === pts },
+        { kind: 'wdCmp', text: t.w > t.d ? 'Laget har vunnit fler matcher än det har spelat oavgjort.' : 'Laget har spelat oavgjort fler gånger än det har vunnit.', holds: (v) => (t.w > t.d ? v.w > v.d : v.d > v.w) },
+      ];
+    },
+  },
+  {
+    name: 'siffror',
+    question: 'Ett tvåsiffrigt tal har ingen siffra som är 0. Vilket är talet?',
+    // t = tiotalssiffran, u = entalssiffran.
+    domain: grid2('t', range(1, 9), 'u', range(1, 9)),
+    truthOk: (v) => v.t !== v.u,
+    answerOf: (v) => 10 * v.t + v.u,
+    answerText: (x) => fmt(x),
+    statements: (t) => {
+      const c = t.u - t.t;
+      const num = 10 * t.t + t.u;
+      const s: Statement[] = [
+        { kind: 't', text: `Tiotalssiffran är ${t.t}.`, holds: (v) => v.t === t.t },
+        { kind: 'u', text: `Entalssiffran är ${t.u}.`, holds: (v) => v.u === t.u },
+        { kind: 'sum', text: `Siffrornas summa är ${t.t + t.u}.`, holds: (v) => v.t + v.u === t.t + t.u },
+        { kind: 'swap', text: `Om siffrorna byter plats blir talet ${9 * Math.abs(c)} ${c > 0 ? 'större' : 'mindre'}.`, holds: (v) => v.u - v.t === c, hard: true },
+        // Samma upplysning som 'swap' i annan form.
+        { kind: 'swap', text: `Entalssiffran är ${Math.abs(c)} ${c > 0 ? 'större' : 'mindre'} än tiotalssiffran.`, holds: (v) => v.u - v.t === c },
+        { kind: 'sumT', uses: ['sum', 't'], text: `Siffrornas summa är ${t.t + t.u}, och tiotalssiffran är ${t.t}.`, holds: (v) => v.t + v.u === t.t + t.u && v.t === t.t },
+        { kind: 'par', text: t.u % 2 === 0 ? 'Talet är jämnt.' : 'Talet är udda.', holds: (v) => v.u % 2 === t.u % 2 },
+        { kind: 'big', uses: ['t'], text: num > 50 ? 'Talet är större än 50.' : 'Talet är mindre än 50.', holds: (v) => (num > 50 ? 10 * v.t + v.u > 50 : 10 * v.t + v.u < 50) },
+      ];
+      // Delbarhet med 3 beror bara på siffersumman, därför paras den inte med 'sum'.
+      if (num % 3 === 0) s.push({ kind: 'div3', uses: ['sum'], text: 'Talet är delbart med 3.', holds: (v) => (10 * v.t + v.u) % 3 === 0 });
+      if (t.t === 2 * t.u) s.push({ kind: 'ratio', text: 'Tiotalssiffran är dubbelt så stor som entalssiffran.', holds: (v) => v.t === 2 * v.u, hard: true });
+      if (t.u === 2 * t.t) s.push({ kind: 'ratio', text: 'Entalssiffran är dubbelt så stor som tiotalssiffran.', holds: (v) => v.u === 2 * v.t, hard: true });
+      return s;
+    },
+  },
+];
+
 function overlaps(s1: Statement, s2: Statement): boolean {
   const u2 = s2.uses ?? [s2.kind];
   return (s1.uses ?? [s1.kind]).some((u) => u2.includes(u));
@@ -504,16 +665,28 @@ export function generateNogExtra2(target = 40): NogDraft[] {
   return generateFrom(EXTRA2_SCENARIOS, 6262, target).map((d) => ({ ...d, since: NOG_EXTRA2_SINCE }));
 }
 
-function generateFrom(scenarios: Scenario[], seed: number, target: number): NogDraft[] {
+/**
+ * Uppgifter som lades till 2026-12-22: temperatur, tåg, bok, fotboll och siffror.
+ * Egen slump och egna mallar, så att äldre uppgifter och dagspussel inte påverkas.
+ */
+export const NOG_EXTRA3_SINCE = '2026-12-23';
+export function generateNogExtra3(target = 50): NogDraft[] {
+  return generateFrom(EXTRA3_SCENARIOS, 7373, target, Math.ceil(target / EXTRA3_SCENARIOS.length) + 2).map((d) => ({ ...d, since: NOG_EXTRA3_SINCE }));
+}
+
+/** maxPerScenario begränsar hur många uppgifter en mall får ge (används inte för äldre omgångar). */
+function generateFrom(scenarios: Scenario[], seed: number, target: number, maxPerScenario = Infinity): NogDraft[] {
   const rng: Rng = createRng(seed);
   const perAnswer = Math.ceil(target / 5);
   const counts = [0, 0, 0, 0, 0];
   const seen = new Set<string>();
   const out: NogDraft[] = [];
 
+  const perScenario = new Map<Scenario, number>();
   const truthPools = new Map(scenarios.map((sc) => [sc, sc.domain.filter(sc.truthOk)]));
   for (let attempt = 0; attempt < 20000 && out.length < target; attempt++) {
     const sc = scenarios[Math.floor(rng() * scenarios.length)];
+    if ((perScenario.get(sc) ?? 0) >= maxPerScenario) continue;
     const pool = truthPools.get(sc)!;
     const truth = pool[Math.floor(rng() * pool.length)];
     const stmts = shuffle(sc.statements(truth), rng);
@@ -526,6 +699,7 @@ function generateFrom(scenarios: Scenario[], seed: number, target: number): NogD
     if (seen.has(key)) continue;
     seen.add(key);
     counts[answer]++;
+    perScenario.set(sc, (perScenario.get(sc) ?? 0) + 1);
     const hard = s1.hard || s2.hard;
     const difficulty = Math.min(5, (answer === 0 || answer === 1 ? 2 : 3) + (hard ? 1 : 0)) as Difficulty;
     out.push({

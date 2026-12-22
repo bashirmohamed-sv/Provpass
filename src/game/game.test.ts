@@ -343,12 +343,31 @@ test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har 
   const fresh = nog.filter((m) => m.since === '2026-12-15');
   assert.equal(fresh.length, 40);
   assert.ok(nog.length >= 140);
-  // De nya uppgifterna ligger sist, så att äldre id:n inte flyttas.
-  assert.deepEqual(nog.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  // De nya uppgifterna ligger efter alla äldre (senare omgångar får läggas efter dem).
+  const later = nog.filter((m) => (m.since ?? '') > '2026-12-15').length;
+  assert.deepEqual(nog.slice(nog.length - later - fresh.length, nog.length - later).map((m) => m.id), fresh.map((m) => m.id));
   // Varje svar A–E förekommer lika ofta, och alla fyra nya mallar används.
   for (let a = 0; a < 5; a++) assert.equal(fresh.filter((m) => m.answer === a).length, 8, `svar ${'ABCDE'[a]}`);
   for (const name of ['biljetter', 'mynt', 'spara', 'kulor']) assert.ok(fresh.some((m) => m.tags.includes(name)), name);
   // Samma par av påståenden får inte finnas två gånger.
+  const keys = nog.map((m) => `${m.tags.join(',')}|${m.statements?.join('|')}`);
+  assert.equal(new Set(keys).size, keys.length);
+});
+
+test('Räcker informationen?: fjärde omgången (2026-12-23) ligger sist, har alla fem svar och fem nya mallar', () => {
+  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; tags: string[]; statements?: string[]; explanation?: string; since?: string }[];
+  const fresh = nog.filter((m) => m.since === '2026-12-23');
+  assert.equal(fresh.length, 50);
+  assert.ok(nog.length >= 190, `bara ${nog.length}`);
+  assert.deepEqual(nog.slice(-fresh.length).map((m) => m.id), fresh.map((m) => m.id));
+  for (let a = 0; a < 5; a++) assert.equal(fresh.filter((m) => m.answer === a).length, 10, `svar ${'ABCDE'[a]}`);
+  // Ingen mall får ta över: varje mall ger mellan 5 och 12 uppgifter.
+  for (const name of ['temperatur', 'tåg', 'bok', 'fotboll', 'siffror']) {
+    const n = fresh.filter((m) => m.tags.includes(name)).length;
+    assert.ok(n >= 5 && n <= 12, `${name}: ${n}`);
+  }
+  // Inga påståenden med "1 sidor" eller liknande.
+  for (const m of fresh) for (const s of m.statements ?? []) assert.ok(!/\b1 (sidor|matcher|gånger)\b/.test(s), s);
   const keys = nog.map((m) => `${m.tags.join(',')}|${m.statements?.join('|')}`);
   assert.equal(new Set(keys).size, keys.length);
 });

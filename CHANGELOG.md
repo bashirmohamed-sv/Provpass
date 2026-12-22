@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 22 december 2026 – Fler uppgifter i Räcker informationen?
+
+- 50 nya uppgifter i Räcker informationen?. Nu finns 190 uppgifter i stället för 140, så det dröjer längre innan du känner igen dem.
+- Fem nya sorters uppgifter: temperaturen på morgonen och eftermiddagen, hur lång tid en tågresa tar, hur många sidor som är kvar i en bok, hur många poäng ett fotbollslag har och vilket ett tvåsiffrigt tal är.
+- I fotbolls- och sifferuppgifterna lönar det sig att tänka på gränserna: ett lag kan inte spela fler än 12 matcher, och en siffra är bara 1–9. Ibland räcker en upplysning just därför.
+- Alla svar är uträknade och dubbelkollade av datorn, och varje svar A–E är rätt lika många gånger.
+- De nya uppgifterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler meningar med luckor. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Räcker informationen? några gånger. Säg till om en uppgift går att tolka på två sätt, eller om förklaringen efter svaret är svår att följa.
+
 ## 21 december 2026 – Fler diagram, tabeller och kartor
 
 - 47 nya frågor i Diagram och tabeller. Nu finns 167 frågor i stället för 120, så det dröjer längre innan du känner igen dem.
