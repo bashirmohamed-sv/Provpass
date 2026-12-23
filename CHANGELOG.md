@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 23 december 2026 – Fler meningar med luckor
+
+- 40 nya meningar med luckor. Nu finns 198 meningar i stället för 158, så det dröjer längre innan du känner igen dem.
+- 14 av de nya meningarna har två luckor. Där gäller det att båda orden passar, och att de passar ihop.
+- Varje mening har en kort förklaring som visas efter svaret, ofta med ett tips om vilket ord i meningen som avslöjar svaret (till exempel "trots att" eller "men").
+- De nya meningarna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler engelska lästexter. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Meningar med luckor några gånger. Säg till om fler än ett alternativ verkar rimligt, eller om en förklaring är svår att förstå.
+
 ## 22 december 2026 – Fler uppgifter i Räcker informationen?
 
 - 50 nya uppgifter i Räcker informationen?. Nu finns 190 uppgifter i stället för 140, så det dröjer längre innan du känner igen dem.

@@ -174,9 +174,9 @@ for (const [name, palette] of [['ljust', LIGHT], ['mörkt', DARK]] as const) {
 
 test('meningar med luckor: tillräckligt många, med två luckor ibland, utan dubbletter', () => {
   const mek = ALL_ITEMS.filter((i) => i.delprov === 'MEK') as { prompt: string; options: string[]; since?: string }[];
-  assert.ok(mek.length >= 158, `bara ${mek.length}`);
+  assert.ok(mek.length >= 198, `bara ${mek.length}`);
   const two = mek.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2);
-  assert.ok(two.length >= 40, `bara ${two.length} med två luckor`);
+  assert.ok(two.length >= 54, `bara ${two.length} med två luckor`);
   assert.equal(new Set(mek.map((m) => m.prompt)).size, mek.length);
   // Varje alternativ har lika många delar som meningen har luckor.
   for (const m of mek) {
@@ -188,8 +188,16 @@ test('meningar med luckor: tillräckligt många, med två luckor ibland, utan du
   // Meningarna från 2026-12-16 ligger sist, så att äldre id:n inte flyttas.
   const fresh = mek.filter((m) => m.since === '2026-12-16');
   assert.equal(fresh.length, 40);
-  assert.deepEqual(mek.slice(-40), fresh);
+  // Omgången ligger i ett sammanhängande block; senare omgångar läggs efter.
+  const start = mek.indexOf(fresh[0]);
+  assert.deepEqual(mek.slice(start, start + 40), fresh);
   assert.equal(fresh.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2).length, 14);
+  // Meningarna från 2026-12-24 ligger sist och efter omgången 2026-12-16.
+  const newest = mek.filter((m) => m.since === '2026-12-24');
+  assert.equal(newest.length, 40);
+  assert.deepEqual(mek.slice(-40), newest);
+  assert.ok(mek.indexOf(newest[0]) >= start + 40);
+  assert.equal(newest.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2).length, 14);
   // Alla fyra alternativ är olika.
   for (const m of mek) assert.equal(new Set(m.options).size, m.options.length, m.prompt);
 });
