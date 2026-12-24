@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 24 december 2026 – Fler engelska lästexter
+
+- 6 nya engelska texter med 3 frågor var. Nu finns 36 engelska texter (108 frågor) i stället för 30, så det dröjer längre innan du känner igen dem.
+- Ämnena är kråkors klokskap, läkaren som ville att kollegorna skulle tvätta händerna, ljus som gör natten mindre mörk, begagnade kläder, språk som håller på att försvinna och känslan av att alla tittar på en.
+- Det rätta svaret är aldrig det längsta alternativet i de nya frågorna, så det lönar sig inte att gissa på det längsta.
+- De nya texterna dyker upp i träningen direkt och i dagens pussel från och med i morgon. Gamla dagspussel i arkivet är oförändrade.
+- Nästa körning gör fler svenska lästexter. Skriv i backloggen om du hellre vill något annat.
+- **Testa:** träna Engelsk läsförståelse några gånger. Säg till om fler än ett svar verkar rimligt, eller om en text är svår att läsa på telefonen.
+
 ## 23 december 2026 – Fler meningar med luckor
 
 - 40 nya meningar med luckor. Nu finns 198 meningar i stället för 158, så det dröjer längre innan du känner igen dem.

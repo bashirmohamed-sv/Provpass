@@ -1258,4 +1258,131 @@ Intressant nog tycks många föräldrar välja ett namn i tron att det är ovanl
         'Sista stycket: föräldrarna tror att namnet är ovanligt, men smaken sprids mellan människor på sätt som är svåra att märka.'],
     ],
   },
+  // ---------------- Tillagda 2026-12-24 (since: inte i pussel före 2026-12-25) ----------------
+  {
+    id: 'elf-crows',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'Bird brains',
+    text: `Crows and their relatives, such as ravens and jays, have long had a reputation for cleverness. In recent decades, research has given that reputation a scientific basis. Some crows on a Pacific island shape twigs and leaves into hooks that they use to pull insects out of holes in dead wood. Young birds take years to master the technique, and they seem to learn partly by watching older birds.
+
+Crows also remember people. In one well-known study in an American city, researchers wearing a particular mask caught a few crows, marked them and then let them go. For years afterwards, crows in the area scolded anyone wearing that mask, even birds that had never been caught. They had apparently learned from others which face to fear. People wearing a different mask were ignored.
+
+What makes these results surprising is the size of the bird's brain, which is no bigger than a walnut. Yet a crow's brain contains a very large number of nerve cells packed closely together, especially in the parts linked to planning and problem solving. Size alone, it seems, says little about what a brain can do.
+
+Researchers are careful, however, not to claim that crows think like humans. Many of their skills are tied to finding food or avoiding danger, and the birds may solve problems in ways quite different from our own.`,
+    questions: [
+      ["How do young crows on the island seem to learn to make hooks?", "Partly by watching older birds.", "By being trained by the researchers.", "Within a few days of leaving the nest.", "By copying the shapes of the holes that insects make in dead wood.", 1,
+        "First paragraph: young birds take years to master the technique and \"seem to learn partly by watching older birds\"."],
+      ["What happened to people who wore the mask used in the study?", "Even crows that had never been caught scolded them.", "The crows stopped reacting to them after a few weeks.", "Only the crows that had been marked reacted to them.", "Crows followed them around the city and tried to take food from their hands and bags.", 2,
+        "Second paragraph: for years, crows scolded anyone wearing that mask, \"even birds that had never been caught\"."],
+      ["What is the main point of the third paragraph?", "A small brain can still be very capable.", "Brain size is the best measure of cleverness.", "A crow's brain has fewer nerve cells than expected.", "Crows are better at planning than at solving problems, because those parts of their brains are larger.", 2,
+        "Third paragraph: the brain is no bigger than a walnut but has many closely packed nerve cells. \"Size alone, it seems, says little about what a brain can do.\""],
+    ],
+  },
+  {
+    id: 'elf-handwashing',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'The doctor nobody listened to',
+    text: `In the 1840s, a young doctor named Ignaz Semmelweis worked at a large hospital in Vienna that had two maternity wards. Women who gave birth in the first ward died of fever far more often than those in the second. Many women begged to be placed in the second ward, and some even preferred to give birth in the street.
+
+Semmelweis noticed an important difference. The first ward was run by doctors and medical students, who often came straight from examining dead bodies. The second was run by midwives, who did not do such work. When a colleague died after being cut by a student's knife during one of these examinations, with symptoms much like those of the women, Semmelweis suspected that something from the bodies was being carried on the doctors' hands.
+
+He ordered everyone in the first ward to wash their hands in a chlorine solution before examining patients. The death rate fell sharply. Even so, many doctors rejected his ideas. Germs had not yet been discovered, so he could not explain exactly what was being passed on, and some colleagues were offended by the suggestion that they themselves were causing the deaths. Semmelweis also published his results late and often attacked his critics angrily, which did not help his case.
+
+Only decades later, when scientists showed that tiny living organisms cause many diseases, was he widely recognised as having been right.`,
+    questions: [
+      ["What was the important difference between the two wards?", "The staff who worked in them.", "How many women gave birth in them.", "The age of the women who were placed in them.", "The first ward was outside in the street, while the second was inside the hospital building.", 1,
+        "Second paragraph: the first ward was run by doctors and students who came from examining dead bodies, the second by midwives."],
+      ["What made Semmelweis suspect the doctors' hands?", "The death of a colleague who had been cut.", "An experiment in which he studied germs.", "Complaints from the midwives in the second ward.", "Reports that women who gave birth in the street died of the same fever as women in the first ward.", 2,
+        "Second paragraph: a colleague died after a cut from a student's knife, with symptoms much like those of the women."],
+      ["According to the text, why did many doctors reject his ideas?", "He could not explain what was being passed on.", "The death rate in the first ward did not change.", "Chlorine was too expensive for the hospital.", "Other doctors had already shown that the fever was caused by bad air from the streets.", 2,
+        "Third paragraph: germs had not yet been discovered, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended."],
+    ],
+  },
+  {
+    id: 'elf-darksky',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'Losing the dark',
+    text: `Not long ago, almost everyone could look up on a clear night and see the Milky Way. Today, a large share of the world's population lives where the sky never becomes truly dark, because light from streets, buildings and car parks spreads upwards and is scattered in the air. In big cities, only the brightest stars remain visible.
+
+The loss is not only a matter of beauty. Many animals depend on darkness. Moths and other insects are drawn to lamps, where they circle until they are exhausted or are eaten. Young sea turtles that hatch on beaches find the sea partly by moving towards the brightest horizon, and bright lights inland can lead them in the wrong direction. Birds that migrate at night can also be confused by brightly lit buildings.
+
+For humans, light at night may disturb sleep, since the body uses darkness as a signal that it is time to rest. Researchers are still studying how large this effect is for people who live under bright streetlights.
+
+Unlike many environmental problems, this one can be reduced quickly. Lamps can be shielded so that they shine down instead of up, switched off when they are not needed, or replaced with warmer, less intense light. Some towns that have made such changes report lower electricity bills as well as darker skies.`,
+    questions: [
+      ["Why can bright lights inland be a problem for young sea turtles?", "They can lead the turtles away from the sea.", "They make the beaches too warm for the eggs.", "They attract insects that eat the young turtles.", "They make it easier for birds that migrate at night to find the turtles on the beach.", 1,
+        "Second paragraph: the turtles move towards the brightest horizon, and bright lights inland \"can lead them in the wrong direction\"."],
+      ["What does the text say about light at night and human sleep?", "How large the effect is remains unclear.", "The effect has been shown to be very large.", "Only people in big cities are affected.", "The effect disappears once people have got used to sleeping under bright streetlights.", 2,
+        "Third paragraph: \"Researchers are still studying how large this effect is.\""],
+      ["What makes light pollution different from many other environmental problems?", "It can be reduced in a short time.", "It affects animals but not people.", "Solving it costs towns a lot of money.", "It was first discovered by researchers who were studying birds that migrate at night.", 2,
+        "Last paragraph: \"Unlike many environmental problems, this one can be reduced quickly.\" Some towns even report lower electricity bills."],
+    ],
+  },
+  {
+    id: 'elf-secondhand',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'Clothes with a past',
+    text: `For a long time, buying second-hand clothes was something many people did only when they had to. That picture has changed. Charity shops and vintage stores have become popular, and apps now let anyone sell a jacket or a pair of shoes with a few photos taken on a phone.
+
+Several reasons are given for the change. Some buyers want to save money, while others want to find unusual items that nobody else is wearing. Many also point to the environment: producing new clothes requires large amounts of water, energy and chemicals, so using a garment for longer can reduce its total impact.
+
+Not everyone is convinced that the trend is as green as it looks. If people sell their clothes simply in order to make room for more new ones, the total amount produced may not fall at all. Parcels sent back and forth across the country also have a cost. And a large share of the clothes given to charity are never sold in the shop where they were handed in; many are sorted and shipped abroad, sometimes to countries that cannot use them all.
+
+Researchers who study the question tend to agree on one point: the clothes with the smallest impact are usually the ones already in our wardrobes, worn for as long as possible.`,
+    questions: [
+      ["Which reason for buying second-hand clothes is mentioned in the text?", "Finding items that are unusual.", "New clothes are hard to find in shops.", "Second-hand clothes are of better quality.", "Charity shops now pay people for the clothes they hand in instead of taking them for free.", 1,
+        "Second paragraph: some buyers \"want to find unusual items that nobody else is wearing\"."],
+      ["Why might selling used clothes not help the environment?", "People may just buy more new clothes.", "Used clothes need more washing than new ones.", "The apps use large amounts of water and energy.", "Clothes sold through apps have usually been made with more chemicals than clothes sold in shops.", 2,
+        "Third paragraph: if people sell clothes to make room for more new ones, \"the total amount produced may not fall at all\"."],
+      ["What do researchers tend to agree on?", "Keeping the clothes we have is often best.", "Second-hand trade has no effect at all.", "Charity shops should stop sending clothes abroad.", "Buying vintage clothes in a store is better for the environment than buying clothes through an app.", 2,
+        "Last paragraph: the clothes with the smallest impact are usually \"the ones already in our wardrobes, worn for as long as possible\"."],
+    ],
+  },
+  {
+    id: 'elf-languages',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'When a language falls silent',
+    text: `Of the roughly seven thousand languages spoken in the world today, many are used by only a few thousand people or fewer. Linguists estimate that a large share of them may no longer be spoken by the end of this century. A language rarely disappears because all its speakers die. More often, parents stop passing it on to their children, usually because another language seems more useful at school, at work or in the city.
+
+When a language is lost, more than words disappear. Languages carry knowledge about local plants and animals, ways of describing family relationships and stories that may never have been written down. For linguists, every language is also a source of information about the many ways in which human speech can be organised.
+
+Some languages that seemed close to dying have been revived. In several cases, communities have started nurseries where small children spend the whole day in the old language, surrounded by older speakers. Recordings, dictionaries and apps can also help, but on their own they rarely bring a language back; a language survives only if people actually use it in daily life.
+
+The best-known example of a revival is Hebrew, which for centuries was used mainly in religious texts and study, and is today the everyday language of millions. Most efforts are far more modest. Success is often measured not in millions of speakers but in whether a new generation of children grows up hearing the language at home.`,
+    questions: [
+      ["According to the text, why do languages usually disappear?", "Parents stop passing them on to their children.", "All the people who speak them die.", "They are not allowed in schools.", "Linguists have not written enough dictionaries to keep the languages alive over time.", 1,
+        "First paragraph: a language rarely disappears because its speakers die; \"more often, parents stop passing it on to their children\"."],
+      ["What does the text say about recordings, dictionaries and apps?", "They are not enough on their own.", "They are the main reason languages survive.", "They do more harm than good.", "They have replaced the nurseries in most communities that try to revive an old language.", 2,
+        "Third paragraph: they can help, \"but on their own they rarely bring a language back\"."],
+      ["How is success often measured in most revival efforts?", "By whether children grow up hearing the language.", "By the number of millions of speakers.", "By how many religious texts are translated.", "By how many recordings and apps in the old language are used by adults every year.", 2,
+        "Last paragraph: success is measured \"in whether a new generation of children grows up hearing the language at home\"."],
+    ],
+  },
+  {
+    id: 'elf-spotlight',
+    lang: 'en',
+    since: '2026-12-25',
+    title: 'Nobody is watching that closely',
+    text: `Imagine arriving at a party and noticing a large stain on your shirt. For the rest of the evening, you may feel that everyone is looking at it. Psychologists call this feeling the spotlight effect: the tendency to believe that others notice our appearance and behaviour far more than they actually do.
+
+In a well-known experiment, students were asked to put on a T-shirt with a picture that most of them found embarrassing and then walk into a room where other students were sitting. Afterwards, the students in the T-shirts were asked to guess how many people in the room had noticed the picture. They guessed about half. In fact, only around a quarter had.
+
+One explanation is that we experience the world from the inside. We know exactly what we are wearing and what we have just said, and we find it hard to set that knowledge aside when we imagine how others see us. The others, meanwhile, are mostly busy thinking about themselves.
+
+The effect does not only apply to embarrassing moments. People also tend to overestimate how much others notice their good performances, such as a clever remark in a meeting. Knowing about the spotlight effect may therefore be a mixed comfort: our mistakes are noticed less than we fear, but so are many of our successes.`,
+    questions: [
+      ["What did the students in the T-shirts guess?", "That more people had noticed it than really had.", "That nobody had noticed the picture.", "That about a quarter of the people had noticed it.", "That the other students would laugh at them and leave the room soon after they arrived.", 1,
+        "Second paragraph: they guessed that about half had noticed the picture. In fact, only around a quarter had."],
+      ["How does the text explain the spotlight effect?", "It is hard to set aside what we know about ourselves.", "Other people are often unkind to us.", "Most people are poor at remembering faces.", "We spend more time watching other people than ourselves, so we expect them to do the same.", 2,
+        "Third paragraph: we know what we are wearing and saying, and \"find it hard to set that knowledge aside\" when we imagine how others see us."],
+      ["Why may knowing about the effect be \"a mixed comfort\"?", "Our successes are also noticed less than we think.", "Our mistakes are noticed more than we fear.", "The effect only applies to embarrassing moments.", "People who know about the effect start to notice the mistakes of other people much more often.", 3,
+        "Last paragraph: \"our mistakes are noticed less than we fear, but so are many of our successes\"."],
+    ],
+  },
 ];

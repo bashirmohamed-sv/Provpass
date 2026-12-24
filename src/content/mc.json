@@ -6912,6 +6912,348 @@
     "since": "2026-12-18"
   },
   {
+    "id": "elf-091",
+    "delprov": "ELF",
+    "prompt": "How do young crows on the island seem to learn to make hooks?",
+    "options": [
+      "By being trained by the researchers.",
+      "By copying the shapes of the holes that insects make in dead wood.",
+      "Within a few days of leaving the nest.",
+      "Partly by watching older birds."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "First paragraph: young birds take years to master the technique and \"seem to learn partly by watching older birds\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-crows",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-092",
+    "delprov": "ELF",
+    "prompt": "What happened to people who wore the mask used in the study?",
+    "options": [
+      "Only the crows that had been marked reacted to them.",
+      "Crows followed them around the city and tried to take food from their hands and bags.",
+      "Even crows that had never been caught scolded them.",
+      "The crows stopped reacting to them after a few weeks."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Second paragraph: for years, crows scolded anyone wearing that mask, \"even birds that had never been caught\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-crows",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-093",
+    "delprov": "ELF",
+    "prompt": "What is the main point of the third paragraph?",
+    "options": [
+      "A small brain can still be very capable.",
+      "Brain size is the best measure of cleverness.",
+      "A crow's brain has fewer nerve cells than expected.",
+      "Crows are better at planning than at solving problems, because those parts of their brains are larger."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: the brain is no bigger than a walnut but has many closely packed nerve cells. \"Size alone, it seems, says little about what a brain can do.\"",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-crows",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-094",
+    "delprov": "ELF",
+    "prompt": "What was the important difference between the two wards?",
+    "options": [
+      "The age of the women who were placed in them.",
+      "How many women gave birth in them.",
+      "The first ward was outside in the street, while the second was inside the hospital building.",
+      "The staff who worked in them."
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the first ward was run by doctors and students who came from examining dead bodies, the second by midwives.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-handwashing",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-095",
+    "delprov": "ELF",
+    "prompt": "What made Semmelweis suspect the doctors' hands?",
+    "options": [
+      "An experiment in which he studied germs.",
+      "The death of a colleague who had been cut.",
+      "Complaints from the midwives in the second ward.",
+      "Reports that women who gave birth in the street died of the same fever as women in the first ward."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Second paragraph: a colleague died after a cut from a student's knife, with symptoms much like those of the women.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-handwashing",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-096",
+    "delprov": "ELF",
+    "prompt": "According to the text, why did many doctors reject his ideas?",
+    "options": [
+      "He could not explain what was being passed on.",
+      "Chlorine was too expensive for the hospital.",
+      "The death rate in the first ward did not change.",
+      "Other doctors had already shown that the fever was caused by bad air from the streets."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: germs had not yet been discovered, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-handwashing",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-097",
+    "delprov": "ELF",
+    "prompt": "Why can bright lights inland be a problem for young sea turtles?",
+    "options": [
+      "They make it easier for birds that migrate at night to find the turtles on the beach.",
+      "They attract insects that eat the young turtles.",
+      "They can lead the turtles away from the sea.",
+      "They make the beaches too warm for the eggs."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Second paragraph: the turtles move towards the brightest horizon, and bright lights inland \"can lead them in the wrong direction\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-darksky",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-098",
+    "delprov": "ELF",
+    "prompt": "What does the text say about light at night and human sleep?",
+    "options": [
+      "The effect has been shown to be very large.",
+      "How large the effect is remains unclear.",
+      "Only people in big cities are affected.",
+      "The effect disappears once people have got used to sleeping under bright streetlights."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Third paragraph: \"Researchers are still studying how large this effect is.\"",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-darksky",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-099",
+    "delprov": "ELF",
+    "prompt": "What makes light pollution different from many other environmental problems?",
+    "options": [
+      "It affects animals but not people.",
+      "Solving it costs towns a lot of money.",
+      "It can be reduced in a short time.",
+      "It was first discovered by researchers who were studying birds that migrate at night."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Last paragraph: \"Unlike many environmental problems, this one can be reduced quickly.\" Some towns even report lower electricity bills.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-darksky",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-100",
+    "delprov": "ELF",
+    "prompt": "Which reason for buying second-hand clothes is mentioned in the text?",
+    "options": [
+      "Second-hand clothes are of better quality.",
+      "New clothes are hard to find in shops.",
+      "Finding items that are unusual.",
+      "Charity shops now pay people for the clothes they hand in instead of taking them for free."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "Second paragraph: some buyers \"want to find unusual items that nobody else is wearing\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-secondhand",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-101",
+    "delprov": "ELF",
+    "prompt": "Why might selling used clothes not help the environment?",
+    "options": [
+      "Used clothes need more washing than new ones.",
+      "The apps use large amounts of water and energy.",
+      "Clothes sold through apps have usually been made with more chemicals than clothes sold in shops.",
+      "People may just buy more new clothes."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Third paragraph: if people sell clothes to make room for more new ones, \"the total amount produced may not fall at all\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-secondhand",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-102",
+    "delprov": "ELF",
+    "prompt": "What do researchers tend to agree on?",
+    "options": [
+      "Second-hand trade has no effect at all.",
+      "Keeping the clothes we have is often best.",
+      "Charity shops should stop sending clothes abroad.",
+      "Buying vintage clothes in a store is better for the environment than buying clothes through an app."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Last paragraph: the clothes with the smallest impact are usually \"the ones already in our wardrobes, worn for as long as possible\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-secondhand",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-103",
+    "delprov": "ELF",
+    "prompt": "According to the text, why do languages usually disappear?",
+    "options": [
+      "Linguists have not written enough dictionaries to keep the languages alive over time.",
+      "All the people who speak them die.",
+      "Parents stop passing them on to their children.",
+      "They are not allowed in schools."
+    ],
+    "answer": 2,
+    "difficulty": 1,
+    "explanation": "First paragraph: a language rarely disappears because its speakers die; \"more often, parents stop passing it on to their children\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-languages",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-104",
+    "delprov": "ELF",
+    "prompt": "What does the text say about recordings, dictionaries and apps?",
+    "options": [
+      "They are the main reason languages survive.",
+      "They have replaced the nurseries in most communities that try to revive an old language.",
+      "They are not enough on their own.",
+      "They do more harm than good."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Third paragraph: they can help, \"but on their own they rarely bring a language back\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-languages",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-105",
+    "delprov": "ELF",
+    "prompt": "How is success often measured in most revival efforts?",
+    "options": [
+      "By whether children grow up hearing the language.",
+      "By the number of millions of speakers.",
+      "By how many religious texts are translated.",
+      "By how many recordings and apps in the old language are used by adults every year."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Last paragraph: success is measured \"in whether a new generation of children grows up hearing the language at home\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-languages",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-106",
+    "delprov": "ELF",
+    "prompt": "What did the students in the T-shirts guess?",
+    "options": [
+      "That more people had noticed it than really had.",
+      "That about a quarter of the people had noticed it.",
+      "That nobody had noticed the picture.",
+      "That the other students would laugh at them and leave the room soon after they arrived."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Second paragraph: they guessed that about half had noticed the picture. In fact, only around a quarter had.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-spotlight",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-107",
+    "delprov": "ELF",
+    "prompt": "How does the text explain the spotlight effect?",
+    "options": [
+      "It is hard to set aside what we know about ourselves.",
+      "We spend more time watching other people than ourselves, so we expect them to do the same.",
+      "Other people are often unkind to us.",
+      "Most people are poor at remembering faces."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Third paragraph: we know what we are wearing and saying, and \"find it hard to set that knowledge aside\" when we imagine how others see us.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-spotlight",
+    "since": "2026-12-25"
+  },
+  {
+    "id": "elf-108",
+    "delprov": "ELF",
+    "prompt": "Why may knowing about the effect be \"a mixed comfort\"?",
+    "options": [
+      "Our mistakes are noticed more than we fear.",
+      "The effect only applies to embarrassing moments.",
+      "Our successes are also noticed less than we think.",
+      "People who know about the effect start to notice the mistakes of other people much more often."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Last paragraph: \"our mistakes are noticed less than we fear, but so are many of our successes\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-spotlight",
+    "since": "2026-12-25"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",
