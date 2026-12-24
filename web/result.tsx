@@ -107,7 +107,7 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
           <Meter value={after.progress} label={`Nivå: ${after.name}`} />
           {after.nextName && <span className="muted small-text">{after.nextName}</span>}
         </span>
-        {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten. Snabbhet ger den tredje stjärnan.</span>}
+        {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten.{s.stars === 2 ? ' Snabbhet ger den tredje stjärnan.' : ''}</span>}
       </div>
       <p className="next-line">+{s.xp} XP</p>
       <NewCards cards={result.newCards} />

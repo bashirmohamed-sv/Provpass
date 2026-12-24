@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { gridFor, type GridCell } from '../../core';
+import { clockText } from '../../game/copy';
 import type { Session } from '../../game/useSession';
 import { radius, space, usePalette, type Palette } from '../theme';
 
@@ -139,22 +140,22 @@ export function Stars({ count, size = 44 }: { count: number; size?: number }) {
 /** Klocka med sekunder och texten "Provtakt". Visar tiden, inte förloppet. */
 export function Clock({ remainingMs, paceMs, stopped }: { remainingMs: number; paceMs: number; stopped: boolean }) {
   const p = usePalette();
-  const secs = Math.ceil(remainingMs / 1000);
+  const text = clockText(remainingMs);
   const share = Math.max(0, Math.min(1, remainingMs / paceMs));
-  const warn = !stopped && (secs <= 5 || share < 0.2);
+  const warn = !stopped && (remainingMs <= 5000 || share < 0.2);
   const r = 9;
   const circ = 2 * Math.PI * r;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 76, justifyContent: 'flex-end' }} accessible accessibilityRole="timer" accessibilityLabel={`Provtakt: ${secs} sekunder kvar`}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 76, justifyContent: 'flex-end' }} accessible accessibilityRole="timer" accessibilityLabel={text.spoken}>
       <Svg width={22} height={22} viewBox="0 0 22 22">
         <Circle cx={11} cy={11} r={r} stroke={p.track} strokeWidth={3} fill="none" />
         <Circle cx={11} cy={11} r={r} stroke={warn ? p.warn : p.accent} strokeWidth={3} fill="none" strokeDasharray={`${circ}`} strokeDashoffset={circ * (1 - share)} rotation={-90} origin="11, 11" />
       </Svg>
       <View>
         <Text style={{ fontSize: 16, fontWeight: '700', color: warn ? p.warn : p.ink, fontVariant: ['tabular-nums'] }}>
-          {Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}
+          {text.time}
         </Text>
-        <Text style={{ fontSize: 12, color: p.muted }}>Provtakt</Text>
+        <Text style={{ fontSize: 12, color: p.muted }}>{text.label}</Text>
       </View>
     </View>
   );

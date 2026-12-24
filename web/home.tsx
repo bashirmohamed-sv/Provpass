@@ -110,7 +110,7 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
       <Strategy player={player} />
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
       <p className="footer">
-        Prototyp. Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+        Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
     </main>
   );

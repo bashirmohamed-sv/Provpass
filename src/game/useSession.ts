@@ -9,6 +9,7 @@ import {
   presentOrd,
   selectItems,
   summarize,
+  withinPace,
   type AnswerRecord,
   type DailyResult,
   type Delprov,
@@ -125,22 +126,18 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   }, []);
 
   const answer = useCallback(
-    (choice: Choice | null) => {
+    (choice: Choice) => {
       if (!item || answering.current || pausedRef.current) return;
       answering.current = true;
       const now = Date.now();
-      const timedOut = choice === null;
-      let correct = false;
-      if (!timedOut) {
-        correct = item.delprov === 'ORD' ? presentation?.answer === choice : item.answer === choice;
-      }
+      const correct = item.delprov === 'ORD' ? presentation?.answer === choice : item.answer === choice;
       const record: AnswerRecord = {
         itemId: item.id,
         delprov: item.delprov,
         correct,
-        // Tiden slut = hela provtakten, även om telefonen låg i vila när tiden gick ut.
-        timeMs: timedOut ? paceMs : Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
-        timedOut,
+        // Högst tre gånger provtakten, så att en kvarglömd fråga inte ger en orimlig tid.
+        timeMs: Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
+        timedOut: false,
         at: now,
       };
       playerRef.current = applyAnswer(playerRef.current, item, record);
@@ -192,16 +189,16 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     }
   }, [paused]);
 
-  // Klockan: provtakten räknas ned. När tiden är slut räknas svaret som fel.
+  // Klockan: provtakten räknas ned. När tiden är slut går det
+  // fortfarande att svara, och remainingMs blir negativ (tid över provtakten).
   useEffect(() => {
     if (phase !== 'question' || !item || paused) return;
     const id = setInterval(() => {
       const left = paceMs - (Date.now() - startedAt.current);
-      setRemainingMs(Math.max(0, left));
-      if (left <= 0) answer(null);
+      setRemainingMs(left);
     }, 100);
     return () => clearInterval(id);
-  }, [phase, item, paceMs, answer, paused]);
+  }, [phase, item, paceMs, paused]);
 
   const last = records[records.length - 1];
   let combo = 0;
@@ -218,7 +215,8 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     presentation,
     lastChoice,
     lastCorrect: phase === 'feedback' ? last?.correct ?? false : null,
-    lastTimedOut: phase === 'feedback' ? last?.timedOut ?? false : false,
+    /** Svaret gavs efter att provtakten var slut. */
+    lastSlow: phase === 'feedback' && !!last && !withinPace(last),
     remainingMs,
     paceMs,
     combo,

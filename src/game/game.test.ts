@@ -478,3 +478,13 @@ test('inga datorutskrifter i texterna: "1x", "2^5", "är 1 miljoner" eller lång
     assert.doesNotMatch(text, /\^|\d,\d{5,}|\d antal |(^|[^\d,])1 (miljoner|gröna|fler )|[−+·] −/, i.id);
   }
 });
+
+import { clockText, verdictText } from './copy';
+test('klockan visar tid kvar och sedan tid över provtakten', () => {
+  assert.equal(clockText(18000).time, '0:18');
+  assert.equal(clockText(100).time, '0:01');
+  assert.equal(clockText(0).time, '+0:00');
+  assert.equal(clockText(-65000).time, '+1:05');
+  assert.equal(verdictText(true, true), 'Rätt, men långsamt.');
+  assert.equal(verdictText(false, true), 'Inte riktigt.');
+});

@@ -14,7 +14,7 @@ import {
   type PlayerState,
 } from '../src/core';
 import { CHARTS, PASSAGES } from '../src/game/content';
-import { ANSWER_LABELS, DELPROV_INFO, NOG_HELP, NOG_HELP_AUTO_TIMES, pauseText } from '../src/game/copy';
+import { clockText, OVERTIME_NOTICE, verdictText, ANSWER_LABELS, DELPROV_INFO, NOG_HELP, NOG_HELP_AUTO_TIMES, pauseText } from '../src/game/copy';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../src/game/useSession';
 import { ChartView } from './chart';
 import { Cell, Icon, vibrate } from './ui';
@@ -117,6 +117,7 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
         <span className="topbar-title">{title}</span>
         <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
       </div>
+      <span className="sr-only" role="status">{!answered && s.remainingMs <= 0 ? OVERTIME_NOTICE : ''}</span>
       <ProgressDots s={s} />
       <div className="progress" ref={labelRef} tabIndex={-1}>
         <span data-testid="progress-label">{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</span>
@@ -144,20 +145,20 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
 
 /** Klocka med sekunder. Den visar provtakten, inte hur långt man har kommit i passet. */
 function Clock({ remainingMs, paceMs, stopped }: { remainingMs: number; paceMs: number; stopped: boolean }) {
-  const secs = Math.ceil(remainingMs / 1000);
+  const text = clockText(remainingMs);
   const share = Math.max(0, Math.min(1, remainingMs / paceMs));
-  const warn = !stopped && (secs <= 5 || share < 0.2);
+  const warn = !stopped && (remainingMs <= 5000 || share < 0.2);
   const r = 9;
   const circ = 2 * Math.PI * r;
   return (
-    <span className={warn ? 'clock warn' : 'clock'} data-testid="clock" aria-label={`Provtakt: ${secs} sekunder kvar`}>
+    <span className={warn ? 'clock warn' : 'clock'} data-testid="clock" role="timer" aria-label={text.spoken}>
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
         <circle cx="11" cy="11" r={r} className="clock-track" />
         <circle cx="11" cy="11" r={r} className="clock-fill" strokeDasharray={circ} strokeDashoffset={circ * (1 - share)} transform="rotate(-90 11 11)" />
       </svg>
       <span className="clock-text">
-        <b data-testid="clock-seconds">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</b>
-        <small>Provtakt</small>
+        <b data-testid="clock-seconds">{text.time}</b>
+        <small>{text.label}</small>
       </span>
     </span>
   );
@@ -450,7 +451,7 @@ function FeedbackSheet({ s }: { s: Session }) {
     <section className={s.lastCorrect ? 'sheet good' : 'sheet bad'} data-testid="feedback" aria-live="polite">
       <b className="verdict">
         <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} className={s.lastCorrect ? 'draw' : undefined} />
-        {s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}
+        {verdictText(!!s.lastCorrect, s.lastSlow)}
       </b>
       {item.delprov === 'KVA' && <p className="answer-line">Rätt svar: {KVA_OPTIONS[item.answer]}.</p>}
       <p>{item.explanation}</p>

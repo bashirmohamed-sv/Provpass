@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, BackHandler, Modal, PanResponder, Pressable, ScrollView, Text, View } from 'react-native';
 import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
-import { DELPROV_INFO, pauseText } from '../../game/copy';
+import { DELPROV_INFO, OVERTIME_NOTICE, pauseText, verdictText } from '../../game/copy';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { McQuestion } from '../components/McQuestion';
 import { LETTERS, markLabel, Option, optionState } from '../components/Option';
@@ -52,8 +52,12 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
     if (!answered) return;
     if (s.lastCorrect) feedback.correct();
     else feedback.wrong();
-    AccessibilityInfo.announceForAccessibility(s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.');
-  }, [answered, s.lastCorrect, s.lastTimedOut]);
+    AccessibilityInfo.announceForAccessibility(verdictText(!!s.lastCorrect, s.lastSlow));
+  }, [answered, s.lastCorrect, s.lastSlow]);
+  const overtime = !answered && s.remainingMs <= 0;
+  useEffect(() => {
+    if (overtime) AccessibilityInfo.announceForAccessibility(OVERTIME_NOTICE);
+  }, [overtime]);
 
   useEffect(() => {
     if (answered && !s.paused && s.lastCorrect && s.item?.delprov === 'ORD') {
@@ -170,7 +174,7 @@ function FeedbackSheet({ s }: { s: Session }) {
     <View style={[st.sheet, { borderTopColor: color }]} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
         {s.lastCorrect ? <DrawCheck size={22} color={color} /> : <Icon name="cross" size={22} color={color} />}
-        <Text style={[st.verdict, { color }]}>{s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.'}</Text>
+        <Text style={[st.verdict, { color }]}>{verdictText(!!s.lastCorrect, s.lastSlow)}</Text>
       </View>
       {item.delprov === 'KVA' && <Text style={st.answerLine}>Rätt svar: {KVA_OPTIONS[item.answer]}.</Text>}
       <ScrollView style={{ maxHeight: 150 }}>

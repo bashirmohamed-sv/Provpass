@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 24 december 2026 – Svara klart när tiden är slut
+
+- När provtakten tar slut räknas frågan inte längre som fel. Klockan visar i stället hur långt över tiden du är, och du får svara klart.
+- Ett rätt svar efter tiden blir "rätt men långsamt" (klocksymbolen). Alla rätt men något långsamt svar ger två stjärnor, och nivån höjs lite mindre än för ett snabbt svar.
+- Ordet "Prototyp" är borttaget från startsidan.
+- **Testa:** låt tiden gå ut på en ordfråga och svara sedan rätt.
+
 ## 24 december 2026 – Hemsida och stor genomgång
 
 **Hemsidan:** https://bashirmohamed-sv.github.io/Provpass/ (stort P i adressen). Den berättar vad Provpass är, låter besökaren prova en fråga och öppnar spelet i webbläsaren.

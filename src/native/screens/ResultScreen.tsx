@@ -82,7 +82,7 @@ export function PracticeResultScreen({ result, onAgain, onHome }: { result: Sess
           {after.nextName && <Text style={st.small}>{after.nextName}</Text>}
         </View>
         {!s.allWithinPace && s.correct > 0 && (
-          <Text style={st.infoText}>Tips: några rätta svar tog längre tid än provtakten. Snabbhet ger den tredje stjärnan.</Text>
+          <Text style={st.infoText}>Tips: några rätta svar tog längre tid än provtakten.{s.stars === 2 ? ' Snabbhet ger den tredje stjärnan.' : ''}</Text>
         )}
       </View>
       <Text style={st.next}>+{s.xp} XP</Text>

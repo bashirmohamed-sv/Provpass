@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .footer { font-size: 0.75rem; color: var(--muted); margin-top: 24px; }
 
 /* Spelskärmen */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 /* Titeln får krympa och radbrytas; med stor text hamnar klockan på en egen rad i stället för utanför skärmen. */
 .topbar-title { font-weight: 800; font-size: 0.9375rem; text-align: center; flex: 1 1 6em; min-width: 0; overflow-wrap: anywhere; }

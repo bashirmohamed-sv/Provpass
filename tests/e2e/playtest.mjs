@@ -391,6 +391,29 @@ await answerCurrent(false);
 await advance(false);
 await page.getByText('Avsluta').click();
 check((await saved()).answered.MEK === mekBefore + 1, 'svar i ett avbrutet pass ska sparas');
+// Tiden tar slut: man får svara ändå, och ett rätt svar blir "rätt men långsamt".
+await page.getByTestId('practice-ORD').click();
+await page.getByTestId('word').waitFor();
+await page.clock.runFor(25000);
+check((await page.getByTestId('feedback').count()) === 0, 'frågan får inte räknas som fel när tiden är slut');
+check((await page.getByTestId('clock-seconds').innerText()).startsWith('+0:0'), 'klockan ska visa tid över provtakten');
+await a11y('över tiden');
+await shot('28-over-tiden');
+{
+  const it = ordBy[await page.getByTestId('word').innerText()];
+  const opts = await page.locator('.option').allInnerTexts();
+  await page.getByTestId('opt-' + opts.findIndex((t) => t.endsWith(it.options[it.answer]))).click();
+}
+check((await page.getByTestId('feedback').innerText()).includes('Rätt, men långsamt.'), 'ett sent rätt svar ska vara rätt men långsamt');
+check((await page.locator('.dots .cell-Y').count()) === 1, 'rutan ska visa rätt men långsamt');
+await shot('29-ratt-men-langsamt');
+await page.getByTestId('next').click();
+for (let n = 1; n < 10; n++) {
+  await answerCurrent(true);
+  await advance(true);
+}
+check((await page.locator('.star.on').count()) === 2, 'allt rätt men ett långsamt svar ska ge två stjärnor');
+await page.getByText('Klart för nu').click();
 // En annan flik har sparat: den här fliken får inte skriva över det.
 await page.evaluate(() => {
   const p = JSON.parse(localStorage.getItem('provpass.player.v1'));

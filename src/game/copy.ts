@@ -101,7 +101,7 @@ export function pauseText(betweenQuestions: boolean): string {
 /** Visas innan första frågan någonsin: vad klockan betyder. */
 export const PACE_TIP = {
   title: 'Klockan visar provtakten',
-  body: 'Varje fråga har lika lång tid som på det riktiga provet, till exempel 18 sekunder för ett ord och en minut för ett mattetal. När tiden är slut räknas frågan som fel. Hinner du inte? Gissa – det kostar inget.',
+  body: 'Varje fråga har lika lång tid som på det riktiga provet, till exempel 18 sekunder för ett ord och en minut för ett mattetal. När tiden är slut får du svara ändå. Ett rätt svar räknas då som "rätt men långsamt". På det riktiga provet kostar det inget att gissa.',
   button: 'Jag förstår, starta',
 };
 
@@ -167,4 +167,24 @@ export function progressSummary(line: { trained: boolean; points: unknown[]; fro
   if (line.change >= 15) return `${line.to}, på väg uppåt.`;
   if (line.change <= -15) return `${line.to}, något lägre än i början.`;
   return `${line.to}, ungefär som i början.`;
+}
+
+// ---------- Klockan och beskedet efter svaret ----------
+
+/** Klockans text: tid kvar ("0:18"), eller hur långt över provtakten spelaren är ("+0:05"). */
+export function clockText(remainingMs: number): { over: boolean; time: string; label: string; spoken: string } {
+  const over = remainingMs <= 0;
+  const secs = over ? Math.floor(-remainingMs / 1000) : Math.ceil(remainingMs / 1000);
+  const time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+  return over
+    ? { over, time: `+${time}`, label: 'Över tiden', spoken: `${secs} sekunder över provtakten` }
+    : { over, time, label: 'Provtakt', spoken: `Provtakt: ${secs} sekunder kvar` };
+}
+
+/** Läses upp av skärmläsare när provtakten tar slut. */
+export const OVERTIME_NOTICE = 'Provtakten är slut. Du kan fortfarande svara.';
+
+export function verdictText(correct: boolean, slow: boolean): string {
+  if (!correct) return 'Inte riktigt.';
+  return slow ? 'Rätt, men långsamt.' : 'Rätt!';
 }
