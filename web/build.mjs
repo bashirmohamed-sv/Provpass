@@ -3,6 +3,7 @@
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { landingPage } from './landing.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -35,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? PWA_HEAD + '\n' : ''}<title>Provpass – prototyp</title>
+${pwa ? PWA_HEAD + '\n' : ''}<title>Provpass – spela</title>
 <style>${css}</style>
 </head>
 <body>
@@ -52,8 +53,21 @@ const html = page(false);
 writeFileSync(join(dist, 'provpass.html'), html);
 console.log(`dist/provpass.html: ${(html.length / 1024).toFixed(0)} kB`);
 
+// Hemsidan får färger och antal uppgifter från samma källor som spelet.
+const theme = await build({ entryPoints: [join(root, 'src', 'game', 'theme.ts')], bundle: true, write: false, format: 'esm', tsconfigRaw: '{}' });
+const { cssVariables, LIGHT, DARK } = await import('data:text/javascript;base64,' + Buffer.from(theme.outputFiles[0].text).toString('base64'));
+const content = (name) => JSON.parse(readFileSync(join(root, 'src', 'content', name), 'utf8'));
+const ord = content('ord.json');
+const landing = landingPage({
+  light: cssVariables(LIGHT),
+  dark: cssVariables(DARK),
+  count: ord.length + content('kva.json').length + content('mc.json').length,
+  sample: ord.find((o) => o.word === 'lakonisk') ?? ord[0],
+});
+
 const files = {
-  'index.html': page(true),
+  'index.html': landing,
+  'spela.html': page(true),
   'manifest.webmanifest': manifest(),
   'icon.svg': iconSvg(),
   ...Object.fromEntries(ICON_SIZES.map((s) => [`icon-${s}.png`, iconPng(s)])),

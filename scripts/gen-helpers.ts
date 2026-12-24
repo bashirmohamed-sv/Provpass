@@ -10,6 +10,16 @@ export function fmt(n: number, decimals?: number): string {
   return (v < 0 ? '−' : '') + grouped + (dec ? ',' + dec : '');
 }
 
+/** Som fmt, men negativa tal får parentes, t.ex. i "5 · (−2)" och "3 − (−1)". */
+export function par(n: number): string {
+  return n < 0 ? `(${fmt(n)})` : fmt(n);
+}
+
+/** Upphöjda siffror: sup(12) = "¹²", sup(-1) = "⁻¹". */
+export function sup(n: number): string {
+  return String(n).replace(/-/g, '⁻').replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
+}
+
 export function gcd(a: number, b: number): number {
   a = Math.abs(a);
   b = Math.abs(b);

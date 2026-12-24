@@ -85,7 +85,7 @@ export function Cell({ cell, size = 26 }: { cell: GridCell | 'current' | 'future
   const icon = cell === 'G' ? 'check' : cell === 'Y' ? 'clock' : cell === 'X' ? 'cross' : null;
   const color = cell === 'G' ? p.onAccent : cell === 'Y' ? p.slow : p.miss;
   return (
-    <View style={[base, style]} accessibilityLabel={cell in CELL_LABEL ? CELL_LABEL[cell as GridCell] : undefined}>
+    <View style={[base, style]} accessible={cell in CELL_LABEL} accessibilityLabel={cell in CELL_LABEL ? CELL_LABEL[cell as GridCell] : undefined}>
       {icon && <Icon name={icon} size={Math.round(size * 0.62)} color={color} />}
     </View>
   );
@@ -93,7 +93,7 @@ export function Cell({ cell, size = 26 }: { cell: GridCell | 'current' | 'future
 
 export function Squares({ grid, size = 26, center = false }: { grid: string; size?: number; center?: boolean }) {
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: size / 4, justifyContent: center ? 'center' : 'flex-start' }}>
+    <View accessible accessibilityRole="image" accessibilityLabel={grid.split('').map((c) => CELL_LABEL[c as GridCell]).join(', ')} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: size / 4, justifyContent: center ? 'center' : 'flex-start' }}>
       {grid.split('').map((c, i) => <Cell key={i} cell={c as GridCell} size={size} />)}
     </View>
   );
@@ -128,7 +128,7 @@ export function Meter({ value }: { value: number }) {
 export function Stars({ count, size = 44 }: { count: number; size?: number }) {
   const p = usePalette();
   return (
-    <View style={{ flexDirection: 'row', gap: space(1), justifyContent: 'center' }} accessibilityLabel={`${count} av 3 stjärnor`}>
+    <View style={{ flexDirection: 'row', gap: space(1), justifyContent: 'center' }} accessible accessibilityRole="image" accessibilityLabel={`${count} av 3 stjärnor`}>
       {[0, 1, 2].map((i) => (
         <Text key={i} style={{ fontSize: size, color: i < count ? p.star : p.track }}>★</Text>
       ))}
@@ -145,7 +145,7 @@ export function Clock({ remainingMs, paceMs, stopped }: { remainingMs: number; p
   const r = 9;
   const circ = 2 * Math.PI * r;
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 76, justifyContent: 'flex-end' }} accessibilityLabel={`Provtakt: ${secs} sekunder kvar`}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minWidth: 76, justifyContent: 'flex-end' }} accessible accessibilityRole="timer" accessibilityLabel={`Provtakt: ${secs} sekunder kvar`}>
       <Svg width={22} height={22} viewBox="0 0 22 22">
         <Circle cx={11} cy={11} r={r} stroke={p.track} strokeWidth={3} fill="none" />
         <Circle cx={11} cy={11} r={r} stroke={warn ? p.warn : p.accent} strokeWidth={3} fill="none" strokeDasharray={`${circ}`} strokeDashoffset={circ * (1 - share)} rotation={-90} origin="11, 11" />

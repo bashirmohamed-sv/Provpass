@@ -82,7 +82,7 @@ Att kråkfåglarnas hjärnor är så små gör resultaten extra intressanta. Det
     title: 'När fyrvaktarna försvann',
     text: `Under nästan tre hundra år var fyrvaktaren en självklar del av den svenska kusten. Fyrarna måste tändas varje kväll, linserna putsas och lamporna fyllas på. På de mest avlägsna skären bodde fyrvaktaren med familj, ofta i veckor utan kontakt med fastlandet.
 
-Under 1900-talet förändrades arbetet i grunden. Först ersattes fotogenlamporna av gasljus som kunde tändas automatiskt, och senare av elektricitet. Varje ny teknik minskade behovet av personal. Den sista bemannade fyren i Sverige avbemannades på 1990-talet.
+Under 1900-talet förändrades arbetet i grunden. Först ersattes fotogenlamporna av gasljus som kunde tändas automatiskt, och senare av elektricitet. Varje ny teknik minskade behovet av personal. Mot slutet av 1900-talet var nästan alla svenska fyrar avbemannade.
 
 Många fyrplatser stod sedan tomma och förföll. På senare år har dock flera av dem fått nytt liv som vandrarhem, museer eller konferensgårdar, ofta drivna av ideella föreningar. För besökarna är det just avskildheten som lockar – samma avskildhet som en gång gjorde fyrvaktarens liv så hårt.
 
@@ -93,7 +93,7 @@ Ironiskt nog behövs fyrarna i dag knappast för sjöfarten. Satellitnavigering 
       ['Vad menar författaren med att det är "ironiskt" att fyrarna knappast behövs i dag?', 'Att fyrarna har överlevt fast deras ursprungliga uppgift nästan har försvunnit.', 'Att fyrarna är viktigare nu än någonsin.', 'Att satellitnavigering är mindre exakt än fyrar.', 'Att fyrarna aldrig behövdes för sjöfarten.', 4,
         'Sista stycket: fyrarna lever vidare som kulturarv, fast de knappast behövs för sjöfarten.'],
       ['Vad lockar enligt texten besökare till de gamla fyrplatserna?', 'Avskildheten.', 'Möjligheten att arbeta som fyrvaktare.', 'De moderna konferenslokalerna.', 'Närheten till fastlandet.', 1,
-        'Tredje stycket: "det är just avskildheten som lockar".'],
+        'Tredje stycket: för besökarna "är det just avskildheten som lockar".'],
     ],
   },
   {
@@ -301,7 +301,7 @@ Ljudet är ett annat problem. Det är inte i första hand ljudnivån som stör, 
 Många arbetsgivare har svarat med så kallade aktivitetsbaserade kontor, där det finns tysta rum, mötesrum och ytor för samtal. Om lösningen fungerar verkar till stor del bero på att de anställda faktiskt respekterar reglerna för de olika ytorna.`,
     questions: [
       ['Vad visade mätningarna av hur anställda kommunicerade?', 'Samtalen ansikte mot ansikte blev färre efter flytten.', 'Samtalen ansikte mot ansikte blev fler efter flytten.', 'De anställda slutade helt att skicka mejl.', 'Kommunikationen var oförändrad efter flytten.', 1,
-        'Andra stycket: samtalen ansikte mot ansikte "minskade i stället för att öka", och fler skickade mejl och chattmeddelanden.'],
+        'Andra stycket: samtalen ansikte mot ansikte minskade "i stället för att öka", och många skickade fler mejl och chattmeddelanden.'],
       ['Vad är enligt texten det största problemet med ljudet?', 'Tal som går att förstå tar uppmärksamhet.', 'Den höga ljudnivån i rummet.', 'Ljud från datorer och skrivare.', 'Att det blir för tyst för att koncentrera sig.', 2,
         'Tredje stycket: det är "inte i första hand ljudnivån som stör, utan begripligt tal".'],
       ['Vad avgör enligt texten om ett aktivitetsbaserat kontor fungerar?', 'Om de anställda följer reglerna för ytorna.', 'Hur stora de tysta rummen är.', 'Hur många som får plats på samma yta.', 'Om arbetsgivaren sparar pengar på det.', 2,
@@ -336,14 +336,14 @@ I dag syns spåren av sillperioderna fortfarande i landskapet. Många av kustens
     title: 'Blod som inte går att tillverka',
     text: `Trots stora medicinska framsteg finns det fortfarande inget sätt att framställa blod i stor skala. Den som behöver blod vid en operation, en förlossning eller en cancerbehandling är därför beroende av att andra människor har gett av sitt.
 
-Ett problem för blodcentralerna är att blod inte kan sparas hur länge som helst. De röda blodkropparna håller i några veckor, och blodplättarna bara i några dagar. Det räcker alltså inte att många ger blod vid ett enda tillfälle. Behovet måste fyllas på jämnt över året, och det är ofta under sommaren, när många är lediga, som lagren blir som lägst.
+Ett problem för blodcentralerna är att blod inte kan sparas hur länge som helst. De röda blodkropparna håller i några veckor, och blodplättarna bara i några dagar. Det räcker alltså inte att många ger blod vid ett enda tillfälle. Förrådet måste fyllas på jämnt över året, och det är ofta under sommaren, när många är lediga, som lagren blir som lägst.
 
 Blodcentralerna försöker därför bygga upp en stor grupp återkommande givare. Det visar sig vara lättare att få någon som redan har gett blod att komma tillbaka än att värva nya. Påminnelser i form av sms när lagret av en viss blodgrupp är lågt har visat sig fungera bra.
 
 Forskare arbetar samtidigt med att odla röda blodkroppar från stamceller. Försöken är lovande, men tekniken är ännu mycket dyr, och det dröjer sannolikt länge innan den kan ersätta vanlig blodgivning.`,
     questions: [
       ['Varför räcker det inte att många ger blod vid ett tillfälle?', 'Blodet går inte att lagra länge.', 'Blodcentralerna har inte plats för så mycket blod.', 'Det behövs bara blod under sommaren.', 'Nya givare får inte ge blod flera gånger.', 2,
-        'Andra stycket: blod "kan inte sparas hur länge som helst". Därför måste behovet fyllas på jämnt över året.'],
+        'Andra stycket: blod "inte kan sparas hur länge som helst". Därför måste förrådet fyllas på jämnt över året.'],
       ['Vad har enligt texten visat sig vara mest effektivt?', 'Att få tidigare givare att komma tillbaka.', 'Att värva nya givare under sommaren.', 'Att odla blod från stamceller.', 'Att spara blodplättar längre.', 2,
         'Tredje stycket: det är lättare att få någon som redan har gett blod att komma tillbaka än att värva nya.'],
       ['Hur beskriver texten forskningen om blod från stamceller?', 'Lovande men långt ifrån att ersätta blodgivning.', 'Redan i bruk på de flesta sjukhus.', 'Misslyckad och nedlagd.', 'Billigare än vanlig blodgivning.', 1,
@@ -553,7 +553,7 @@ Här blandar många ihop två olika märkningar. "Bäst före" är tillverkarens
 
 Några butiker har börjat sälja varor med passerat bäst före-datum till lägre pris. Det minskar svinnet, men kräver att kunderna litar på att varan fortfarande håller.`,
     questions: [
-      ['Vad innebär märkningen "bäst före" enligt texten?', 'Att varan håller sin kvalitet åtminstone till datumet om den förvaras rätt.', 'Att varan inte får ätas efter datumet.', 'Att varan måste säljas före datumet.', 'Att varan inte får ätas efter datumet, även om den luktar och ser bra ut.', 1,
+      ['Vad innebär märkningen "bäst före" enligt texten?', 'Att varan håller sin kvalitet åtminstone till datumet om den förvaras rätt.', 'Att varan inte får ätas efter datumet.', 'Att varan måste säljas före datumet.', 'Att varan har blivit farlig att äta så snart datumet har passerat.', 1,
         'Andra stycket: "bäst före" är ett löfte om smak och konsistens fram till datumet; efteråt är varan ofta ätbar länge till.'],
       ['Varför ska man inte lita på lukt och utseende när sista förbrukningsdag har passerat?', 'Bakterier kan finnas utan att det märks.', 'Varan har tappat sin smak.', 'Förpackningen kan ha skadats under transporten till butiken.', 'Det är förbjudet att äta varan.', 2,
         'Tredje stycket: varan bör inte ätas även om den ser och luktar bra, "eftersom bakterier kan finnas utan att märkas".'],
@@ -910,14 +910,14 @@ Det stämmer att tvåspråkiga barn ibland har ett mindre ordförråd i vart och
 
 Det som en gång tolkades som förvirring, att barnet blandar språken i samma mening, ses i dag oftast som något annat. Även vuxna tvåspråkiga byter språk mitt i en mening, och de gör det sällan slumpmässigt. Bytet följer ofta tydliga mönster och kan användas för att markera känslor eller visa vem man talar till.
 
-Forskare har också undersökt om tvåspråkighet ger andra fördelar, till exempel bättre förmåga att växla mellan olika uppgifter. Här är resultaten oeniga. Vissa studier har funnit sådana fördelar, medan andra, ofta större, studier inte har gjort det.`,
+Forskare har också undersökt om tvåspråkighet ger andra fördelar, till exempel bättre förmåga att växla mellan olika uppgifter. Här är resultaten motstridiga. Vissa studier har funnit sådana fördelar, medan andra, ofta större, studier inte har gjort det.`,
     questions: [
       ['Hur förklarar texten att tvåspråkiga barn kan ha ett mindre ordförråd i varje språk?', 'Orden är fördelade mellan två språk.', 'Barnen lär sig ord långsammare än andra barn.', 'Barnen blir förvirrade av att höra två språk.', 'Föräldrarna talar oftast för lite med barnen i hemmet.', 2,
         'Andra stycket: räknar man ihop orden i båda språken är skillnaden liten eller obefintlig – kunskapen är fördelad på två språk.'],
       ['Hur ser forskningen i dag på att barn blandar språken i samma mening?', 'Som något normalt som ofta följer mönster.', 'Som ett tecken på att barnet är förvirrat.', 'Som något som bara förekommer hos små barn.', 'Som en ovana som bör rättas så att barnet lär sig hålla isär språken.', 2,
         'Tredje stycket: även vuxna tvåspråkiga byter språk mitt i en mening, och bytet följer ofta tydliga mönster.'],
       ['Vad säger texten om tvåspråkighet och förmågan att växla mellan uppgifter?', 'Studierna har kommit till olika resultat.', 'Tvåspråkiga är tydligt bättre på det.', 'De största studierna har visat en tydlig fördel för tvåspråkiga.', 'Det har aldrig undersökts.', 3,
-        'Sista stycket: resultaten är oeniga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.'],
+        'Sista stycket: resultaten är motstridiga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.'],
     ],
   },
   {
@@ -1150,7 +1150,7 @@ Sedan början av 2000-talet arbetar man därför på flera sätt. Man ställer u
       ['Varför är lämlarna viktiga för fjällrävarna enligt texten?', 'Rävarna får flest ungar under år med många lämlar.', 'Lämlarna håller rödrävarna borta från fjällrävens lyor.', 'Lämlarna gräver de lyor som fjällrävarna sedan bor i.', 'Fjällrävarna äter bara lämlar under de kallaste vintrarna.', 2,
         'Andra stycket: det är främst under år med många lämlar som fjällrävarna får många ungar.'],
       ['Vad har rödrävens spridning upp på fjället enligt texten delvis hängt ihop med?', 'Mat som människor har lämnat efter sig.', 'Att fjällrävens päls blev mindre eftertraktad.', 'Att lämlarna har blivit fler på fjället.', 'Fodret i lådorna som ställs ut åt fjällrävarna.', 2,
-        'Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Fodret är byggt så att rödräven inte kommer åt det.'],
+        'Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Lådorna är byggda så att rödräven inte kommer åt fodret.'],
     ],
   },
   {
@@ -1289,7 +1289,7 @@ Researchers are careful, however, not to claim that crows think like humans. Man
 
 Semmelweis noticed an important difference. The first ward was run by doctors and medical students, who often came straight from examining dead bodies. The second was run by midwives, who did not do such work. When a colleague died after being cut by a student's knife during one of these examinations, with symptoms much like those of the women, Semmelweis suspected that something from the bodies was being carried on the doctors' hands.
 
-He ordered everyone in the first ward to wash their hands in a chlorine solution before examining patients. The death rate fell sharply. Even so, many doctors rejected his ideas. Germs had not yet been discovered, so he could not explain exactly what was being passed on, and some colleagues were offended by the suggestion that they themselves were causing the deaths. Semmelweis also published his results late and often attacked his critics angrily, which did not help his case.
+He ordered everyone in the first ward to wash their hands in a chlorine solution before examining patients. The death rate fell sharply. Even so, many doctors rejected his ideas. It was not yet known that germs cause disease, so he could not explain exactly what was being passed on, and some colleagues were offended by the suggestion that they themselves were causing the deaths. Semmelweis also published his results late and often attacked his critics angrily, which did not help his case.
 
 Only decades later, when scientists showed that tiny living organisms cause many diseases, was he widely recognised as having been right.`,
     questions: [
@@ -1298,7 +1298,7 @@ Only decades later, when scientists showed that tiny living organisms cause many
       ["What made Semmelweis suspect the doctors' hands?", "The death of a colleague who had been cut.", "An experiment in which he studied germs.", "Complaints from the midwives in the second ward.", "Reports that women who gave birth in the street died of the same fever as women in the first ward.", 2,
         "Second paragraph: a colleague died after a cut from a student's knife, with symptoms much like those of the women."],
       ["According to the text, why did many doctors reject his ideas?", "He could not explain what was being passed on.", "The death rate in the first ward did not change.", "Chlorine was too expensive for the hospital.", "Other doctors had already shown that the fever was caused by bad air from the streets.", 2,
-        "Third paragraph: germs had not yet been discovered, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended."],
+        "Third paragraph: it was not yet known that germs cause disease, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended."],
     ],
   },
   {

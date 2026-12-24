@@ -1,6 +1,6 @@
 import { itemRating, outcome, START_RATING, updateRating } from './elo';
-import { withinPace, type SessionSummary } from './scoring';
-import { addDays, dailyResult, type DailyResult } from './daily';
+import { summarize, withinPace, type SessionSummary } from './scoring';
+import { addDays, DAILY_ORDER, dailyResult, type DailyResult } from './daily';
 import { onCorrect, onWrong } from './srs';
 import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type PlayerState } from './types';
 
@@ -96,7 +96,9 @@ export function finishDaily(
   now: number,
 ): { state: PlayerState; result: DailyResult } {
   const existing = state.daily[dayKey];
-  const result = existing ?? dailyResult(dayKey, records);
+  // Redan avslutat (t.ex. i en annan flik): ge inte XP en gång till.
+  if (existing) return { state: { ...state, dailyProgress: null }, result: existing };
+  const result = dailyResult(dayKey, records);
   const base = finishSession(state, summary, now);
   return { state: { ...base, daily: { ...state.daily, [dayKey]: result }, dailyProgress: null }, result };
 }
@@ -151,6 +153,11 @@ export function freezesLeft(state: PlayerState, dayKey: string): number {
  */
 export function refreshForDay(state: PlayerState, todayKey: string): PlayerState {
   let next = state;
+  // Alla frågor besvarade men "Se resultatet" aldrig tryckt: pusslet är klart och ska räknas.
+  const old = next.dailyProgress;
+  if (old && old.dayKey !== todayKey && old.records.length >= DAILY_ORDER.length) {
+    next = finishDaily(next, summarize('DAILY', old.records), old.dayKey, old.records, old.records[old.records.length - 1].at).state;
+  }
   if (next.dailyProgress && next.dailyProgress.dayKey !== todayKey) next = { ...next, dailyProgress: null };
 
   const covered = new Set([...Object.keys(next.daily), ...next.frozenDays]);
@@ -239,7 +246,6 @@ export function masteryLevel(rating: number): { name: string; next: number | nul
   return { name, next };
 }
 
-/** Säker inläsning av sparat tillstånd; trasig eller gammal data ger ett nytt tillstånd. */
 /**
  * Avslutar ett gammalt pussel som spelats från arkivet. Ger XP och påverkar nivån som vanligt,
  * men räknas inte som dagens pussel och påverkar alltså inte streaken.
@@ -256,6 +262,14 @@ export function finishArchive(
   return { state: { ...base, archive: { ...state.archive, [dayKey]: result } }, result };
 }
 
+/** Behåller bara riktiga tal; trasiga värden ersätts av startvärdet. */
+function numbers<T extends Record<string, number>>(base: T, saved: Partial<T> | undefined): T {
+  const out: Record<string, number> = { ...base };
+  for (const [k, v] of Object.entries(saved ?? {})) if (typeof v === 'number' && Number.isFinite(v)) out[k] = v;
+  return out as T;
+}
+
+/** Säker inläsning av sparat tillstånd; trasig eller gammal data ger ett nytt tillstånd. */
 export function parseState(raw: string | null | undefined): PlayerState {
   if (!raw) return initialState();
   try {
@@ -266,8 +280,8 @@ export function parseState(raw: string | null | undefined): PlayerState {
     return {
       ...base,
       ...parsed,
-      rating: { ...base.rating, ...(parsed.rating ?? {}) },
-      answered: { ...base.answered, ...(parsed.answered ?? {}) },
+      rating: numbers(base.rating, parsed.rating),
+      answered: numbers(base.answered, parsed.answered),
       daily: { ...base.daily, ...(parsed.daily ?? {}) },
       dailyProgress: parsed.dailyProgress ?? null,
       frozenDays: parsed.frozenDays ?? [],

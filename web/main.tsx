@@ -1,15 +1,14 @@
 // Webbversion av Provpass. Samma spellogik och innehåll som Expo-appen
 // (src/core, src/game, src/content); bara utseende och gester skiljer sig.
 // Filer: home.tsx (startsida), play.tsx (spel), result.tsx (resultat), chart.tsx, ui.tsx.
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { countTip, parseState, puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { PACE_TIP, sessionTitle } from '../src/game/copy';
-import { archiveItems } from '../src/game/dailyFlow';
-import { applyDailyProgress, mergeTips, startDaily } from '../src/game/dailyFlow';
+import { applyProgress, archiveItems, finishPass, startDaily } from '../src/game/dailyFlow';
 import { cssVariables, DARK, LIGHT } from '../src/game/theme';
-import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
+import { type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { Home } from './home';
 import { Play } from './play';
 import { Progress } from './progress';
@@ -63,20 +62,85 @@ function App() {
   });
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
 
-  // Allt som ändrar spelaren sparas direkt.
+  // Allt som ändrar spelaren sparas direkt. Referensen har alltid det senaste tillståndet.
+  const current = useRef(player);
   const setPlayer = useCallback((update: (p: PlayerState) => PlayerState) => {
-    setPlayerState((prev) => {
-      const next = update(prev);
-      savePlayer(next);
-      return next;
-    });
+    const next = update(current.current);
+    if (next === current.current) return;
+    current.current = next;
+    savePlayer(next);
+    setPlayerState(next);
+  }, []);
+
+  // Spelas det i en annan flik: ta över det som sparades där, så att det inte skrivs över.
+  useEffect(() => {
+    const reload = (raw: string | null) => {
+      if (!raw || raw === JSON.stringify(current.current)) return;
+      current.current = parseState(raw);
+      setPlayerState(current.current);
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === KEY) reload(e.newValue);
+    };
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      try {
+        reload(window.localStorage.getItem(KEY));
+      } catch {
+        /* lagring är inte tillgänglig */
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
 
   // Ny pusseldag medan appen är öppen: rensa gammalt och använd ev. streakfrys.
+  // Inte mitt i ett pass: den som började före kl. 06 får spela klart.
   const dayKeyNow = puzzleDay(useNow(60000));
+  const playing = screen.name === 'play';
   useEffect(() => {
-    setPlayer((p) => refreshForDay(p, dayKeyNow));
-  }, [dayKeyNow, setPlayer]);
+    if (!playing) setPlayer((p) => refreshForDay(p, puzzleDay(Date.now())));
+  }, [dayKeyNow, playing, setPlayer]);
+
+  // Webbläsarens bakåtknapp går till startsidan (och pausar dagens pussel) i stället för att lämna spelet.
+  const away = screen.name !== 'home';
+  const hasEntry = useRef(false);
+  const ignorePop = useRef(false);
+  const [backPresses, setBackPresses] = useState(0);
+  const pausable = useRef(false);
+  pausable.current = screen.name === 'play' && !!screen.dayKey;
+  useEffect(() => {
+    if (away && !hasEntry.current) {
+      hasEntry.current = true;
+      window.history.pushState({ provpass: true }, '');
+    } else if (!away && hasEntry.current) {
+      hasEntry.current = false;
+      ignorePop.current = true;
+      window.history.back();
+    }
+  }, [away]);
+  useEffect(() => {
+    const onPop = () => {
+      if (ignorePop.current) {
+        ignorePop.current = false;
+        return;
+      }
+      if (!hasEntry.current) return;
+      if (pausable.current) {
+        window.history.pushState({ provpass: true }, '');
+        setBackPresses((n) => n + 1);
+      } else {
+        hasEntry.current = false;
+        setScreen({ name: 'home' });
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -93,25 +157,22 @@ function App() {
   }, [go]);
 
   const finish = useCallback((outcome: SessionOutcome, dayKey?: string, archiveDay?: string) => {
-    const result = archiveDay
-      ? completeArchive(outcome, archiveDay)
-      : outcome.kind === 'DAILY' && dayKey
-        ? completeDaily(outcome, dayKey)
-        : completePractice(outcome);
-    // Tips som visats under passet räknades i det sparade tillståndet; behåll dem.
-    setPlayer((cur) => ({ ...result.player, tipCounts: mergeTips(result.player.tipCounts, cur.tipCounts) }));
+    const result = finishPass(current.current, outcome, dayKey, archiveDay);
+    setPlayer(() => result.player);
     setScreen({ name: 'result', result });
   }, [setPlayer]);
 
   const daily = useCallback(() => {
-    const start = startDaily(player);
+    // Redan spelat, t.ex. i en annan flik.
+    if (current.current.daily[puzzleDay(Date.now())]) return;
+    const start = startDaily(current.current);
     setPlayer(() => start.player);
     if (start.outcome) {
       finish(start.outcome, start.dayKey);
       return;
     }
     go({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
-  }, [player, setPlayer, finish, go]);
+  }, [setPlayer, finish, go]);
 
   const archive = useCallback((day: string) => {
     go({ name: 'play', source: { kind: 'DAILY', fixed: archiveItems(day) }, archiveDay: day, key: Date.now() });
@@ -147,7 +208,8 @@ function App() {
         source={screen.source}
         player={screen.player ?? player}
         initialRecords={screen.initialRecords}
-        onProgress={isDaily ? (e) => setPlayer((p) => applyDailyProgress(p, dayKey!, e)) : undefined}
+        onProgress={(e) => setPlayer((p) => applyProgress(p, e, isDaily ? dayKey : undefined))}
+        backPresses={backPresses}
         confirmQuit={isDaily}
         title={archiveDay ? `Pussel #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
         onFinish={(o) => finish(o, dayKey, archiveDay)}

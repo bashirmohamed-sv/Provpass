@@ -1,4 +1,5 @@
 import {
+  applyAnswer,
   markDailyOpen,
   puzzleDay,
   recordDailyAnswer,
@@ -11,7 +12,7 @@ import {
   type PlayerState,
 } from '../core';
 import { ALL_ITEMS } from './content';
-import type { SessionOutcome, SessionProgress } from './useSession';
+import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionProgress, type SessionResult } from './useSession';
 
 // Flödet för Dagens HP som delas av webb och app: starta eller återuppta,
 // spara efter varje fråga, och avsluta direkt om alla frågor redan är besvarade.
@@ -48,18 +49,23 @@ export function startDaily(player: PlayerState, now = Date.now()): DailyStart {
   };
 }
 
-/** Uppdaterar sparat tillstånd när en fråga visas eller besvaras i Dagens HP. */
-export function applyDailyProgress(current: PlayerState, dayKey: string, event: SessionProgress): PlayerState {
-  if (event.type === 'open') return markDailyOpen(current, dayKey, event.item.id);
-  // event.player har svaret inräknat; framstegen hämtas från det senast sparade tillståndet.
-  return recordDailyAnswer({ ...event.player, dailyProgress: current.dailyProgress, tipCounts: mergeTips(event.player.tipCounts, current.tipCounts) }, dayKey, event.record);
+/**
+ * Uppdaterar sparat tillstånd när en fråga visas eller besvaras. Svaret räknas in i det senast
+ * sparade tillståndet, så att inget som hänt under tiden (t.ex. i en annan flik) skrivs över.
+ * dayKey anges bara för dagens pussel; i träning och arkiv sparas svaren men inte platsen i passet.
+ */
+export function applyProgress(current: PlayerState, event: SessionProgress, dayKey?: string): PlayerState {
+  if (event.type === 'open') return dayKey ? markDailyOpen(current, dayKey, event.item.id) : current;
+  const next = applyAnswer(current, event.item, event.record);
+  return dayKey ? recordDailyAnswer(next, dayKey, event.record) : next;
 }
 
-/** Slår ihop två räknare för tips och behåller det högsta värdet för varje tips. */
-export function mergeTips(a: Record<string, number>, b: Record<string, number>): Record<string, number> {
-  const out = { ...a };
-  for (const [k, v] of Object.entries(b)) out[k] = Math.max(out[k] ?? 0, v);
-  return out;
+/** Avslutar ett pass. current är det sparade tillståndet, där passets svar redan är inräknade. */
+export function finishPass(current: PlayerState, outcome: SessionOutcome, dayKey?: string, archiveDay?: string): SessionResult {
+  const o = { ...outcome, playerAfterAnswers: current };
+  if (archiveDay) return completeArchive(o, archiveDay);
+  if (outcome.kind === 'DAILY' && dayKey) return completeDaily(o, dayKey);
+  return completePractice(o);
 }
 
 /** Hur långt spelaren har kommit i dagens pussel, eller null om det inte är påbörjat. */

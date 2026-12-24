@@ -2,6 +2,7 @@
 
 Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. Spelet har alla åtta delar av provet och ett gemensamt dagspussel, Dagens HP.
 
+- **Spela i webbläsaren:** https://bashirmohamed-sv.github.io/Provpass/ (stort P i adressen)
 - **Vill du låta en agent bygga vidare?** Läs `docs/AGENT-SETUP.md`.
 - **Är du en agent eller utvecklare?** Läs `CLAUDE.md`.
 - **Vad är nytt?** Se `CHANGELOG.md`. **Vad är nästa steg?** Se `BACKLOG.md`.
@@ -10,14 +11,14 @@ Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. 
 
 | Del | Vardagligt namn | Uppgifter | Hur facit kontrolleras |
 | --- | --- | --- | --- |
-| ORD | Ordförståelse | 204 | Handskrivna, unika alternativ kontrolleras |
-| LÄS | Läsförståelse | 6 texter, 18 frågor | Handskrivna |
-| MEK | Meningar med luckor | 36 | Handskrivna, antal luckor kontrolleras |
-| ELF | Engelsk läsförståelse | 6 texter, 18 frågor | Handskrivna |
-| XYZ | Matteproblem | 91 | Genererade, facit räknas om av kod |
-| KVA | Jämför storlekar | 152 | Genererade, facit räknas fram för alla tillåtna värden |
-| NOG | Räcker informationen? | 60 | Genererade, facit räknas fram genom att alla möjliga värden prövas |
-| DTK | Diagram och tabeller | 12 diagram, 43 frågor | Genererade från data, facit räknas av kod |
+| ORD | Ordförståelse | 476 | Handskrivna, unika alternativ kontrolleras |
+| LÄS | Läsförståelse | 30 texter, 90 frågor | Handskrivna |
+| MEK | Meningar med luckor | 198 | Handskrivna, antal luckor kontrolleras |
+| ELF | Engelsk läsförståelse | 36 texter, 108 frågor | Handskrivna |
+| XYZ | Matteproblem | 192 | Genererade, facit räknas om av kod |
+| KVA | Jämför storlekar | 291 | Genererade, facit räknas fram för alla tillåtna värden |
+| NOG | Räcker informationen? | 190 | Genererade, facit räknas fram genom att alla möjliga värden prövas |
+| DTK | Diagram och tabeller | 38 diagram, tabeller och kartor, 167 frågor | Genererade från data, facit räknas av kod |
 
 Inga uppgifter är hämtade från riktiga högskoleprov. Alla diagram använder påhittade data.
 
@@ -33,7 +34,7 @@ npm run check                              # tester, innehåll, webbygge, spelte
 npm start                                  # Expo-appen, skanna QR-koden med Expo Go
 ```
 
-`npm run web-prototype` bygger en fristående webbversion till `dist/provpass.html` och den publicerade sidan till `dist/site/` (installerbar på hemskärmen och spelbar utan nät, se `web/pwa.mjs`).
+`npm run web-prototype` bygger en fristående webbversion till `dist/provpass.html` och den publicerade sidan till `dist/site/`: hemsidan `index.html` (`web/landing.mjs`) och spelet `spela.html` (installerbar på hemskärmen och spelbar utan nät, se `web/pwa.mjs`).
 
 ## Känt
 

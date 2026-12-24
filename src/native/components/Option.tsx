@@ -42,10 +42,11 @@ export function Option({ letter, text, state, onPress, big = false, lang }: { le
         pressed && { opacity: 0.8 },
       ]}
       accessibilityRole="button"
+      accessibilityLanguage={lang}
       accessibilityLabel={`${letter}: ${text}${label ? `. ${label}` : ''}`}
     >
       <Text style={{ width: 22, fontWeight: '700', color: p.muted }}>{letter}</Text>
-      <Text accessibilityLanguage={lang} style={{ fontSize: big ? 17 : 16, color: p.ink, flexShrink: 1, flexGrow: 1 }}>{text}</Text>
+      <Text style={{ fontSize: big ? 17 : 16, color: p.ink, flexShrink: 1, flexGrow: 1 }}>{text}</Text>
       {label && (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 3 }}>
           <Icon name={bad ? 'cross' : 'check'} size={15} color={markColor} />

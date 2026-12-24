@@ -632,7 +632,7 @@
   {
     "id": "mek-038",
     "delprov": "MEK",
-    "prompt": "Resultaten var ___: tre av fyra studier pekade åt samma håll.",
+    "prompt": "Resultaten var ___: alla fyra studierna pekade åt samma håll.",
     "options": [
       "slumpmässiga",
       "entydiga",
@@ -641,7 +641,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "Kolonet förklarar ordet: när nästan alla studier pekar åt samma håll är resultaten entydiga.",
+    "explanation": "Kolonet förklarar ordet: när alla studier pekar åt samma håll är resultaten entydiga.",
     "tags": [
       "mek"
     ],
@@ -650,7 +650,7 @@
   {
     "id": "mek-039",
     "delprov": "MEK",
-    "prompt": "Trots sin ringa ålder uppträdde hon med stor ___ inför publiken.",
+    "prompt": "Trots att det var hennes första konsert spelade hon med stor ___ inför publiken.",
     "options": [
       "rastlöshet",
       "blyghet",
@@ -659,7 +659,7 @@
     ],
     "answer": 3,
     "difficulty": 1,
-    "explanation": "\"Trots sin ringa ålder\" leder till en motsats: man väntar sig nervositet men hon var säker.",
+    "explanation": "\"Trots att det var hennes första konsert\" leder till en motsats: man väntar sig nervositet men hon var säker.",
     "tags": [
       "mek"
     ],
@@ -688,7 +688,7 @@
     "delprov": "MEK",
     "prompt": "Han brukade ___ sina misstag i stället för att erkänna dem.",
     "options": [
-      "rätta",
+      "bekänna",
       "redovisa",
       "medge",
       "bortförklara"
@@ -816,12 +816,12 @@
     "options": [
       "uppfördes",
       "revs",
-      "moderniserades",
-      "byggdes om"
+      "förstördes",
+      "brann ned"
     ],
     "answer": 0,
     "difficulty": 1,
-    "explanation": "Byggnaden är en av de äldsta för att den byggdes tidigt. Att den byggdes om eller moderniserades säger inget om hur gammal den är, och en riven byggnad finns inte kvar.",
+    "explanation": "Byggnaden är en av de äldsta för att den byggdes tidigt, alltså uppfördes. En byggnad som revs, brann ned eller förstördes på 1700-talet finns inte kvar.",
     "tags": [
       "mek"
     ],
@@ -1249,7 +1249,7 @@
       "viktig – framsteg",
       "banbrytande – mätfel",
       "banbrytande – genombrott",
-      "obetydlig – mätfel"
+      "storslagen – framgång"
     ],
     "answer": 1,
     "difficulty": 3,
@@ -1842,7 +1842,7 @@
     "options": [
       "impopulär – svårt",
       "populär – lätt",
-      "ny – lätt",
+      "impopulär – omöjligt",
       "populär – svårt"
     ],
     "answer": 3,
@@ -1896,12 +1896,12 @@
     "options": [
       "positiv – underskattade",
       "neutral – rimliga",
-      "kritisk – överskattade",
+      "positiv – orimliga",
       "kritisk – underskattade"
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "Den som tror att förslaget blir mycket dyrare än beräknat, alltså att kostnaderna är underskattade, är kritisk. Överskattade kostnader skulle i stället tala för förslaget.",
+    "explanation": "Den som tror att förslaget blir mycket dyrare än beräknat, alltså att kostnaderna är underskattade, är kritisk.",
     "tags": [
       "mek"
     ],
@@ -1915,7 +1915,7 @@
       "akut – en vecka",
       "obefintlig – över tio år",
       "akut – över tio år",
-      "måttlig – två dagar"
+      "obefintlig – tjugo år"
     ],
     "answer": 2,
     "difficulty": 1,
@@ -2936,7 +2936,7 @@
   {
     "id": "mek-166",
     "delprov": "MEK",
-    "prompt": "Hon ___ att hon hade tagit kakan när hon såg smulorna på sin tröja.",
+    "prompt": "Hon ___ till slut att hon hade tagit kakan, eftersom smulorna på tröjan avslöjade henne.",
     "options": [
       "bestred",
       "glömde",
@@ -3298,14 +3298,14 @@
     "delprov": "MEK",
     "prompt": "Hon ___ först inbjudan, men ändrade sig och ___ till slut.",
     "options": [
-      "tackade nej till – kom",
-      "tackade nej till – stannade hemma",
-      "tackade ja till – kom",
+      "avböjde – kom",
+      "avböjde – stannade hemma",
+      "accepterade – kom",
       "glömde – avböjde"
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "\"Ändrade sig\" visar att hon gjorde tvärtom mot först: hon tackade nej men kom ändå.",
+    "explanation": "\"Ändrade sig\" visar att hon gjorde tvärtom mot först: hon avböjde, alltså tackade nej, men kom ändå.",
     "tags": [
       "mek"
     ],
@@ -3737,7 +3737,7 @@
     ],
     "answer": 3,
     "difficulty": 1,
-    "explanation": "Tredje stycket: \"det är just avskildheten som lockar\".",
+    "explanation": "Tredje stycket: för besökarna \"är det just avskildheten som lockar\".",
     "tags": [
       "läs"
     ],
@@ -4301,7 +4301,7 @@
     ],
     "answer": 0,
     "difficulty": 1,
-    "explanation": "Andra stycket: samtalen ansikte mot ansikte \"minskade i stället för att öka\", och fler skickade mejl och chattmeddelanden.",
+    "explanation": "Andra stycket: samtalen ansikte mot ansikte minskade \"i stället för att öka\", och många skickade fler mejl och chattmeddelanden.",
     "tags": [
       "läs"
     ],
@@ -4415,7 +4415,7 @@
     ],
     "answer": 2,
     "difficulty": 2,
-    "explanation": "Andra stycket: blod \"kan inte sparas hur länge som helst\". Därför måste behovet fyllas på jämnt över året.",
+    "explanation": "Andra stycket: blod \"inte kan sparas hur länge som helst\". Därför måste förrådet fyllas på jämnt över året.",
     "tags": [
       "läs"
     ],
@@ -4981,7 +4981,7 @@
       "Att varan håller sin kvalitet åtminstone till datumet om den förvaras rätt.",
       "Att varan måste säljas före datumet.",
       "Att varan inte får ätas efter datumet.",
-      "Att varan inte får ätas efter datumet, även om den luktar och ser bra ut."
+      "Att varan har blivit farlig att äta så snart datumet har passerat."
     ],
     "answer": 0,
     "difficulty": 1,
@@ -5992,7 +5992,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "Sista stycket: resultaten är oeniga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.",
+    "explanation": "Sista stycket: resultaten är motstridiga – vissa studier har funnit fördelar, andra, ofta större, studier har inte gjort det.",
     "tags": [
       "läs"
     ],
@@ -6619,7 +6619,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Fodret är byggt så att rödräven inte kommer åt det.",
+    "explanation": "Tredje stycket: rödräven har spridit sig till platser där det finns mat som människor har lämnat, som slaktrester och sopor. Lådorna är byggda så att rödräven inte kommer åt fodret.",
     "tags": [
       "läs"
     ],
@@ -7018,7 +7018,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "Third paragraph: germs had not yet been discovered, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended.",
+    "explanation": "Third paragraph: it was not yet known that germs cause disease, \"so he could not explain exactly what was being passed on\". Some colleagues were also offended.",
     "tags": [
       "elf"
     ],
@@ -7468,14 +7468,14 @@
     "delprov": "XYZ",
     "prompt": "Lös ekvationen 3x + 7 = 22.",
     "options": [
-      "0,333333",
+      "0,33",
       "5",
-      "9,666667",
+      "9,67",
       "45"
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Flytta över 7: 3x = 15. Dela med 3: x = 5.",
+    "explanation": "Subtrahera 7 från båda sidor: 3x = 15. Dela med 3: x = 5.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7493,7 +7493,7 @@
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Flytta över −4: 5x = 35. Dela med 5: x = 7.",
+    "explanation": "Addera 4 på båda sidor: 5x = 35. Dela med 5: x = 7.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7511,7 +7511,7 @@
     ],
     "answer": 2,
     "difficulty": 1,
-    "explanation": "Flytta över 9: 4x = −8. Dela med 4: x = −2.",
+    "explanation": "Subtrahera 9 från båda sidor: 4x = −8. Dela med 4: x = −2.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7522,14 +7522,14 @@
     "delprov": "XYZ",
     "prompt": "Lös ekvationen 7x + 3 = 52.",
     "options": [
-      "4,428571",
+      "4,43",
       "7",
-      "7,857143",
+      "7,86",
       "343"
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Flytta över 3: 7x = 49. Dela med 7: x = 7.",
+    "explanation": "Subtrahera 3 från båda sidor: 7x = 49. Dela med 7: x = 7.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7540,14 +7540,14 @@
     "delprov": "XYZ",
     "prompt": "Lös ekvationen 6x − 10 = 20.",
     "options": [
-      "1,666667",
+      "1,67",
       "5",
-      "13,333333",
+      "13,33",
       "180"
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Flytta över −10: 6x = 30. Dela med 6: x = 5.",
+    "explanation": "Addera 10 på båda sidor: 6x = 30. Dela med 6: x = 5.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7565,7 +7565,7 @@
     ],
     "answer": 2,
     "difficulty": 1,
-    "explanation": "Flytta över 15: 2x = −12. Dela med 2: x = −6.",
+    "explanation": "Subtrahera 15 från båda sidor: 2x = −12. Dela med 2: x = −6.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7577,7 +7577,7 @@
     "prompt": "Lös ekvationen 5x + 3 = 2x + 18.",
     "options": [
       "−5",
-      "2,142857",
+      "2,14",
       "5",
       "7"
     ],
@@ -7619,7 +7619,7 @@
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "Samla x på ena sidan: -2x = -8, så x = 4.",
+    "explanation": "Samla x på ena sidan: −2x = −8, så x = 4.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7631,7 +7631,7 @@
     "prompt": "Lös ekvationen 9x + 1 = 4x + 26.",
     "options": [
       "−5",
-      "1,923077",
+      "1,92",
       "5",
       "5,4"
     ],
@@ -7650,12 +7650,12 @@
     "options": [
       "−5",
       "−3",
-      "−2,272727",
+      "−2,27",
       "5"
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "Samla x på ena sidan: -5x = -25, så x = 5.",
+    "explanation": "Samla x på ena sidan: −5x = −25, så x = 5.",
     "tags": [
       "algebra",
       "ekvationer"
@@ -7834,7 +7834,7 @@
   {
     "id": "xyz-034",
     "delprov": "XYZ",
-    "prompt": "En cyklist färdas 30 km på 20 minuter. Vad är medelhastigheten?",
+    "prompt": "En bil kör 30 km på 20 minuter. Vad är medelhastigheten?",
     "options": [
       "1,5 km/h",
       "10 km/h",
@@ -7843,7 +7843,7 @@
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "20 minuter är 0,333333 timme. 30 / 0,333333 = 90 km/h.",
+    "explanation": "20 minuter är 1/3 timme. 30 / (1/3) = 90 km/h.",
     "tags": [
       "hastighet"
     ]
@@ -7851,7 +7851,7 @@
   {
     "id": "xyz-035",
     "delprov": "XYZ",
-    "prompt": "En cyklist färdas 45 km på 36 minuter. Vad är medelhastigheten?",
+    "prompt": "En bil kör 45 km på 36 minuter. Vad är medelhastigheten?",
     "options": [
       "1,25 km/h",
       "27 km/h",
@@ -7860,7 +7860,7 @@
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "36 minuter är 0,6 timme. 45 / 0,6 = 75 km/h.",
+    "explanation": "36 minuter är 3/5 timme. 45 / (3/5) = 75 km/h.",
     "tags": [
       "hastighet"
     ]
@@ -7868,7 +7868,7 @@
   {
     "id": "xyz-036",
     "delprov": "XYZ",
-    "prompt": "En cyklist färdas 12 km på 15 minuter. Vad är medelhastigheten?",
+    "prompt": "En bil kör 12 km på 15 minuter. Vad är medelhastigheten?",
     "options": [
       "0,8 km/h",
       "3 km/h",
@@ -7877,7 +7877,7 @@
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "15 minuter är 0,25 timme. 12 / 0,25 = 48 km/h.",
+    "explanation": "15 minuter är 1/4 timme. 12 / (1/4) = 48 km/h.",
     "tags": [
       "hastighet"
     ]
@@ -7885,7 +7885,7 @@
   {
     "id": "xyz-037",
     "delprov": "XYZ",
-    "prompt": "En cyklist färdas 150 km på 100 minuter. Vad är medelhastigheten?",
+    "prompt": "En bil kör 150 km på 100 minuter. Vad är medelhastigheten?",
     "options": [
       "1,5 km/h",
       "45 km/h",
@@ -7894,7 +7894,7 @@
     ],
     "answer": 2,
     "difficulty": 2,
-    "explanation": "100 minuter är 1,666667 timme. 150 / 1,666667 = 90 km/h.",
+    "explanation": "100 minuter är 5/3 timmar. 150 / (5/3) = 90 km/h.",
     "tags": [
       "hastighet"
     ]
@@ -7902,7 +7902,7 @@
   {
     "id": "xyz-038",
     "delprov": "XYZ",
-    "prompt": "En cyklist färdas 9 km på 12 minuter. Vad är medelhastigheten?",
+    "prompt": "En bil kör 9 km på 12 minuter. Vad är medelhastigheten?",
     "options": [
       "0,75 km/h",
       "1,8 km/h",
@@ -7911,7 +7911,7 @@
     ],
     "answer": 3,
     "difficulty": 2,
-    "explanation": "12 minuter är 0,2 timme. 9 / 0,2 = 45 km/h.",
+    "explanation": "12 minuter är 1/5 timme. 9 / (1/5) = 45 km/h.",
     "tags": [
       "hastighet"
     ]
@@ -8099,14 +8099,14 @@
   {
     "id": "xyz-049",
     "delprov": "XYZ",
-    "prompt": "Vad är 2^5 · 2^3 / 2^4? Svara som en potens av 2.",
+    "prompt": "Vad är 2⁵ · 2³ / 2⁴? Svara som en potens av 2.",
     "options": [
-      "2^3,75",
-      "2^4",
-      "2^11",
-      "2^12"
+      "2⁴",
+      "2⁶",
+      "2¹¹",
+      "2¹²"
     ],
-    "answer": 1,
+    "answer": 0,
     "difficulty": 3,
     "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 5 + 3 − 4 = 4.",
     "tags": [
@@ -8116,14 +8116,14 @@
   {
     "id": "xyz-050",
     "delprov": "XYZ",
-    "prompt": "Vad är 3^7 · 3^2 / 3^5? Svara som en potens av 3.",
+    "prompt": "Vad är 3⁷ · 3² / 3⁵? Svara som en potens av 3.",
     "options": [
-      "3^2,8",
-      "3^4",
-      "3^9",
-      "3^14"
+      "3⁴",
+      "3⁹",
+      "3¹⁰",
+      "3¹⁴"
     ],
-    "answer": 1,
+    "answer": 0,
     "difficulty": 3,
     "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 7 + 2 − 5 = 4.",
     "tags": [
@@ -8133,12 +8133,12 @@
   {
     "id": "xyz-051",
     "delprov": "XYZ",
-    "prompt": "Vad är 5^4 · 5^4 / 5^6? Svara som en potens av 5.",
+    "prompt": "Vad är 5⁴ · 5⁴ / 5⁶? Svara som en potens av 5.",
     "options": [
-      "5^2",
-      "5^2,666667",
-      "5^10",
-      "5^14"
+      "5²",
+      "5⁶",
+      "5¹⁰",
+      "5¹⁴"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8150,14 +8150,14 @@
   {
     "id": "xyz-052",
     "delprov": "XYZ",
-    "prompt": "Vad är 2^10 · 2^6 / 2^9? Svara som en potens av 2.",
+    "prompt": "Vad är 2¹⁰ · 2⁶ / 2⁹? Svara som en potens av 2.",
     "options": [
-      "2^6,666667",
-      "2^7",
-      "2^25",
-      "2^51"
+      "2⁷",
+      "2¹³",
+      "2²⁵",
+      "2⁵¹"
     ],
-    "answer": 1,
+    "answer": 0,
     "difficulty": 3,
     "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 10 + 6 − 9 = 7.",
     "tags": [
@@ -8167,14 +8167,14 @@
   {
     "id": "xyz-053",
     "delprov": "XYZ",
-    "prompt": "Vad är 10^3 · 10^5 / 10^2? Svara som en potens av 10.",
+    "prompt": "Vad är 10³ · 10⁵ / 10²? Svara som en potens av 10.",
     "options": [
-      "10^6",
-      "10^7,5",
-      "10^10",
-      "10^13"
+      "10⁰",
+      "10⁶",
+      "10¹⁰",
+      "10¹³"
     ],
-    "answer": 0,
+    "answer": 1,
     "difficulty": 3,
     "explanation": "Vid multiplikation adderas exponenterna och vid division subtraheras de: 3 + 5 − 2 = 6.",
     "tags": [
@@ -8203,7 +8203,7 @@
     "delprov": "XYZ",
     "prompt": "6 personer målar ett hus på 10 dagar. Hur många dagar tar det för 5 personer, om alla arbetar lika snabbt?",
     "options": [
-      "8,333333 dagar",
+      "8,33 dagar",
       "9 dagar",
       "11 dagar",
       "12 dagar"
@@ -8223,7 +8223,7 @@
       "6 dagar",
       "7 dagar",
       "9 dagar",
-      "10,666667 dagar"
+      "10,67 dagar"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8320,7 +8320,7 @@
   {
     "id": "xyz-062",
     "delprov": "XYZ",
-    "prompt": "En påse innehåller 6 röda, 3 blå och 1 gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
+    "prompt": "En påse innehåller 6 röda, 3 blå och 1 grön kula. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?",
     "options": [
       "3/10",
       "1/3",
@@ -8554,7 +8554,7 @@
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Sätt in x = −2: 5 · −2 + 1 = −9.",
+    "explanation": "Sätt in x = −2: 5 · (−2) + 1 = −9.",
     "tags": [
       "funktioner"
     ]
@@ -8588,7 +8588,7 @@
     ],
     "answer": 1,
     "difficulty": 1,
-    "explanation": "Sätt in x = −3: −3 · −3 − 1 = 8.",
+    "explanation": "Sätt in x = −3: −3 · (−3) − 1 = 8.",
     "tags": [
       "funktioner"
     ]
@@ -9499,7 +9499,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "2x < 18 − 7 = 11, så x < 11/2 ≈ 5,5. Det största heltalet som är mindre än det är 5.",
+    "explanation": "2x < 18 − 7 = 11, så x < 11/2 = 5,5. Det största heltalet som är mindre än det är 5.",
     "tags": [
       "algebra",
       "olikheter"
@@ -10002,7 +10002,7 @@
     ],
     "answer": 0,
     "difficulty": 3,
-    "explanation": "Kalla dotterns ålder x. Då gäller 4x + 4 = 3(x + 4), alltså 1x = 8 och x = 8. Kontroll: 32 + 4 = 36 och 3 · 12 = 36.",
+    "explanation": "Kalla dotterns ålder x. Då gäller 4x + 4 = 3(x + 4), alltså x = 8. Kontroll: 32 + 4 = 36 och 3 · 12 = 36.",
     "tags": [
       "algebra",
       "ekvationer",
@@ -10022,7 +10022,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "Kalla dotterns ålder x. Då gäller 3x + 12 = 2(x + 12), alltså 1x = 12 och x = 12. Kontroll: 36 + 12 = 48 och 2 · 24 = 48.",
+    "explanation": "Kalla dotterns ålder x. Då gäller 3x + 12 = 2(x + 12), alltså x = 12. Kontroll: 36 + 12 = 48 och 2 · 24 = 48.",
     "tags": [
       "algebra",
       "ekvationer",
@@ -10441,7 +10441,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (6 − 4) / (3 − −1) = 2 / 4 = 1/2. Fällan är att dela x-skillnaden med y-skillnaden (2).",
+    "explanation": "k = (y₂ − y₁) / (x₂ − x₁) = (6 − 4) / (3 − (−1)) = 2 / 4 = 1/2. Fällan är att dela x-skillnaden med y-skillnaden (2).",
     "tags": [
       "funktioner",
       "räta linjen"
@@ -10920,7 +10920,7 @@
     "prompt": "Hur många elever går i klassen?",
     "statements": [
       "Om 2 elever slutar blir det 12 elever kvar.",
-      "Det går 0 fler flickor än pojkar i klassen."
+      "Det går lika många flickor som pojkar i klassen."
     ],
     "options": [
       "i (1) men ej i (2)",
@@ -10966,7 +10966,7 @@
     "prompt": "Hur många elever går i klassen?",
     "statements": [
       "Det går 12 pojkar i klassen.",
-      "Det går 1 fler pojkar än flickor i klassen."
+      "Antalet pojkar i klassen är 1 större än antalet flickor."
     ],
     "options": [
       "i (1) men ej i (2)",
@@ -15369,7 +15369,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Kv 2 har 340 antal cyklar för Butik A, mer än alla andra."
+    "explanation": "Kv 2 har 340 cyklar för Butik A, mer än alla andra."
   },
   {
     "id": "dtk-006",
@@ -15388,7 +15388,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Kv 2: 260 (Butik B) och 340 (Butik A). Skillnaden är 80 antal cyklar."
+    "explanation": "Kv 2: 260 (Butik B) och 340 (Butik A). Skillnaden är 80 cyklar."
   },
   {
     "id": "dtk-007",
@@ -15426,7 +15426,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "120 + 340 + 280 + 90 = 830 antal cyklar."
+    "explanation": "120 + 340 + 280 + 90 = 830 cyklar."
   },
   {
     "id": "dtk-009",
@@ -15483,7 +15483,7 @@
       "dtk",
       "medelvärde"
     ],
-    "explanation": "Summan är −14 + −13 + −8 + −2 + 5 + 11 + 14 + 11 = 4. Dela med 8: 0,5 °C."
+    "explanation": "Summan är −14 + (−13) + (−8) + (−2) + 5 + 11 + 14 + 11 = 4. Dela med 8: 0,5 °C."
   },
   {
     "id": "dtk-012",
@@ -15507,7 +15507,7 @@
   {
     "id": "dtk-013",
     "delprov": "DTK",
-    "prompt": "Hur stor är skillnaden mellan 2022 och 2019? Svara i procent.",
+    "prompt": "Hur stor är skillnaden mellan 2022 och 2019? Svara i procentenheter.",
     "options": [
       "6",
       "28",
@@ -15521,7 +15521,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "2022: 32 och 2019: 4. Skillnaden är 28 procent."
+    "explanation": "2022: 32 och 2019: 4. Skillnaden är 28 procentenheter."
   },
   {
     "id": "dtk-014",
@@ -15559,7 +15559,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Samhällsvetenskap har 120 antal elever (Åk 1), mer än alla andra."
+    "explanation": "Samhällsvetenskap har 120 elever (Åk 1), mer än alla andra."
   },
   {
     "id": "dtk-016",
@@ -15578,17 +15578,17 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Samhällsvetenskap: 105 (Åk 3) och 120 (Åk 1). Skillnaden är 15 antal elever."
+    "explanation": "Samhällsvetenskap: 105 (Åk 3) och 120 (Åk 1). Skillnaden är 15 elever."
   },
   {
     "id": "dtk-017",
     "delprov": "DTK",
     "prompt": "Med ungefär hur många procent förändrades värdet för Samhällsvetenskap från Åk 1 till Åk 3?",
     "options": [
-      "−12 %",
-      "−2 %",
-      "+3 %",
-      "+8 %"
+      "−13 %",
+      "−3 %",
+      "+7 %",
+      "+13 %"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -15597,7 +15597,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "Samhällsvetenskap: från 120 till 105. Förändringen är (105 − 120) / 120 ≈ −12 %. Räkna alltid på startvärdet."
+    "explanation": "Samhällsvetenskap: från 120 till 105. Förändringen är (105 − 120) / 120 ≈ −13 %. Räkna alltid på startvärdet."
   },
   {
     "id": "dtk-018",
@@ -15616,7 +15616,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "Ekonomi: 64 + 70 + 58 = 192 antal elever."
+    "explanation": "Ekonomi: 64 + 70 + 58 = 192 elever."
   },
   {
     "id": "dtk-019",
@@ -15673,7 +15673,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "Bananer: från 20 till 22. Förändringen är (22 − 20) / 20 ≈ +10 %. Räkna alltid på startvärdet."
+    "explanation": "Bananer: från 20 till 22. Förändringen är (22 − 20) / 20 = +10 %. Räkna alltid på startvärdet."
   },
   {
     "id": "dtk-022",
@@ -15939,7 +15939,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "20–64 år: från 40 till 36. Förändringen är (36 − 40) / 40 ≈ −10 %. Räkna alltid på startvärdet."
+    "explanation": "20–64 år: från 40 till 36. Förändringen är (36 − 40) / 40 = −10 %. Räkna alltid på startvärdet."
   },
   {
     "id": "dtk-036",
@@ -15996,7 +15996,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Uppvärmning: 2 (2025) och 3 (2015). Skillnaden är 1 miljoner ton."
+    "explanation": "Uppvärmning: 2 (2025) och 3 (2015). Skillnaden är 1 miljon ton."
   },
   {
     "id": "dtk-039",
@@ -16015,7 +16015,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "Transporter: från 16 till 12. Förändringen är (12 − 16) / 16 ≈ −25 %. Räkna alltid på startvärdet."
+    "explanation": "Transporter: från 16 till 12. Förändringen är (12 − 16) / 16 = −25 %. Räkna alltid på startvärdet."
   },
   {
     "id": "dtk-040",
@@ -16058,7 +16058,7 @@
   {
     "id": "dtk-042",
     "delprov": "DTK",
-    "prompt": "Hur stor är skillnaden mellan Män och Kvinnor för 2020? Svara i procent.",
+    "prompt": "Hur stor är skillnaden mellan Män och Kvinnor för 2020? Svara i procentenheter.",
     "options": [
       "0,1",
       "1,1",
@@ -16072,7 +16072,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "2020: 8,5 (Män) och 8,4 (Kvinnor). Skillnaden är 0,1 procent."
+    "explanation": "2020: 8,5 (Män) och 8,4 (Kvinnor). Skillnaden är 0,1 procentenheter."
   },
   {
     "id": "dtk-043",
@@ -16360,7 +16360,7 @@
       "procent",
       "andel"
     ],
-    "explanation": "Helheten är 34 + 36 + 35 + 38 + 42 + 21 + 15 = 221. Andelen är 42 / 221 ≈ 19 %, alltså 19 %.",
+    "explanation": "Helheten är 34 + 36 + 35 + 38 + 42 + 21 + 15 = 221. Andelen är 42 / 221 ≈ 19 %.",
     "since": "2026-12-05"
   },
   {
@@ -16380,7 +16380,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "2025 har 260 antal medlemmar för Eken, mer än alla andra.",
+    "explanation": "2025 har 260 medlemmar för Eken, mer än alla andra.",
     "since": "2026-12-05"
   },
   {
@@ -16400,7 +16400,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "2025: 235 (Linden) och 260 (Eken). Skillnaden är 25 antal medlemmar.",
+    "explanation": "2025: 235 (Linden) och 260 (Eken). Skillnaden är 25 medlemmar.",
     "since": "2026-12-05"
   },
   {
@@ -16440,13 +16440,13 @@
       "dtk",
       "medelvärde"
     ],
-    "explanation": "Summan är 210 + 180 + 150 + 175 + 205 + 230 + 260 = 1410. Dela med 7: 201,4 antal medlemmar.",
+    "explanation": "Summan är 210 + 180 + 150 + 175 + 205 + 230 + 260 = 1410. Dela med 7: 201,4 medlemmar.",
     "since": "2026-12-05"
   },
   {
     "id": "dtk-061",
     "delprov": "DTK",
-    "prompt": "Vilket år var skillnaden mellan Eken och Linden störst?",
+    "prompt": "Under vilket år var skillnaden mellan Eken och Linden störst?",
     "options": [
       "2020",
       "2022",
@@ -16460,7 +16460,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "2021: 150 och 215, skillnad 65 antal medlemmar. Ingen annan skillnad är större än 50.",
+    "explanation": "2021: 150 och 215, skillnad 65 medlemmar. Ingen annan skillnad är större än 50.",
     "since": "2026-12-05"
   },
   {
@@ -16480,7 +16480,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Lördag har 260 antal biljetter (Vuxen), mer än alla andra.",
+    "explanation": "Lördag har 260 biljetter (Vuxen), mer än alla andra.",
     "since": "2026-12-05"
   },
   {
@@ -16500,7 +16500,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Söndag: 150 (Barn) och 120 (Vuxen). Skillnaden är 30 antal biljetter.",
+    "explanation": "Söndag: 150 (Barn) och 120 (Vuxen). Skillnaden är 30 biljetter.",
     "since": "2026-12-05"
   },
   {
@@ -16520,7 +16520,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "Fredag: 210 + 85 + 15 = 310 antal biljetter.",
+    "explanation": "Fredag: 210 + 85 + 15 = 310 biljetter.",
     "since": "2026-12-05"
   },
   {
@@ -16628,7 +16628,7 @@
   {
     "id": "dtk-070",
     "delprov": "DTK",
-    "prompt": "Vilken årstid var skillnaden mellan Strandby och Fjällsta störst?",
+    "prompt": "Under vilken årstid var skillnaden mellan Strandby och Fjällsta störst?",
     "options": [
       "Vinter",
       "Sommar",
@@ -16662,7 +16662,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Produktion har 120 antal anställda (2021), mer än alla andra.",
+    "explanation": "Produktion har 120 anställda (2021), mer än alla andra.",
     "since": "2026-12-05"
   },
   {
@@ -16682,7 +16682,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "IT: 33 (2025) och 18 (2021). Skillnaden är 15 antal anställda.",
+    "explanation": "IT: 33 (2025) och 18 (2021). Skillnaden är 15 anställda.",
     "since": "2026-12-05"
   },
   {
@@ -16722,7 +16722,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "Kundtjänst: 30 + 36 + 30 = 96 antal anställda.",
+    "explanation": "Kundtjänst: 30 + 36 + 30 = 96 anställda.",
     "since": "2026-12-05"
   },
   {
@@ -16971,7 +16971,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "från 120 (maj) till 90 (sep). Förändringen är (90 − 120) / 120 ≈ −25 %. Räkna alltid på startvärdet.",
+    "explanation": "från 120 (maj) till 90 (sep). Förändringen är (90 − 120) / 120 = −25 %. Räkna alltid på startvärdet.",
     "since": "2026-12-14"
   },
   {
@@ -17098,7 +17098,7 @@
   {
     "id": "dtk-093",
     "delprov": "DTK",
-    "prompt": "Vilket år var skillnaden mellan Norrbadet och Söderbadet störst?",
+    "prompt": "Under vilket år var skillnaden mellan Norrbadet och Söderbadet störst?",
     "options": [
       "2022",
       "2019",
@@ -17132,7 +17132,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Onsdag har 210 antal portioner (Kött), mer än alla andra.",
+    "explanation": "Onsdag har 210 portioner (Kött), mer än alla andra.",
     "since": "2026-12-14"
   },
   {
@@ -17152,7 +17152,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Onsdag: 80 (Vegetariskt) och 210 (Kött). Skillnaden är 130 antal portioner.",
+    "explanation": "Onsdag: 80 (Vegetariskt) och 210 (Kött). Skillnaden är 130 portioner.",
     "since": "2026-12-14"
   },
   {
@@ -17172,7 +17172,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "Måndag: 180 + 60 + 110 = 350 antal portioner.",
+    "explanation": "Måndag: 180 + 60 + 110 = 350 portioner.",
     "since": "2026-12-14"
   },
   {
@@ -17213,7 +17213,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "jul har 160 antal uthyrningar för Storsjön, mer än alla andra.",
+    "explanation": "jul har 160 uthyrningar för Storsjön, mer än alla andra.",
     "since": "2026-12-14"
   },
   {
@@ -17233,7 +17233,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "jul: 105 (Lillsjön) och 160 (Storsjön). Skillnaden är 55 antal uthyrningar.",
+    "explanation": "jul: 105 (Lillsjön) och 160 (Storsjön). Skillnaden är 55 uthyrningar.",
     "since": "2026-12-14"
   },
   {
@@ -17253,7 +17253,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "Storsjön: från 40 (maj) till 30 (sep). Förändringen är (30 − 40) / 40 ≈ −25 %. Räkna alltid på startvärdet.",
+    "explanation": "Storsjön: från 40 (maj) till 30 (sep). Förändringen är (30 − 40) / 40 = −25 %. Räkna alltid på startvärdet.",
     "since": "2026-12-14"
   },
   {
@@ -17273,7 +17273,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "40 + 95 + 160 + 120 + 30 = 445 antal uthyrningar.",
+    "explanation": "40 + 95 + 160 + 120 + 30 = 445 uthyrningar.",
     "since": "2026-12-14"
   },
   {
@@ -17300,7 +17300,7 @@
   {
     "id": "dtk-103",
     "delprov": "DTK",
-    "prompt": "Vilken månad var skillnaden mellan Storsjön och Lillsjön störst?",
+    "prompt": "Under vilken månad var skillnaden mellan Storsjön och Lillsjön störst?",
     "options": [
       "jun",
       "jul",
@@ -17314,7 +17314,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "jul: 160 och 105, skillnad 55 antal uthyrningar. Ingen annan skillnad är större än 25.",
+    "explanation": "jul: 160 och 105, skillnad 55 uthyrningar. Ingen annan skillnad är större än 25.",
     "since": "2026-12-14"
   },
   {
@@ -17334,7 +17334,7 @@
       "dtk",
       "avläsning"
     ],
-    "explanation": "Jurist har 950 antal sökande (2021), mer än alla andra.",
+    "explanation": "Jurist har 950 sökande (2021), mer än alla andra.",
     "since": "2026-12-14"
   },
   {
@@ -17354,7 +17354,7 @@
       "dtk",
       "skillnad"
     ],
-    "explanation": "Jurist: 1100 (2025) och 950 (2021). Skillnaden är 150 antal sökande.",
+    "explanation": "Jurist: 1100 (2025) och 950 (2021). Skillnaden är 150 sökande.",
     "since": "2026-12-14"
   },
   {
@@ -17394,7 +17394,7 @@
       "dtk",
       "summa"
     ],
-    "explanation": "Lärare: 640 + 520 + 480 = 1640 antal sökande.",
+    "explanation": "Lärare: 640 + 520 + 480 = 1640 sökande.",
     "since": "2026-12-14"
   },
   {
@@ -17850,7 +17850,7 @@
   {
     "id": "dtk-130",
     "delprov": "DTK",
-    "prompt": "Vilket år var skillnaden mellan Papper och Digitalt störst?",
+    "prompt": "Under vilket år var skillnaden mellan Papper och Digitalt störst?",
     "options": [
       "2019",
       "2020",
@@ -18085,7 +18085,7 @@
       "dtk",
       "procent"
     ],
-    "explanation": "Villor: från 40 (2021) till 28 (2025). Förändringen är (28 − 40) / 40 ≈ −30 %. Räkna alltid på startvärdet.",
+    "explanation": "Villor: från 40 (2021) till 28 (2025). Förändringen är (28 − 40) / 40 = −30 %. Räkna alltid på startvärdet.",
     "since": "2026-12-22"
   },
   {
@@ -18132,7 +18132,7 @@
   {
     "id": "dtk-144",
     "delprov": "DTK",
-    "prompt": "Vilket år var skillnaden mellan Lägenheter och Villor störst?",
+    "prompt": "Under vilket år var skillnaden mellan Lägenheter och Villor störst?",
     "options": [
       "2024",
       "2025",

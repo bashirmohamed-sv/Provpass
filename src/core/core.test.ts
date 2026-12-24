@@ -652,3 +652,49 @@ test('utvecklingen visar 30 dagar och börjar från nivån före perioden', () =
   assert.equal(nog.points.length, 0);
   assert.equal(lines.length, 8);
 });
+
+// ---------- Rättningar från granskningen 24 december 2026 ----------
+
+test('pusseldagen byts kl. 06 även när klockan ställs om (svensk tid)', () => {
+  const tz = process.env.TZ;
+  process.env.TZ = 'Europe/Stockholm';
+  try {
+    assert.equal(puzzleDay(new Date('2027-03-28T05:59:00').getTime()), '2027-03-27');
+    assert.equal(puzzleDay(new Date('2027-03-28T06:00:00').getTime()), '2027-03-28');
+    assert.equal(puzzleDay(new Date('2027-10-31T05:59:00').getTime()), '2027-10-30');
+    assert.equal(puzzleDay(new Date('2027-10-31T06:00:00').getTime()), '2027-10-31');
+  } finally {
+    if (tz === undefined) delete process.env.TZ;
+    else process.env.TZ = tz;
+  }
+});
+
+const eightRecords = (): AnswerRecord[] =>
+  DAILY_ORDER.map((d, i) => ({ itemId: `i${i}`, delprov: d, correct: i > 0, timeMs: 1000, timedOut: false, at: NOW }));
+
+test('ett färdigspelat pussel räknas även om resultatet aldrig öppnades', () => {
+  const s = { ...initialState(), dailyProgress: { dayKey: '2026-12-01', records: eightRecords(), openItemId: null } };
+  const next = refreshForDay(s, '2026-12-02');
+  assert.equal(next.daily['2026-12-01'].correct, 7);
+  assert.equal(next.dailyProgress, null);
+  assert.equal(next.frozenDays.length, 0);
+  assert.ok(next.xp > 0);
+});
+
+test('ett halvspelat pussel räknas inte när dagen är slut', () => {
+  const s = { ...initialState(), dailyProgress: { dayKey: '2026-12-01', records: eightRecords().slice(0, 7), openItemId: null } };
+  assert.deepEqual(refreshForDay(s, '2026-12-02').daily, {});
+});
+
+test('samma dagspussel ger inte XP två gånger', () => {
+  const recs = eightRecords();
+  const first = finishDaily(initialState(), summarize('DAILY', recs), '2026-12-01', recs, NOW).state;
+  assert.equal(finishDaily(first, summarize('DAILY', recs), '2026-12-01', recs, NOW).state.xp, first.xp);
+});
+
+test('parseState ersätter trasiga nivåer med startvärdet', () => {
+  const s = parseState(JSON.stringify({ version: 1, rating: { ORD: null, KVA: 1200 }, answered: { ORD: 'x' } }));
+  assert.equal(s.rating.ORD, 1000);
+  assert.equal(s.rating.KVA, 1200);
+  assert.equal(s.answered.ORD, 0);
+});

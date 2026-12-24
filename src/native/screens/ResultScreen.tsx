@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, type Delprov } from '../../core';
-import { ARCHIVE_NOTE, countdownText, dayLabel, DELPROV_INFO, resultHeadline, weakestDelprov } from '../../game/copy';
+import { dailyStreak, formatDuration, masteryProgress, type Delprov } from '../../core';
+import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, resultHeadline, weakestDelprov } from '../../game/copy';
 import type { StrategyCard } from '../../game/strategy';
 import type { SessionResult } from '../../game/useSession';
 import { ShareButton, useNow } from '../components/daily';
@@ -29,7 +29,7 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
         <Stat value={String(days)} label={days === 1 ? 'dag i rad' : 'dagar i rad'} />
       </View>
       <ShareButton result={d} />
-      <Text style={st.next}>Nytt pussel om {countdownText(nextReleaseAt(now) - now)} · +{result.summary.xp} XP</Text>
+      <Text style={st.next}>{nextPuzzleText(result.daily!.dayKey, now)} · +{result.summary.xp} XP</Text>
       <NewCards cards={result.newCards} />
       {weakest ? (
         <PrimaryButton label={`Träna ${DELPROV_INFO[weakest].title.toLowerCase()}`} onPress={() => onPractice(weakest)} />

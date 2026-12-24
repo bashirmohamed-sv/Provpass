@@ -445,7 +445,7 @@
     "quantityII": "0,7",
     "answer": "A",
     "difficulty": 2,
-    "explanation": "3/4 ≈ 0,75.",
+    "explanation": "3/4 = 0,75.",
     "tags": [
       "bråk",
       "decimaltal"
@@ -459,7 +459,7 @@
     "quantityII": "0,625",
     "answer": "C",
     "difficulty": 2,
-    "explanation": "5/8 ≈ 0,625.",
+    "explanation": "5/8 = 0,625.",
     "tags": [
       "bråk",
       "decimaltal"
@@ -529,7 +529,7 @@
     "quantityII": "0,375",
     "answer": "C",
     "difficulty": 2,
-    "explanation": "3/8 ≈ 0,375.",
+    "explanation": "3/8 = 0,375.",
     "tags": [
       "bråk",
       "decimaltal"
@@ -3985,7 +3985,7 @@
     "quantityII": "f(3)",
     "answer": "C",
     "difficulty": 3,
-    "explanation": "f(1) = 1 − 4 = -3 och f(3) = 9 − 12 = -3.",
+    "explanation": "f(1) = 1 − 4 = −3 och f(3) = 9 − 12 = −3.",
     "tags": [
       "funktioner"
     ],
@@ -3999,7 +3999,7 @@
     "quantityII": "0",
     "answer": "B",
     "difficulty": 4,
-    "explanation": "Lutningen är (8 − 2)/(3 − 1) = 3. Från x = 1 till x = 0 minskar y med 3: 2 − 3 = -1.",
+    "explanation": "Lutningen är (8 − 2)/(3 − 1) = 3. Från x = 1 till x = 0 minskar y med 3: 2 − 3 = −1.",
     "tags": [
       "funktioner",
       "räta linjen"

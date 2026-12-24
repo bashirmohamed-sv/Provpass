@@ -110,7 +110,7 @@ export function manifest() {
     short_name: 'Provpass',
     description: 'Träna inför högskoleprovet en stund varje dag.',
     lang: 'sv',
-    start_url: './',
+    start_url: './spela.html',
     scope: './',
     display: 'standalone',
     orientation: 'portrait',
@@ -164,7 +164,7 @@ self.addEventListener('fetch', (e) => {
     caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true }).then((hit) => {
       if (hit) return hit;
       // Sidan själv: visa den sparade versionen om nätet saknas.
-      return fetch(e.request).catch(() => (e.request.mode === 'navigate' ? c.match('./index.html') : Response.error()));
+      return fetch(e.request).catch(() => (e.request.mode === 'navigate' ? c.match('./spela.html') : Response.error()));
     })),
   );
 });

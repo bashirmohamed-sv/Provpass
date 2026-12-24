@@ -49,7 +49,10 @@ export function weekday(key: string): number {
 
 /** Vilket pussel som gäller vid en viss tidpunkt. Före kl. 06 gäller gårdagens. */
 export function puzzleDay(now: number): string {
-  return keyFromLocal(new Date(now - RELEASE_HOUR * HOUR_MS));
+  // Räknas på klockslaget, inte på 6 timmar bakåt, så att det stämmer även när klockan ställs om.
+  const d = new Date(now);
+  const key = keyFromLocal(d);
+  return d.getHours() < RELEASE_HOUR ? addDays(key, -1) : key;
 }
 
 /** Pusslets nummer, 1 för lanseringsdagen. */
@@ -175,7 +178,6 @@ export function dailyResult(dayKey: string, records: readonly AnswerRecord[]): D
   };
 }
 
-/** Text att dela. Visar aldrig uppgifterna, så att ingen får facit. */
 /** Så många tidigare dagars pussel går att spela i efterhand. */
 export const ARCHIVE_DAYS = 7;
 
@@ -189,6 +191,7 @@ export function archiveDays(todayKey: string): string[] {
   return days;
 }
 
+/** Text att dela. Visar aldrig uppgifterna, så att ingen får facit. */
 export function shareText(r: DailyResult): string {
   const squares = r.grid.split('').map((c) => EMOJI[c as GridCell] ?? '⬜').join('');
   return `Provpass #${r.number} · ${r.correct}/${r.total} · ${formatDuration(r.timeMs)}\n${squares}\nDagens pussel – träna inför högskoleprovet`;

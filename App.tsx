@@ -1,15 +1,12 @@
 import { StatusBar } from 'expo-status-bar';
-import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Text, View } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, BackHandler, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { countTip, puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
 import { itemsFor } from './src/game/content';
 import { PACE_TIP, sessionTitle } from './src/game/copy';
-import { applyDailyProgress, archiveItems, mergeTips, startDaily } from './src/game/dailyFlow';
+import { applyProgress, archiveItems, finishPass, startDaily } from './src/game/dailyFlow';
 import {
-  completeArchive,
-  completeDaily,
-  completePractice,
   type SessionOutcome,
   type SessionResult,
   type SessionSource,
@@ -36,29 +33,44 @@ export default function App() {
   const [player, setPlayerState] = useState<PlayerState | null>(null);
   const [screen, setScreen] = useState<Screen>({ name: 'home' });
 
-  // Allt som ändrar spelaren sparas direkt.
+  // Allt som ändrar spelaren sparas direkt. Referensen har alltid det senaste tillståndet.
+  const current = useRef<PlayerState | null>(null);
   const setPlayer = useCallback((update: (p: PlayerState) => PlayerState) => {
-    setPlayerState((prev) => {
-      if (!prev) return prev;
-      const next = update(prev);
-      savePlayer(next);
-      return next;
-    });
+    if (!current.current) return;
+    const next = update(current.current);
+    if (next === current.current) return;
+    current.current = next;
+    savePlayer(next);
+    setPlayerState(next);
   }, []);
 
   useEffect(() => {
     loadPlayer().then((p) => {
       const fresh = refreshForDay(p, puzzleDay(Date.now()));
+      current.current = fresh;
       savePlayer(fresh);
       setPlayerState(fresh);
     });
   }, []);
 
   // Ny pusseldag medan appen är öppen: rensa gammalt och använd ev. streakfrys.
+  // Inte mitt i ett pass: den som började före kl. 06 får spela klart.
   const dayKeyNow = puzzleDay(useNow(60000));
+  const playing = screen.name === 'play';
   useEffect(() => {
-    setPlayer((p) => refreshForDay(p, dayKeyNow));
-  }, [dayKeyNow, setPlayer]);
+    if (!playing) setPlayer((p) => refreshForDay(p, puzzleDay(Date.now())));
+  }, [dayKeyNow, playing, setPlayer]);
+
+  // Androids bakåtknapp går till startsidan i stället för att stänga appen. Under ett pass sköter PlayScreen den.
+  const away = screen.name !== 'home' && !playing;
+  useEffect(() => {
+    if (!away) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      setScreen({ name: 'home' });
+      return true;
+    });
+    return () => sub.remove();
+  }, [away]);
 
   /** Första gången någonsin förklaras klockan innan första frågan visas. */
   const paceTipSeen = (player?.tipCounts.pace ?? 0) > 0;
@@ -71,25 +83,21 @@ export default function App() {
     go({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
   }, [go]);
   const finish = useCallback((outcome: SessionOutcome, dayKey?: string, archiveDay?: string) => {
-    const result = archiveDay
-      ? completeArchive(outcome, archiveDay)
-      : outcome.kind === 'DAILY' && dayKey
-        ? completeDaily(outcome, dayKey)
-        : completePractice(outcome);
-    // Tips som visats under passet räknades i det sparade tillståndet; behåll dem.
-    setPlayer((cur) => ({ ...result.player, tipCounts: mergeTips(result.player.tipCounts, cur.tipCounts) }));
+    if (!current.current) return;
+    const result = finishPass(current.current, outcome, dayKey, archiveDay);
+    setPlayer(() => result.player);
     setScreen({ name: 'result', result });
   }, [setPlayer]);
   const daily = useCallback(() => {
-    if (!player) return;
-    const start = startDaily(player);
+    if (!current.current || current.current.daily[puzzleDay(Date.now())]) return;
+    const start = startDaily(current.current);
     setPlayer(() => start.player);
     if (start.outcome) {
       finish(start.outcome, start.dayKey);
       return;
     }
     go({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
-  }, [player, setPlayer, finish, go]);
+  }, [setPlayer, finish, go]);
 
   const archive = useCallback((day: string) => {
     go({ name: 'play', source: { kind: 'DAILY', fixed: archiveItems(day) }, archiveDay: day, key: Date.now() });
@@ -128,7 +136,7 @@ export default function App() {
         source={source}
         player={screen.player ?? player}
         initialRecords={screen.initialRecords}
-        onProgress={isDaily ? (e) => setPlayer((p) => applyDailyProgress(p, dayKey!, e)) : undefined}
+        onProgress={(e) => setPlayer((p) => applyProgress(p, e, isDaily ? dayKey : undefined))}
         confirmQuit={isDaily}
         title={archiveDay ? `Pussel #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(source.kind)}
         onFinish={(o) => finish(o, dayKey, archiveDay)}

@@ -50,6 +50,14 @@ function grid2(a: string, as: number[], b: string, bs: number[], ok: (v: Vars) =
   return out;
 }
 
+/** "Det går 3 fler flickor än pojkar …", med egna meningar när skillnaden är 0 eller 1. */
+function diffText(girls: number, boys: number): string {
+  if (girls === boys) return 'Det går lika många flickor som pojkar i klassen.';
+  const [more, fewer] = girls > boys ? ['flickor', 'pojkar'] : ['pojkar', 'flickor'];
+  const d = Math.abs(girls - boys);
+  return d === 1 ? `Antalet ${more} i klassen är 1 större än antalet ${fewer}.` : `Det går ${d} fler ${more} än ${fewer} i klassen.`;
+}
+
 const SCENARIOS: Scenario[] = [
   {
     name: 'åldrar',
@@ -143,7 +151,7 @@ const SCENARIOS: Scenario[] = [
     statements: (t) => {
       const s: Statement[] = [
         { kind: 'g', text: `Det går ${t.g} flickor i klassen.`, holds: (v) => v.g === t.g },
-        { kind: 'diff', text: t.g >= t.p ? `Det går ${t.g - t.p} fler flickor än pojkar i klassen.` : `Det går ${t.p - t.g} fler pojkar än flickor i klassen.`, holds: (v) => v.g - v.p === t.g - t.p },
+        { kind: 'diff', text: diffText(t.g, t.p), holds: (v) => v.g - v.p === t.g - t.p },
         { kind: 'p', text: `Det går ${t.p} pojkar i klassen.`, holds: (v) => v.p === t.p },
         { kind: 'more', text: `Om 3 nya elever börjar blir klassen ${t.g + t.p + 3} elever.`, holds: (v) => v.g + v.p + 3 === t.g + t.p + 3 },
         { kind: 'less', text: `Om 2 elever slutar blir det ${t.g + t.p - 2} elever kvar.`, holds: (v) => v.g + v.p - 2 === t.g + t.p - 2 },

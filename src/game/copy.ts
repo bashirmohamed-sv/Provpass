@@ -1,4 +1,4 @@
-import { WEEKDAY_NAMES, weekday, type Delprov, type SessionKind, type SessionSummary } from '../core';
+import { nextReleaseAt, puzzleDay, WEEKDAY_NAMES, weekday, type Delprov, type SessionKind, type SessionSummary } from '../core';
 
 // Texter som delas mellan plattformarna. Tonen följer designdokumentet:
 // saklig, uppmuntrande, aldrig skuldbeläggande.
@@ -53,6 +53,11 @@ export function countdownText(ms: number): string {
   return h > 0 ? `${h} h ${m} min` : `${m} min`;
 }
 
+/** Raden om nästa pussel på resultatskärmen. Ett pussel som avslutas efter kl. 06 har redan en efterträdare. */
+export function nextPuzzleText(playedDay: string, now: number): string {
+  return puzzleDay(now) === playedDay ? `Nytt pussel om ${countdownText(nextReleaseAt(now) - now)}` : 'Ett nytt pussel finns nu';
+}
+
 /** Delprovet där spelaren tappade flest uppgifter i passet, för ett träningsförslag. */
 export function weakestDelprov(records: { delprov: Delprov; correct: boolean }[]): Delprov | null {
   const misses = new Map<Delprov, number>();
@@ -75,7 +80,7 @@ function dayName(dayKey: string): string {
 export function freezeNoticeText(days: string[], left: number): string {
   const missed = days.length === 1
     ? `Du missade pusslet ${dayName(days[0])}, men en streakfrys räddade din streak.`
-    : `Du missade pusslen ${days.map(dayName).join(' och ')}, men ${days.length} streakfrysar räddade din streak.`;
+    : `Du missade pusslen ${days.slice(0, -1).map(dayName).join(', ')} och ${dayName(days[days.length - 1])}, men ${days.length} streakfrysar räddade din streak.`;
   return `${missed} Frysar kvar den här månaden: ${left}.`;
 }
 

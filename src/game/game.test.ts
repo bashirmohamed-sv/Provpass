@@ -437,3 +437,44 @@ test('Jämför storlekar: tredje omgången (2026-12-21) ligger sist, täcker all
   assert.equal(new Set(keys).size, keys.length);
   for (const m of fresh) assert.notEqual(m.quantityI, m.quantityII, m.id);
 });
+
+// ---------- Rättningar från granskningen 24 december 2026 ----------
+import { nextPuzzleText } from './copy';
+import { applyProgress, finishPass } from './dailyFlow';
+import { parseState, summarize, type ChartSpec } from '../core';
+
+test('svar i träning sparas direkt, och passet räknas inte dubbelt när det avslutas', () => {
+  const item = ALL_ITEMS[0];
+  const record = { itemId: item.id, delprov: item.delprov, correct: false, timeMs: 1000, timedOut: false, at: Date.now() };
+  const start = parseState(null);
+  const saved = applyProgress(start, { type: 'answer', item, record });
+  assert.equal(saved.answered[item.delprov], 1);
+  assert.ok(saved.reviews[item.id]);
+  assert.equal(saved.dailyProgress, null);
+  // Något annat har hänt under passet (t.ex. en streakfrys): det ska finnas kvar.
+  const current = { ...saved, frozenDays: ['2026-12-20'] };
+  const outcome = { kind: item.delprov, summary: summarize(item.delprov, [record]), records: [record], playerAfterAnswers: start, ratingBefore: start.rating };
+  const result = finishPass(current, outcome);
+  assert.equal(result.player.answered[item.delprov], 1);
+  assert.deepEqual(result.player.frozenDays, ['2026-12-20']);
+  assert.ok(result.player.xp > 0);
+});
+
+test('resultatskärmen säger att ett nytt pussel finns när klockan har passerat 06', () => {
+  assert.match(nextPuzzleText('2026-12-23', new Date('2026-12-24T05:58:00').getTime()), /^Nytt pussel om 2 min/);
+  assert.equal(nextPuzzleText('2026-12-23', new Date('2026-12-24T06:03:00').getTime()), 'Ett nytt pussel finns nu');
+});
+
+test('stapel- och linjediagram har en beskrivning med värden för skärmläsare', () => {
+  for (const c of charts as unknown as ChartSpec[]) {
+    if (c.kind === 'table') continue;
+    assert.ok((layoutAny(c as never, LIGHT).description ?? '').length > 20, c.id);
+  }
+});
+
+test('inga datorutskrifter i texterna: "1x", "2^5", "är 1 miljoner" eller långa decimaler', () => {
+  for (const i of ALL_ITEMS) {
+    const text = JSON.stringify(i);
+    assert.doesNotMatch(text, /\^|\d,\d{5,}|\d antal |(^|[^\d,])1 (miljoner|gröna|fler )|[−+·] −/, i.id);
+  }
+});

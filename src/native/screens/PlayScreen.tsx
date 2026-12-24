@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Modal, PanResponder, Pressable, ScrollView, Text, View } from 'react-native';
+import { AccessibilityInfo, Animated, BackHandler, Modal, PanResponder, Pressable, ScrollView, Text, View } from 'react-native';
 import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
 import { DELPROV_INFO, pauseText } from '../../game/copy';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
@@ -31,26 +31,43 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
   const s = useSession({ source, player, onFinish, initialRecords, onProgress });
   const answered = s.phase === 'feedback';
   const [asking, setAsking] = useState(false);
-  const quit = () => {
-    if (!confirmQuit) return onQuit();
-    s.setPaused(true);
-    setAsking(true);
-  };
+  const [help, setHelp] = useState(false);
+  // Klockan står still så länge någon ruta är öppen.
+  useEffect(() => {
+    s.setPaused(asking || help);
+  }, [asking, help, s.setPaused]);
+  const quit = () => (confirmQuit ? setAsking(true) : onQuit());
+  const quitRef = useRef(quit);
+  quitRef.current = quit;
+  // Androids bakåtknapp gör samma sak som "Pausa"/"Avsluta". (En öppen ruta stängs av sig själv.)
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      quitRef.current();
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
 
   useEffect(() => {
     if (!answered) return;
     if (s.lastCorrect) feedback.correct();
     else feedback.wrong();
-    if (s.lastCorrect && s.item?.delprov === 'ORD') {
+    AccessibilityInfo.announceForAccessibility(s.lastCorrect ? 'Rätt!' : s.lastTimedOut ? 'Tiden tog slut.' : 'Inte riktigt.');
+  }, [answered, s.lastCorrect, s.lastTimedOut]);
+
+  useEffect(() => {
+    if (answered && !s.paused && s.lastCorrect && s.item?.delprov === 'ORD') {
       const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
       return () => clearTimeout(t);
     }
-  }, [answered, s.lastCorrect, s.next, s.item]);
+  }, [answered, s.paused, s.lastCorrect, s.next, s.item]);
 
   // Scrollning: hoppa till frågan i läsuppgifter, och visa alternativen ovanför panelen efter svaret.
   const scrollRef = useRef<ScrollView>(null);
   const [viewH, setViewH] = useState(0);
   const [scrollY, setScrollY] = useState(0);
+  // Sidan får inte rulla medan kortet i Jämför storlekar dras.
+  const [dragging, setDragging] = useState(false);
   const promptY = useRef(0);
   const optionsBottom = useRef(0);
   const contentTop = useRef(0);
@@ -94,7 +111,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
           style={{ flex: 1 }}
           contentContainerStyle={{ paddingHorizontal: space(5), paddingBottom: space(8) }}
           keyboardShouldPersistTaps="handled"
-          scrollEnabled={s.item.delprov !== 'KVA' || answered}
+          scrollEnabled={!dragging}
           onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
           onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
           scrollEventThrottle={100}
@@ -103,7 +120,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
             {s.item.delprov === 'ORD' ? (
               <OrdQuestion s={s} item={s.item} />
             ) : s.item.delprov === 'KVA' ? (
-              <KvaQuestion key={s.index} s={s} item={s.item} />
+              <KvaQuestion key={s.index} s={s} item={s.item} onDragging={setDragging} />
             ) : (
               <McQuestion
                 s={s}
@@ -112,22 +129,28 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
                 onTipShown={onTipShown}
                 onPromptY={(y) => { promptY.current = y; }}
                 onOptionsBottom={(y) => { optionsBottom.current = y; }}
-                showJump={promptAbs > scrollY + viewH - 40}
-                onJump={() => scrollRef.current?.scrollTo({ y: Math.max(0, promptAbs - space(2)), animated: true })}
+                help={help}
+                setHelp={setHelp}
               />
             )}
           </View>
         </ScrollView>
+        {/* Ligger utanför sidans flöde, så att knappen syns medan man läser. */}
+        {'passageId' in s.item && s.item.passageId && !answered && promptAbs > scrollY + viewH - 40 && (
+          <Pressable onPress={() => scrollRef.current?.scrollTo({ y: Math.max(0, promptAbs - space(2)), animated: true })} style={st.jump} accessibilityRole="button">
+            <Text style={st.jumpText}>Till frågan ↓</Text>
+          </Pressable>
+        )}
       </View>
 
       {answered && <FeedbackSheet s={s} />}
 
-      <Modal visible={asking} transparent animationType="fade" onRequestClose={() => { setAsking(false); s.setPaused(false); }}>
+      <Modal visible={asking} transparent animationType="fade" onRequestClose={() => setAsking(false)}>
         <View style={st.backdrop}>
           <View style={st.modal}>
             <Text style={st.modalTitle} accessibilityRole="header">Pausa dagens pussel?</Text>
             <Text style={st.modalText}>{pauseText(answered)}</Text>
-            <PrimaryButton label="Fortsätt spela" onPress={() => { setAsking(false); s.setPaused(false); }} />
+            <PrimaryButton label="Fortsätt spela" onPress={() => setAsking(false)} />
             <GhostButton label="Pausa" onPress={() => { setAsking(false); onQuit(); }} />
           </View>
         </View>
@@ -186,7 +209,7 @@ const DPAD: Record<'up' | 'left' | 'right' | 'down', { a: KvaAnswer; label: stri
   down: { a: 'D', label: 'Kan ej avgöras', arrow: '↓' },
 };
 
-function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
+function KvaQuestion({ s, item, onDragging }: { s: Session; item: KvaItem; onDragging: (dragging: boolean) => void }) {
   const p = usePalette();
   const st = useStyles(makeStyles);
   const answered = s.phase === 'feedback';
@@ -205,9 +228,17 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
   const responder = useMemo(
     () =>
       PanResponder.create({
-        onMoveShouldSetPanResponder: (_, g) => !answeredRef.current && (Math.abs(g.dx) > 8 || Math.abs(g.dy) > 8),
+        // Kortet tar gesten direkt och släpper den inte till sidans rullning.
+        onStartShouldSetPanResponder: () => !answeredRef.current,
+        onPanResponderTerminationRequest: () => false,
+        onPanResponderGrant: () => onDragging(true),
+        onPanResponderTerminate: () => {
+          onDragging(false);
+          Animated.spring(pan, { toValue: { x: 0, y: 0 }, useNativeDriver: false }).start();
+        },
         onPanResponderMove: Animated.event([null, { dx: pan.x, dy: pan.y }], { useNativeDriver: false }),
         onPanResponderRelease: (_, g) => {
+          onDragging(false);
           const horizontal = Math.abs(g.dx) > Math.abs(g.dy);
           let choice: KvaAnswer | null = null;
           if (horizontal && Math.abs(g.dx) > SWIPE_THRESHOLD) choice = g.dx < 0 ? 'A' : 'B';
@@ -216,8 +247,10 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
           if (choice) commit(choice);
         },
       }),
-    [pan, commit],
+    [pan, commit, onDragging],
   );
+  // Tar tiden slut mitt i ett svep byts frågan: lås upp rullningen.
+  useEffect(() => () => onDragging(false), [onDragging]);
 
   const rotate = pan.x.interpolate({ inputRange: [-200, 0, 200], outputRange: ['-8deg', '0deg', '8deg'] });
 
@@ -303,6 +336,8 @@ const makeStyles = (p: Palette) => ({
   dpadBtn: { width: '48%' as const, minHeight: 64, alignItems: 'center' as const, justifyContent: 'center' as const, borderWidth: 1.5, borderColor: p.border, backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(2), paddingHorizontal: space(2) },
   arrow: { fontSize: 18, fontWeight: '800' as const, color: p.accentText },
   dpadText: { fontSize: 15, fontWeight: '700' as const, color: p.ink },
+  jump: { alignSelf: 'center' as const, position: 'absolute' as const, bottom: space(3), backgroundColor: p.ink, borderRadius: 999, paddingVertical: space(3), paddingHorizontal: space(5) },
+  jumpText: { color: p.bg, fontWeight: '700' as const, fontSize: 16 },
   sheet: { backgroundColor: p.surface, borderTopWidth: 3, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: space(5), paddingBottom: space(4), shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 8 },
   verdict: { fontSize: 20, fontWeight: '800' as const },
   answerLine: { fontSize: 15, fontWeight: '700' as const, color: p.ink, marginTop: space(1) },

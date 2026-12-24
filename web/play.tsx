@@ -1,8 +1,9 @@
 // Spelskärmen i webbversionen: alla frågetyper, klocka, förlopp och feedbackpanel.
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   comboMultiplier,
   gridFor,
+  groupOf,
   KVA_OPTIONS,
   NOG_OPTIONS,
   type AnswerRecord,
@@ -21,7 +22,7 @@ import { Cell, Icon, vibrate } from './ui';
 /** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
 const ORD_AUTO_NEXT_MS = 2500;
 
-export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown }: {
+export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown, backPresses = 0 }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
@@ -32,24 +33,52 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
   confirmQuit?: boolean;
   onTipShown: (tip: string) => void;
+  /** Ökar när spelaren trycker på webbläsarens bakåtknapp under dagens pussel. */
+  backPresses?: number;
 }) {
   const s = useSession({ source, player, onFinish, initialRecords, onProgress });
   const answered = s.phase === 'feedback';
   const [asking, setAsking] = useState(false);
-  const quit = () => {
-    if (!confirmQuit) return onQuit();
-    s.setPaused(true);
-    setAsking(true);
-  };
+  const [help, setHelp] = useState(false);
+  // Klockan står still så länge någon ruta är öppen.
+  useLayoutEffect(() => {
+    s.setPaused(asking || help);
+  }, [asking, help, s.setPaused]);
+  const quit = () => (confirmQuit ? setAsking(true) : onQuit());
+
+  const firstBack = useRef(backPresses);
+  useEffect(() => {
+    if (backPresses === firstBack.current) return;
+    firstBack.current = backPresses;
+    // Bakåt stänger en öppen ruta, annars öppnas frågan om paus.
+    if (help) setHelp(false);
+    else setAsking((a) => !a);
+  }, [backPresses, help]);
+
+  // Ny fråga: börja överst. Nästa fråga om samma text: gå direkt till frågan.
+  const labelRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(s.item);
+  useLayoutEffect(() => {
+    const prev = shown.current;
+    if (!s.item || prev === s.item) return;
+    shown.current = s.item;
+    labelRef.current?.focus({ preventScroll: true });
+    const sameText = !!prev && 'passageId' in s.item && !!s.item.passageId && groupOf(prev) === groupOf(s.item);
+    if (sameText) document.querySelector('.mc-prompt')?.scrollIntoView({ block: 'start' });
+    else window.scrollTo(0, 0);
+  }, [s.item]);
 
   useEffect(() => {
     if (!answered) return;
     vibrate(s.lastCorrect ? 15 : [30, 40, 30]);
-    if (s.lastCorrect && s.item?.delprov === 'ORD') {
+  }, [answered, s.lastCorrect]);
+
+  useEffect(() => {
+    if (answered && !s.paused && s.lastCorrect && s.item?.delprov === 'ORD') {
       const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
       return () => clearTimeout(t);
     }
-  }, [answered, s.lastCorrect, s.next, s.item]);
+  }, [answered, s.paused, s.lastCorrect, s.next, s.item]);
 
   // Efter svaret: scrolla så att alternativen (med "Ditt svar" och "Rätt svar") syns ovanför panelen.
   useEffect(() => {
@@ -71,7 +100,9 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (answered && e.key === 'Enter') s.next();
+      // Har en knapp fokus sköter webbläsaren Enter själv.
+      if (!answered || e.key !== 'Enter' || e.repeat || (e.target as Element).closest?.('button, a, summary, textarea')) return;
+      s.next();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -87,7 +118,7 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
         <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
       </div>
       <ProgressDots s={s} />
-      <div className="progress">
+      <div className="progress" ref={labelRef} tabIndex={-1}>
         <span data-testid="progress-label">{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</span>
         {showCombo && <b className="accent-text">Kombo ×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</b>}
       </div>
@@ -96,18 +127,16 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
       ) : s.item.delprov === 'KVA' ? (
         <KvaQuestion s={s} item={s.item} />
       ) : (
-        <McQuestion s={s} item={s.item} player={player} onTipShown={onTipShown} />
+        <McQuestion s={s} item={s.item} player={player} onTipShown={onTipShown} help={help} setHelp={setHelp} />
       )}
       {answered && <FeedbackSheet s={s} />}
       {asking && (
-        <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pause-title" data-testid="pause-dialog">
-          <div className="modal">
+        <Modal labelledBy="pause-title" testId="pause-dialog" onClose={() => setAsking(false)}>
             <h2 id="pause-title">Pausa dagens pussel?</h2>
             <p>{pauseText(answered)}</p>
-            <button className="primary" onClick={() => { setAsking(false); s.setPaused(false); }} autoFocus>Fortsätt spela</button>
+            <button className="primary" onClick={() => setAsking(false)}>Fortsätt spela</button>
             <button className="ghost wide" onClick={onQuit} data-testid="confirm-pause">Pausa</button>
-          </div>
-        </div>
+        </Modal>
       )}
     </main>
   );
@@ -175,11 +204,14 @@ function Option({ letter, text, state, onClick, testId, lang }: { letter: string
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
+/** Kortkommandon som Ctrl+C och en nedhållen tangent är inte svar. */
+const isShortcut = (e: KeyboardEvent) => e.ctrlKey || e.metaKey || e.altKey || e.repeat;
+
 function useOptionKeys(s: Session, count: number) {
   const answered = s.phase === 'feedback';
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (answered || e.key.length !== 1 || s.paused) return;
+      if (answered || e.key.length !== 1 || s.paused || isShortcut(e)) return;
       const i = '12345'.indexOf(e.key) >= 0 ? '12345'.indexOf(e.key) : 'abcde'.indexOf(e.key.toLowerCase());
       if (i >= 0 && i < count) s.answer(i);
     };
@@ -224,7 +256,7 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
   useEffect(() => {
     const map: Record<string, KvaAnswer> = { ArrowLeft: 'A', ArrowRight: 'B', ArrowUp: 'C', ArrowDown: 'D' };
     const onKey = (e: KeyboardEvent) => {
-      if (!answered && !s.paused && map[e.key]) {
+      if (!answered && !s.paused && !isShortcut(e) && map[e.key]) {
         e.preventDefault();
         s.answer(map[e.key]);
       }
@@ -234,19 +266,25 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
   }, [answered, s.answer, s.paused]);
 
   const onPointerDown = (e: React.PointerEvent) => {
-    if (answered) return;
+    if (answered || !e.isPrimary || e.button !== 0) return;
     startRef.current = { x: e.clientX, y: e.clientY };
     (e.target as Element).setPointerCapture?.(e.pointerId);
   };
   const onPointerMove = (e: React.PointerEvent) => {
-    if (!startRef.current) return;
+    if (!startRef.current || !e.isPrimary) return;
     setDrag({ x: e.clientX - startRef.current.x, y: e.clientY - startRef.current.y });
   };
-  const onPointerUp = () => {
-    if (!startRef.current) return;
-    const { x, y } = drag;
+  /** Svepet avbröts, t.ex. av en systemgest: det är inget svar. */
+  const resetDrag = () => {
     startRef.current = null;
     setDrag({ x: 0, y: 0 });
+  };
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (!startRef.current || !e.isPrimary) return;
+    // Räkna från själva händelsen: vid ett snabbt svep har den sista rörelsen inte hunnit ritas.
+    const x = e.clientX - startRef.current.x;
+    const y = e.clientY - startRef.current.y;
+    resetDrag();
     if (Math.abs(x) > Math.abs(y) && Math.abs(x) > SWIPE_PX) s.answer(x < 0 ? 'A' : 'B');
     else if (Math.abs(y) > SWIPE_PX) s.answer(y < 0 ? 'C' : 'D');
   };
@@ -263,7 +301,7 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
+        onPointerCancel={resetDrag}
         style={{ transform: `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 25}deg)` }}
       >
         {item.premise && <p className="premise">{item.premise}</p>}
@@ -290,7 +328,7 @@ function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
   );
 }
 
-function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem; player: PlayerState; onTipShown: (tip: string) => void }) {
+function McQuestion({ s, item, player, onTipShown, help, setHelp }: { s: Session; item: McItem; player: PlayerState; onTipShown: (tip: string) => void; help: boolean; setHelp: (open: boolean) => void }) {
   const answered = s.phase === 'feedback';
   const passage = item.passageId ? PASSAGES.get(item.passageId) : undefined;
   const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
@@ -298,7 +336,6 @@ function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem;
   useOptionKeys(s, labels.length);
 
   // NOG-hjälpen öppnas av sig själv de första gångerna. Klockan står still medan den är öppen.
-  const [help, setHelp] = useState(false);
   const autoShown = useRef(false);
   useEffect(() => {
     if (item.delprov === 'NOG' && !autoShown.current && (player.tipCounts.nog ?? 0) < NOG_HELP_AUTO_TIMES) {
@@ -306,10 +343,7 @@ function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem;
       setHelp(true);
       onTipShown('nog');
     }
-  }, [item.delprov, player.tipCounts.nog, onTipShown]);
-  useEffect(() => {
-    s.setPaused(help);
-  }, [help]);
+  }, [item.delprov, player.tipCounts.nog, onTipShown, setHelp]);
 
   // Läsuppgifter: texten ligger i sidan. En knapp hjälper till att hoppa till frågan.
   const promptRef = useRef<HTMLDivElement>(null);
@@ -359,10 +393,25 @@ function McQuestion({ s, item, player, onTipShown }: { s: Session; item: McItem;
   );
 }
 
+/** Dialogruta. Webbläsarens egen dialog håller kvar fokus i rutan och stängs med Escape. */
+function Modal({ labelledBy, testId, onClose, children }: { labelledBy: string; testId: string; onClose: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useLayoutEffect(() => {
+    const d = ref.current!;
+    d.showModal();
+    d.querySelector<HTMLElement>('.primary')?.focus({ preventScroll: true });
+    return () => d.close();
+  }, []);
+  return (
+    <dialog ref={ref} className="modal-backdrop" aria-labelledby={labelledBy} data-testid={testId} onCancel={(e) => { e.preventDefault(); onClose(); }}>
+      <div className="modal">{children}</div>
+    </dialog>
+  );
+}
+
 function NogHelp({ onClose }: { onClose: () => void }) {
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nog-help-title" data-testid="nog-help">
-      <div className="modal">
+    <Modal labelledBy="nog-help-title" testId="nog-help" onClose={onClose}>
         <h2 id="nog-help-title">{NOG_HELP.title}</h2>
         <p>{NOG_HELP.intro}</p>
         <div className="example">
@@ -372,9 +421,8 @@ function NogHelp({ onClose }: { onClose: () => void }) {
         <ul className="nog-options">
           {NOG_HELP.options.map((o) => <li key={o}>{o}</li>)}
         </ul>
-        <button className="primary" onClick={onClose} autoFocus data-testid="nog-help-close">{NOG_HELP.button}</button>
-      </div>
-    </div>
+        <button className="primary" onClick={onClose} data-testid="nog-help-close">{NOG_HELP.button}</button>
+    </Modal>
   );
 }
 

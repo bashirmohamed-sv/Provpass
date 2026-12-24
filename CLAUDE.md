@@ -30,6 +30,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 - `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, Dagens HP, sparat tillstånd.
 - `src/game/` – spellogik som delas av webb och app: `useSession`, texter (`copy.ts`), innehåll, diagramlayout.
 - `src/native/` – React Native-skärmar. `web/` – webbversionen (React DOM), samma logik.
+- `web/landing.mjs` – hemsidan (`index.html`) på den publicerade sidan. Spelet ligger på `spela.html`. `404.html` och `.nojekyll` i roten visas bara medan en ny version publiceras.
 - `scripts/` – källor och generatorer för uppgifter. `src/content/*.json` genereras; ändra aldrig dem för hand.
 - `tests/e2e/` – speltest i webbläsare.
 

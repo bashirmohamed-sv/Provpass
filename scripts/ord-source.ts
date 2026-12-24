@@ -60,7 +60,7 @@ export const ORD_ROWS: OrdRow[] = [
   ['impertinent', 'näsvis', 'omätlig', 'otålig', 'opartisk', 'oberörd', 4],
   ['kohesion', 'sammanhållning', 'uppdelning', 'tvång', 'sammanfattning', 'kännedom', 4],
   ['deficit', 'underskott', 'överskott', 'avgift', 'utfall', 'kvitto', 1],
-  ['epistel', 'långt brev', 'berättelse', 'apostel', 'inskription', 'föreläsning', 4, 'Paulus brev i Nya testamentet kallas episteln.'],
+  ['epistel', 'långt brev', 'berättelse', 'apostel', 'inskription', 'föreläsning', 4, 'Paulus brev i Nya testamentet kallas epistlar.'],
   ['obsolet', 'föråldrad', 'oanständig', 'otydlig', 'olämplig', 'oskyldig', 2],
   ['tribut', 'hyllning', 'folkstam', 'rättegång', 'fördelning', 'tröskel', 3, 'Ursprungligen en skatt som betalades till en härskare.'],
   ['jäva', 'ifrågasätta någons opartiskhet', 'ge efter', 'försvara', 'jämföra', 'uppmana', 4, 'En domare som är jävig har intressen i målet.'],

@@ -188,7 +188,12 @@ function layoutXY(c: Exclude<ChartSpec, { kind: 'table' } | { kind: 'map' }>, pa
         let dx = 0;
         if (order.length > 1 && rank === order.length - 1) dy = 17;
         else if (rank > 0) { dx = 0; dy = 17; }
-        if (order.length === 3 && rank === 1) { dy = 4; dx = 7; }
+        if (order.length === 3 && rank === 1) {
+          // Mellersta serien: etiketten hamnar på den sida där det är längst till nästa linje.
+          const above = py - y(order[0].v);
+          const below = y(order[2].v) - py;
+          dy = above >= below ? -8 : 17;
+        }
         // En ensam brant linje skär annars genom etiketten: flytta den bort från linjen.
         if (order.length === 1) {
           const vals = c.series[si].values;
@@ -197,10 +202,14 @@ function layoutXY(c: Exclude<ChartSpec, { kind: 'table' } | { kind: 'map' }>, pa
           if (fromAbove && !toAbove) dx = 8;
           else if (toAbove && !fromAbove) dx = -8;
         }
-        shapes.push({ t: 'text', x: cx(i) + dx, y: py + dy, text: formatNumber(v), size: CHART_FONT, fill: SERIES_COLORS[si], anchor: order.length === 3 && rank === 1 ? 'start' : 'middle', bold: true });
+        shapes.push({ t: 'text', x: cx(i) + dx, y: py + dy, text: formatNumber(v), size: CHART_FONT, fill: SERIES_COLORS[si], anchor: 'middle', bold: true });
       });
     }
   }
 
-  return { width, height, shapes, legend: c.series.length > 1 ? c.series.map((s, i) => ({ name: s.name, color: SERIES_COLORS[i] })) : [] };
+  // Skärmläsare får samma värden som syns i diagrammet.
+  const description = c.series
+    .map((s) => `${c.series.length > 1 ? `${s.name}: ` : ''}${s.values.map((v, i) => `${c.categories[i]} ${formatNumber(v)}`).join(', ')}`)
+    .join('. ');
+  return { width, height, shapes, description, legend: c.series.length > 1 ? c.series.map((s, i) => ({ name: s.name, color: SERIES_COLORS[i] })) : [] };
 }

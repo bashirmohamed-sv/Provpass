@@ -334,6 +334,76 @@ await page.getByTestId('nog-help-close').click();
 await page.getByTestId('mc-prompt').waitFor();
 await page.getByText('Avsluta').click();
 
+// ---- 5b. Rättningar från granskningen 24 december: paus, bakåt, tangentbord, svep, flikar ----
+const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('provpass.player.v1')));
+const freshStart = async (time) => {
+  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, tipCounts: { pace: 1, nog: 3 } })));
+  await page.clock.setSystemTime(new Date(time));
+  await page.reload();
+};
+await freshStart('2026-12-08T10:00:00');
+await page.getByTestId('daily-play').click();
+await answerCurrent(true); // ordfråga: går annars vidare av sig själv efter 2,5 s
+await page.getByTestId('feedback').waitFor();
+await page.keyboard.press('Control+c');
+await page.goBack(); // bakåtknappen ska fråga om paus, inte lämna spelet
+await page.getByTestId('pause-dialog').waitFor();
+await page.clock.runFor(4000);
+check((await page.getByTestId('progress-label').innerText()).startsWith('1 av 8'), 'spelet får inte gå vidare bakom pausrutan');
+await page.keyboard.press('Tab');
+await page.keyboard.press('Enter');
+await page.getByTestId('daily-paused').waitFor();
+check((await saved()).dailyProgress.openItemId === null, 'nästa fråga får inte öppnas när man pausar med Enter');
+await page.getByTestId('daily-play').click();
+check((await page.getByTestId('progress-label').innerText()).startsWith('2 av 8'), 'pausen efter ett svar får inte kosta en fråga');
+await page.getByTestId('quit').click();
+await page.keyboard.press('Escape');
+check((await page.getByTestId('pause-dialog').count()) === 0, 'Escape ska stänga pausrutan');
+// Jämför storlekar: ett avbrutet svep är inget svar, ett snabbt svep är det.
+const swipe = (steps, end) => page.getByTestId('card').evaluate((el, [xs, last]) => {
+  const r = el.getBoundingClientRect();
+  const fire = (type, dx) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, button: 0, clientX: r.x + 100 + dx, clientY: r.y + 100 }));
+  fire('pointerdown', 0);
+  for (const x of xs) fire('pointermove', x);
+  fire(last, xs[xs.length - 1]);
+}, [steps, end]);
+await swipe([40, 120], 'pointercancel');
+await page.waitForTimeout(100);
+check((await page.getByTestId('feedback').count()) === 0, 'ett avbrutet svep får inte räknas som svar');
+await page.keyboard.press('Alt+ArrowUp');
+check((await page.getByTestId('feedback').count()) === 0, 'kortkommandon får inte räknas som svar');
+await swipe([30, 60, 140], 'pointerup');
+await page.getByTestId('feedback').waitFor();
+await page.getByTestId('next').click();
+// Varje ny fråga ska börja högst upp.
+for (let i = 2; i < 8; i++) {
+  check((await page.evaluate(() => window.scrollY)) === 0, `fråga ${i + 1} ska börja högst upp`);
+  await answerCurrent(true);
+  await advance(true);
+}
+await page.getByTestId('result').waitFor();
+await page.goBack();
+await page.getByTestId('daily-card').waitFor();
+// Träning: svaren sparas även om man avslutar mitt i passet.
+await page.getByTestId('practice-MEK').click();
+const mekBefore = (await saved()).answered.MEK;
+await answerCurrent(false);
+await advance(false);
+await page.getByText('Avsluta').click();
+check((await saved()).answered.MEK === mekBefore + 1, 'svar i ett avbrutet pass ska sparas');
+// En annan flik har sparat: den här fliken får inte skriva över det.
+await page.evaluate(() => {
+  const p = JSON.parse(localStorage.getItem('provpass.player.v1'));
+  p.xp = 777;
+  localStorage.setItem('provpass.player.v1', JSON.stringify(p));
+  document.dispatchEvent(new Event('visibilitychange'));
+});
+await page.getByTestId('practice-ORD').click();
+await answerCurrent(true);
+await page.getByText('Avsluta').click();
+check((await saved()).xp === 777, 'framsteg från en annan flik ska finnas kvar');
+console.log('Paus, bakåt, tangentbord och flikar OK');
+
 // ---- 6. Hemskärmen och utan nät: den publicerade sidan (dist/site) går att installera och spela offline ----
 const siteDir = join(root, 'dist', 'site');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml' };
@@ -357,6 +427,24 @@ const pwaErrors = [];
 pwa.on('pageerror', (e) => pwaErrors.push(String(e)));
 pwa.on('console', (m) => { if (m.type() === 'error') pwaErrors.push(m.text()); });
 await pwa.goto(siteUrl);
+// Hemsidan: provfrågan rättas, inget hamnar utanför skärmen, och knappen öppnar spelet.
+const siteFits = async (where) => check(await pwa.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `hemsidan är bredare än skärmen (${where})`);
+await siteFits('mobil');
+await pwa.screenshot({ path: join(shots, '50-hemsida-mobil.png'), fullPage: true });
+await pwa.locator('.opts button').first().click();
+check((await pwa.locator('.answer').innerText()).startsWith('Inte riktigt.'), 'provfrågan ska rättas');
+check((await pwa.locator('.opts .right').innerText()).includes('Rätt svar'), 'provfrågan ska visa rätt svar');
+await pwa.setViewportSize({ width: 1280, height: 800 });
+await siteFits('dator');
+await pwa.screenshot({ path: join(shots, '51-hemsida-dator.png') });
+await pwa.emulateMedia({ colorScheme: 'dark' });
+await pwa.screenshot({ path: join(shots, '52-hemsida-mork.png') });
+await pwa.emulateMedia({ colorScheme: 'light' });
+await pwa.setViewportSize({ width: 320, height: 640 });
+await siteFits('320 px');
+await pwa.setViewportSize({ width: 390, height: 844 });
+await pwa.getByTestId('play').click();
+await pwa.waitForURL(/spela\.html$/);
 await pwa.getByTestId('daily-play').waitFor();
 const install = await pwa.evaluate(async () => {
   const link = document.querySelector('link[rel=manifest]');
@@ -375,7 +463,7 @@ const install = await pwa.evaluate(async () => {
   return { m, sizes, touch: ti.naturalWidth };
 });
 check(install.m.name === 'Provpass' && install.m.short_name === 'Provpass', 'manifestet ska ha namn');
-check(install.m.display === 'standalone' && install.m.start_url === './' && install.m.lang === 'sv', 'manifestet ska öppna appen i helskärm på svenska');
+check(install.m.display === 'standalone' && install.m.start_url === './spela.html' && install.m.lang === 'sv', 'manifestet ska öppna appen i helskärm på svenska');
 check(install.sizes.every((s) => s.want === s.got), 'ikonerna ska ha rätt storlek: ' + JSON.stringify(install.sizes));
 check(install.sizes.some((s) => s.want === '192x192') && install.sizes.some((s) => s.want === '512x512' && s.purpose === 'maskable'), 'ikoner 192 och 512 (även maskable) krävs för installation');
 check(install.touch === 180, 'ikonen för iPhone ska vara 180 px');
@@ -392,8 +480,10 @@ await pwa.getByTestId('practice-ORD').click();
 if (await pwa.getByTestId('pace-tip').count()) await pwa.getByTestId('pace-tip-ok').click();
 await pwa.getByTestId('word').waitFor();
 await pwa.screenshot({ path: join(shots, '41-utan-nat-spel.png') });
-await pwa.goto(siteUrl + 'index.html?fran=hemskarm');
+await pwa.goto(siteUrl + 'spela.html?fran=hemskarm');
 await pwa.getByTestId('daily-play').waitFor();
+await pwa.goto(siteUrl);
+check((await pwa.getByTestId('play').innerText()) === 'Fortsätt spela', 'hemsidan ska fungera utan nät och känna igen den som har spelat');
 check(pwaErrors.length === 0, 'konsolfel på den installerbara sidan: ' + pwaErrors.join(' | '));
 await pwaContext.close();
 console.log('Hemskärm och utan nät OK');

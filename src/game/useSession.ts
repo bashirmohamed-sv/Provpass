@@ -57,13 +57,14 @@ export function completePractice(o: SessionOutcome, now = Date.now()): SessionRe
   return { ...o, player: s.state, ratingAfter: s.state.rating, newCards: s.unlocked };
 }
 
-/** Avslutar Dagens HP och sparar resultatet för dagen. */
+/** Avslutar ett gammalt pussel från arkivet. */
 export function completeArchive(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
   const { state, result } = finishArchive(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
   const s = applyStrategy(state, o.records);
   return { ...o, player: s.state, ratingAfter: s.state.rating, archive: { dayKey, result }, newCards: s.unlocked };
 }
 
+/** Avslutar Dagens HP och sparar resultatet för dagen. */
 export function completeDaily(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
   const { state, result } = finishDaily(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
   // Fel räknas bara första gången pusslet avslutas (öppnas det igen finns resultatet redan).
@@ -71,10 +72,10 @@ export function completeDaily(o: SessionOutcome, dayKey: string, now = Date.now(
   return { ...o, player: s.state, ratingAfter: s.state.rating, daily: { dayKey, result }, newCards: s.unlocked };
 }
 
-/** Händelser som skickas medan passet pågår, så att Dagens HP kan sparas fråga för fråga. */
+/** Händelser som skickas medan passet pågår, så att svaren sparas fråga för fråga. */
 export type SessionProgress =
   | { type: 'open'; item: Item }
-  | { type: 'answer'; item: Item; record: AnswerRecord; player: PlayerState };
+  | { type: 'answer'; item: Item; record: AnswerRecord };
 
 export interface UseSessionOptions {
   source: SessionSource;
@@ -116,10 +117,16 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   const playerRef = useRef(startPlayer);
   const startedAt = useRef(Date.now());
   const answering = useRef(false);
+  const [paused, setPausedState] = useState(false);
+  const pausedRef = useRef(false);
+  const setPaused = useCallback((p: boolean) => {
+    pausedRef.current = p;
+    setPausedState(p);
+  }, []);
 
   const answer = useCallback(
     (choice: Choice | null) => {
-      if (!item || answering.current) return;
+      if (!item || answering.current || pausedRef.current) return;
       answering.current = true;
       const now = Date.now();
       const timedOut = choice === null;
@@ -131,12 +138,13 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
         itemId: item.id,
         delprov: item.delprov,
         correct,
-        timeMs: Math.min(now - startedAt.current, paceMs * 3),
+        // Tiden slut = hela provtakten, även om telefonen låg i vila när tiden gick ut.
+        timeMs: timedOut ? paceMs : Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
         timedOut,
         at: now,
       };
       playerRef.current = applyAnswer(playerRef.current, item, record);
-      progressRef.current?.({ type: 'answer', item, record, player: playerRef.current });
+      progressRef.current?.({ type: 'answer', item, record });
       setRecords((r) => [...r, record]);
       setLastChoice(choice);
       setPhase('feedback');
@@ -146,7 +154,8 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
 
   const finished = useRef(false);
   const next = useCallback(() => {
-    if (phase !== 'feedback') return;
+    // Pausad (dialog öppen): gå inte vidare bakom dialogen.
+    if (phase !== 'feedback' || pausedRef.current) return;
     if (index + 1 >= items.length) {
       if (finished.current) return;
       finished.current = true;
@@ -174,7 +183,6 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   }, [item]);
 
   // Paus (dialog eller förklaring öppen): klockan står still och fortsätter där den var.
-  const [paused, setPaused] = useState(false);
   const pausedAt = useRef<number | null>(null);
   useEffect(() => {
     if (paused) pausedAt.current = Date.now();

@@ -1,7 +1,7 @@
 // Resultatskärmar och delning i webbversionen.
 import React, { useState } from 'react';
-import { dailyStreak, formatDuration, masteryProgress, nextReleaseAt, shareText, type DailyResult, type Delprov } from '../src/core';
-import { ARCHIVE_NOTE, countdownText, dayLabel, DELPROV_INFO, resultHeadline, weakestDelprov } from '../src/game/copy';
+import { dailyStreak, formatDuration, masteryProgress, shareText, type DailyResult, type Delprov } from '../src/core';
+import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, resultHeadline, weakestDelprov } from '../src/game/copy';
 import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
 import { Meter, Squares, SquaresLegend, useNow } from './ui';
@@ -55,7 +55,7 @@ export function DailyResultScreen({ result, onHome, onPractice }: { result: Sess
         <div className="stat"><b data-testid="result-streak">{days}</b><span>{days === 1 ? 'dag i rad' : 'dagar i rad'}</span></div>
       </div>
       <ShareButton result={d} />
-      <p className="next-line">Nytt pussel om {countdownText(nextReleaseAt(now) - now)} · +{result.summary.xp} XP</p>
+      <p className="next-line">{nextPuzzleText(result.daily!.dayKey, now)} · +{result.summary.xp} XP</p>
       <NewCards cards={result.newCards} />
       {weakest ? (
         <button className="primary" onClick={() => onPractice(weakest)}>Träna {DELPROV_INFO[weakest].title.toLowerCase()}</button>

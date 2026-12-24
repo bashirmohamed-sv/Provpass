@@ -1,5 +1,5 @@
 import type { Difficulty, McItem } from '../src/core/types';
-import { createRng, fmt, frac, gcd, sortNumericOptions } from './gen-helpers';
+import { createRng, fmt, frac, gcd, par, sortNumericOptions, sup } from './gen-helpers';
 
 // XYZ – matematisk problemlösning. Varje mall räknar fram facit och bygger
 // distraktorer av vanliga fel. Alla svar kontrolleras igen i build-content.
@@ -9,7 +9,7 @@ type Draft = Omit<McItem, 'id' | 'delprov'> & { check: () => boolean };
 const rng = createRng(20261129);
 
 /** Talalternativ: rätt värde + distraktorvärden, unika efter formatering, sorterade stigande. */
-function numeric(correct: number, wrong: number[], show: (v: number) => string = (v) => fmt(v)) {
+function numeric(correct: number, wrong: number[], show: (v: number) => string = (v) => fmt(v === correct ? v : Math.round(v * 100) / 100)) {
   const seen = new Set([show(correct)]);
   const vals = [correct];
   for (const w of wrong) {
@@ -54,7 +54,7 @@ export function generateXyz(): Draft[] {
     const bs = b < 0 ? `− ${fmt(-b)}` : `+ ${fmt(b)}`;
     add(1, `Lös ekvationen ${a}x ${bs} = ${fmt(c)}.`,
       numeric(x, [(c + b) / a, (c - b) * a, c / a - b, x + 1, x - 1]),
-      `Flytta över ${fmt(b)}: ${a}x = ${fmt(c - b)}. Dela med ${a}: x = ${fmt(x)}.`,
+      `${b < 0 ? `Addera ${fmt(-b)} på båda sidor` : `Subtrahera ${fmt(b)} från båda sidor`}: ${a}x = ${fmt(c - b)}. Dela med ${a}: x = ${fmt(x)}.`,
       ['algebra', 'ekvationer'], () => Math.abs(a * x + b - c) < 1e-9);
   }
 
@@ -65,7 +65,7 @@ export function generateXyz(): Draft[] {
     const sd = d < 0 ? `− ${-d}` : `+ ${d}`;
     add(2, `Lös ekvationen ${a}x ${sb} = ${c}x ${sd}.`,
       numeric(x, [(d + b) / (a - c), (d - b) / (a + c), -x, x + 2]),
-      `Samla x på ena sidan: ${a - c}x = ${d - b}, så x = ${fmt(x)}.`,
+      `Samla x på ena sidan: ${fmt(a - c)}x = ${fmt(d - b)}, så x = ${fmt(x)}.`,
       ['algebra', 'ekvationer'], () => Math.abs(a * x + b - (c * x + d)) < 1e-9);
   }
 
@@ -99,9 +99,9 @@ export function generateXyz(): Draft[] {
   // 7. Hastighet
   for (const [km, min] of [[30, 20], [45, 36], [12, 15], [150, 100], [9, 12]] as const) {
     const v = km / (min / 60);
-    add(2, `En cyklist färdas ${km} km på ${min} minuter. Vad är medelhastigheten?`,
+    add(2, `En bil kör ${km} km på ${min} minuter. Vad är medelhastigheten?`,
       numeric(v, [km / min, (km * min) / 60, v / 2, v + 10, v * 1.5], (x) => `${fmt(x)} km/h`),
-      `${min} minuter är ${fmt(min / 60)} timme. ${km} / ${fmt(min / 60)} = ${fmt(v)} km/h.`,
+      `${min} minuter är ${frac(min, 60)} ${min > 60 ? 'timmar' : 'timme'}. ${km} / (${frac(min, 60)}) = ${fmt(v)} km/h.`,
       ['hastighet'], () => Math.abs(v * (min / 60) - km) < 1e-9);
   }
 
@@ -127,9 +127,9 @@ export function generateXyz(): Draft[] {
   // 10. Potensregler
   for (const [b, m, n, k] of [[2, 5, 3, 4], [3, 7, 2, 5], [5, 4, 4, 6], [2, 10, 6, 9], [10, 3, 5, 2]] as const) {
     const e = m + n - k;
-    const po = numeric(e, [m * n - k, m + n + k, (m * n) / k, m - n + k, e + 1]);
-    add(3, `Vad är ${b}^${m} · ${b}^${n} / ${b}^${k}? Svara som en potens av ${b}.`,
-      { options: po.options.map((x) => `${b}^${x}`), answer: po.answer },
+    const po = numeric(e, [m * n - k, m + n + k, (m * n) / k, m - n + k, e + 1, e + 2, e + 3].filter(Number.isInteger));
+    add(3, `Vad är ${b}${sup(m)} · ${b}${sup(n)} / ${b}${sup(k)}? Svara som en potens av ${b}.`,
+      { options: po.options.map((x) => `${b}${sup(Number(x.replace('−', '-')))}`), answer: po.answer },
       `Vid multiplikation adderas exponenterna och vid division subtraheras de: ${m} + ${n} − ${k} = ${e}.`,
       ['potenser'], () => Math.abs(b ** m * b ** n / b ** k - b ** e) / b ** e < 1e-9);
   }
@@ -138,7 +138,7 @@ export function generateXyz(): Draft[] {
   for (const [w, d, w2] of [[4, 6, 3], [6, 10, 5], [3, 8, 4], [10, 12, 8], [5, 9, 3]] as const) {
     const d2 = (w * d) / w2;
     add(3, `${w} personer målar ett hus på ${d} dagar. Hur många dagar tar det för ${w2} personer, om alla arbetar lika snabbt?`,
-      numeric(d2, [(d * w2) / w, d + (w - w2), d - (w - w2), d2 + 2], (v) => `${fmt(v)} dagar`),
+      numeric(d2, [(d * w2) / w, d + (w - w2), d - (w - w2), d2 + 2], (v) => `${fmt(Math.round(v * 100) / 100)} dagar`),
       `Arbetet är ${w} · ${d} = ${w * d} persondagar. Med ${w2} personer tar det ${w * d} / ${w2} = ${fmt(d2)} dagar.`,
       ['proportionalitet'], () => Math.abs(w2 * d2 - w * d) < 1e-9);
   }
@@ -151,7 +151,7 @@ export function generateXyz(): Draft[] {
     const opts = [correct];
     for (const w of wrongs) if (!opts.includes(w) && opts.length < 4) opts.push(w);
     const vals = opts.map((o) => { const [n, dd] = o.split('/').map(Number); return dd ? n / dd : n; });
-    add(2, `En påse innehåller ${r} röda, ${b} blå och ${g} gröna kulor. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?`,
+    add(2, `En påse innehåller ${r} röda, ${b} blå och ${g} ${g === 1 ? 'grön kula' : 'gröna kulor'}. Du drar en kula utan att titta. Hur stor är sannolikheten att den är röd?`,
       sortNumericOptions(opts, 0, vals),
       `${r} av ${total} kulor är röda: ${r}/${total}${gcd(r, total) > 1 ? ` = ${correct}` : ''}.`,
       ['sannolikhet'], () => Math.abs(r / total - vals[0]) < 1e-12);
@@ -181,7 +181,7 @@ export function generateXyz(): Draft[] {
     const sb = b < 0 ? `− ${fmt(-b)}` : `+ ${fmt(b)}`;
     add(1, `f(x) = ${fmt(a)}x ${sb}. Vad är f(${fmt(x)})?`,
       numeric(y, [a * x - b, a + x + b, a * (x + b), y + a, -y]),
-      `Sätt in x = ${fmt(x)}: ${fmt(a)} · ${fmt(x)} ${sb} = ${fmt(y)}.`,
+      `Sätt in x = ${fmt(x)}: ${fmt(a)} · ${par(x)} ${sb} = ${fmt(y)}.`,
       ['funktioner'], () => Math.abs(a * x + b - y) < 1e-12);
   }
 
@@ -309,7 +309,7 @@ export function generateXyzExtra(): Draft[] {
   for (const [a, b, c] of [[3, 4, 20], [5, -2, 23], [2, 7, 18], [4, 1, 29]] as const) {
     const bound = (c - b) / a;
     const ans = Number.isInteger(bound) ? bound - 1 : Math.floor(bound);
-    const exact = Number.isInteger(bound) ? fmt(bound) : `${frac(c - b, a)} ≈ ${fmt(Math.round(bound * 100) / 100)}`;
+    const exact = Number.isInteger(bound) ? fmt(bound) : `${frac(c - b, a)} ${Number.isInteger(bound * 100) ? '=' : '≈'} ${fmt(Math.round(bound * 100) / 100)}`;
     add(2, `Vilket är det största heltal x som uppfyller ${a}x ${signed(b)} < ${c}?`,
       numeric(ans, [ans + 1, ans - 1, c - b, ans + 2]),
       `${a}x < ${c} ${signed(-b)} = ${c - b}, så x < ${exact}. Det största heltalet som är mindre än det är ${fmt(ans)}.${Number.isInteger(bound) ? ` Fällan är att svara ${fmt(bound)}: ${a} · ${fmt(bound)} ${signed(b)} = ${c}, och det är inte mindre än ${c}.` : ''}`,
@@ -389,7 +389,7 @@ export function generateXyzExtra2(): Draft[] {
     const sols = Array.from({ length: 100 }, (_, i) => i + 1).filter((c) => m * c + k === n * (c + k));
     add(3, `Lisa är ${m} gånger så gammal som sin dotter. Om ${k} år är Lisa ${n} gånger så gammal som dottern. Hur gammal är dottern nu?`,
       numeric(child, i % 2 === 0 ? [parent, child - 2, child + k, k, child * 2] : [parent, child + k, child * 2, k, child + 1]),
-      `Kalla dotterns ålder x. Då gäller ${m}x + ${k} = ${n}(x + ${k}), alltså ${m - n}x = ${n * k - k} och x = ${fmt(child)}. Kontroll: ${fmt(parent)} + ${k} = ${fmt(parent + k)} och ${n} · ${fmt(child + k)} = ${fmt(n * (child + k))}.`,
+      `Kalla dotterns ålder x. Då gäller ${m}x + ${k} = ${n}(x + ${k}), alltså ${m - n === 1 ? '' : `${m - n}x = ${n * k - k} och `}x = ${fmt(child)}. Kontroll: ${fmt(parent)} + ${k} = ${fmt(parent + k)} och ${n} · ${fmt(child + k)} = ${fmt(n * (child + k))}.`,
       ['algebra', 'ekvationer', 'ålder'], () => sols.length === 1 && sols[0] === child);
   }
 
@@ -450,7 +450,7 @@ export function generateXyzExtra2(): Draft[] {
     const kInv = (x2 - x1) / (y2 - y1);
     add(3, `En rät linje går genom punkterna (${fmt(x1)}, ${fmt(y1)}) och (${fmt(x2)}, ${fmt(y2)}). Vad är linjens lutning (k-värde)?`,
       fracOptions(frac(y2 - y1, x2 - x1), [frac(x2 - x1, y2 - y1), frac(y1 - y2, x2 - x1), frac(y2 + y1, x2 + x1), frac(x1 - x2, y2 - y1)]),
-      `k = (y₂ − y₁) / (x₂ − x₁) = (${fmt(y2)} − ${fmt(y1)}) / (${fmt(x2)} − ${fmt(x1)}) = ${fmt(y2 - y1)} / ${fmt(x2 - x1)} = ${frac(y2 - y1, x2 - x1)}. Fällan är att dela x-skillnaden med y-skillnaden (${frac(x2 - x1, y2 - y1)}).`,
+      `k = (y₂ − y₁) / (x₂ − x₁) = (${fmt(y2)} − ${par(y1)}) / (${fmt(x2)} − ${par(x1)}) = ${fmt(y2 - y1)} / ${fmt(x2 - x1)} = ${frac(y2 - y1, x2 - x1)}. Fällan är att dela x-skillnaden med y-skillnaden (${frac(x2 - x1, y2 - y1)}).`,
       ['funktioner', 'räta linjen'], () => Math.abs(y1 + k * (x2 - x1) - y2) < 1e-9 && Math.abs(k - 1 / kInv) < 1e-12);
   }
 

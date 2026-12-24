@@ -20,7 +20,7 @@ Den här guiden kräver ingen programmering. Det tar cirka 20 minuter. Därefter
 
 1. I arkivet: **Settings → Pages**.
 2. Under **Source**: välj **GitHub Actions**.
-3. Efter några minuter finns appen på en adress som liknar `https://ditt-namn.github.io/provpass/`. Den uppdateras automatiskt varje gång agenten har gjort en ändring som klarat alla tester.
+3. Efter några minuter finns appen på en adress som liknar `https://ditt-namn.github.io/provpass/` (stora och små bokstäver måste stämma med arkivets namn). Den uppdateras automatiskt varje gång agenten har gjort en ändring som klarat alla tester.
 
 GitHub Pages för privata arkiv kräver ett betalt GitHub-konto. Alternativet är att göra arkivet publikt, men då kan vem som helst läsa koden.
 

@@ -27,7 +27,7 @@ export const STRATEGY_CARDS: StrategyCard[] = [
   { id: 'elf', delprov: 'ELF', title: 'Samma betydelse, andra ord',
     text: 'Rätt svar använder sällan exakt samma ord som texten. Det säger samma sak med andra ord. Var misstänksam mot alternativ som upprepar ord från texten men ändrar innebörden. Fastnar du på ett ord, läs meningen runt det: sammanhanget räcker oftast.' },
   { id: 'kva', delprov: 'KVA', title: 'Pröva med olika tal',
-    text: 'När en storhet innehåller en variabel: sätt in flera olika tal. Pröva 0, 1, ett negativt tal och ett bråk som 1/2. Blir I ibland större och ibland mindre än II är svaret "Kan inte avgöras". Ett enda exempel räcker inte för att säga att I alltid är större.' },
+    text: 'När en storhet innehåller en variabel: sätt in flera olika tal. Pröva 0, 1, ett negativt tal och ett bråk som 1/2. Blir I ibland större och ibland mindre än II är svaret "Kan ej avgöras". Ett enda exempel räcker inte för att säga att I alltid är större.' },
   { id: 'kva-villkor', delprov: 'KVA', tag: 'villkor', title: 'Läs villkoret noga',
     text: 'Villkoret ovanför storheterna begränsar vilka tal du får pröva. Står det x > 0 är negativa tal och noll uteslutna, men bråk mellan 0 och 1 är tillåtna, och de beter sig ofta annorlunda: (1/2)² är mindre än 1/2. Pröva alltid ett tal mellan 0 och 1 när det är tillåtet.' },
   { id: 'xyz', delprov: 'XYZ', title: 'Uppskatta först',

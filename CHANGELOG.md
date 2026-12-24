@@ -2,6 +2,23 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 24 december 2026 – Hemsida och stor genomgång
+
+**Hemsidan:** https://bashirmohamed-sv.github.io/Provpass/ (stort P i adressen). Den berättar vad Provpass är, låter besökaren prova en fråga och öppnar spelet i webbläsaren.
+
+Hela appen har granskats av tre oberoende granskare. Inget facit var fel, men det här är rättat:
+
+- **Pausa:** spelet gick ibland vidare bakom pausrutan, så att en fråga räknades som fel. Nu står allt stilla.
+- **Sparade svar:** svar i träning och gamla pussel sparas nu direkt, även om du avslutar mitt i. Ett pussel där alla åtta frågor är besvarade räknas även om du aldrig tryckte på "Se resultatet". Har du spelet öppet i två flikar skriver de inte längre över varandra.
+- **Bakåtknappen** går till startsidan eller frågar om du vill pausa, i stället för att lämna spelet.
+- **Dator:** kortkommandon som Ctrl+C räknades som svar. Det gör de inte längre.
+- **Jämför storlekar:** snabba svep missades, och avbrutna svep kunde räknas som svar.
+- **Ny fråga börjar överst** på sidan, så att texten och klockan syns.
+- **Nytt pussel kl. 06** stämmer även de dagar klockan ställs om.
+- **Uppgifterna:** 100 texter och frågor är rättade, till exempel "1 gröna kulor", en cyklist som körde 90 km/h och meningar där två svar gick att försvara. Siffrorna i ett linjediagram låg på linjen och syns nu tydligt.
+- **Telefonappen:** mörkt läge, bakåtknappen på Android, knappen "Till frågan" och uppläsning av rätt och fel. Det har inte gått att prova på en riktig telefon.
+- **Testa:** öppna hemsidan på mobilen och datorn. Spela dagens pussel, pausa mitt i och fortsätt.
+
 ## 24 december 2026 – Fler engelska lästexter
 
 - 6 nya engelska texter med 3 frågor var. Nu finns 36 engelska texter (108 frågor) i stället för 30, så det dröjer längre innan du känner igen dem.

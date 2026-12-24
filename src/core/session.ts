@@ -50,14 +50,17 @@ export function selectItems<T extends Item>(
   for (const item of own) {
     if (chosenIds.has(item.id)) continue;
     const seen = state.lastSeen[item.id];
-    if (seen !== undefined && now - seen < MIN_REPEAT_MS) recent.push(item);
+    // Fler förfallna repetitioner än taket tillåter väntar till nästa pass.
+    const waiting = state.reviews[item.id] !== undefined && state.reviews[item.id].dueAt <= now;
+    if (waiting || (seen !== undefined && now - seen < MIN_REPEAT_MS)) recent.push(item);
     else fresh.push(item);
   }
 
-  const distance = (item: T) =>
-    Math.abs(expectedScore(rating, itemRating(item.difficulty)) - TARGET_P) + rng() * 0.05;
-
-  const rankedFresh = shuffle(fresh, rng).sort((a, b) => distance(a) - distance(b));
+  // Avståndet räknas ut en gång per uppgift: med ny slump i varje jämförelse blir sorteringen fel.
+  const rankedFresh = shuffle(fresh, rng)
+    .map((item) => ({ item, distance: Math.abs(expectedScore(rating, itemRating(item.difficulty)) - TARGET_P) + rng() * 0.05 }))
+    .sort((a, b) => a.distance - b.distance)
+    .map((x) => x.item);
   const rankedRecent = recent.slice().sort((a, b) => (state.lastSeen[a.id] ?? 0) - (state.lastSeen[b.id] ?? 0));
 
   // Ta ett urval bland de bästa kandidaterna för att få variation.

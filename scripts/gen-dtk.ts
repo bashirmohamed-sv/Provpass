@@ -1,6 +1,6 @@
 import { mapRegions } from '../src/core/maps';
 import type { ChartSpec, Difficulty, MapSpec, McItem } from '../src/core/types';
-import { createRng, fmt, shuffle, type Rng } from './gen-helpers';
+import { createRng, fmt, par, shuffle, type Rng } from './gen-helpers';
 
 // DTK – diagram och tabeller. All data är påhittad och märks så i appen.
 // Frågorna räknas fram från datan, och alternativen väljs så att bara ett
@@ -57,6 +57,7 @@ interface ChartMeta {
 /** Substantiv som tar "vilken" i stället för "vilket". */
 const EN_NOUNS = new Set(['månad', 'frukt', 'löpare', 'sektor', 'åldersgrupp', 'dag', 'veckodag', 'årstid', 'avdelning', 'utbildning', 'mottagning']);
 const which = (noun: string) => `${EN_NOUNS.has(noun) ? 'Vilken' : 'Vilket'} ${noun}`;
+const duringWhich = (noun: string) => `Under ${which(noun).toLowerCase()}`;
 
 const META: Record<string, ChartMeta> = {
   'dtk-bibliotek': { noun: 'månad', pct: 'categories' },
@@ -134,6 +135,9 @@ export function generateDtk(): Draft[] {
   return out;
 }
 
+/** Avrundar halvor bort från noll (−12,5 blir −13), som man gör för hand. */
+const roundPct = (v: number) => Math.sign(v) * Math.round(Math.abs(v));
+
 /** Frågorna till ett diagram eller en tabell. Samma slumpkälla används i tur och ordning. */
 /**
  * strict (bara diagram från 2026-12-13): skillnadsfrågan väljer bara skillnader som är minst en tiondel
@@ -142,7 +146,8 @@ export function generateDtk(): Draft[] {
  */
 function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefined, rng: Rng, strict = false): Draft[] {
   const out: Draft[] = [];
-  const u = (c: ChartSpec) => c.unit;
+  // I förklaringar står enheten efter ett tal: "80 cyklar", inte "80 antal cyklar".
+  const u = (c: ChartSpec) => c.unit.replace(/^antal /, '');
   {
     if (!meta) throw new Error(`DTK: META saknas för ${c.id}`);
     const all = cells(c);
@@ -185,20 +190,23 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         a = get(cat, sLast);
         b = get(cat, s0);
         prompt = `Hur stor är skillnaden mellan ${sLast} och ${s0} för ${cat}?`;
-        expl = `${cat}: ${fmt(a)} (${sLast}) och ${fmt(b)} (${s0}). Skillnaden är ${fmt(Math.abs(a - b))} ${u(c)}.`;
+        expl = `${cat}: ${fmt(a)} (${sLast}) och ${fmt(b)} (${s0}).`;
       } else {
         const other = cats.find((x) => x !== cat && clear(get(x, s0), get(cat, s0)))!;
         a = get(cat, s0);
         b = get(other, s0);
         prompt = `Hur stor är skillnaden mellan ${cat} och ${other}?`;
-        expl = `${cat}: ${fmt(a)} och ${other}: ${fmt(b)}. Skillnaden är ${fmt(Math.abs(a - b))} ${u(c)}.`;
+        expl = `${cat}: ${fmt(a)} och ${other}: ${fmt(b)}.`;
       }
       const diff = Math.abs(a - b);
+      // Skillnaden mellan två procenttal är procentenheter, och 1 miljon står i singular.
+      const du = c.unit === 'procent' ? 'procentenheter' : c.unit;
+      expl = `${expl} Skillnaden är ${fmt(diff)} ${diff === 1 ? du.replace('miljoner', 'miljon') : du.replace(/^antal /, '')}.`;
       const step = Math.max(1, Math.round(diff * 0.4)) || 1;
       const isDec = !Number.isInteger(diff);
       const gap = isDec ? 0.3 : Math.max(2, Math.round(diff * 0.15));
       out.push({
-        prompt: `${prompt} Svara i ${u(c)}.`,
+        prompt: `${prompt} Svara i ${du}.`,
         ...spaced(diff, [diff + step, diff - step, diff + 2 * step, a + b, Math.max(0, diff - 2 * step), diff * 2].filter((x) => x >= 0), gap, rng, (v) => fmt(v, isDec ? 1 : 0)),
         difficulty: 2, chartId: c.id, tags: ['dtk', 'skillnad'], explanation: expl,
         check: () => Math.abs(Math.abs(a - b) - diff) < 1e-9,
@@ -224,14 +232,14 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         expl = `${multi ? s + ': ' : ''}från ${fmt(from)} (${first}) till ${fmt(to)} (${last}).`;
       }
       if (from > 0 && from !== to) {
-        const pct = Math.round(((to - from) / from) * 100);
+        const pct = roundPct(((to - from) / from) * 100);
         const showPct = (v: number) => (v > 0 ? `+${v} %` : `${fmt(v)} %`);
-        const wrongBase = Math.round(((to - from) / to) * 100);
+        const wrongBase = roundPct(((to - from) / to) * 100);
         out.push({
           prompt,
           ...spacedSigned(pct, [wrongBase, -pct, pct + 10, pct - 10, pct + 20, pct - 20], 5, rng, showPct, -99),
           difficulty: 4, chartId: c.id, tags: ['dtk', 'procent'],
-          explanation: `${expl} Förändringen är (${fmt(to)} − ${fmt(from)}) / ${fmt(from)} ≈ ${showPct(pct)}. Räkna alltid på startvärdet.`,
+          explanation: `${expl} Förändringen är (${fmt(to)} − ${fmt(from)}) / ${fmt(from)} ${Math.abs(((to - from) / from) * 100 - pct) < 1e-9 ? '=' : '≈'} ${showPct(pct)}. Räkna alltid på startvärdet.`,
           check: () => Math.abs(((to - from) / from) * 100 - pct) <= 0.5,
         });
       }
@@ -244,7 +252,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         const vals = seriesNames.map((s) => get(row, s));
         const sum = vals.reduce((x, y) => x + y, 0);
         out.push({
-          prompt: `Vad är summan av alla värden för ${row}? Svara i ${u(c)}.`,
+          prompt: `Vad är summan av alla värden för ${row}? Svara i ${c.unit}.`,
           ...spaced(sum, [sum + 10, sum - 10, sum + 20, sum - 20, sum + 30, sum - 5], Math.max(4, Math.round(sum * 0.02)), rng, (v) => fmt(v), strict),
           difficulty: 2, chartId: c.id, tags: ['dtk', 'summa'],
           explanation: `${row}: ${vals.map((v) => fmt(v)).join(' + ')} = ${fmt(sum)} ${u(c)}.`,
@@ -261,12 +269,12 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         const unitStep = isLine ? Math.max(1, Math.abs(value) * 0.25) : Math.max(5, Math.round(value * 0.12));
         out.push({
           prompt: isLine
-            ? `Vad är medelvärdet${where(s)} för alla ${vals.length} ${c.categories[0].length === 4 ? 'åren' : 'månaderna'}? Svara i ${u(c)}.`
-            : `Vad är summan av alla staplar${where(s)}? Svara i ${u(c)}.`,
+            ? `Vad är medelvärdet${where(s)} för alla ${vals.length} ${c.categories[0].length === 4 ? 'åren' : 'månaderna'}? Svara i ${c.unit}.`
+            : `Vad är summan av alla staplar${where(s)}? Svara i ${c.unit}.`,
           ...(isLine ? spacedSigned : (v: number, cs: number[], g: number, r: Rng, sh: (v: number) => string) => spaced(v, cs, g, r, sh, strict))(Math.round(value * 10 ** dec) / 10 ** dec, [value + unitStep, value - unitStep, value + 2 * unitStep, value - 2 * unitStep, value * 1.5].map((v) => Math.round(v * 10 ** dec) / 10 ** dec), isLine ? Math.max(0.5, Math.abs(value) * 0.1) : Math.max(4, Math.round(value * 0.06)), rng, show),
           difficulty: isLine ? 3 : 2, chartId: c.id, tags: ['dtk', isLine ? 'medelvärde' : 'summa'],
           explanation: isLine
-            ? `Summan är ${vals.map((v) => fmt(v)).join(' + ')} = ${fmt(total)}. Dela med ${vals.length}: ${show(value)} ${u(c)}.`
+            ? `Summan är ${vals.map((v, i) => (i ? par(v) : fmt(v))).join(' + ')} = ${fmt(total)}. Dela med ${vals.length}: ${show(value)} ${u(c)}.`
             : `${vals.map((v) => fmt(v)).join(' + ')} = ${fmt(total)} ${u(c)}.`,
           check: () => Math.abs(vals.reduce((x, y) => x + y, 0) / (isLine ? vals.length : 1) - value) < 1e-9,
         });
@@ -289,7 +297,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
         prompt: `${prompt} Avrunda till hela procent.`,
         ...spaced(pct, wrong, 4, rng, (v) => `${fmt(v)} %`),
         difficulty: 3, chartId: c.id, tags: ['dtk', 'procent', 'andel'],
-        explanation: `Helheten är ${parts.map((p) => fmt(p.v)).join(' + ')} = ${fmt(total)}. Andelen är ${fmt(part)} / ${fmt(total)} ≈ ${fmt(exact, 1)} %, alltså ${pct} %.`,
+        explanation: `Helheten är ${parts.map((p) => fmt(p.v)).join(' + ')} = ${fmt(total)}. Andelen är ${fmt(part)} / ${fmt(total)} ${Math.abs(exact - pct) < 0.05 ? `≈ ${pct} %.` : `≈ ${fmt(exact, 1)} %, alltså ${pct} %.`}`,
         // Rätt avrundat, och inte så nära en halv procent att avläsningen avgör svaret.
         check: () => Math.abs(exact - pct) <= 0.5 && Math.abs(Math.abs(exact - Math.trunc(exact)) - 0.5) > 0.1,
       });
@@ -303,7 +311,7 @@ function chartQuestions(c: Exclude<ChartSpec, MapSpec>, meta: ChartMeta | undefi
       const winner = diffs.find((x) => x.d === max)!;
       const second = Math.max(...diffs.filter((x) => x !== winner).map((x) => x.d));
       out.push({
-        prompt: `${which(meta.noun)} var skillnaden mellan ${s0} och ${sLast} störst?`,
+        prompt: `${duringWhich(meta.noun)} var skillnaden mellan ${s0} och ${sLast} störst?`,
         ...labelOptions(winner.cat, cats, rng),
         difficulty: 3, chartId: c.id, tags: ['dtk', 'skillnad'],
         explanation: `${winner.cat}: ${fmt(get(winner.cat, s0))} och ${fmt(get(winner.cat, sLast))}, skillnad ${fmt(max)} ${u(c)}. Ingen annan skillnad är större än ${fmt(second)}.`,

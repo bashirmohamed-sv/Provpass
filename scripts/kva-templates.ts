@@ -118,7 +118,7 @@ export function generateDrafts(): KvaDraft[] {
     const v = t / n;
     drafts.push({
       premise: '', quantityI: `${t}/${n}`, quantityII: fmt(d), difficulty: t === 2 && n === 3 ? 3 : 2,
-      explanation: `${t}/${n} ≈ ${fmt(Math.round(v * 10000) / 10000)}${Number.isInteger(v * 1000) ? '' : ' (decimalerna fortsätter)'}.`,
+      explanation: `${t}/${n} ${Number.isInteger(v * 1000) ? '=' : '≈'} ${fmt(Math.round(v * 10000) / 10000)}${Number.isInteger(v * 1000) ? '' : ' (decimalerna fortsätter)'}.`,
       tags: ['bråk', 'decimaltal'], samples: [[v, d]],
     });
   }
@@ -782,12 +782,12 @@ export function generateDraftsExtra2(): KvaDraft[] {
   }
   {
     const f = (x: number) => x * x - 4 * x;
-    add({ premise: 'f(x) = x² − 4x', quantityI: 'f(1)', quantityII: 'f(3)', difficulty: 3, explanation: `f(1) = 1 − 4 = ${f(1)} och f(3) = 9 − 12 = ${f(3)}.`, tags: ['funktioner'], samples: [[f(1), f(3)]], expected: 'C' });
+    add({ premise: 'f(x) = x² − 4x', quantityI: 'f(1)', quantityII: 'f(3)', difficulty: 3, explanation: `f(1) = 1 − 4 = ${fmt(f(1))} och f(3) = 9 − 12 = ${fmt(f(3))}.`, tags: ['funktioner'], samples: [[f(1), f(3)]], expected: 'C' });
   }
   {
     const k = (8 - 2) / (3 - 1);
     const m = 2 - k * 1;
-    add({ premise: 'En rät linje går genom punkterna (1, 2) och (3, 8).', quantityI: 'y-värdet där linjen skär y-axeln', quantityII: '0', difficulty: 4, explanation: `Lutningen är (8 − 2)/(3 − 1) = ${k}. Från x = 1 till x = 0 minskar y med ${k}: 2 − ${k} = ${m}.`, tags: ['funktioner', 'räta linjen'], samples: [[m, 0]], expected: 'B' });
+    add({ premise: 'En rät linje går genom punkterna (1, 2) och (3, 8).', quantityI: 'y-värdet där linjen skär y-axeln', quantityII: '0', difficulty: 4, explanation: `Lutningen är (8 − 2)/(3 − 1) = ${k}. Från x = 1 till x = 0 minskar y med ${k}: 2 − ${k} = ${fmt(m)}.`, tags: ['funktioner', 'räta linjen'], samples: [[m, 0]], expected: 'B' });
   }
   add({ premise: 'f(x) = 3x − 2', quantityI: 'f(a + 1)', quantityII: 'f(a) + 1', difficulty: 4, explanation: 'f(a + 1) = 3a + 3 − 2 = 3a + 1 och f(a) + 1 = 3a − 2 + 1 = 3a − 1. I är alltid 2 större.', tags: ['funktioner', 'algebra'], samples: realSamples(-10, 10, [0]).map((a) => [3 * (a + 1) - 2, 3 * a - 2 + 1]), expected: 'A' });
   add({ premise: 'f(x) = x²', quantityI: 'f(a + b)', quantityII: 'f(a) + f(b)', difficulty: 4, explanation: '(a + b)² = a² + 2ab + b². Skillnaden är 2ab, som kan vara positiv, negativ eller noll beroende på a och b.', tags: ['funktioner', 'algebra'], samples: onGrid(() => true, (a, b) => [(a + b) ** 2, a * a + b * b]), expected: 'D' });

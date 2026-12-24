@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Rect, Text as SvgText } from 'react-native-svg';
 import { NOG_OPTIONS, type ChartSpec, type McItem, type PlayerState } from '../../core';
@@ -12,7 +12,7 @@ import { PrimaryButton, useStyles } from './ui';
 
 // Flervalsfrågor: LÄS, MEK, ELF, XYZ, NOG och DTK.
 
-export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBottom, showJump, onJump }: {
+export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBottom, help, setHelp }: {
   s: Session;
   item: McItem;
   player: PlayerState;
@@ -21,8 +21,9 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
   onPromptY: (y: number) => void;
   /** Var alternativen slutar i sidan (för att visa dem ovanför feedbackpanelen). */
   onOptionsBottom: (y: number) => void;
-  showJump: boolean;
-  onJump: () => void;
+  /** Förklaringen av NOG-alternativen. Klockan står still medan den är öppen. */
+  help: boolean;
+  setHelp: (open: boolean) => void;
 }) {
   const st = useStyles(makeStyles);
   const answered = s.phase === 'feedback';
@@ -31,7 +32,6 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
   const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
 
   // NOG-hjälpen öppnas av sig själv de första gångerna. Klockan står still medan den är öppen.
-  const [help, setHelp] = useState(false);
   const autoShown = useRef(false);
   useEffect(() => {
     if (item.delprov === 'NOG' && !autoShown.current && (player.tipCounts.nog ?? 0) < NOG_HELP_AUTO_TIMES) {
@@ -39,10 +39,7 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
       setHelp(true);
       onTipShown('nog');
     }
-  }, [item.delprov, player.tipCounts.nog, onTipShown]);
-  useEffect(() => {
-    s.setPaused(help);
-  }, [help]);
+  }, [item.delprov, player.tipCounts.nog, onTipShown, setHelp]);
 
   return (
     <View>
@@ -82,11 +79,6 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
         ))}
       </View>
 
-      {passage && showJump && !answered && (
-        <Pressable onPress={onJump} style={st.jump} accessibilityRole="button">
-          <Text style={st.jumpText}>Till frågan ↓</Text>
-        </Pressable>
-      )}
       <NogHelp visible={help} onClose={() => setHelp(false)} />
     </View>
   );
@@ -196,8 +188,6 @@ const makeStyles = (p: Palette) => ({
   link: { fontSize: 14, color: p.accentText, fontWeight: '700' as const, textDecorationLine: 'underline' as const },
   blank: { color: p.accentText, textDecorationLine: 'underline' as const },
   blankFilled: { color: p.goodText, fontWeight: '800' as const, textDecorationLine: 'underline' as const },
-  jump: { alignSelf: 'center' as const, position: 'absolute' as const, bottom: space(2), backgroundColor: p.ink, borderRadius: 999, paddingVertical: space(3), paddingHorizontal: space(5) },
-  jumpText: { color: p.bg, fontWeight: '700' as const, fontSize: 16 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center' as const, padding: space(5) },
   modal: { flexGrow: 0, backgroundColor: p.surface, borderRadius: radius.lg, maxHeight: '90%' as const },
   modalTitle: { fontSize: 20, fontWeight: '800' as const, color: p.ink },
@@ -219,7 +209,7 @@ const makeStyles = (p: Palette) => ({
 /** Ritar former från chartLayout/progressLayout. Används av DTK och Din utveckling. */
 export function LayoutSvg({ layout: l, label }: { layout: Layout; label: string }) {
   return (
-    <Svg accessibilityLabel={label} width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
+    <Svg accessible accessibilityRole="image" accessibilityLabel={label} width="100%" height={undefined} viewBox={`0 0 ${l.width} ${l.height}`} style={{ aspectRatio: l.width / l.height }}>
       {l.shapes.map((sh, i) => {
         switch (sh.t) {
           case 'rect': return <Rect key={i} x={sh.x} y={sh.y} width={sh.w} height={sh.h} fill={sh.fill} rx={sh.rx ?? 2} />;
