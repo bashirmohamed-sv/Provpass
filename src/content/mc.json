@@ -7254,6 +7254,348 @@
     "since": "2026-12-25"
   },
   {
+    "id": "las-091",
+    "delprov": "LÄS",
+    "prompt": "Vad skiljer vatten från de flesta andra ämnen enligt texten?",
+    "options": [
+      "Det utvidgas när det blir fast.",
+      "Det krymper när det fryser till is.",
+      "Det sjunker till botten när det fryser, precis som smält metall gör när den stelnar.",
+      "Det blir tyngre per liter när det fryser."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Första stycket: de flesta ämnen tar mindre plats när de blir fasta, men vatten utvidgas med ungefär en tiondel när det fryser.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-isen",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-092",
+    "delprov": "LÄS",
+    "prompt": "Varför väger is enligt texten mindre per liter än flytande vatten?",
+    "options": [
+      "Molekylerna lämnar mer tomrum mellan sig.",
+      "Is består av andra molekyler än vatten.",
+      "Isen har tagit upp kall luft från ytan när den bildades på sjön.",
+      "Molekylerna rör sig snabbare i is."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: när vattnet fryser låses molekylerna fast i ett mönster med mycket tomrum mellan dem.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-isen",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-093",
+    "delprov": "LÄS",
+    "prompt": "Varför kan fiskar överleva vintern i en sjö enligt texten?",
+    "options": [
+      "Sjön fryser från botten och uppåt.",
+      "Bottenvattnet håller sig kring fyra grader.",
+      "Isen släpper igenom värme från luften.",
+      "Det kallaste vattnet samlas hela vintern nere vid sjöns botten."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: isen skyddar vattnet under, och på botten håller sig vattnet kring fyra grader. Vatten som är kallare än fyra grader stannar uppe.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-isen",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-094",
+    "delprov": "LÄS",
+    "prompt": "Vad har försök i rum utan fönster och klockor visat?",
+    "options": [
+      "Den inre klockan går lite fortare än solen.",
+      "Rytmen fortsätter men är lite längre än ett dygn.",
+      "Deltagarna sover mycket mer än hemma, eftersom det inte finns något ljus i rummet.",
+      "Rytmen upphör efter några dagar."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Första stycket: rytmen fortsätter att gå, och den inre klockan går hos de flesta lite långsammare än ett dygn.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dygnsrytm",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-095",
+    "delprov": "LÄS",
+    "prompt": "Vad gör morgonljuset enligt texten?",
+    "options": [
+      "Det ökar bildningen av melatonin.",
+      "Det gör att man inte behöver sova lika länge på natten.",
+      "Det ställer den inre klockan.",
+      "Det gör att kroppstemperaturen sjunker."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: det viktigaste för att ställa klockan är ljus, särskilt ljuset på morgonen. Ljuset minskar bildningen av melatonin.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dygnsrytm",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-096",
+    "delprov": "LÄS",
+    "prompt": "Varför kan det enligt texten vara svårare att resa österut?",
+    "options": [
+      "Ljuset är svagare i länder österut.",
+      "Man får för mycket morgonljus under de första dagarna på den nya platsen.",
+      "Man måste somna tidigare än kroppen vill.",
+      "Den inre klockan går fortare efter en resa."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: många upplever att det är svårare att resa österut, eftersom man då måste somna tidigare än kroppen vill.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-dygnsrytm",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-097",
+    "delprov": "LÄS",
+    "prompt": "Vilken förklaring ger texten till att patienter kan må bättre utan att tabletten spelar någon roll?",
+    "options": [
+      "Tabletten innehåller lite av det verksamma ämnet.",
+      "Besvären hade ändå blivit lindrigare.",
+      "Läkarna ger patienterna i placebogruppen mer tid och uppmärksamhet än de andra.",
+      "Patienterna vet att de får placebo."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: många besvär går över av sig själva, och den som söker vård när besvären är som värst blir sannolikt snart bättre oavsett vad man gör.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-placebo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-098",
+    "delprov": "LÄS",
+    "prompt": "För vilka besvär tycks placeboeffekten vara störst?",
+    "options": [
+      "Sådana som patienten har haft sedan barndomen.",
+      "Allvarliga sjukdomar som kräver att patienten ligger på sjukhus under lång tid.",
+      "Sådana som patienten själv bedömer.",
+      "Sådana som kan mätas med prover."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: effekten tycks vara störst för sådant som patienten själv bedömer, och mindre för sådant som kan mätas med prover.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-placebo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-099",
+    "delprov": "LÄS",
+    "prompt": "Varför får varken patienter eller läkare veta vem som får vad?",
+    "options": [
+      "Patienterna skulle annars vägra ta tabletterna.",
+      "Företaget vill hålla resultatet hemligt tills medlet börjar säljas på apoteken.",
+      "Placebo fungerar bara om läkaren tror på det.",
+      "Förväntningarna ska vara lika i grupperna."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Sista stycket: för att förväntningarna ska vara lika i båda grupperna får varken patienterna eller läkarna veta vem som får vad.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-placebo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-100",
+    "delprov": "LÄS",
+    "prompt": "Vilket problem fanns med de äldre namnen enligt texten?",
+    "options": [
+      "De blev kortare och kortare, så att liknande arter till slut fick exakt samma namn.",
+      "Samma växt kunde heta olika i olika böcker.",
+      "De var skrivna på svenska i stället för latin.",
+      "De angav bara släktet och inte arten."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Första stycket: samma växt kunde ha olika namn i olika böcker, och namnen blev längre ju fler liknande arter man upptäckte.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-artnamn",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-101",
+    "delprov": "LÄS",
+    "prompt": "Vad anger det första ordet i ett namn som Anemone nemorosa?",
+    "options": [
+      "Var i världen arten först hittades.",
+      "Hur många ståndare och pistiller arten har i blommorna.",
+      "Vilken forskare som beskrev arten.",
+      "Vilket släkte arten hör till."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: det första ordet anger släktet, en grupp av närstående arter.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-artnamn",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-102",
+    "delprov": "LÄS",
+    "prompt": "Vad säger texten om Linnés indelning av växterna?",
+    "options": [
+      "Den byggde på växternas arvsmassa.",
+      "Den ersattes redan under hans livstid av ett nytt system med två namn för varje art.",
+      "Den förde ibland ihop växter som inte är nära släkt.",
+      "Den används fortfarande i oförändrad form."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sista stycket: indelningen efter ståndare och pistiller var praktisk, men samlade ibland växter som inte alls är nära släkt. Den har till stor del ändrats.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-artnamn",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-103",
+    "delprov": "LÄS",
+    "prompt": "När är skillnaden i temperatur mellan stad och landsbygd ofta störst enligt texten?",
+    "options": [
+      "På natten.",
+      "Under eftermiddagen.",
+      "Mitt på dagen.",
+      "På vintern, när husen värms upp."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Tredje stycket: skillnaden mot landsbygden är ofta störst på natten, eftersom stenmaterialen avger värmen långsamt under kvällen och natten.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-varmeo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-104",
+    "delprov": "LÄS",
+    "prompt": "Vilken orsak till värmeön nämns i texten?",
+    "options": [
+      "Luften i staden innehåller mer fukt från parker och andra grönytor.",
+      "Ljusa tak och fasader tar upp mycket solvärme.",
+      "Det regnar mindre i städer än på landsbygden.",
+      "Höga hus bromsar vinden."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: höga hus gör att värmen har svårare att stråla ut, och de bromsar vinden. Ljusa tak reflekterar i stället solljus och minskar problemet.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-varmeo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-105",
+    "delprov": "LÄS",
+    "prompt": "Varför är det enligt många stadsplanerare viktigt att spara gamla träd?",
+    "options": [
+      "Nya träd ger lite skugga under många år.",
+      "Det är förbjudet att plantera nya träd i stadskärnor där det finns höga hus.",
+      "Gamla träd avdunstar mer vatten på vintern.",
+      "Nyplanterade träd gör staden varmare."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Sista stycket: det dröjer många år innan ett nyplanterat träd ger lika mycket skugga som ett gammalt.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-varmeo",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-106",
+    "delprov": "LÄS",
+    "prompt": "Vad visade försöket med telefonnumren?",
+    "options": [
+      "Deltagarna med låga slutsiffror ville betala mest.",
+      "Ett ovidkommande tal påverkade vad man ville betala.",
+      "Deltagarna trodde att numret hade med vinet att göra.",
+      "Deltagare som brukade dricka vin ofta gav mer exakta uppskattningar av priset."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Andra stycket: de med höga slutsiffror ville betala mer, trots att alla visste att telefonnumret inte hade med vinet att göra.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ankring",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-107",
+    "delprov": "LÄS",
+    "prompt": "Vilket exempel på förankring utanför laboratoriet nämns i texten?",
+    "options": [
+      "Utgångspriset när en bostad säljs.",
+      "Priset på vin som står överst i en meny.",
+      "En lön som bestäms innan förhandlingen börjar.",
+      "En mäklare som vägrar att sänka priset på en bostad trots att ingen vill köpa den."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: när en bostad säljs påverkar utgångspriset ofta vad köparna tycker att den är värd.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ankring",
+    "since": "2026-12-26"
+  },
+  {
+    "id": "las-108",
+    "delprov": "LÄS",
+    "prompt": "Vad har enligt texten fungerat bättre än att bara känna till effekten?",
+    "options": [
+      "Att låta motparten nämna sin summa först, så att man själv kan svara med ett lägre tal.",
+      "Att låta en erfaren bedömare göra uppskattningen.",
+      "Att söka skäl till att det första talet är fel.",
+      "Att alltid välja ett tal mitt emellan."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Sista stycket: det fungerar bättre att medvetet leta efter skäl till att det rätta värdet kan ligga långt från det första talet. Även erfarna bedömare påverkas.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ankring",
+    "since": "2026-12-26"
+  },
+  {
     "id": "xyz-001",
     "delprov": "XYZ",
     "prompt": "En jacka kostar 800 kr efter 20 % rabatt. Vad var det ordinarie priset?",

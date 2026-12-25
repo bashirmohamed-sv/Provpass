@@ -239,21 +239,39 @@ test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter
   for (const e of las) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
   assert.ok(perText.size >= 24, `bara ${perText.size} texter`);
   for (const [id, n] of perText) assert.equal(n, 3, id);
-  // De 18 frågorna från 2026-12-13 (6 texter) ligger i följd direkt före den senare omgången (2026-12-18),
+  // De 18 frågorna från 2026-12-13 (6 texter) ligger i följd direkt före omgången 2026-12-18,
   // så att äldre id:n och gamla dagspussel inte flyttas.
   const fresh = las.filter((e) => e.since === '2026-12-13');
   assert.equal(fresh.length, 18);
-  assert.deepEqual(fresh.map((e) => e.id), las.slice(-36, -18).map((e) => e.id));
+  const start = las.findIndex((e) => e.since === '2026-12-13');
+  assert.deepEqual(fresh.map((e) => e.id), las.slice(start, start + 18).map((e) => e.id));
+  assert.equal(las[start + 18]?.since, '2026-12-18');
   // Rätt svar ska inte oftast vara det längsta alternativet.
   const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
   assert.ok(longest <= 18 * 0.4, `rätt svar längst i ${longest} av 18`);
 });
 
-test('svenska lästexter: omgången 2026-12-18 ligger sist och har 6 texter med 3 frågor', () => {
+test('svenska lästexter: omgången 2026-12-18 ligger i följd och har 6 texter med 3 frågor', () => {
   const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(las.length >= 90, `bara ${las.length}`);
   assert.ok(new Set(las.map((e) => e.passageId)).size >= 30);
   const fresh = las.filter((e) => e.since === '2026-12-18');
+  assert.equal(fresh.length, 18);
+  assert.equal(new Set(fresh.map((e) => e.passageId)).size, 6);
+  // Senare omgångar får läggas efter, men de här 18 ska ligga i följd.
+  const start = las.findIndex((e) => e.since === '2026-12-18');
+  assert.deepEqual(fresh.map((e) => e.id), las.slice(start, start + 18).map((e) => e.id));
+  // Rätt svar får vara det längsta alternativet i högst 4 av 18 frågor, och alla alternativ ska vara olika.
+  const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
+  assert.ok(longest <= 4, `rätt svar längst i ${longest} av 18`);
+  for (const e of fresh) assert.equal(new Set(e.options).size, 4, e.id);
+});
+
+test('svenska lästexter: omgången 2026-12-26 ligger sist och har 6 texter med 3 frågor', () => {
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  assert.ok(las.length >= 108, `bara ${las.length}`);
+  assert.ok(new Set(las.map((e) => e.passageId)).size >= 36);
+  const fresh = las.filter((e) => e.since === '2026-12-26');
   assert.equal(fresh.length, 18);
   assert.equal(new Set(fresh.map((e) => e.passageId)).size, 6);
   assert.deepEqual(fresh.map((e) => e.id), las.slice(-18).map((e) => e.id));
@@ -261,6 +279,10 @@ test('svenska lästexter: omgången 2026-12-18 ligger sist och har 6 texter med 
   const longest = fresh.filter((e) => e.options[e.answer].length >= Math.max(...e.options.map((o) => o.length))).length;
   assert.ok(longest <= 4, `rätt svar längst i ${longest} av 18`);
   for (const e of fresh) assert.equal(new Set(e.options).size, 4, e.id);
+  // Rätt svar ska inte hamna på samma plats i mer än hälften av frågorna.
+  const pos = [0, 0, 0, 0];
+  for (const e of fresh) pos[e.answer]++;
+  assert.ok(Math.max(...pos) <= 9, JSON.stringify(pos));
 });
 
 test('engelska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {

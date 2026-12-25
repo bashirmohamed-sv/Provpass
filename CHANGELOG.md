@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 25 december 2026 – Fler svenska lästexter
+
+- Sex nya svenska texter att läsa, med tre frågor var: varför isen flyter, kroppens inre klocka, tabletter utan innehåll, hur arter får sina namn, varför staden är varmare än landet och hur det första talet vi ser styr våra gissningar.
+- Nu finns 36 svenska texter. De nya kan komma i dagens pussel från och med den 26 december.
+- **Testa:** träna "Läsförståelse" några gånger tills en av de nya texterna dyker upp. Är frågorna tydliga, och går rätt svar att hitta i texten?
+
 ## 24 december 2026 – Svara klart när tiden är slut
 
 - När provtakten tar slut räknas frågan inte längre som fel. Klockan visar i stället hur långt över tiden du är, och du får svara klart.

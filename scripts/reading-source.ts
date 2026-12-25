@@ -1385,4 +1385,133 @@ The effect does not only apply to embarrassing moments. People also tend to over
         "Last paragraph: \"our mistakes are noticed less than we fear, but so are many of our successes\"."],
     ],
   },
+  // ---------------- Tillagda 2026-12-25 (since: inte i pussel före 2026-12-26) ----------------
+  {
+    id: 'las-isen',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Isen som flyter',
+    text: `De flesta ämnen tar mindre plats när de blir fasta. När smält metall eller stearin stelnar krymper det, och den fasta formen sjunker om man lägger den i den flytande. Vatten är ett undantag. När vatten fryser till is utvidgas det med ungefär en tiondel, och därför flyter isen.
+
+Förklaringen finns i hur vattenmolekylerna ordnar sig. I flytande vatten rör de sig fritt och kan packas tätt. När vattnet fryser låses de fast i ett mönster med mycket tomrum mellan molekylerna. Is väger alltså mindre per liter än vatten.
+
+Egenskapen har stor betydelse för livet i sjöar. Vatten är som tyngst vid ungefär fyra grader. När en sjö kyls ned på hösten sjunker det kallare vattnet först mot botten, men när ytvattnet har blivit kallare än fyra grader stannar det kvar uppe och fryser till slut. Isen lägger sig som ett lock som skyddar vattnet under från den kalla luften. På botten håller sig vattnet kring fyra grader hela vintern, och där kan fiskar och andra djur överleva.
+
+Om isen i stället hade sjunkit skulle många sjöar kunna frysa från botten och uppåt. Samma egenskap kan dock ställa till problem för människor. Vatten som fryser i ett rör kan få röret att spricka, och vatten som fryser i sprickor i berget kan sakta vidga dem.`,
+    questions: [
+      ['Vad skiljer vatten från de flesta andra ämnen enligt texten?', 'Det utvidgas när det blir fast.', 'Det krymper när det fryser till is.', 'Det blir tyngre per liter när det fryser.', 'Det sjunker till botten när det fryser, precis som smält metall gör när den stelnar.', 1,
+        'Första stycket: de flesta ämnen tar mindre plats när de blir fasta, men vatten utvidgas med ungefär en tiondel när det fryser.'],
+      ['Varför väger is enligt texten mindre per liter än flytande vatten?', 'Molekylerna lämnar mer tomrum mellan sig.', 'Molekylerna rör sig snabbare i is.', 'Is består av andra molekyler än vatten.', 'Isen har tagit upp kall luft från ytan när den bildades på sjön.', 2,
+        'Andra stycket: när vattnet fryser låses molekylerna fast i ett mönster med mycket tomrum mellan dem.'],
+      ['Varför kan fiskar överleva vintern i en sjö enligt texten?', 'Bottenvattnet håller sig kring fyra grader.', 'Isen släpper igenom värme från luften.', 'Sjön fryser från botten och uppåt.', 'Det kallaste vattnet samlas hela vintern nere vid sjöns botten.', 3,
+        'Tredje stycket: isen skyddar vattnet under, och på botten håller sig vattnet kring fyra grader. Vatten som är kallare än fyra grader stannar uppe.'],
+    ],
+  },
+  {
+    id: 'las-dygnsrytm',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Klockan inuti kroppen',
+    text: `Nästan alla celler i kroppen följer en rytm som är ungefär ett dygn lång. Rytmen styr bland annat när vi blir sömniga, när kroppstemperaturen är som högst och när vi blir hungriga. Den styrs av en inre klocka i hjärnan, och den fortsätter att gå även om man stänger in sig i ett rum utan fönster och klockor. Försök av det slaget har visat att den inre klockan hos de flesta går lite långsammare än ett dygn.
+
+För att klockan inte ska glida ur takt med solen måste den ställas varje dag. Det viktigaste för att ställa den är ljus, särskilt ljuset på morgonen. När ljus når ögonen minskar kroppen bildningen av hormonet melatonin, som gör oss sömniga. På kvällen, när det blir mörkt, ökar bildningen igen.
+
+Det här förklarar varför det är jobbigt att resa över flera tidszoner. Kroppen är fortfarande inställd på hemmets tid, och det tar flera dagar innan ljuset på den nya platsen har ställt om klockan. Många upplever att det är svårare att resa österut, eftersom man då måste somna tidigare än kroppen vill.
+
+Även utan resor kan klockan förskjutas. Den som sitter länge framför starkt upplysta skärmar på kvällen och sover länge på morgonen får mindre morgonljus, och kan därför få allt svårare att somna i tid.`,
+    questions: [
+      ['Vad har försök i rum utan fönster och klockor visat?', 'Rytmen fortsätter men är lite längre än ett dygn.', 'Rytmen upphör efter några dagar.', 'Den inre klockan går lite fortare än solen.', 'Deltagarna sover mycket mer än hemma, eftersom det inte finns något ljus i rummet.', 1,
+        'Första stycket: rytmen fortsätter att gå, och den inre klockan går hos de flesta lite långsammare än ett dygn.'],
+      ['Vad gör morgonljuset enligt texten?', 'Det ställer den inre klockan.', 'Det ökar bildningen av melatonin.', 'Det gör att kroppstemperaturen sjunker.', 'Det gör att man inte behöver sova lika länge på natten.', 2,
+        'Andra stycket: det viktigaste för att ställa klockan är ljus, särskilt ljuset på morgonen. Ljuset minskar bildningen av melatonin.'],
+      ['Varför kan det enligt texten vara svårare att resa österut?', 'Man måste somna tidigare än kroppen vill.', 'Ljuset är svagare i länder österut.', 'Den inre klockan går fortare efter en resa.', 'Man får för mycket morgonljus under de första dagarna på den nya platsen.', 3,
+        'Tredje stycket: många upplever att det är svårare att resa österut, eftersom man då måste somna tidigare än kroppen vill.'],
+    ],
+  },
+  {
+    id: 'las-placebo',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Tabletten utan innehåll',
+    text: `När ett nytt läkemedel ska prövas får en grupp patienter det riktiga medlet och en annan grupp en tablett som ser likadan ut men saknar verksamt ämne. En sådan tablett kallas placebo. Ofta mår även många i placebogruppen bättre efter en tid.
+
+En del av förbättringen beror inte på tabletten alls. Många sjukdomar och besvär går över av sig själva eller varierar från dag till dag. Den som söker vård gör det ofta när besvären är som värst, och då är det sannolikt att de snart blir lindrigare oavsett vad man gör. Det kallas återgång mot medelvärdet.
+
+Men det finns också en verklig placeboeffekt. Förväntningar om att må bättre kan påverka hur man upplever till exempel smärta och illamående. Effekten tycks vara störst för sådant som patienten själv bedömer, och betydligt mindre för sådant som kan mätas med prover, som blodsockret.
+
+Just därför jämför man det nya medlet med placebo i stället för med ingen behandling alls. Om medlet bara fungerar lika bra som en tablett utan innehåll har det ingen egen effekt. För att förväntningarna ska vara lika i båda grupperna får varken patienterna eller läkarna veta vem som får vad förrän försöket är slut.`,
+    questions: [
+      ['Vilken förklaring ger texten till att patienter kan må bättre utan att tabletten spelar någon roll?', 'Besvären hade ändå blivit lindrigare.', 'Tabletten innehåller lite av det verksamma ämnet.', 'Patienterna vet att de får placebo.', 'Läkarna ger patienterna i placebogruppen mer tid och uppmärksamhet än de andra.', 2,
+        'Andra stycket: många besvär går över av sig själva, och den som söker vård när besvären är som värst blir sannolikt snart bättre oavsett vad man gör.'],
+      ['För vilka besvär tycks placeboeffekten vara störst?', 'Sådana som patienten själv bedömer.', 'Sådana som kan mätas med prover.', 'Sådana som patienten har haft sedan barndomen.', 'Allvarliga sjukdomar som kräver att patienten ligger på sjukhus under lång tid.', 2,
+        'Tredje stycket: effekten tycks vara störst för sådant som patienten själv bedömer, och mindre för sådant som kan mätas med prover.'],
+      ['Varför får varken patienter eller läkare veta vem som får vad?', 'Förväntningarna ska vara lika i grupperna.', 'Placebo fungerar bara om läkaren tror på det.', 'Patienterna skulle annars vägra ta tabletterna.', 'Företaget vill hålla resultatet hemligt tills medlet börjar säljas på apoteken.', 3,
+        'Sista stycket: för att förväntningarna ska vara lika i båda grupperna får varken patienterna eller läkarna veta vem som får vad.'],
+    ],
+  },
+  {
+    id: 'las-artnamn',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Två ord för varje art',
+    text: `Före mitten av 1700-talet fanns det inget enhetligt sätt att namnge växter och djur. Forskare beskrev ofta en art med en hel rad latinska ord som räknade upp dess kännetecken, och samma växt kunde ha olika namn i olika böcker. Namnen blev dessutom längre ju fler liknande arter man upptäckte, eftersom beskrivningen måste skilja dem åt.
+
+Carl von Linné gjorde det vanligt att ge varje art ett namn med bara två delar. Det första ordet anger släktet, en grupp av närstående arter, och det andra skiljer arten från de andra i släktet. Vitsippan heter till exempel Anemone nemorosa, och den närbesläktade gulsippan Anemone ranunculoides. Linné skrev ut den gamla långa beskrivningen också, men det korta namnet blev det som forskarna började använda när de talade om arten.
+
+Systemet spreds snabbt, eftersom det gjorde det lätt att hänvisa till en art utan att behöva enas om alla dess kännetecken. Det används fortfarande i dag. Varje ny art som beskrivs får ett namn med två delar, och det finns regler för att samma namn inte ska ges till två olika arter.
+
+Däremot har mycket av Linnés indelning ändrats. Han ordnade växterna främst efter antalet ståndare och pistiller i blommorna. Det var praktiskt, men det samlade ibland växter som inte alls är nära släkt. I dag bygger indelningen allt mer på arternas arvsmassa.`,
+    questions: [
+      ['Vilket problem fanns med de äldre namnen enligt texten?', 'Samma växt kunde heta olika i olika böcker.', 'De var skrivna på svenska i stället för latin.', 'De angav bara släktet och inte arten.', 'De blev kortare och kortare, så att liknande arter till slut fick exakt samma namn.', 1,
+        'Första stycket: samma växt kunde ha olika namn i olika böcker, och namnen blev längre ju fler liknande arter man upptäckte.'],
+      ['Vad anger det första ordet i ett namn som Anemone nemorosa?', 'Vilket släkte arten hör till.', 'Vilken forskare som beskrev arten.', 'Var i världen arten först hittades.', 'Hur många ståndare och pistiller arten har i blommorna.', 2,
+        'Andra stycket: det första ordet anger släktet, en grupp av närstående arter.'],
+      ['Vad säger texten om Linnés indelning av växterna?', 'Den förde ibland ihop växter som inte är nära släkt.', 'Den byggde på växternas arvsmassa.', 'Den används fortfarande i oförändrad form.', 'Den ersattes redan under hans livstid av ett nytt system med två namn för varje art.', 3,
+        'Sista stycket: indelningen efter ståndare och pistiller var praktisk, men samlade ibland växter som inte alls är nära släkt. Den har till stor del ändrats.'],
+    ],
+  },
+  {
+    id: 'las-varmeo',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Staden som håller värmen',
+    text: `En sommarkväll kan det vara flera grader varmare i en stadskärna än på landsbygden en bit utanför. Fenomenet kallas värmeö, och det har flera orsaker.
+
+Asfalt, tegel och betong tar upp mycket av solens värme under dagen och avger den långsamt under kvällen och natten. Höga hus gör dessutom att värmen har svårare att stråla ut mot himlen, och de bromsar vinden som annars kunde ha fört bort den varma luften. Till det kommer värme från bilar, maskiner och luftkonditionering.
+
+Skillnaden mot landsbygden är därför ofta störst på natten. Det kan låta harmlöst, men under värmeböljor är det just de varma nätterna som är farligast för äldre och sjuka, eftersom kroppen inte får återhämta sig.
+
+Ett sätt att minska problemet är att plantera fler träd. Träden ger skugga, så att gator och husväggar inte blir lika varma. De avdunstar också vatten genom bladen, vilket kyler luften omkring dem. Parker och andra grönytor har samma effekt, och även tak och fasader i ljusa färger hjälper, eftersom de reflekterar mer av solljuset.
+
+Träden behöver dock tid. Det dröjer många år innan ett nyplanterat träd ger lika mycket skugga som ett gammalt. Därför menar många stadsplanerare att det är minst lika viktigt att spara de stora träd som redan finns.`,
+    questions: [
+      ['När är skillnaden i temperatur mellan stad och landsbygd ofta störst enligt texten?', 'På natten.', 'Mitt på dagen.', 'Under eftermiddagen.', 'På vintern, när husen värms upp.', 1,
+        'Tredje stycket: skillnaden mot landsbygden är ofta störst på natten, eftersom stenmaterialen avger värmen långsamt under kvällen och natten.'],
+      ['Vilken orsak till värmeön nämns i texten?', 'Höga hus bromsar vinden.', 'Det regnar mindre i städer än på landsbygden.', 'Ljusa tak och fasader tar upp mycket solvärme.', 'Luften i staden innehåller mer fukt från parker och andra grönytor.', 2,
+        'Andra stycket: höga hus gör att värmen har svårare att stråla ut, och de bromsar vinden. Ljusa tak reflekterar i stället solljus och minskar problemet.'],
+      ['Varför är det enligt många stadsplanerare viktigt att spara gamla träd?', 'Nya träd ger lite skugga under många år.', 'Gamla träd avdunstar mer vatten på vintern.', 'Nyplanterade träd gör staden varmare.', 'Det är förbjudet att plantera nya träd i stadskärnor där det finns höga hus.', 3,
+        'Sista stycket: det dröjer många år innan ett nyplanterat träd ger lika mycket skugga som ett gammalt.'],
+    ],
+  },
+  {
+    id: 'las-ankring',
+    lang: 'sv',
+    since: '2026-12-26',
+    title: 'Det första talet',
+    text: `När vi ska gissa ett värde som vi inte känner till påverkas vi ofta av det första tal vi får se, även när talet uppenbart saknar betydelse. Fenomenet kallas förankring.
+
+I ett försök fick deltagarna först skriva ned de två sista siffrorna i sitt telefonnummer. Sedan fick de ange hur mycket de var beredda att betala för en flaska vin. De som hade höga slutsiffror ville i genomsnitt betala betydligt mer än de som hade låga, trots att alla visste att telefonnumret inte hade något med vinet att göra.
+
+Förankring syns också utanför laboratoriet. När en bostad säljs påverkar utgångspriset ofta vad köparna tycker att den är värd. I en löneförhandling kan den som först nämner en summa styra var samtalet slutar. Även erfarna bedömare, som domare och mäklare, har i försök låtit sig påverkas av tal som de borde ha bortsett från.
+
+Det är svårt att skydda sig mot effekten. Att bara veta att den finns hjälper förvånansvärt lite. Ett sätt som har visat sig fungera bättre är att medvetet leta efter skäl till att det rätta värdet kan ligga långt från det första talet. Den som ska köpa något dyrt kan också göra en egen uppskattning av priset innan hon ser vad säljaren begär.`,
+    questions: [
+      ['Vad visade försöket med telefonnumren?', 'Ett ovidkommande tal påverkade vad man ville betala.', 'Deltagarna med låga slutsiffror ville betala mest.', 'Deltagarna trodde att numret hade med vinet att göra.', 'Deltagare som brukade dricka vin ofta gav mer exakta uppskattningar av priset.', 1,
+        'Andra stycket: de med höga slutsiffror ville betala mer, trots att alla visste att telefonnumret inte hade med vinet att göra.'],
+      ['Vilket exempel på förankring utanför laboratoriet nämns i texten?', 'Utgångspriset när en bostad säljs.', 'Priset på vin som står överst i en meny.', 'En lön som bestäms innan förhandlingen börjar.', 'En mäklare som vägrar att sänka priset på en bostad trots att ingen vill köpa den.', 2,
+        'Tredje stycket: när en bostad säljs påverkar utgångspriset ofta vad köparna tycker att den är värd.'],
+      ['Vad har enligt texten fungerat bättre än att bara känna till effekten?', 'Att söka skäl till att det första talet är fel.', 'Att alltid välja ett tal mitt emellan.', 'Att låta en erfaren bedömare göra uppskattningen.', 'Att låta motparten nämna sin summa först, så att man själv kan svara med ett lägre tal.', 3,
+        'Sista stycket: det fungerar bättre att medvetet leta efter skäl till att det rätta värdet kan ligga långt från det första talet. Även erfarna bedömare påverkas.'],
+    ],
+  },
 ];
