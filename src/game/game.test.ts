@@ -224,11 +224,28 @@ test('ordfrågor: 80 nya ord från 2026-12-19 ligger sist och har rimliga altern
   assert.ok(ord.length >= 476, `bara ${ord.length}`);
   const fresh = ord.filter((o) => o.since === '2026-12-19');
   assert.equal(fresh.length, 80);
-  assert.deepEqual(fresh.map((o) => o.id), ord.slice(-80).map((o) => o.id));
+  // Omgången 2026-12-19 ligger direkt före omgången 2026-12-27.
+  const start = ord.findIndex((o) => o.since === '2026-12-19');
+  assert.deepEqual(fresh.map((o) => o.id), ord.slice(start, start + 80).map((o) => o.id));
   for (const o of fresh) {
     assert.equal(o.options.length, 5, o.word);
     assert.ok(o.answer >= 0 && o.answer < 5, o.word);
     assert.ok(o.options.every((x) => x.trim().length > 0), o.word);
+  }
+});
+
+test('ordfrågor: 80 nya ord från 2026-12-27 ligger sist, med unika ord och fem olika alternativ', () => {
+  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { id: string; word: string; options: string[]; answer: number; explanation: string; since?: string }[];
+  assert.ok(ord.length >= 556, `bara ${ord.length}`);
+  const fresh = ord.filter((o) => o.since === '2026-12-27');
+  assert.equal(fresh.length, 80);
+  assert.deepEqual(fresh.map((o) => o.id), ord.slice(-80).map((o) => o.id));
+  // Inget nytt ord finns sedan tidigare.
+  const older = new Set(ord.filter((o) => o.since !== '2026-12-27').map((o) => o.word));
+  for (const o of fresh) {
+    assert.ok(!older.has(o.word), o.word);
+    assert.equal(new Set(o.options.map((x) => x.toLowerCase())).size, 5, o.word);
+    assert.ok(o.explanation.includes(o.options[o.answer]), o.word);
   }
 });
 

@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 26 december 2026 – Fler ordfrågor
+
+- 80 nya ord att träna på, till exempel bohem, devis, förstulen, perfid, prejudikat och saktmodig. Många har en fälla, som ett ord som liknar ett engelskt ord men betyder något annat, och en kort förklaring efteråt.
+- Nu finns 556 ordfrågor. De nya kan komma i dagens pussel från och med den 27 december.
+- **Testa:** träna "Ord" några gånger. Är förklaringarna begripliga? Tycker du att något fel alternativ också kunde vara rätt? Skriv i så fall vilket ord.
+
 ## 25 december 2026 – Fler svenska lästexter
 
 - Sex nya svenska texter att läsa, med tre frågor var: varför isen flyter, kroppens inre klocka, tabletter utan innehåll, hur arter får sina namn, varför staden är varmare än landet och hur det första talet vi ser styr våra gissningar.
