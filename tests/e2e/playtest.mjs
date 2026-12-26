@@ -7,6 +7,7 @@ import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { DAILY_START, dailyPool, dailyStep, dailyWord } from '../../web/landing.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const shots = join(root, 'tests', 'e2e', 'screenshots');
@@ -454,9 +455,45 @@ await pwa.goto(siteUrl);
 const siteFits = async (where) => check(await pwa.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `hemsidan är bredare än skärmen (${where})`);
 await siteFits('mobil');
 await pwa.screenshot({ path: join(shots, '50-hemsida-mobil.png'), fullPage: true });
-await pwa.locator('.opts button').first().click();
-check((await pwa.locator('.answer').innerText()).startsWith('Inte riktigt.'), 'provfrågan ska rättas');
-check((await pwa.locator('.opts .right').innerText()).includes('Rätt svar'), 'provfrågan ska visa rätt svar');
+// Dagens ord: samma ord för ett datum, svaret sparas för dagen och kan delas.
+const ordAll = JSON.parse(readFileSync(join(root, 'src', 'content', 'ord.json'), 'utf8'));
+const pool = dailyPool(ordAll);
+const step = dailyStep(pool.length);
+check(pool.length >= 200 && pool.every((p) => p[1].length === 5), 'Dagens ord ska ha minst 200 ord med fem alternativ');
+check(new Set(Array.from({ length: pool.length }, (_, i) => dailyWord(pool, step, DAILY_START, 2026, 12, 27 + i).word)).size === pool.length, 'Dagens ord ska inte upprepas förrän alla ord har kommit');
+check(dailyWord(pool, step, DAILY_START, 2027, 3, 1).word === dailyWord(pool, step, DAILY_START, 2027, 3, 1).word, 'samma datum ska ge samma ord');
+for (let i = 0; i < 60; i++) {
+  const w = dailyWord(pool, step, DAILY_START, 2027, 1, 1 + i);
+  check(w.options[w.answer] === pool.find((p) => p[0] === w.word)[1][0], 'rätt svar ska följa med när alternativen blandas');
+}
+// Webbläsaren byter till sitt eget datum, även om sidan byggdes en annan dag.
+const ymd = await pwa.evaluate(() => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()]; });
+const todayWord = dailyWord(pool, step, DAILY_START, ...ymd);
+check((await pwa.locator('.try .word').innerText()) === todayWord.word, 'hemsidan ska visa dagens ord');
+const wrongIndex = todayWord.answer === 0 ? 1 : 0;
+await pwa.locator('.opts button').nth(wrongIndex).click();
+check((await pwa.locator('.answer').innerText()).startsWith('Inte riktigt.'), 'dagens ord ska rättas');
+check((await pwa.locator('.opts .right').innerText()).includes('Rätt svar'), 'dagens ord ska visa rätt svar');
+check(await pwa.getByTestId('share').isVisible(), 'dela-knappen ska synas efter svaret');
+await pwa.screenshot({ path: join(shots, '53-dagens-ord-svar.png'), fullPage: true });
+await pwa.reload();
+check(await pwa.locator('.opts button').nth(wrongIndex).isDisabled(), 'dagens svar ska vara sparat efter omladdning');
+check((await pwa.locator('.opts .wrong').count()) === 1, 'det sparade felsvaret ska visas igen');
+await pwa.evaluate(() => { Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); });
+await pwaContext.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: siteUrl });
+await pwa.getByTestId('share').click();
+await pwa.waitForFunction(() => document.querySelector('.share-msg').textContent.length > 0);
+const shared = await pwa.evaluate(() => navigator.clipboard.readText().catch(() => ''));
+check(shared.includes(todayWord.word) && shared.includes('Provpass') && shared.includes('http'), 'den delade texten ska innehålla ordet och länken: ' + shared);
+check(!shared.includes(pool.find((p) => p[0] === todayWord.word)[1][0]), 'den delade texten ska inte avslöja svaret');
+// Integritetssidan finns, ryms på skärmen och nås från hemsidan.
+await pwa.getByRole('link', { name: 'Integritet' }).click();
+await pwa.waitForURL(/integritet\.html$/);
+check((await pwa.locator('h1').innerText()) === 'Integritet', 'integritetssidan ska öppnas');
+await siteFits('integritet');
+await pwa.screenshot({ path: join(shots, '54-integritet.png'), fullPage: true });
+await pwa.goto(siteUrl);
+check((await (await fetch(siteUrl + 'robots.txt')).text()).includes('sitemap.xml'), 'robots.txt ska peka på sitemap.xml');
 await pwa.setViewportSize({ width: 1280, height: 800 });
 await siteFits('dator');
 await pwa.screenshot({ path: join(shots, '51-hemsida-dator.png') });

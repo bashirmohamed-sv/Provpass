@@ -3,7 +3,7 @@
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { landingPage } from './landing.mjs';
+import { landingPage, privacyPage } from './landing.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -58,15 +58,22 @@ const theme = await build({ entryPoints: [join(root, 'src', 'game', 'theme.ts')]
 const { cssVariables, LIGHT, DARK } = await import('data:text/javascript;base64,' + Buffer.from(theme.outputFiles[0].text).toString('base64'));
 const content = (name) => JSON.parse(readFileSync(join(root, 'src', 'content', name), 'utf8'));
 const ord = content('ord.json');
+// Byggdagen i svensk tid. Ordet för den dagen skrivs in i sidan; webbläsaren byter till rätt dag.
+const buildDate = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Stockholm' });
+const themeVars = { light: cssVariables(LIGHT), dark: cssVariables(DARK) };
 const landing = landingPage({
-  light: cssVariables(LIGHT),
-  dark: cssVariables(DARK),
+  ...themeVars,
   count: ord.length + content('kva.json').length + content('mc.json').length,
-  sample: ord.find((o) => o.word === 'lakonisk') ?? ord[0],
+  ord,
+  buildDate,
 });
+const SITE_URL = 'https://bashirmohamed-sv.github.io/Provpass/';
 
 const files = {
   'index.html': landing,
+  'integritet.html': privacyPage(themeVars),
+  'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'spela.html', 'integritet.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
   'spela.html': page(true),
   'manifest.webmanifest': manifest(),
   'icon.svg': iconSvg(),

@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 26 december 2026 – Dagens ord på hemsidan
+
+- Hemsidan har fått **Dagens ord**: ett nytt svårt ord varje dag, samma för alla. Man får ett försök, ser förklaringen och kan dela med en knapp ("Vet du vad dementera betyder? Jag svarade rätt …"). Svaret avslöjas inte när man delar, så den som får länken kan pröva själv.
+- Kommer man tillbaka samma dag syns ens svar. Nästa dag kommer ett nytt ord.
+- Ny sida om **integritet**: Provpass samlar inte in något, allt sparas bara på din egen enhet. Länken finns längst ned på hemsidan. Sidan behövs för appbutikerna.
+- Hemsidan går nu lättare att hitta för sökmotorer.
+- **Testa:** öppna hemsidan på telefonen, svara på dagens ord och tryck på Dela. Ser texten bra ut när du skickar den till en vän? Öppna sidan igen i morgon och kontrollera att ordet har bytts.
+
 ## 26 december 2026 – Fler ordfrågor
 
 - 80 nya ord att träna på, till exempel bohem, devis, förstulen, perfid, prejudikat och saktmodig. Många har en fälla, som ett ord som liknar ett engelskt ord men betyder något annat, och en kort förklaring efteråt.

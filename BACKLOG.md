@@ -6,9 +6,27 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
+
+Ägaren bad den 26 december om att förbereda publicering i appbutikerna och om fler roliga sätt att locka nya spelare. De punkterna går först; sedan fortsätter innehållet.
+
+- **Appbutiker, del 1: ikon, startbild och länk till integritet.** Gör appikon (1024 px), Android-ikon med bakgrund och startbild för Expo-appen från samma ritning som webbens ikon (`iconPng` i `web/pwa.mjs`), lägg dem i `assets/` och peka på dem i `app.json`. Lägg en länk till integritetssidan (`https://bashirmohamed-sv.github.io/Provpass/integritet.html`) i både webbspelet och appen, till exempel längst ned på "Så funkar det". Test: ikonfilerna har rätt storlek, länken finns i speltestet.
+- **Appbutiker, del 2: texter och inställningar för bygget.** Skriv `docs/BUTIK.md` på svenska: appens namn, kort beskrivning (högst 80 tecken), lång beskrivning, nyckelord, åldersgräns, svar på butikernas frågor om dataskydd ("inga uppgifter samlas in") och vilka skärmbilder som behövs (ta dem från speltestet). Lägg till `eas.json` för bygget. Skapa inga konton och betala inget; det gör ägaren.
+- **Dagens ord i spelet (webb och app).** Samma ord som på hemsidan (`dailyWord`, `dailyPool` och `DAILY_START` i `web/landing.mjs`): flytta logiken till `src/core/` så att webben, appen och hemsidan delar den, och visa dagens ord som ett kort på startsidan med dela-knapp. Ordet ska vara samma som på hemsidan samma datum (test). Ska inte påverka streak eller dagens pussel.
+- **"Tio svåra ord" på hemsidan.** En kort utmaning med tio ord, poäng i slutet ("8 av 10") och en dela-knapp, tänkt att spridas inför varje provtillfälle. Bara egna ord ur `ord.json`, aldrig ord från riktiga prov (tidningarnas "kan du årets ord?" bygger på det riktiga provet, och det får vi inte använda). Samma tio ord för alla under en vecka.
+
 - **Fler uppgifter i Matteproblem (nu 192).** Valt av agenten eftersom kön var tom (se "Vad ska komma härnäst?" nedan). 40–60 nya uppgifter från nya mallar sist i `scripts/gen-xyz.ts` med `since` = dagen efter körningen. Facit kontrolleras av kod. Höj minsta antal XYZ och lägg till test i `game.test.ts`; testet för omgången 2026-12-20 måste då tåla att nya uppgifter läggs efter.
 
 ## Frågor till ägaren
+
+- **Välj namn (förslag 26 december).** Ett bra namn är kort, svenskt, lätt att säga och visar att det handlar om högskoleprovet utan att se officiellt ut. Konkurrenterna i App Store heter oftast "Högskoleprovet …" eller "HP …" (till exempel "Maxa Högskoleprovet" och "HP Verbal ORD"), så ett eget namn syns bättre. Förslag:
+  1. **Provpass** (nuvarande). Kort och neutralt, men säger inte HP och liknar ord som "pass" för resor och arbetspass.
+  2. **Provform**. "I provform" = i form inför provet, och passar dagliga korta pass. Jag hittade ingen app med det namnet i en snabb sökning.
+  3. **HP-koll**. Tydligt för den som säger "HP", men "HP" är också ett datorföretag.
+  4. **Dagens HP**. Säger vad man gör varje dag, men kan uppfattas som en nyhetssida.
+  5. **Ordblixt**. Roligt och lätt att dela, men handlar bara om ord.
+  Säg vilket du vill ha. Innan det används bör du söka i PRV:s varumärkesdatabas och i båda appbutikerna. Byter du namn ändrar agenten texter, ikoner och adresser i samma körning.
+- **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.
+- **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
 
 - **Ändra en inställning på GitHub (tar en minut).** Öppna arkivet på GitHub, gå till Settings → Pages och välj **GitHub Actions** under Source. I dag står det på en gren, så hemsidan byts ut mot en sida med texten "Provpass uppdateras" i ett par minuter varje gång något ändras. Går testerna inte igenom blir den kvar tills nästa lyckade körning.
 
@@ -70,3 +88,4 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 - Svara klart efter provtakten (24 december 2026, beslut av ägaren): `remainingMs` blir negativ, och ett rätt svar över provtakten ger klocksymbol, 0,7 i nivåberäkningen och högst två stjärnor. Texterna ligger i `clockText` och `verdictText` i `copy.ts`. `timedOut` sätts bara när en fråga lämnas vid paus.
 - 6 nya svenska lästexter med 3 frågor var (nu 36 svenska texter, 108 frågor), `since` = 2026-12-26, sist i `scripts/reading-source.ts`: isen, dygnsrytmen, placebo, artnamn, värmeö i staden och förankring. Rätt svar är aldrig längst i de 18 nya frågorna. Minsta antal LÄS är nu 106. Test i `game.test.ts` kontrollerar antal, att de nya ligger sist, regeln om längsta svaret, att alternativen är olika och platsen för rätt svar; testerna för omgångarna 2026-12-13 och 2026-12-18 tål nu att nya texter läggs efter.
 - 80 nya ordfrågor (nu 556), `since` = 2026-12-27, sist i `scripts/ord-source.ts`. Många har en fälla (liknande ord eller engelskt ord med annan betydelse) och en förklaring. Ord där ett felaktigt alternativ kunde försvaras (till exempel sober, exalterad) togs bort före bygget. Minsta antal ORD är nu 550. Test i `game.test.ts` kontrollerar antal, att de nya ligger sist, att inget ord fanns förut och att förklaringen nämner rätt svar; testet för omgången 2026-12-19 tål nu att nya ord läggs efter.
+- Dagens ord och integritet på hemsidan (26 december 2026, på begäran av ägaren). Provfrågan på hemsidan har ersatts av Dagens ord: samma ord för alla samma dag, ett försök, svaret sparas för dagen (`provpass.dagensord.v1`) och kan delas utan att svaret avslöjas. Logiken (`dailyWord`, `dailyPool`, `dailyStep`, `DAILY_START` = 2026-12-27) ligger i `web/landing.mjs`; poolen är ord med svårighet 3–5 från före startdagen, så nya ord ändrar aldrig gamla dagar. Ny `integritet.html` (inget samlas in), länk i sidfoten, `robots.txt`, `sitemap.xml` och canonical-länk. Avsnitt 6 i `playtest.mjs` kontrollerar ordvalet, rättning, sparat svar, delningstexten och integritetssidan.
