@@ -284,6 +284,6 @@ const makeStyles = (p: Palette) => ({
   archivePlay: { borderWidth: 1.5, borderColor: p.accentText, borderRadius: 12, paddingVertical: space(2), paddingHorizontal: space(4), minHeight: 40, justifyContent: 'center' as const },
   archivePlayText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
   footer: { fontSize: 12, color: p.muted, marginTop: space(6), lineHeight: 17 },
-  privacy: { alignSelf: 'flex-start', paddingVertical: space(2), minHeight: 44, justifyContent: 'center' },
-  privacyText: { fontSize: 14, fontWeight: '600', color: p.accentText, textDecorationLine: 'underline' },
+  privacy: { alignSelf: 'flex-start' as const, paddingVertical: space(2), minHeight: 44, justifyContent: 'center' as const },
+  privacyText: { fontSize: 14, fontWeight: '600' as const, color: p.accentText, textDecorationLine: 'underline' as const },
 });
