@@ -36,18 +36,19 @@ function chunk(type, data) {
   return Buffer.concat([len, body, crc]);
 }
 
-/** Kodar RGB-pixlar (3 byte per pixel, rad för rad) som PNG. */
-export function encodePng(width, height, rgb) {
-  const raw = Buffer.alloc((width * 3 + 1) * height);
+/** Kodar pixlar rad för rad som PNG: 3 byte per pixel (RGB) eller 4 (RGBA, med genomskinlighet). */
+export function encodePng(width, height, pixels, channels = 3) {
+  const row = width * channels;
+  const raw = Buffer.alloc((row + 1) * height);
   for (let y = 0; y < height; y++) {
-    raw[y * (width * 3 + 1)] = 0; // filtertyp 0 (ingen) för varje rad
-    rgb.copy(raw, y * (width * 3 + 1) + 1, y * width * 3, (y + 1) * width * 3);
+    raw[y * (row + 1)] = 0; // filtertyp 0 (ingen) för varje rad
+    pixels.copy(raw, y * (row + 1) + 1, y * row, (y + 1) * row);
   }
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
   ihdr[8] = 8; // bitdjup
-  ihdr[9] = 2; // RGB
+  ihdr[9] = channels === 4 ? 6 : 2; // 6 = RGBA, 2 = RGB
   return Buffer.concat([
     Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
     chunk('IHDR', ihdr),
@@ -71,28 +72,68 @@ function distToSegment(px, py, [ax, ay], [bx, by]) {
 
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 
-/** Ritar ikonen i given storlek. Kanterna jämnas ut med 4 × 4 delpunkter per pixel. */
-export function iconPng(size) {
-  const bg = hex(ACCENT);
-  const rgb = Buffer.alloc(size * size * 3);
+const onCheck = (u, v) => Math.min(distToSegment(u, v, CHECK[0], CHECK[1]), distToSegment(u, v, CHECK[1], CHECK[2])) <= STROKE;
+
+/** Ligger punkten (u, v) i en rundad kvadrat med sidan `side` och hörnradien `r` (andel av sidan), centrerad i bilden? */
+function inRoundedSquare(u, v, side, r) {
+  const half = side / 2;
+  const rad = r * side;
+  const dx = Math.max(Math.abs(u - 0.5) - (half - rad), 0);
+  const dy = Math.max(Math.abs(v - 0.5) - (half - rad), 0);
+  return Math.abs(u - 0.5) <= half && Math.abs(v - 0.5) <= half && Math.hypot(dx, dy) <= rad;
+}
+
+/**
+ * Ritar ikonen (vit bock på blå botten) i given storlek. Kanterna jämnas ut med 4 × 4 delpunkter per pixel.
+ * - `background`: färg runt omkring, eller null för genomskinlig (då blir bilden RGBA).
+ * - `checkScale`: bockens storlek (1 = som webbens ikon). Androids ikon visar bara mitten av bilden och behöver en mindre bock.
+ * - `tile`: rita ikonen som en rundad blå ruta med sidan `tile` (andel av bilden), till exempel på startbilden.
+ */
+export function iconPng(size, { background = ACCENT, checkScale = 1, tile = 0 } = {}) {
+  const accent = hex(ACCENT);
+  const bg = background === null ? null : hex(background);
+  const channels = bg ? 3 : 4;
+  const out = Buffer.alloc(size * size * channels);
   const S = 4;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      let hits = 0;
+      const sum = [0, 0, 0];
+      let alpha = 0;
       for (let sy = 0; sy < S; sy++) {
         for (let sx = 0; sx < S; sx++) {
           const u = (x + (sx + 0.5) / S) / size;
           const v = (y + (sy + 0.5) / S) / size;
-          const d = Math.min(distToSegment(u, v, CHECK[0], CHECK[1]), distToSegment(u, v, CHECK[1], CHECK[2]));
-          if (d <= STROKE) hits++;
+          let color;
+          if (tile > 0) {
+            if (inRoundedSquare(u, v, tile, 0.22)) color = onCheck(0.5 + (u - 0.5) / tile, 0.5 + (v - 0.5) / tile) ? [255, 255, 255] : accent;
+            else color = bg;
+          } else {
+            color = onCheck(0.5 + (u - 0.5) / checkScale, 0.5 + (v - 0.5) / checkScale) ? [255, 255, 255] : bg;
+          }
+          if (!color) continue; // genomskinlig delpunkt
+          alpha++;
+          for (let c = 0; c < 3; c++) sum[c] += color[c];
         }
       }
-      const a = hits / (S * S);
-      for (let c = 0; c < 3; c++) rgb[(y * size + x) * 3 + c] = Math.round(bg[c] * (1 - a) + 255 * a);
+      const i = (y * size + x) * channels;
+      for (let c = 0; c < 3; c++) out[i + c] = alpha ? Math.round(sum[c] / alpha) : 0;
+      if (channels === 4) out[i + 3] = Math.round((alpha / (S * S)) * 255);
     }
   }
-  return encodePng(size, size, rgb);
+  return encodePng(size, size, out, channels);
 }
+
+/**
+ * Bilderna till Expo-appen i assets/ (se app.json). Skapas av `npm run icons` och kontrolleras i game.test.ts.
+ * - icon.png: appikonen, 1024 px utan genomskinlighet (krävs av App Store).
+ * - adaptive-icon.png: Androids förgrund. Android lägger den på blå botten (app.json) och visar ungefär mittersta två tredjedelarna.
+ * - splash-icon.png: startbilden, en rundad ikon i mitten på genomskinlig botten. Bakgrundsfärgen står i app.json.
+ */
+export const APP_ASSETS = {
+  'icon.png': () => iconPng(1024),
+  'adaptive-icon.png': () => iconPng(1024, { background: null, checkScale: 2 / 3 }),
+  'splash-icon.png': () => iconPng(1024, { background: null, tile: 0.25 }),
+};
 
 /** Samma ikon som SVG (flikikon i webbläsaren). */
 export function iconSvg() {

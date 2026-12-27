@@ -26,6 +26,8 @@ import {
   freezeNoticeText,
   HOW_IT_WORKS,
   pausedText,
+  PRIVACY_LINK,
+  PRIVACY_URL,
   PROGRESS_OPEN,
 } from '../src/game/copy';
 import { dailyStarted } from '../src/game/dailyFlow';
@@ -112,6 +114,7 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
       <p className="footer">
         Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
+      <a className="privacy-link" href={PRIVACY_URL} data-testid="privacy-link">{PRIVACY_LINK}</a>
     </main>
   );
 }

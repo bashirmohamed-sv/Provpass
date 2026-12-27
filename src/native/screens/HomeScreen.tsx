@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import {
   archiveDays,
   dailyStreak,
@@ -15,7 +15,7 @@ import {
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText, PROGRESS_OPEN } from '../../game/copy';
+import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN } from '../../game/copy';
 import { dailyStarted } from '../../game/dailyFlow';
 import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
@@ -150,6 +150,14 @@ export function HomeScreen({ player, onDaily, onPractice, onArchive, onProgress,
       <Text style={st.footer}>
         Uppgifterna är skrivna för Provpass. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </Text>
+      <Pressable
+        onPress={() => { Linking.openURL(PRIVACY_URL).catch(() => {}); }}
+        style={({ pressed }) => [st.privacy, pressed && { opacity: 0.7 }]}
+        accessibilityRole="link"
+        hitSlop={8}
+      >
+        <Text style={st.privacyText}>{PRIVACY_LINK}</Text>
+      </Pressable>
     </ScrollView>
   );
 }
@@ -276,4 +284,6 @@ const makeStyles = (p: Palette) => ({
   archivePlay: { borderWidth: 1.5, borderColor: p.accentText, borderRadius: 12, paddingVertical: space(2), paddingHorizontal: space(4), minHeight: 40, justifyContent: 'center' as const },
   archivePlayText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
   footer: { fontSize: 12, color: p.muted, marginTop: space(6), lineHeight: 17 },
+  privacy: { alignSelf: 'flex-start', paddingVertical: space(2), minHeight: 44, justifyContent: 'center' },
+  privacyText: { fontSize: 14, fontWeight: '600', color: p.accentText, textDecorationLine: 'underline' },
 });

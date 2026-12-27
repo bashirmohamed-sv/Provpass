@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 27 december 2026 – Appikon, startbild och länk om integritet
+
+- Appen har fått en egen ikon (vit bock på blå botten, samma som på webben) och en startbild som visas medan appen laddar. De behövs för appbutikerna.
+- Längst ned på startsidan, i både webbspelet och appen, finns nu länken **"Integritet: inga uppgifter samlas in"**. Den öppnar integritetssidan.
+- **Testa:** öppna webbspelet, scrolla längst ned och tryck på länken. Öppnas integritetssidan? Ikonen och startbilden syns först när appen byggs för telefonen (inte i Expo Go), så de kan du titta på i mappen `assets` på GitHub i stället.
+
 ## 26 december 2026 – Dagens ord på hemsidan
 
 - Hemsidan har fått **Dagens ord**: ett nytt svårt ord varje dag, samma för alla. Man får ett försök, ser förklaringen och kan dela med en knapp ("Vet du vad dementera betyder? Jag svarade rätt …"). Svaret avslöjas inte när man delar, så den som får länken kan pröva själv.

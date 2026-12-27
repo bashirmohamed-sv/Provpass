@@ -6,7 +6,19 @@
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#F6F4EF",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F4EF"
+    },
     "ios": { "supportsTablet": false, "bundleIdentifier": "se.provpass.app" },
-    "android": { "package": "se.provpass.app" }
+    "android": {
+      "package": "se.provpass.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#2B55E0"
+      }
+    }
   }
 }

@@ -11,6 +11,7 @@
     "test": "tsx --test src/core/core.test.ts src/game/game.test.ts",
     "typecheck": "tsc --noEmit",
     "web-prototype": "node web/build.mjs",
+    "icons": "node scripts/gen-app-icons.mjs",
     "e2e": "node tests/e2e/playtest.mjs",
     "check": "npm test && npm run content && npm run web-prototype && npm run e2e"
   },

@@ -527,3 +527,38 @@ test('klockan visar tid kvar och sedan tid över provtakten', () => {
   assert.equal(verdictText(true, true), 'Rätt, men långsamt.');
   assert.equal(verdictText(false, true), 'Inte riktigt.');
 });
+
+// ---- Appbutiker: ikoner och startbild (assets/, se app.json) ----
+import { readFileSync } from 'node:fs';
+
+/** Läser bredd, höjd och färgtyp (2 = RGB, 6 = RGBA) ur en PNG-fil. */
+function pngInfo(buf: Buffer) {
+  assert.equal(buf.subarray(1, 4).toString('ascii'), 'PNG');
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20), colorType: buf[25] };
+}
+
+test('appens ikoner har rätt storlek, och app.json pekar på dem', () => {
+  const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
+  const icon = pngInfo(readFileSync(app.icon));
+  assert.deepEqual(icon, { width: 1024, height: 1024, colorType: 2 }, 'App Store kräver 1024 px utan genomskinlighet');
+  const fg = pngInfo(readFileSync(app.android.adaptiveIcon.foregroundImage));
+  assert.deepEqual(fg, { width: 1024, height: 1024, colorType: 6 });
+  assert.match(app.android.adaptiveIcon.backgroundColor, /^#[0-9A-F]{6}$/i);
+  const splash = pngInfo(readFileSync(app.splash.image));
+  assert.deepEqual(splash, { width: 1024, height: 1024, colorType: 6 });
+  assert.equal(app.splash.backgroundColor, LIGHT.bg);
+});
+
+test('appens ikoner är ritade med samma ritning som webbens ikon (kör npm run icons om testet faller)', async () => {
+  const path = '../../web/pwa.mjs'; // variabel, så att typkontrollen inte letar typer för .mjs
+  const { APP_ASSETS, ACCENT } = await import(path);
+  assert.equal(ACCENT, LIGHT.accent);
+  for (const [name, draw] of Object.entries(APP_ASSETS) as [string, () => Buffer][]) {
+    assert.ok(readFileSync(`assets/${name}`).equals(draw()), `assets/${name} stämmer inte med web/pwa.mjs`);
+  }
+});
+
+import { PRIVACY_URL } from './copy';
+test('länken till integritetssidan pekar på den publicerade sidan', () => {
+  assert.equal(PRIVACY_URL, 'https://bashirmohamed-sv.github.io/Provpass/integritet.html');
+});
