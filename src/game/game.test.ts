@@ -561,7 +561,7 @@ test('appens ikoner är ritade med samma ritning som webbens ikon (kör npm run 
 
 import { DELPROV_INFO, PRIVACY_URL } from './copy';
 test('länken till integritetssidan pekar på den publicerade sidan', () => {
-  assert.equal(PRIVACY_URL, 'https://bashirmohamed-sv.github.io/Provpass/integritet.html');
+  assert.equal(PRIVACY_URL, 'https://klyftig.app/integritet.html');
 });
 
 /** Texten i kodblocket under en rubrik i docs/BUTIK.md. */

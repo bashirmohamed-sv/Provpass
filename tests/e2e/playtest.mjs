@@ -65,7 +65,7 @@ await a11y('startsidan');
   // Appbutikerna kräver en länk till integritetssidan, synlig för alla spelare.
   const privacy = page.getByTestId('privacy-link');
   check((await privacy.count()) === 1, 'startsidan ska ha en länk till integritetssidan');
-  check((await privacy.getAttribute('href')) === 'https://bashirmohamed-sv.github.io/Provpass/integritet.html', 'länken ska gå till integritetssidan');
+  check((await privacy.getAttribute('href')) === 'https://klyftig.app/integritet.html', 'länken ska gå till integritetssidan');
   await privacy.scrollIntoViewIfNeeded();
   await shot('01b-start-integritet');
   await page.evaluate(() => window.scrollTo(0, 0));

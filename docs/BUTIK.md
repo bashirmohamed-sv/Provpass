@@ -95,7 +95,7 @@ Appen riktar sig till den som ska skriva högskoleprovet (oftast 16 år och äld
 
 Det som står här måste stämma med hur appen faktiskt fungerar. Ändras appen (till exempel konto, statistik eller felrapporter) måste svaren och integritetssidan ändras samtidigt.
 
-- **Integritetssida (krävs av båda):** https://bashirmohamed-sv.github.io/Provpass/integritet.html
+- **Integritetssida (krävs av båda):** https://klyftig.app/integritet.html
 - **Kontaktadress:** saknas, se frågan om e-post i `BACKLOG.md`.
 
 ### App Store: "App Privacy"

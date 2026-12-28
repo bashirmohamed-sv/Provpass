@@ -2,10 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
-## 28 december 2026 – Förberett för klyftig.app
+## 28 december 2026 – Klyftig.app är i gång
 
-- När klyftig.app är i gång skickas alla från den gamla adressen dit automatiskt, och framstegen följer med. Till dess fungerar den gamla adressen som vanligt.
-- **Testa:** när adressen är i gång, öppna den gamla länken i den webbläsare du brukar spela i. Du ska hamna på klyftig.app med samma dagar i rad.
+- **Ny adress:** sidan finns nu på https://klyftig.app/. Delningar och länkar använder den nya adressen.
+- Den som öppnar den gamla adressen skickas till den nya automatiskt, och framstegen följer med.
+- Integritetssidan nämner nu också Cloudflare, som visar sidan på den nya adressen.
+- **Testa:** öppna den gamla länken i den webbläsare du brukar spela i. Du ska hamna på klyftig.app med samma dagar i rad.
 
 ## 28 december 2026 – Provpass blir Klyftig
 

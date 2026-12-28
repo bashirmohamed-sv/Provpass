@@ -170,7 +170,7 @@ export function gridFor(records: readonly AnswerRecord[]): GridCell[] {
 
 const EMOJI: Record<GridCell, string> = { G: '🍊', Y: '🍊', X: '⬜' };
 /** Adressen som följer med när ett resultat delas. */
-export const SITE_URL = 'https://bashirmohamed-sv.github.io/Provpass/';
+export const SITE_URL = 'https://klyftig.app/';
 
 export function formatDuration(ms: number): string {
   const total = Math.round(ms / 1000);

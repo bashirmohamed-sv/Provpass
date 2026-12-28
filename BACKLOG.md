@@ -20,7 +20,6 @@ Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kr�
 
 ## Frågor till ägaren
 
-- **Byt namnservrar hos GoDaddy** för klyftig.app och klyftigast.se till `gabe.ns.cloudflare.com` och `peaches.ns.cloudflare.com`. Sedan är klyftig.app i gång (se `docs/SERVER.md`).
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.
@@ -36,6 +35,7 @@ Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kr�
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Klyftig, steg 2 (28 december 2026): klyftig.app är i gång, och den gamla adressen skickar spelarna dit med sina framsteg. Se `docs/SERVER.md`.
 - Klyftig, steg 1 (28 december 2026): namn, färger, ikon, figuren Klyftan, prova på, "Varför tränar du?", nedräkning till provet, dagens pass med fyra frågor, apelsinen, valfri klocka, länk i delningen och ett enda träningsråd. Webb och app.
 - Webbplatsen anpassad för webben (28 december 2026): gemensam meny och sidfot, bred layout på dator, text bredvid fråga, förklaring i sidan, direktlänkar till varje del och Frågor och svar på hemsidan.
 - Ordblixt (ORD) och Vågen (KVA) med adaptiv svårighet och repetition.

@@ -181,7 +181,7 @@ function client(words, trialKey, dayIndex) {
   }));
 }
 
-const URL = 'https://bashirmohamed-sv.github.io/Provpass/';
+const URL = 'https://klyftig.app/';
 export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
 
 /** art: funktionerna i src/game/art.ts. trial: src/game/trialPick.ts. copy: texterna i src/game/copy.ts. */
@@ -301,7 +301,7 @@ ${SITE_HEADER}
   <h2>Kakor, spårning och reklam</h2>
   <p>Klyftig använder inga kakor för spårning, ingen statistiktjänst och ingen reklam.</p>
   <h2>Webbhotellet</h2>
-  <p>Webbversionen ligger hos GitHub Pages. Som alla webbhotell kan GitHub tillfälligt spara tekniska uppgifter om besök, till exempel IP-adress, för att driva och skydda tjänsten. Det styrs av GitHubs egen integritetspolicy.</p>
+  <p>Webbversionen ligger hos GitHub Pages och visas på klyftig.app genom Cloudflare. Som alla webbhotell kan de tillfälligt spara tekniska uppgifter om besök, till exempel IP-adress, för att driva och skydda tjänsten. Det styrs av deras egna integritetspolicyer.</p>
   <h2>Dela</h2>
   <p>När du trycker på Dela öppnas telefonens eller datorns vanliga delningsmeny. Det du delar skickas av den app du väljer, inte av Klyftig.</p>
   <h2>Ta bort dina uppgifter</h2>

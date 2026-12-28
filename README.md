@@ -2,7 +2,7 @@
 
 Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. Spelet har alla åtta delar av provet och ett gemensamt dagspussel, Dagens HP.
 
-- **Spela i webbläsaren:** https://bashirmohamed-sv.github.io/Provpass/ (stort P i adressen)
+- **Spela i webbläsaren:** https://klyftig.app/
 - **Vill du låta en agent bygga vidare?** Läs `docs/AGENT-SETUP.md`.
 - **Lägga upp appen i App Store och Google Play?** Läs `docs/BUTIK.md`.
 - **Är du en agent eller utvecklare?** Läs `CLAUDE.md`.

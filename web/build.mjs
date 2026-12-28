@@ -80,7 +80,7 @@ const landing = landingPage({
   copy,
   trialKey: TRIAL_KEY,
 });
-const SITE_URL = 'https://bashirmohamed-sv.github.io/Provpass/';
+const SITE_URL = 'https://klyftig.app/';
 
 const files = {
   'index.html': landing,

@@ -95,7 +95,7 @@ export const CLOCK = {
 };
 
 /** Integritetssidan på den publicerade webbplatsen. Länkas från startsidan i webb och app (krävs av appbutikerna). */
-export const PRIVACY_URL = 'https://bashirmohamed-sv.github.io/Provpass/integritet.html';
+export const PRIVACY_URL = 'https://klyftig.app/integritet.html';
 export const PRIVACY_LINK = 'Integritet: inga uppgifter samlas in';
 
 // ---------- Första mötet ----------
