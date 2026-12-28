@@ -6,14 +6,15 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
 
+Ägaren bestämde den 28 december att webben går först: hemsidan och webbspelet ska lanseras före appbutikerna. Punkter för appbutikerna ligger därför sist och tas inte förrän ägaren säger till.
 
-Ägaren bad den 26 december om att förbereda publicering i appbutikerna och om fler roliga sätt att locka nya spelare. De punkterna går först; sedan fortsätter innehållet.
+- **"Tio svåra ord" på hemsidan.** En kort utmaning med tio ord, poäng i slutet ("8 av 10") och en dela-knapp, tänkt att spridas inför varje provtillfälle. Bara egna ord ur `ord.json`, aldrig ord från riktiga prov (tidningarnas "kan du årets ord?" bygger på det riktiga provet, och det får vi inte använda). Samma tio ord för alla under en vecka.
+- **Dagens ord i spelet (webb och app).** Samma ord som på hemsidan (`dailyWord`, `dailyPool` och `DAILY_START` i `web/landing.mjs`): flytta logiken till `src/core/` så att webben, appen och hemsidan delar den, och visa dagens ord som ett kort på startsidan med dela-knapp. Ordet ska vara samma som på hemsidan samma datum (test). Ska inte påverka streak eller dagens pussel.
+- **Fler uppgifter i Matteproblem (nu 192).** Valt av agenten eftersom kön var tom (se "Vad ska komma härnäst?" nedan). 40–60 nya uppgifter från nya mallar sist i `scripts/gen-xyz.ts` med `since` = dagen efter körningen. Facit kontrolleras av kod. Höj minsta antal XYZ och lägg till test i `game.test.ts`; testet för omgången 2026-12-20 måste då tåla att nya uppgifter läggs efter.
+
+### Senare: appbutikerna (vänta på ägaren)
 
 - **Appbutiker, del 3: bred bild för Google Play.** Google Play kräver en bild på 1024 × 500 px ("feature graphic"). Rita den i kod på samma sätt som ikonerna (`web/pwa.mjs`, `npm run icons`): ikonen, namnet och en kort mening på blå botten, utan små texter. Spara den i `assets/` och testa storleken i `game.test.ts`. Uppdatera avsnittet Skärmbilder i `docs/BUTIK.md`.
-- **Dagens ord i spelet (webb och app).** Samma ord som på hemsidan (`dailyWord`, `dailyPool` och `DAILY_START` i `web/landing.mjs`): flytta logiken till `src/core/` så att webben, appen och hemsidan delar den, och visa dagens ord som ett kort på startsidan med dela-knapp. Ordet ska vara samma som på hemsidan samma datum (test). Ska inte påverka streak eller dagens pussel.
-- **"Tio svåra ord" på hemsidan.** En kort utmaning med tio ord, poäng i slutet ("8 av 10") och en dela-knapp, tänkt att spridas inför varje provtillfälle. Bara egna ord ur `ord.json`, aldrig ord från riktiga prov (tidningarnas "kan du årets ord?" bygger på det riktiga provet, och det får vi inte använda). Samma tio ord för alla under en vecka.
-
-- **Fler uppgifter i Matteproblem (nu 192).** Valt av agenten eftersom kön var tom (se "Vad ska komma härnäst?" nedan). 40–60 nya uppgifter från nya mallar sist i `scripts/gen-xyz.ts` med `since` = dagen efter körningen. Facit kontrolleras av kod. Höj minsta antal XYZ och lägg till test i `game.test.ts`; testet för omgången 2026-12-20 måste då tåla att nya uppgifter läggs efter.
 
 ## Frågor till ägaren
 
@@ -26,8 +27,6 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
   Säg vilket du vill ha. Innan det används bör du söka i PRV:s varumärkesdatabas och i båda appbutikerna. Byter du namn ändrar agenten texter, ikoner och adresser i samma körning.
 - **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
-
-- **Ändra en inställning på GitHub (tar en minut).** Öppna arkivet på GitHub, gå till Settings → Pages och välj **GitHub Actions** under Source. I dag står det på en gren, så hemsidan byts ut mot en sida med texten "Provpass uppdateras" i ett par minuter varje gång något ändras. Går testerna inte igenom blir den kvar tills nästa lyckade körning.
 
 - **Testa tillgängligheten på en riktig telefon (behöver dig).** Det går inte att testa automatiskt här. Gör så här, gärna på både iPhone och Android, i appen och i webbversionen. Skriv till mig vad som inte fungerade, och på vilken skärm.
   1. **Skärmläsare.** Slå på VoiceOver (iPhone: Inställningar → Hjälpmedel → VoiceOver) eller TalkBack (Android: Inställningar → Tillgänglighet → TalkBack). Svep åt höger genom varje skärm: startsidan, "Så funkar det", dagens pussel, en träning i varje del, resultatskärmen, arkivet, strategikorten och "Se din utveckling". Kontrollera att allt läses upp i en rimlig ordning, att knappar säger vad de gör, och att engelska texter läses med engelskt uttal.
