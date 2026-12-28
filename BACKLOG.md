@@ -4,6 +4,8 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 ## Nästa
 
+**PAUS sedan 28 december 2026.** Ägaren går igenom planen på nytt. Bygg ingenting av punkterna nedan förrän den här raden är borttagen. Nattagenten: kör `npm run check`, rätta bara om något är rött, ändra inget annat och avsluta med en mening om att utvecklingen är pausad.
+
 Ägaren godkände planen för Klyftig den 28 december 2026. Steg 1 (ny start, namn, figur och dagens pass) är klart. Punkterna nedan är resten av planen. Nya frågor väntar tills utmaningarna finns: över 1 800 räcker.
 
 Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kräver ägarens domän och Cloudflare-konto. De görs tillsammans med ägaren i chatten, **inte av nattagenten**. Bygg inget som skickar uppgifter från spelarens enhet förrän de är klara: integritetssidan lovar att inget samlas in.
