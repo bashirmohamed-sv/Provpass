@@ -2,6 +2,18 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Provpass blir Klyftig
+
+- **Nytt namn och utseende:** Klyftig, med varma apelsinfärger, ny ikon och figuren Klyftan som visar vägen.
+- **Ny start:** på hemsidan svarar man på ett ord direkt. Efter två lätta frågor till får man sitt första resultat och svarar på en enda fråga: "Varför tränar du?" Den som siktar på provet ser hur många dagar som är kvar till den 10 april och när anmälan är öppen.
+- **Dagens pass** ersätter dagens pussel från och med den 29 december: fyra frågor och högst fem minuter. Äldre pass har kvar sina åtta frågor.
+- **Apelsinen:** varje del du tränar fyller en klyfta. Fyra dagars pass gör den hel.
+- **Klockan är av** tills man slår på den på startsidan. Den som redan har spelat har kvar den på.
+- **Utmana någon:** det delade resultatet har nu en länk, så att den som får det kan spela samma pass.
+- **Enklare:** ett enda träningsråd, "dagar i rad" i stället för streak och "fridagar" i stället för streakfrysar. XP, stjärnor och strategikort visas först efter tre dagar.
+- Dina framsteg är kvar. "Dagens ord" på hemsidan har ersatts av den nya starten.
+- **Testa:** öppna hemsidan i ett privat fönster (då är du en ny besökare) och spela hela vägen till resultatet. Var det någon gång oklart vad du skulle göra? Skicka sedan länken till någon som aldrig har sett sidan och fråga efter tio sekunder: "Vad är det här?"
+
 ## 28 december 2026 – En riktig webbplats
 
 - Webben ser inte längre ut som en telefonapp på datorn. Alla sidor har en meny högst upp och hela bredden används.

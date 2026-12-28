@@ -25,7 +25,7 @@ const isWide = () => window.matchMedia('(min-width: 860px)').matches;
 /** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
 const ORD_AUTO_NEXT_MS = 2500;
 
-export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown, backPresses = 0 }: {
+export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, quitLabel, timed, extras, onTipShown, backPresses = 0 }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
@@ -33,13 +33,18 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   onQuit: () => void;
   initialRecords?: AnswerRecord[];
   onProgress?: (e: SessionProgress) => void;
-  /** Dagens HP: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  quitLabel?: string;
+  /** Klocka i provtakt. Av tills spelaren slår på den. */
+  timed: boolean;
+  /** Visa kombo (först när spelaren har kommit i gång). */
+  extras: boolean;
+  /** Dagens pass: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
   confirmQuit?: boolean;
   onTipShown: (tip: string) => void;
-  /** Ökar när spelaren trycker på webbläsarens bakåtknapp under dagens pussel. */
+  /** Ökar när spelaren trycker på webbläsarens bakåtknapp under dagens pass. */
   backPresses?: number;
 }) {
-  const s = useSession({ source, player, onFinish, initialRecords, onProgress });
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress, timed });
   const answered = s.phase === 'feedback';
   const [asking, setAsking] = useState(false);
   const [help, setHelp] = useState(false);
@@ -118,15 +123,15 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   if (!s.item) return null;
   const feedback = answered ? <FeedbackSheet s={s} /> : null;
   const split = 'passageId' in s.item && !!s.item.passageId || 'chartId' in s.item && !!s.item.chartId;
-  const showCombo = s.combo >= 2 && s.item.delprov === 'ORD';
+  const showCombo = extras && s.combo >= 2 && s.item.delprov === 'ORD';
   return (
     <main className={`screen play${answered ? ' with-sheet' : ''}${split ? ' split' : ''}`}>
       <div className="topbar">
-        <button className="ghost" onClick={quit} data-testid="quit">{confirmQuit ? 'Pausa' : 'Avsluta'}</button>
+        <button className="ghost" onClick={quit} data-testid="quit">{quitLabel ?? (confirmQuit ? 'Pausa' : 'Avsluta')}</button>
         <span className="topbar-title">{title}</span>
-        <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
+        {timed ? <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} /> : <span className="no-clock" />}
       </div>
-      <span className="sr-only" role="status">{!answered && s.remainingMs <= 0 ? OVERTIME_NOTICE : ''}</span>
+      <span className="sr-only" role="status">{timed && !answered && s.remainingMs <= 0 ? OVERTIME_NOTICE : ''}</span>
       <ProgressDots s={s} />
       <div className="progress" ref={labelRef} tabIndex={-1}>
         <span data-testid="progress-label">{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</span>
@@ -141,7 +146,7 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
       )}
       {asking && (
         <Modal labelledBy="pause-title" testId="pause-dialog" onClose={() => setAsking(false)}>
-            <h2 id="pause-title">Pausa dagens pussel?</h2>
+            <h2 id="pause-title">Pausa dagens pass?</h2>
             <p>{pauseText(answered)}</p>
             <button className="primary" onClick={() => setAsking(false)}>Fortsätt spela</button>
             <button className="ghost wide" onClick={onQuit} data-testid="confirm-pause">Pausa</button>

@@ -500,8 +500,8 @@ test('svar i träning sparas direkt, och passet räknas inte dubbelt när det av
 });
 
 test('resultatskärmen säger att ett nytt pussel finns när klockan har passerat 06', () => {
-  assert.match(nextPuzzleText('2026-12-23', new Date('2026-12-24T05:58:00').getTime()), /^Nytt pussel om 2 min/);
-  assert.equal(nextPuzzleText('2026-12-23', new Date('2026-12-24T06:03:00').getTime()), 'Ett nytt pussel finns nu');
+  assert.match(nextPuzzleText('2026-12-23', new Date('2026-12-24T05:58:00').getTime()), /^Nytt pass om 2 min/);
+  assert.equal(nextPuzzleText('2026-12-23', new Date('2026-12-24T06:03:00').getTime()), 'Ett nytt pass finns nu');
 });
 
 test('stapel- och linjediagram har en beskrivning med värden för skärmläsare', () => {
@@ -551,8 +551,9 @@ test('appens ikoner har rätt storlek, och app.json pekar på dem', () => {
 
 test('appens ikoner är ritade med samma ritning som webbens ikon (kör npm run icons om testet faller)', async () => {
   const path = '../../web/pwa.mjs'; // variabel, så att typkontrollen inte letar typer för .mjs
-  const { APP_ASSETS, ACCENT } = await import(path);
-  assert.equal(ACCENT, LIGHT.accent);
+  const { APP_ASSETS, ACCENT, BG_LIGHT, BG_DARK, ICON_BG } = await import(path);
+  assert.deepEqual([ACCENT, BG_LIGHT, BG_DARK], [LIGHT.accent, LIGHT.bg, DARK.bg]);
+  assert.equal(JSON.parse(readFileSync('app.json', 'utf8')).expo.android.adaptiveIcon.backgroundColor, ICON_BG);
   for (const [name, draw] of Object.entries(APP_ASSETS) as [string, () => Buffer][]) {
     assert.ok(readFileSync(`assets/${name}`).equals(draw()), `assets/${name} stämmer inte med web/pwa.mjs`);
   }
@@ -595,4 +596,65 @@ test('bygginställningarna för appbutikerna finns', () => {
   const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
   assert.equal(app.ios.config.usesNonExemptEncryption, false);
   assert.deepEqual(app.android.permissions, [], 'appen ska inte be om behörigheter (svaren om dataskydd bygger på det)');
+});
+
+// ---- Den nya starten (28 december 2026) ----
+import { orange, mascot, pictureSvg } from './art';
+import { orangeText, passBubble, passLengthText, trialHeadline } from './copy';
+import { examText, goalOptions, nextExam } from './exam';
+import { answeredOnSite, applySiteAnswers, finishTrial, trialItems } from './trial';
+import { TRIAL_KVA, TRIAL_MEK, TRIAL_WORDS } from './trialPick';
+
+test('prova på: ett ord, en jämförelse och en mening med lucka, alla lätta', () => {
+  for (const id of [...TRIAL_WORDS, ...TRIAL_KVA, ...TRIAL_MEK]) {
+    const item = ALL_ITEMS.find((i) => i.id === id);
+    assert.ok(item, `${id} finns inte`);
+    assert.ok(item.difficulty <= 2, `${id} är för svår`);
+  }
+  for (let k = 0; k < 40; k++) {
+    const items = trialItems(new Date(2027, 0, 1 + k, 12).getTime());
+    assert.deepEqual(items.map((i) => i.delprov), ['ORD', 'KVA', 'MEK']);
+  }
+});
+
+test('prova på: svaret från hemsidan följer med, men bara för rätt ord', () => {
+  const now = new Date(2027, 0, 5, 12).getTime();
+  const items = trialItems(now);
+  const saved = answeredOnSite(JSON.stringify({ id: items[0].id, correct: true }), items, now);
+  assert.equal(saved.length, 1);
+  assert.equal(applySiteAnswers(parseState(null), items, saved).answered.ORD, 1);
+  assert.equal(answeredOnSite(JSON.stringify({ id: 'ord-001', correct: true }), items, now).length, 0);
+  assert.equal(answeredOnSite('trasigt', items, now).length, 0);
+  assert.equal(answeredOnSite(null, items, now).length, 0);
+  const done = finishTrial(parseState(null), items.map((i) => ({ itemId: i.id, delprov: i.delprov, correct: true, timeMs: 1, timedOut: false, at: now })));
+  assert.equal(done.trialDone, true);
+  assert.equal(done.orange.parts.length, 3);
+  assert.equal(done.playedDays.length, 0, 'prova på är inte en dag i rad');
+});
+
+test('nedräkningen till provet, anmälan och dagen efter', () => {
+  assert.equal(examText('next', '2026-12-28'), '103 dagar till högskoleprovet den 10 april. Anmälan öppnar 7 januari.');
+  assert.match(examText('next', '2027-01-14')!, /anmäla dig senast 14 januari/);
+  assert.equal(examText('next', '2027-04-09'), '1 dag till högskoleprovet den 10 april.');
+  assert.match(examText('next', '2027-04-10')!, /i dag/);
+  assert.equal(examText('fun', '2027-01-01'), null);
+  assert.equal(nextExam('2099-01-01'), null);
+  assert.equal(goalOptions('2099-01-01')[0].label, 'Nästa högskoleprov');
+});
+
+test('figurens repliker är korta och skuldbelägger aldrig', () => {
+  for (let total = 4; total <= 8; total += 4) for (let c = 0; c <= total; c++) {
+    const t = passBubble(c, total);
+    assert.ok(t.split(' ').length <= 12, t);
+    assert.doesNotMatch(t, /dålig|synd|tyvärr|borde/i);
+  }
+  assert.match(trialHeadline(3, 3), /Klyftigt/);
+  assert.match(orangeText(7, 0), /En klyfta kvar/);
+  assert.equal(passLengthText([{ delprov: 'ORD' }, { delprov: 'KVA' }, { delprov: 'XYZ' }, { delprov: 'LÄS' }]), '4 frågor · cirka 5 minuter');
+});
+
+test('figuren och apelsinen har beskrivningar och åtta klyftor', () => {
+  assert.equal(orange(Array(8).fill(true)).shapes.length, 10);
+  assert.match(orange([true, false, true]).label, /2 av 8/);
+  for (const m of ['glad', 'fundersam', 'oj', 'sover'] as const) assert.match(pictureSvg(mascot(m), { width: 100 }, '#000'), /^<svg .*<\/svg>$/);
 });

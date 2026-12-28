@@ -1,18 +1,19 @@
-// Webbversion av Provpass. Samma spellogik och innehåll som Expo-appen
+// Webbversion av Klyftig. Samma spellogik och innehåll som Expo-appen
 // (src/core, src/game, src/content); bara utseende och gester skiljer sig.
 // Filer: home.tsx (startsida), play.tsx (spel), result.tsx (resultat), chart.tsx, ui.tsx.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
+import { countTip, KVANT, localDay, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
-import { PACE_TIP, sessionTitle } from '../src/game/copy';
-import { applyProgress, archiveItems, finishPass, startDaily } from '../src/game/dailyFlow';
+import { sessionTitle, TRIAL } from '../src/game/copy';
+import { applyProgress, finishPass, passItems, startDaily } from '../src/game/dailyFlow';
+import { answeredOnSite, applySiteAnswers, finishTrial, TRIAL_KEY, trialItems } from '../src/game/trial';
 import { cssVariables, DARK, LIGHT } from '../src/game/theme';
 import { type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { Home } from './home';
 import { Play } from './play';
 import { Progress } from './progress';
-import { ArchiveResult, DailyResultScreen, PracticeResult } from './result';
+import { ArchiveResult, DailyResultScreen, PracticeResult, TrialResult } from './result';
 import { useNow } from './ui';
 
 // Färgerna kommer från src/game/theme.ts, samma som i appen. Mörkt läge följer telefonens inställning.
@@ -53,12 +54,14 @@ type PlayScreen = {
   archiveDay?: string;
   initialRecords?: AnswerRecord[];
   player?: PlayerState;
+  /** "Prova på": tre lätta frågor utan klocka. */
+  trial?: boolean;
   key: number;
 };
 /** Länkarna från hemsidan (web/landing.mjs), utan å, ä och ö i adressen. */
 const PART_LINKS: Record<string, Delprov> = Object.fromEntries([...VERBAL, ...KVANT].map((d) => [`trana-${d.replace('Ä', 'A')}`, d]));
 
-type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'pace-tip'; then: PlayScreen } | { name: 'result'; result: SessionResult };
+type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult };
 
 function App() {
   const [player, setPlayerState] = useState<PlayerState>(() => {
@@ -152,10 +155,7 @@ function App() {
     window.scrollTo(0, 0);
   }, [screen.name]);
 
-  /** Första gången någonsin förklaras klockan innan första frågan visas. */
-  const go = useCallback((next: PlayScreen) => {
-    setScreen((player.tipCounts.pace ?? 0) === 0 ? { name: 'pace-tip', then: next } : next);
-  }, [player.tipCounts.pace]);
+  const go = useCallback((next: PlayScreen) => setScreen(next), []);
 
   const home = useCallback(() => setScreen({ name: 'home' }), []);
   const practice = useCallback((d: Delprov) => {
@@ -172,7 +172,7 @@ function App() {
     // Redan spelat, t.ex. i en annan flik.
     if (current.current.daily[puzzleDay(Date.now())]) return;
     const start = startDaily(current.current);
-    setPlayer(() => start.player);
+    setPlayer(() => ({ ...start.player, trialDone: true }));
     if (start.outcome) {
       finish(start.outcome, start.dayKey);
       return;
@@ -181,17 +181,34 @@ function App() {
   }, [setPlayer, finish, go]);
 
   const archive = useCallback((day: string) => {
-    go({ name: 'play', source: { kind: 'DAILY', fixed: archiveItems(day) }, archiveDay: day, key: Date.now() });
+    go({ name: 'play', source: { kind: 'DAILY', fixed: passItems(day) }, archiveDay: day, key: Date.now() });
   }, [go]);
 
-  // Länkar från menyn och hemsidan: #dagens, #trana, #tidigare och #trana-ORD (börjar träna den delen direkt).
+  /** Prova på. Har första ordet redan besvarats på hemsidan börjar spelet på fråga två. */
+  const trial = useCallback(() => {
+    const now = Date.now();
+    const items = trialItems(now);
+    let raw: string | null = null;
+    try {
+      raw = window.localStorage.getItem(TRIAL_KEY);
+      window.localStorage.removeItem(TRIAL_KEY);
+    } catch {
+      /* lagring är inte tillgänglig */
+    }
+    const records = answeredOnSite(raw, items, now);
+    setPlayer((p) => applySiteAnswers(p, items, records));
+    go({ name: 'play', trial: true, source: { kind: 'DAILY', fixed: items }, initialRecords: records, key: now });
+  }, [setPlayer, go]);
+
+  // Länkar från menyn och hemsidan: #dagens, #trana, #tidigare, #prova och #trana-ORD (börjar träna den delen direkt).
   const route = useRef(() => {});
   route.current = () => {
     const target = decodeURIComponent(window.location.hash.slice(1));
     const part = PART_LINKS[target];
-    if (part) {
+    if (part || target === 'prova') {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
-      practice(part);
+      if (part) practice(part);
+      else if (!current.current.trialDone) trial();
       return;
     }
     if (!['dagens', 'trana', 'tidigare'].includes(target)) return;
@@ -206,7 +223,7 @@ function App() {
   }, []);
 
   // Under ett pass visas bara frågan: menyn och sidfoten döljs (styles.css).
-  const focused = screen.name === 'play' || screen.name === 'pace-tip';
+  const focused = screen.name === 'play';
   useLayoutEffect(() => {
     document.body.classList.toggle('focused', focused);
   }, [focused]);
@@ -214,26 +231,24 @@ function App() {
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'progress') return <Progress player={player} onBack={home} />;
-  if (screen.name === 'pace-tip') {
-    const start = () => {
-      tipShown('pace');
-      setScreen({ ...screen.then, key: Date.now() });
-    };
+  if (screen.name === 'trial-result') {
     return (
-      <main className="screen tip-screen" data-testid="pace-tip">
-        <div className="tip-icon" aria-hidden="true">⏱</div>
-        <h1>{PACE_TIP.title}</h1>
-        <p>{PACE_TIP.body}</p>
-        <button className="primary" onClick={start} autoFocus data-testid="pace-tip-ok">{PACE_TIP.button}</button>
-        <button className="ghost wide" onClick={home}>Tillbaka</button>
-      </main>
+      <TrialResult
+        correct={screen.records.filter((r) => r.correct).length}
+        total={screen.records.length}
+        player={player}
+        today={localDay(Date.now())}
+        onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))}
+        onDaily={daily}
+        onHome={home}
+      />
     );
   }
   if (screen.name === 'play') {
-    const { dayKey, archiveDay } = screen;
+    const { dayKey, archiveDay, trial: isTrial } = screen;
     const isDaily = screen.source.kind === 'DAILY' && !!dayKey;
     return (
       <Play
@@ -244,9 +259,19 @@ function App() {
         onProgress={(e) => setPlayer((p) => applyProgress(p, e, isDaily ? dayKey : undefined))}
         backPresses={backPresses}
         confirmQuit={isDaily}
-        title={archiveDay ? `Pussel #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pussel #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
-        onFinish={(o) => finish(o, dayKey, archiveDay)}
-        onQuit={home}
+        quitLabel={isTrial ? TRIAL.skip : undefined}
+        timed={player.timed && !isTrial}
+        extras={showExtras(player)}
+        title={isTrial ? TRIAL.title : archiveDay ? `Pass #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pass #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
+        onFinish={(o) => {
+          if (!isTrial) return finish(o, dayKey, archiveDay);
+          setPlayer((p) => finishTrial(p, o.records));
+          setScreen({ name: 'trial-result', records: o.records });
+        }}
+        onQuit={() => {
+          if (isTrial) setPlayer((p) => ({ ...p, trialDone: true }));
+          home();
+        }}
         onTipShown={tipShown}
       />
     );

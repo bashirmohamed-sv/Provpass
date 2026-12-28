@@ -1,6 +1,6 @@
-# Provpass – instruktioner för agenter
+# Klyftig – instruktioner för agenter
 
-Provpass är ett mobilspel som tränar spelaren inför högskoleprovet. Ägaren är inte utvecklare och granskar inte koden. Du ansvarar därför själv för att allt du lämnar efter dig fungerar, är testat och går att förstå för nästa agent.
+Klyftig (hette Provpass till 28 december 2026) tränar spelaren till högskoleprovet, fem minuter om dagen. Det finns som webbplats och app. Arkivet, adressen på GitHub och nyckeln `provpass.player.v1` heter fortfarande Provpass: ändra dem inte, då försvinner spelarnas framsteg. Ägaren är inte utvecklare och granskar inte koden. Du ansvarar därför själv för att allt du lämnar efter dig fungerar, är testat och går att förstå för nästa agent.
 
 ## Så jobbar du
 
@@ -27,8 +27,8 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 
 ## Struktur
 
-- `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, Dagens HP, sparat tillstånd.
-- `src/game/` – spellogik som delas av webb och app: `useSession`, texter (`copy.ts`), innehåll, diagramlayout.
+- `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, dagens pass, apelsinen, sparat tillstånd.
+- `src/game/` – spellogik som delas av webb och app: `useSession`, texter (`copy.ts`), figuren (`art.ts`), prova på (`trial.ts`), provdatum (`exam.ts`), innehåll, diagramlayout.
 - `src/native/` – React Native-skärmar. `web/` – webbversionen (React DOM), samma logik.
 - `web/landing.mjs` – hemsidan (`index.html`) på den publicerade sidan. Spelet ligger på `spela.html`. `404.html` och `.nojekyll` i roten visas bara medan en ny version publiceras.
 - `scripts/` – källor och generatorer för uppgifter. `src/content/*.json` genereras; ändra aldrig dem för hand.

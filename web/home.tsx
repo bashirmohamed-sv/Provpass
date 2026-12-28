@@ -1,15 +1,16 @@
 // Startsidan i webbversionen.
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   archiveDays,
   dailyStreak,
-  formatDuration,
   freezesLeft,
   KVANT,
+  localDay,
   masteryProgress,
   nextReleaseAt,
   puzzleDay,
   puzzleNumber,
+  showExtras,
   suggestDelprov,
   VERBAL,
   type Delprov,
@@ -19,46 +20,57 @@ import { cardById, type StrategyCard } from '../src/game/strategy';
 import {
   ARCHIVE_INTRO,
   ARCHIVE_TITLE,
+  CLOCK,
   countdownText,
   dayLabel,
   dailyDifficultyLabel,
   DELPROV_INFO,
   freezeNoticeText,
-  HOW_IT_WORKS,
+  passLengthText,
   pausedText,
   PRIVACY_LINK,
   PRIVACY_URL,
   PROGRESS_OPEN,
+  PROMISE,
+  TRIAL,
+  WHAT_IS_IT,
 } from '../src/game/copy';
-import { dailyStarted } from '../src/game/dailyFlow';
-import { ShareButton } from './result';
-import { Meter, Squares, useNow } from './ui';
+import { mascot, mascotHead } from '../src/game/art';
+import { dailyStarted, passItems } from '../src/game/dailyFlow';
+import { examText } from '../src/game/exam';
+import { OrangeStatus, ShareButton } from './result';
+import { Meter, Pic, Squares, useNow } from './ui';
 
 /** På webbplatsen står namnet i sidhuvudet, så sidan får en egen rubrik. */
 const onSite = () => document.documentElement.classList.contains('site');
 
-export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDismissNotice }: {
+export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed }: {
   player: PlayerState;
   onDaily: () => void;
+  onTrial: () => void;
   onProgress: () => void;
   onPractice: (d: Delprov) => void;
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
+  onTimed: (timed: boolean) => void;
 }) {
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
   const today = player.daily[dayKey];
   const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
   const started = dailyStarted(player, dayKey);
+  const items = useMemo(() => passItems(dayKey), [dayKey]);
   const freezes = freezesLeft(player, dayKey);
-  // Ny spelare: inga nollor, inget streak-piller, utan en kort förklaring.
-  const isNew = Object.keys(player.daily).length === 0 && player.xp === 0;
+  const extras = showExtras(player);
+  // Ny besökare: "prova på" är det enda som lyfts fram. Allt annat finns, men viskar.
+  const isNew = !player.trialDone;
   const suggested = suggestDelprov(player);
+  const site = onSite();
 
   return (
     <main className="screen home" id="dagens">
-      <h1 className="brand">{onSite() ? 'Träna inför högskoleprovet' : 'Provpass'}</h1>
-      <p className="sub">{onSite() ? 'Börja med dagens pussel eller välj en del av provet.' : 'Träna inför högskoleprovet, fem minuter i taget.'}</p>
+      <h1 className="brand">{site ? (isNew ? PROMISE : today ? 'Klart för idag!' : 'Dags att träna') : <><Pic picture={mascotHead()} width={52} /> Klyftig</>}</h1>
+      <p className="sub" data-testid="sub">{examText(player.goal, localDay(now)) ?? (isNew && site ? WHAT_IS_IT : `${PROMISE}.`)}</p>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <div className="notice" role="status" data-testid="freeze-notice">
@@ -67,63 +79,72 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
         </div>
       )}
 
+      {isNew && (
+        <section className="trial" data-testid="trial-card">
+          <Pic picture={{ ...mascot('glad'), label: '' }} width={150} className="trial-pic" />
+          <div>
+            <h2>{TRIAL.cardTitle}</h2>
+            <p>{TRIAL.cardText}</p>
+            <button className="primary" onClick={onTrial} data-testid="trial-start">{TRIAL.cardButton}</button>
+          </div>
+        </section>
+      )}
+
       <div className="home-grid">
-      <section className={today ? 'daily done' : 'daily'} data-testid="daily-card">
+      <section className={today ? 'daily done' : isNew ? 'daily quiet' : 'daily'} data-testid="daily-card">
         <div className="daily-head">
-          <h2 className="daily-title">Dagens pussel <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
-          {!isNew && <span className="streak" data-testid="streak">{days} {days === 1 ? 'dag' : 'dagar'} i rad</span>}
+          <h2 className="daily-title">Dagens pass <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
+          {days > 0 && <span className="streak" data-testid="streak">{days} {days === 1 ? 'dag' : 'dagar'} i rad</span>}
         </div>
         {today ? (
           <>
             <Squares grid={today.grid} />
-            <p className="daily-score">{today.correct} av {today.total} rätt · {formatDuration(today.timeMs)}</p>
+            <p className="daily-score">{today.correct} av {today.total} rätt</p>
             <ShareButton result={today} onDark />
-            <p className="daily-next">Klart för idag. Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</p>
+            <p className="daily-next">Klart för idag. Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</p>
+            <Pic picture={{ ...mascot('sover'), label: '' }} width={120} className="daily-pic" />
           </>
         ) : started !== null ? (
           <>
-            <p className="daily-info" data-testid="daily-paused">{pausedText(started)}</p>
-            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Fortsätt dagens pussel</button>
+            <p className="daily-info" data-testid="daily-paused">{pausedText(started, items.length)}</p>
+            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Fortsätt dagens pass</button>
           </>
         ) : (
           <>
-            <p className="daily-info">8 frågor, en från varje del av högskoleprovet. Samma för alla i dag.</p>
-            <p className="daily-info soft">{dailyDifficultyLabel(dayKey)} · cirka 10 minuter</p>
-            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Spela dagens pussel</button>
+            <p className="daily-info">{passLengthText(items)}. Samma frågor för alla i dag.</p>
+            {!isNew && <p className="daily-info soft">{dailyDifficultyLabel(dayKey)}</p>}
+            <button className="daily-play" onClick={onDaily} data-testid="daily-play">Starta dagens pass</button>
           </>
         )}
-        {!isNew && <p className="freezes soft" data-testid="freezes">Streakfrysar kvar den här månaden: {freezes}</p>}
       </section>
 
       <div className="home-info">
-      {isNew ? (
-        <section className="how" data-testid="how-it-works">
-          <h2>Så funkar det</h2>
-          <ol>{HOW_IT_WORKS.map((t) => <li key={t}>{t}</li>)}</ol>
+        <section className="orange-card">
+          <OrangeStatus player={player} width={112} />
+          {!isNew && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
+          {extras && <p className="extras" data-testid="extras">{player.xp} XP · fridagar kvar den här månaden: <span data-testid="freezes">{freezes}</span></p>}
         </section>
-      ) : (
-        <div className="stats">
-          <div className="stat"><b>{days}</b><span>{days === 1 ? 'dag i rad' : 'dagar i rad'}</span></div>
-          <div className="stat"><b>{Object.keys(player.daily).length}</b><span>dagspussel</span></div>
-          <div className="stat"><b>{player.xp}</b><span>XP</span></div>
-        </div>
-      )}
-      {!isNew && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
+        {!isNew && (
+          <button className="clock-switch" role="switch" aria-checked={player.timed} onClick={() => onTimed(!player.timed)} data-testid="clock-switch">
+            <span><b>{CLOCK.title}</b><small>{player.timed ? CLOCK.on : CLOCK.off}</small></span>
+            <span className="knob" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
       <div className="home-train" id="trana">
       <h2 className="section-title">Träna en del i taget</h2>
-      <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>
+      <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
       </div>
       <div className="home-more">
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
-      <Strategy player={player} />
+      {extras && <Strategy player={player} />}
       </div>
       </div>
       <p className="footer">
-        Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+        Uppgifterna är skrivna för Klyftig och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
       <a className="privacy-link" href={PRIVACY_URL} data-testid="privacy-link">{PRIVACY_LINK}</a>
     </main>
@@ -148,7 +169,7 @@ function Strategy({ player }: { player: PlayerState }) {
   );
 }
 
-/** Tidigare dagars pussel. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
+/** Tidigare dagars pass. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
 function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
   const days = archiveDays(dayKey);
   if (days.length === 0) return null;

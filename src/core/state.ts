@@ -22,6 +22,10 @@ export function initialState(): PlayerState {
     archive: {},
     strategy: { errors: {}, unlocked: [] },
     history: {},
+    orange: { parts: [], whole: 0 },
+    trialDone: false,
+    goal: null,
+    timed: false,
   };
 }
 
@@ -61,10 +65,30 @@ export function finishSession(state: PlayerState, summary: SessionSummary, now: 
   const playedDays = state.playedDays.includes(today) ? state.playedDays : [...state.playedDays, today];
   return recordHistory({
     ...state,
+    trialDone: true,
     xp: state.xp + summary.xp,
     playedDays,
     bestCombo: Math.max(state.bestCombo, summary.bestCombo),
   }, now);
+}
+
+// ---------- Apelsinen ----------
+
+/**
+ * Varje del som tränas fyller en klyfta. När alla åtta är fyllda är apelsinen hel.
+ * Den visas hel tills nästa del tränas; då börjar en ny.
+ */
+export function fillOrange(state: PlayerState, trained: readonly Delprov[]): PlayerState {
+  if (trained.length === 0) return state;
+  const start = state.orange.parts.length >= DELPROV.length ? [] : state.orange.parts;
+  const parts = DELPROV.filter((d) => start.includes(d) || trained.includes(d));
+  const whole = state.orange.whole + (parts.length === DELPROV.length ? 1 : 0);
+  return { ...state, orange: { parts, whole } };
+}
+
+/** Räkning av XP, stjärnor, kombo och strategikort visas först när spelaren har kommit i gång. */
+export function showExtras(state: PlayerState): boolean {
+  return state.playedDays.length >= 3;
 }
 
 // ---------- Din utveckling ----------
@@ -99,7 +123,7 @@ export function finishDaily(
   // Redan avslutat (t.ex. i en annan flik): ge inte XP en gång till.
   if (existing) return { state: { ...state, dailyProgress: null }, result: existing };
   const result = dailyResult(dayKey, records);
-  const base = finishSession(state, summary, now);
+  const base = fillOrange(finishSession(state, summary, now), records.map((r) => r.delprov));
   return { state: { ...base, daily: { ...state.daily, [dayKey]: result }, dailyProgress: null }, result };
 }
 
@@ -258,7 +282,7 @@ export function finishArchive(
   now: number,
 ): { state: PlayerState; result: DailyResult } {
   const result = state.archive[dayKey] ?? dailyResult(dayKey, records);
-  const base = finishSession(state, summary, now);
+  const base = fillOrange(finishSession(state, summary, now), records.map((r) => r.delprov));
   return { state: { ...base, archive: { ...state.archive, [dayKey]: result } }, result };
 }
 
@@ -290,6 +314,11 @@ export function parseState(raw: string | null | undefined): PlayerState {
       archive: { ...(parsed.archive ?? {}) },
       strategy: { errors: { ...(parsed.strategy?.errors ?? {}) }, unlocked: [...(parsed.strategy?.unlocked ?? [])] },
       history: parsed.history && typeof parsed.history === 'object' ? { ...parsed.history } : {},
+      orange: { parts: DELPROV.filter((d) => parsed.orange?.parts?.includes(d)), whole: parsed.orange?.whole ?? 0 },
+      // Sparningar från före 28 december 2026: den som redan har spelat behöver inte prova på, och behåller klockan.
+      trialDone: parsed.trialDone ?? ((parsed.xp ?? 0) > 0 || Object.keys(parsed.daily ?? {}).length > 0),
+      goal: parsed.goal ?? null,
+      timed: parsed.timed ?? (parsed.tipCounts?.pace ?? 0) > 0,
     } as PlayerState;
   } catch {
     return initialState();

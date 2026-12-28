@@ -13,7 +13,7 @@ export function ShareButton({ result, color }: { result: DailyResult; color?: st
       onPress={() => Share.share({ message: shareText(result) }).catch(() => {})}
       style={({ pressed }) => [{ marginTop: space(2), borderWidth: 1.5, borderColor: c, borderRadius: 14, paddingVertical: space(3), alignItems: 'center', minHeight: 48, justifyContent: 'center' }, pressed && { opacity: 0.8 }]}
     >
-      <Text style={{ fontWeight: '700', fontSize: 16, color: c }}>Dela resultatet</Text>
+      <Text style={{ fontWeight: '700', fontSize: 16, color: c }}>Utmana någon med samma pass</Text>
     </Pressable>
   );
 }

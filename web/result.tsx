@@ -1,10 +1,12 @@
 // Resultatskärmar och delning i webbversionen.
 import React, { useState } from 'react';
-import { dailyStreak, formatDuration, masteryProgress, shareText, type DailyResult, type Delprov } from '../src/core';
-import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, resultHeadline, weakestDelprov } from '../src/game/copy';
+import { dailyStreak, DELPROV, masteryProgress, shareText, showExtras, suggestDelprov, type DailyResult, type Delprov, type Goal, type PlayerState } from '../src/core';
+import { orange } from '../src/game/art';
+import { goalOptions } from '../src/game/exam';
+import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, orangeText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../src/game/copy';
 import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
-import { Meter, Squares, SquaresLegend, useNow } from './ui';
+import { Guide, Meter, Pic, Squares, SquaresLegend, useNow } from './ui';
 
 /** Dela med telefonens delningsmeny om den finns, annars kopiera texten. */
 export function ShareButton({ result, onDark = false }: { result: DailyResult; onDark?: boolean }) {
@@ -30,7 +32,7 @@ export function ShareButton({ result, onDark = false }: { result: DailyResult; o
   return (
     <>
       <button className={onDark ? 'share on-dark' : 'share'} onClick={share} data-testid="share">
-        {state === 'copied' ? 'Kopierat! Klistra in i en chatt' : 'Dela resultatet'}
+        {state === 'copied' ? 'Kopierat! Klistra in i en chatt' : 'Utmana någon med samma pass'}
       </button>
       {state === 'manual' && (
         <textarea className="share-text" readOnly value={text} rows={3} onFocus={(e) => e.currentTarget.select()} autoFocus data-testid="share-text" />
@@ -39,30 +41,74 @@ export function ShareButton({ result, onDark = false }: { result: DailyResult; o
   );
 }
 
+/** Apelsinen med en rad om hur långt spelaren har kommit. */
+export function OrangeStatus({ player, width = 132 }: { player: PlayerState; width?: number }) {
+  const { parts, whole } = player.orange;
+  return (
+    <div className="orange-status" data-testid="orange">
+      <Pic picture={orange(DELPROV.map((d) => parts.includes(d)))} width={width} />
+      <p>{orangeText(parts.length, whole)}</p>
+    </div>
+  );
+}
+
 export function DailyResultScreen({ result, onHome, onPractice }: { result: SessionResult; onHome: () => void; onPractice: (d: Delprov) => void }) {
   const now = useNow(30000);
+  const p = result.player;
   const d = result.daily!.result;
-  const weakest = weakestDelprov(result.records);
-  const days = dailyStreak(Object.keys(result.player.daily), result.daily!.dayKey, result.player.frozenDays);
+  const advice = suggestDelprov(p);
+  const days = dailyStreak(Object.keys(p.daily), result.daily!.dayKey, p.frozenDays);
+  const extras = showExtras(p);
+  const fullOrange = p.orange.parts.length === DELPROV.length;
   return (
     <main className="screen result" data-testid="result">
-      <span className="eyebrow">Dagens pussel #{d.number}</span>
-      <h2 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h2>
+      <span className="eyebrow">Dagens pass #{d.number}</span>
+      <h1 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h1>
       <Squares grid={d.grid} size={34} />
-      <SquaresLegend />
-      <div className="grid">
-        <div className="stat"><b>{formatDuration(d.timeMs)}</b><span>tid</span></div>
-        <div className="stat"><b data-testid="result-streak">{days}</b><span>{days === 1 ? 'dag i rad' : 'dagar i rad'}</span></div>
-      </div>
+      <SquaresLegend timed={p.timed} />
+      <Guide mood={fullOrange ? 'oj' : d.correct * 2 >= d.total ? 'glad' : 'fundersam'}>{passBubble(d.correct, d.total)}</Guide>
+      <OrangeStatus player={p} />
+      <p className="days"><b data-testid="result-streak">{days}</b> {days === 1 ? 'dag i rad' : 'dagar i rad'}</p>
       <ShareButton result={d} />
-      <p className="next-line">{nextPuzzleText(result.daily!.dayKey, now)} · +{result.summary.xp} XP</p>
-      <NewCards cards={result.newCards} />
-      {weakest ? (
-        <button className="primary" onClick={() => onPractice(weakest)}>Träna {DELPROV_INFO[weakest].title.toLowerCase()}</button>
-      ) : (
-        <button className="primary" onClick={onHome}>Träna en del i taget</button>
-      )}
+      {extras && <NewCards cards={result.newCards} />}
+      {advice && <button className="primary" onClick={() => onPractice(advice)}>Träna {DELPROV_INFO[advice].title.toLowerCase()}</button>}
       <button className="ghost wide" onClick={onHome}>Klart för idag</button>
+      <p className="next-line">{nextPuzzleText(result.daily!.dayKey, now)}{extras ? ` · +${result.summary.xp} XP` : ''}</p>
+    </main>
+  );
+}
+
+/** Efter "prova på": första vinsten, sedan en enda fråga om varför man tränar. */
+export function TrialResult({ correct, total, player, today, onGoal, onDaily, onHome }: {
+  correct: number;
+  total: number;
+  player: PlayerState;
+  today: string;
+  onGoal: (g: Goal) => void;
+  onDaily: () => void;
+  onHome: () => void;
+}) {
+  return (
+    <main className="screen result" data-testid="trial-result">
+      <h1 className="headline" data-testid="score">{trialHeadline(correct, total)}</h1>
+      <div className="orange-status" data-testid="orange">
+        <Pic picture={orange(DELPROV.map((d) => player.orange.parts.includes(d)))} width={168} />
+        <p>Du har provat tre av högskoleprovets åtta delar. Varje del du tränar fyller en klyfta.</p>
+      </div>
+      {player.goal === null ? (
+        <>
+          <Guide mood="fundersam">{TRIAL.why}</Guide>
+          <div className="goals" role="group" aria-label={TRIAL.why}>
+            {goalOptions(today).map((o) => <button key={o.goal} className="option idle" onClick={() => onGoal(o.goal)} data-testid={`goal-${o.goal}`}>{o.label}</button>)}
+          </div>
+        </>
+      ) : (
+        <>
+          <Guide>{TRIAL.ready}</Guide>
+          <button className="primary" onClick={onDaily} data-testid="trial-daily" autoFocus>{TRIAL.start}</button>
+          <button className="ghost wide" onClick={onHome}>Till startsidan</button>
+        </>
+      )}
     </main>
   );
 }
@@ -73,14 +119,14 @@ export function ArchiveResult({ result, onHome }: { result: SessionResult; onHom
   const d = a.result;
   return (
     <main className="screen result" data-testid="result">
-      <span className="eyebrow">Pussel #{d.number} · {dayLabel(a.dayKey)}</span>
-      <h2 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h2>
+      <span className="eyebrow">Pass #{d.number} · {dayLabel(a.dayKey)}</span>
+      <h1 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h1>
       <Squares grid={d.grid} size={34} />
-      <SquaresLegend />
+      <SquaresLegend timed={result.player.timed} />
       <p className="center muted" data-testid="archive-note">{ARCHIVE_NOTE}</p>
+      <OrangeStatus player={result.player} />
       <ShareButton result={d} />
-      <p className="next-line">{formatDuration(d.timeMs)} · +{result.summary.xp} XP</p>
-      <NewCards cards={result.newCards} />
+      {showExtras(result.player) && <NewCards cards={result.newCards} />}
       <button className="primary" onClick={onHome}>Till startsidan</button>
     </main>
   );
@@ -92,13 +138,14 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
   const before = masteryProgress(result.ratingBefore[d]);
   const after = masteryProgress(result.ratingAfter[d]);
   const levelUp = after.name !== before.name;
+  const extras = showExtras(result.player);
   return (
     <main className="screen result" data-testid="result">
       <span className="eyebrow">{DELPROV_INFO[d].title}</span>
-      <div className="stars" aria-label={`${s.stars} av 3 stjärnor`}>
+      {extras && <div className="stars" aria-label={`${s.stars} av 3 stjärnor`}>
         {[0, 1, 2].map((i) => <span key={i} className={i < s.stars ? 'star on' : 'star'}>★</span>)}
-      </div>
-      <h2 className="headline">{resultHeadline(s)}</h2>
+      </div>}
+      <h1 className="headline">{resultHeadline(s)}</h1>
       <p className="big-score" data-testid="score">{s.correct}/{s.total}</p>
       <p className="center muted">rätt</p>
       <div className="infobox">
@@ -107,10 +154,11 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
           <Meter value={after.progress} label={`Nivå: ${after.name}`} />
           {after.nextName && <span className="muted small-text">{after.nextName}</span>}
         </span>
-        {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten.{s.stars === 2 ? ' Snabbhet ger den tredje stjärnan.' : ''}</span>}
+        {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten.{extras && s.stars === 2 ? ' Snabbhet ger den tredje stjärnan.' : ''}</span>}
       </div>
-      <p className="next-line">+{s.xp} XP</p>
-      <NewCards cards={result.newCards} />
+      <OrangeStatus player={result.player} />
+      {extras && <p className="next-line">+{s.xp} XP</p>}
+      {extras && <NewCards cards={result.newCards} />}
       <button className="primary" onClick={onAgain}>Spela ett pass till</button>
       <button className="ghost wide" onClick={onHome}>Klart för nu</button>
     </main>

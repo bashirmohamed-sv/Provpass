@@ -1,4 +1,4 @@
-# Låt en agent bygga vidare på Provpass
+# Låt en agent bygga vidare på Klyftig
 
 Den här guiden kräver ingen programmering. Det tar cirka 20 minuter. Därefter arbetar en agent med appen varje natt, och du ser resultatet på en webbadress.
 
@@ -36,7 +36,7 @@ GitHub Pages för privata arkiv kräver ett betalt GitHub-konto. Alternativet ä
 ### Instruktion att klistra in
 
 ```
-Du arbetar med appen Provpass i det här arkivet. Ägaren är inte utvecklare och granskar inte koden, så du ansvarar själv för kvaliteten.
+Du arbetar med appen Klyftig i det här arkivet. Ägaren är inte utvecklare och granskar inte koden, så du ansvarar själv för kvaliteten.
 
 1. Läs CLAUDE.md och följ den noga.
 2. Kör npm install och npx playwright install --with-deps chromium.

@@ -14,7 +14,7 @@ import {
 import { ALL_ITEMS } from './content';
 import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionProgress, type SessionResult } from './useSession';
 
-// Flödet för Dagens HP som delas av webb och app: starta eller återuppta,
+// Flödet för dagens pass som delas av webb och app: starta eller återuppta,
 // spara efter varje fråga, och avsluta direkt om alla frågor redan är besvarade.
 
 export interface DailyStart {
@@ -28,14 +28,14 @@ export interface DailyStart {
   outcome: SessionOutcome | null;
 }
 
-/** Uppgifterna i ett tidigare dagars pussel (samma som alla fick den dagen). */
-export function archiveItems(dayKey: string): Item[] {
+/** Uppgifterna i en dags pass, i dag eller tidigare (samma som alla fick den dagen). */
+export function passItems(dayKey: string): Item[] {
   return selectDaily(ALL_ITEMS, dayKey);
 }
 
 export function startDaily(player: PlayerState, now = Date.now()): DailyStart {
   const dayKey = puzzleDay(now);
-  const items = selectDaily(ALL_ITEMS, dayKey);
+  const items = passItems(dayKey);
   const resumed = resumeDaily(refreshForDay(player, dayKey), dayKey, items, now);
   const done = resumed.records.length >= items.length;
   return {

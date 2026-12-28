@@ -167,6 +167,8 @@ export interface AnswerRecord {
   /** Svarstid i millisekunder. Vid tidsgräns = hela tiden. */
   timeMs: number;
   timedOut: boolean;
+  /** Satt när spelaren tränade utan klocka: svaret räknas då aldrig som långsamt. */
+  untimed?: boolean;
   /** Tidpunkt (ms sedan epoch). */
   at: number;
 }
@@ -212,7 +214,17 @@ export interface PlayerState {
    * Används av skärmen "Din utveckling". Äldre dagar än HISTORY_KEEP_DAYS rensas.
    */
   history: Record<string, Partial<Record<Delprov, number>>>;
+  /** Apelsinen: delar som har tränats sedan den förra blev hel, och antal hela apelsiner. */
+  orange: { parts: Delprov[]; whole: number };
+  /** Har spelat eller hoppat över "prova på" (tre lätta frågor). */
+  trialDone: boolean;
+  /** Varför spelaren tränar: nästa högskoleprov, ett senare prov eller bara för skoj. */
+  goal: Goal | null;
+  /** Klockan i provtakt. Av tills spelaren slår på den. */
+  timed: boolean;
 }
+
+export type Goal = 'next' | 'later' | 'fun';
 
 export interface DailyProgress {
   dayKey: string;

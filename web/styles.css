@@ -1,4 +1,4 @@
-/* Provpass – webbversionen.
+/* Klyftig – webbversionen.
    Färgerna sätts som CSS-variabler från src/game/theme.ts (ljust och mörkt läge),
    så de finns inte här. Regler: docs/DESIGN.md. Minsta textstorlek 12 px. */
 
@@ -38,10 +38,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .daily-play { margin-top: 10px; background: var(--surface); color: var(--accent-text); border: 0; border-radius: 16px; padding: 15px; font-weight: 800; font-size: 1.0625rem; min-height: 52px; }
 .daily-score { margin: 4px 0 0; font-weight: 700; }
 .daily-next { margin: 4px 0 0; font-size: 0.875rem; }
-.freezes { margin: 8px 0 0; font-size: 0.75rem; }
-.how { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin-bottom: 8px; }
-.how h2 { font-size: 1.0625rem; margin: 0 0 6px; }
-.how ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9375rem; }
 .stats, .grid { display: grid; gap: 10px; }
 .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -196,10 +192,6 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
 .example { background: var(--bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
 .example p { margin: 0 0 2px; }
 .nog-options { margin: 0 0 4px; padding-left: 18px; font-size: 0.875rem; }
-.tip-screen { justify-content: center; text-align: center; gap: 8px; }
-.tip-screen h1 { font-size: 1.5rem; margin: 0; }
-.tip-screen p { font-size: 1rem; line-height: 1.55; margin: 0 0 8px; }
-.tip-icon { font-size: 3rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .clock-fill, .sheet, .draw .check-path { transition: none; animation: none; stroke-dashoffset: 0; }
@@ -236,6 +228,45 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
 .progress-summary { margin: 2px 0 6px; font-size: 0.9375rem; }
 .progress-item svg { width: 100%; height: auto; display: block; }
 
+/* ---------- Klyftan, apelsinen och den nya starten ---------- */
+.home .brand { display: flex; align-items: center; gap: 10px; }
+.guide { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.guide svg { flex: none; }
+.bubble { position: relative; margin: 0; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 12px 16px; font-weight: 700; font-size: 1rem; line-height: 1.35; }
+.trial { background: var(--accent); color: var(--on-accent); border-radius: 24px; padding: 20px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; }
+.trial > div { flex: 1; min-width: 0; }
+.trial h2 { margin: 0 0 4px; font-size: 1.375rem; font-weight: 900; line-height: 1.2; }
+.trial p { margin: 0; }
+.trial .primary { background: var(--surface); color: var(--accent-text); font-weight: 800; }
+.trial-pic { width: 120px; height: auto; flex: none; color: var(--ink); }
+@media (max-width: 24em) { .trial { flex-direction: column; align-items: flex-start; } }
+.daily { position: relative; }
+.daily.quiet { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.daily.quiet .daily-play { background: transparent; border: 1.5px solid var(--accent-text); }
+.daily-pic { color: var(--on-daily-done); align-self: flex-end; margin-top: 4px; }
+.orange-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+.orange-status { display: flex; align-items: center; gap: 16px; }
+.orange-status svg { flex: none; }
+.orange-status p { margin: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+.orange-card .progress-open { margin-top: 14px; }
+.extras { margin: 12px 0 0; font-size: 0.8125rem; color: var(--muted); }
+.clock-switch { width: 100%; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; }
+.clock-switch b { display: block; font-size: 1rem; }
+.clock-switch small { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--muted); line-height: 1.4; }
+.knob { flex: none; width: 48px; height: 28px; border-radius: 999px; border: 2px solid var(--border); background: var(--track); position: relative; }
+.knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--border); transition: transform .15s; }
+.clock-switch[aria-checked=true] .knob { background: var(--accent); border-color: var(--accent); }
+.clock-switch[aria-checked=true] .knob::after { transform: translateX(20px); background: var(--on-accent); }
+.no-clock { width: 60px; }
+.result .guide { justify-content: center; }
+.result .orange-status { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
+[data-testid=trial-result] .orange-status { flex-direction: column; text-align: center; background: none; border: 0; padding: 0; }
+.result .headline { font-size: 1.75rem; font-weight: 900; }
+.days { text-align: center; margin: 0; font-weight: 700; }
+.goals { display: flex; flex-direction: column; gap: 8px; }
+.goals .option { font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { .knob::after { transition: none; } }
+
 /* Bara på smal eller bred skärm */
 .wide-only, .key-hint { display: none; }
 
@@ -264,16 +295,21 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
   .site .home .brand, .home .brand { font-size: 2.5rem; margin: 0 0 6px; letter-spacing: -.02em; }
   .home .sub { font-size: 1.125rem; margin-bottom: 28px; }
   .home-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px 32px; align-items: start; }
-  .home-grid > .daily, .home-info { margin: 0; height: 100%; }
+  .home-grid > .daily { margin: 0; height: 100%; min-height: 240px; }
   .daily { padding: 28px 32px; border-radius: 18px; }
   .daily-title { font-size: 1.75rem; }
   .daily-info { font-size: 1.0625rem; }
   .daily-info.soft { margin-bottom: 14px; }
   .daily-play { align-self: flex-start; padding: 14px 28px; margin-top: auto; border-radius: 14px; }
   .daily .share { width: auto; align-self: flex-start; padding: 12px 24px; }
-  .how { height: 100%; margin: 0; padding: 24px; border-radius: 18px; }
-  .how h2 { font-size: 1.1875rem; margin-bottom: 10px; }
-  .home .stat { padding: 16px; }
+  .trial { padding: 28px 36px; gap: 32px; border-radius: 18px; margin-bottom: 32px; }
+  .trial h2 { font-size: 1.75rem; }
+  .trial-pic { width: 170px; }
+  .daily-pic { position: absolute; right: 28px; bottom: 20px; width: 150px; height: auto; }
+  .home-info { display: flex; flex-direction: column; gap: 12px; }
+  .orange-card { flex: 1; padding: 20px; border-radius: 18px; }
+  .clock-switch { margin: 0; border-radius: 18px; }
+  .goals .option { max-width: 420px; width: 100%; align-self: center; }
   .section-title { font-size: 1.5rem; margin-top: 0; }
   .section-intro { font-size: 1rem; margin-bottom: 12px; }
   .group-title { font-size: 1rem; color: var(--ink); margin: 20px 0 10px; }
@@ -329,7 +365,6 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
   .headline { font-size: 2rem; }
   .result .share { width: auto; min-width: 200px; align-self: center; padding: 12px 24px; }
   .result .infobox { font-size: 1rem; }
-  .tip-screen { max-width: 560px; }
   dialog.modal-backdrop { align-items: center; }
   .modal { max-width: 560px; padding: 28px 32px; border-radius: 18px; }
 

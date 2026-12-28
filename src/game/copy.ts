@@ -1,4 +1,4 @@
-import { nextReleaseAt, puzzleDay, WEEKDAY_NAMES, weekday, type Delprov, type SessionKind, type SessionSummary } from '../core';
+import { nextReleaseAt, PACE_SECONDS, puzzleDay, WEEKDAY_NAMES, weekday, type Delprov, type SessionKind, type SessionSummary } from '../core';
 
 // Texter som delas mellan plattformarna. Tonen följer designdokumentet:
 // saklig, uppmuntrande, aldrig skuldbeläggande.
@@ -20,7 +20,7 @@ export const DELPROV_INFO: Record<Delprov, { title: string; how: string; officia
 };
 
 export function sessionTitle(kind: SessionKind): string {
-  return kind === 'DAILY' ? 'Dagens HP' : DELPROV_INFO[kind].title;
+  return kind === 'DAILY' ? 'Dagens pass' : DELPROV_INFO[kind].title;
 }
 
 export function resultHeadline(s: SessionSummary): string {
@@ -38,7 +38,7 @@ export function ratingDeltaText(before: number, after: number): string {
   return '±0';
 }
 
-/** Hur svårt dagens pussel är, utifrån veckodagen. */
+/** Hur svårt dagens pass är, utifrån veckodagen. */
 export function dailyDifficultyLabel(dayKey: string): string {
   const wd = weekday(dayKey);
   const level = wd === 1 ? 'lätt' : wd === 2 || wd === 3 ? 'medel' : wd === 4 ? 'svår' : wd === 5 ? 'veckans svåraste' : 'blandad';
@@ -53,21 +53,10 @@ export function countdownText(ms: number): string {
   return h > 0 ? `${h} h ${m} min` : `${m} min`;
 }
 
-/** Raden om nästa pussel på resultatskärmen. Ett pussel som avslutas efter kl. 06 har redan en efterträdare. */
+/** Raden om nästa pass på resultatskärmen. Ett pass som avslutas efter kl. 06 har redan en efterträdare. */
 export function nextPuzzleText(playedDay: string, now: number): string {
-  return puzzleDay(now) === playedDay ? `Nytt pussel om ${countdownText(nextReleaseAt(now) - now)}` : 'Ett nytt pussel finns nu';
+  return puzzleDay(now) === playedDay ? `Nytt pass om ${countdownText(nextReleaseAt(now) - now)}` : 'Ett nytt pass finns nu';
 }
-
-/** Delprovet där spelaren tappade flest uppgifter i passet, för ett träningsförslag. */
-export function weakestDelprov(records: { delprov: Delprov; correct: boolean }[]): Delprov | null {
-  const misses = new Map<Delprov, number>();
-  for (const r of records) if (!r.correct) misses.set(r.delprov, (misses.get(r.delprov) ?? 0) + 1);
-  let best: Delprov | null = null;
-  for (const [d, n] of misses) if (best === null || n > misses.get(best)!) best = d;
-  return best;
-}
-
-export const GRID_LEGEND = 'Bock = rätt i provtakt · Klocka = rätt men långsamt · Kryss = fel';
 
 const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 
@@ -76,20 +65,20 @@ function dayName(dayKey: string): string {
   return `${d} ${MONTHS[m - 1]}`;
 }
 
-/** Besked när en streakfrys har räddat streaken. */
+/** Besked när en fridag har räddat dagarna i rad (kallas streakfrys i koden). */
 export function freezeNoticeText(days: string[], left: number): string {
   const missed = days.length === 1
-    ? `Du missade pusslet ${dayName(days[0])}, men en streakfrys räddade din streak.`
-    : `Du missade pusslen ${days.slice(0, -1).map(dayName).join(', ')} och ${dayName(days[days.length - 1])}, men ${days.length} streakfrysar räddade din streak.`;
-  return `${missed} Frysar kvar den här månaden: ${left}.`;
+    ? `Du missade passet ${dayName(days[0])}, men en fridag räddade dina dagar i rad.`
+    : `Du missade passen ${days.slice(0, -1).map(dayName).join(', ')} och ${dayName(days[days.length - 1])}, men ${days.length} fridagar räddade dina dagar i rad.`;
+  return `${missed} Fridagar kvar den här månaden: ${left}.`;
 }
 
-/** Text på startsidan när dagens pussel är pausat. */
-export function pausedText(answered: number): string {
-  return `Pausat: ${answered} av 8 besvarade. Du kan fortsätta fram till kl. 06.`;
+/** Text på startsidan när dagens pass är pausat. */
+export function pausedText(answered: number, total: number): string {
+  return `Pausat: ${answered} av ${total} besvarade. Du kan fortsätta fram till kl. 06.`;
 }
 
-/** Text i rutan som visas när man pausar Dagens HP. */
+/** Text i rutan som visas när man pausar dagens pass. */
 export function pauseText(betweenQuestions: boolean): string {
   return betweenQuestions
     ? 'Dina svar är sparade. Du kan fortsätta där du slutade fram till kl. 06.'
@@ -98,23 +87,64 @@ export function pauseText(betweenQuestions: boolean): string {
 
 // ---------- Förklaringar för nya spelare ----------
 
-/** Visas innan första frågan någonsin: vad klockan betyder. */
-export const PACE_TIP = {
-  title: 'Klockan visar provtakten',
-  body: 'Varje fråga har lika lång tid som på det riktiga provet, till exempel 18 sekunder för ett ord och en minut för ett mattetal. När tiden är slut får du svara ändå. Ett rätt svar räknas då som "rätt men långsamt". På det riktiga provet kostar det inget att gissa.',
-  button: 'Jag förstår, starta',
+/** Klockan är av från början. Spelaren slår på den själv på startsidan. */
+export const CLOCK = {
+  title: 'Klocka i provtakt',
+  off: 'Av. Slå på den när du vill öva i samma takt som på provet.',
+  on: 'På. Du ser hur lång tid du har per fråga på provet, till exempel 18 sekunder för ett ord. Du får alltid svara klart.',
 };
 
 /** Integritetssidan på den publicerade webbplatsen. Länkas från startsidan i webb och app (krävs av appbutikerna). */
 export const PRIVACY_URL = 'https://bashirmohamed-sv.github.io/Provpass/integritet.html';
 export const PRIVACY_LINK = 'Integritet: inga uppgifter samlas in';
 
-/** "Så funkar det" på startsidan tills första Dagens HP är spelat. */
-export const HOW_IT_WORKS = [
-  'Spela dagens pussel: 8 frågor, en från varje del av högskoleprovet. Det ger också din startnivå i varje del.',
-  'Träna sedan den del du tycker är svårast, fem minuter i taget.',
-  'Spela varje dag så växer din streak och din nivå i varje del.',
-];
+// ---------- Första mötet ----------
+
+/** Det enda löftet. Samma ord på hemsidan, i spelet och i butikerna. */
+export const PROMISE = 'Träna till högskoleprovet, fem minuter om dagen';
+/** En mening för den som inte känner till provet. */
+export const WHAT_IS_IT = 'Med ett bra resultat på högskoleprovet kan du komma in på universitet och högskola utan toppbetyg.';
+
+/** Prova på: tre lätta frågor utan klocka. */
+export const TRIAL = {
+  title: 'Prova på',
+  bubble: 'Klarar du det här ordet?',
+  cardTitle: 'Prova på: tre snabba frågor',
+  cardText: 'Tar en minut. Ingen klocka.',
+  cardButton: 'Starta',
+  skip: 'Hoppa över',
+  why: 'Varför tränar du?',
+  ready: 'Bra! Då kör vi dagens pass.',
+  start: 'Starta dagens pass',
+};
+
+export function trialHeadline(correct: number, total: number): string {
+  if (correct === total) return `${correct} av ${total} rätt! Klyftigt.`;
+  if (correct === 0) return 'Nu vet du hur det går till.';
+  return `${correct} av ${total} rätt!`;
+}
+
+/** Vad figuren säger efter dagens pass. Högst tolv ord, aldrig skuld. */
+export function passBubble(correct: number, total: number): string {
+  if (correct === total) return 'Alla rätt! Nu är du klyftigast hemma.';
+  if (correct === 0) return 'Tufft pass. Det du missade kommer tillbaka när du tränar.';
+  if (correct * 2 >= total) return 'Snyggt! Det du missade kommer tillbaka när du tränar.';
+  return 'Svåra frågor i dag. De kommer tillbaka när du tränar.';
+}
+
+/** Raden vid apelsinen. */
+export function orangeText(parts: number, whole: number): string {
+  if (parts >= 8) return whole === 1 ? 'Din första hela apelsin! Du har tränat alla åtta delar.' : `Hel apelsin nummer ${whole}! Du har tränat alla åtta delar igen.`;
+  if (parts === 0) return 'Varje del du tränar fyller en klyfta.';
+  const left = 8 - parts;
+  return `${parts} av 8 delar tränade. ${left === 1 ? 'En klyfta' : `${left} klyftor`} kvar till en hel apelsin.`;
+}
+
+/** "4 frågor · cirka 4 minuter" */
+export function passLengthText(items: readonly { delprov: Delprov }[]): string {
+  const min = Math.max(1, Math.round(items.reduce((s, i) => s + PACE_SECONDS[i.delprov], 0) / 60));
+  return `${items.length} frågor · cirka ${min} minuter`;
+}
 
 /** Förklaring av NOG-alternativen med ett löst exempel. Visas automatiskt de tre första gångerna. */
 export const NOG_HELP = {
@@ -142,9 +172,9 @@ export const ANSWER_LABELS = { correct: 'Rätt svar', yours: 'Ditt svar' };
 
 // ---------- Arkiv ----------
 
-export const ARCHIVE_TITLE = 'Tidigare pussel';
-export const ARCHIVE_INTRO = 'Missade du en dag? Spela den i efterhand. Det ger XP men räknas inte i streaken.';
-export const ARCHIVE_NOTE = 'Spelat i efterhand. Räknas inte i streaken.';
+export const ARCHIVE_TITLE = 'Tidigare pass';
+export const ARCHIVE_INTRO = 'Missade du en dag? Spela den i efterhand. Det räknas inte som en dag i rad.';
+export const ARCHIVE_NOTE = 'Spelat i efterhand. Räknas inte som en dag i rad.';
 
 const WEEKDAYS = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
 

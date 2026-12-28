@@ -9,13 +9,13 @@ import { Clock, DrawCheck, GhostButton, Icon, PrimaryButton, ProgressDots, useSt
 import { feedback } from '../feedback';
 import { radius, space, usePalette, type Palette } from '../theme';
 
-// Ett pass: träning i ett delprov eller dagens pussel (blandat).
+// Ett pass: träning i ett delprov eller dagens pass (blandat).
 // Samma upplägg som webben: klocka, punkter för förloppet och en panel längst ned efter svaret.
 
 /** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
 const ORD_AUTO_NEXT_MS = 2500;
 
-export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, onTipShown }: {
+export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, quitLabel, timed, extras, intro, onTipShown }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
@@ -23,12 +23,19 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
   onQuit: () => void;
   initialRecords?: AnswerRecord[];
   onProgress?: (e: SessionProgress) => void;
-  /** Dagens pussel: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
+  quitLabel?: string;
+  /** Klocka i provtakt. Av tills spelaren slår på den. */
+  timed: boolean;
+  /** Visa kombo (först när spelaren har kommit i gång). */
+  extras: boolean;
+  /** Visas ovanför första frågan (första gången appen öppnas). */
+  intro?: React.ReactNode;
+  /** Dagens pass: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
   confirmQuit?: boolean;
   onTipShown: (tip: string) => void;
 }) {
   const st = useStyles(makeStyles);
-  const s = useSession({ source, player, onFinish, initialRecords, onProgress });
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress, timed });
   const answered = s.phase === 'feedback';
   const [asking, setAsking] = useState(false);
   const [help, setHelp] = useState(false);
@@ -54,7 +61,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
     else feedback.wrong();
     AccessibilityInfo.announceForAccessibility(verdictText(!!s.lastCorrect, s.lastSlow));
   }, [answered, s.lastCorrect, s.lastSlow]);
-  const overtime = !answered && s.remainingMs <= 0;
+  const overtime = timed && !answered && s.remainingMs <= 0;
   useEffect(() => {
     if (overtime) AccessibilityInfo.announceForAccessibility(OVERTIME_NOTICE);
   }, [overtime]);
@@ -91,15 +98,15 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
   }, [answered, viewH]);
 
   if (!s.item) return null;
-  const showCombo = s.combo >= 2 && s.item.delprov === 'ORD';
+  const showCombo = extras && s.combo >= 2 && s.item.delprov === 'ORD';
   const promptAbs = contentTop.current + promptY.current;
 
   return (
     <View style={st.screen}>
       <View style={st.top}>
-        <GhostButton label={confirmQuit ? 'Pausa' : 'Avsluta'} onPress={quit} />
+        <GhostButton label={quitLabel ?? (confirmQuit ? 'Pausa' : 'Avsluta')} onPress={quit} />
         <Text style={st.title} numberOfLines={1}>{title}</Text>
-        <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} />
+        {timed ? <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} /> : <View style={{ width: 60 }} />}
       </View>
       <View style={{ paddingHorizontal: space(5) }}>
         <ProgressDots s={s} />
@@ -120,6 +127,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
           onScroll={(e) => setScrollY(e.nativeEvent.contentOffset.y)}
           scrollEventThrottle={100}
         >
+          {s.index === 0 && intro}
           <View onLayout={(e) => { contentTop.current = e.nativeEvent.layout.y; }}>
             {s.item.delprov === 'ORD' ? (
               <OrdQuestion s={s} item={s.item} />
@@ -152,7 +160,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
       <Modal visible={asking} transparent animationType="fade" onRequestClose={() => setAsking(false)}>
         <View style={st.backdrop}>
           <View style={st.modal}>
-            <Text style={st.modalTitle} accessibilityRole="header">Pausa dagens pussel?</Text>
+            <Text style={st.modalTitle} accessibilityRole="header">Pausa dagens pass?</Text>
             <Text style={st.modalText}>{pauseText(answered)}</Text>
             <PrimaryButton label="Fortsätt spela" onPress={() => setAsking(false)} />
             <GhostButton label="Pausa" onPress={() => { setAsking(false); onQuit(); }} />

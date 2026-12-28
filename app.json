@@ -1,29 +1,29 @@
 {
   "expo": {
-    "name": "Provpass",
-    "slug": "provpass",
+    "name": "Klyftig",
+    "slug": "klyftig",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
-    "backgroundColor": "#F6F4EF",
+    "backgroundColor": "#FFF6E6",
     "icon": "./assets/icon.png",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#F6F4EF"
+      "backgroundColor": "#FFF6E6"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "se.provpass.app",
+      "bundleIdentifier": "app.klyftig",
       "config": {
         "usesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "se.provpass.app",
+      "package": "app.klyftig",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#2B55E0"
+        "backgroundColor": "#FFD9A0"
       },
       "permissions": []
     }

@@ -4,27 +4,25 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 ## Nästa
 
-Mängden uppgifter är den största risken: den som spelar varje dag ska inte känna igen frågorna efter några veckor. Därför ligger innehåll först. Följ reglerna i `CLAUDE.md` (egna texter, ett rätt svar, `since`, nya rader sist).
+Ägaren godkände planen för Klyftig den 28 december 2026. Steg 1 (ny start, namn, figur och dagens pass) är klart. Punkterna nedan är resten av planen. Nya frågor väntar tills utmaningarna finns: över 1 800 räcker.
 
-Ägaren bestämde den 28 december att webben går först: hemsidan och webbspelet ska lanseras före appbutikerna. Punkter för appbutikerna ligger därför sist och tas inte förrän ägaren säger till.
+Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kräver ägarens domän och Cloudflare-konto. De görs tillsammans med ägaren i chatten, **inte av nattagenten**. Bygg inget som skickar uppgifter från spelarens enhet förrän de är klara: integritetssidan lovar att inget samlas in.
 
-- **"Tio svåra ord" på hemsidan.** En kort utmaning med tio ord, poäng i slutet ("8 av 10") och en dela-knapp, tänkt att spridas inför varje provtillfälle. Bara egna ord ur `ord.json`, aldrig ord från riktiga prov (tidningarnas "kan du årets ord?" bygger på det riktiga provet, och det får vi inte använda). Samma tio ord för alla under en vecka.
-- **Dagens ord i spelet (webb och app).** Samma ord som på hemsidan (`dailyWord`, `dailyPool` och `DAILY_START` i `web/landing.mjs`): flytta logiken till `src/core/` så att webben, appen och hemsidan delar den, och visa dagens ord som ett kort på startsidan med dela-knapp. Ordet ska vara samma som på hemsidan samma datum (test). Ska inte påverka streak eller dagens pussel.
-- **Fler uppgifter i Matteproblem (nu 192).** Valt av agenten eftersom kön var tom (se "Vad ska komma härnäst?" nedan). 40–60 nya uppgifter från nya mallar sist i `scripts/gen-xyz.ts` med `since` = dagen efter körningen. Facit kontrolleras av kod. Höj minsta antal XYZ och lägg till test i `game.test.ts`; testet för omgången 2026-12-20 måste då tåla att nya uppgifter läggs efter.
+- **Utmana en vän (steg 3, del 1).** Ny sida "Utmaningar" i webben och appen, nåbar från menyn och från resultatet av dagens pass. Spelaren svarar på fem ord, skriver sitt förnamn och får en länk. Länken innehåller allt (ordens id, antal rätt och namnet), så ingen server behövs: `spela.html#utmaning=…`. Vännen får samma fem ord, utan klocka, och ser utmanarens resultat först efteråt, med Klyftan i läget `oj`. Vännen kan skicka tillbaka sitt resultat med en ny länk. Namnet i länken är text från en främling: högst 20 tecken, bara bokstäver, mellanslag och bindestreck, och det får aldrig tolkas som kod. En trasig länk visar startsidan. Efteråt: "Du missade två ord. Vill du lära dig dem på en minut?" Orden väljs med svårighet 2–4 och utan att röra dagens pass. Speltest: skapa, öppna i ny webbläsare, spela, svara tillbaka, trasig länk.
+- **Klyftigast i familjen (steg 3, del 2).** Två till sex spelare på en telefon. Skriv namnen, sedan fem ord var med samma svårighet men olika ord. Mellan varven: "Ge telefonen till Ali", så att ingen ser svaren. Sist en prispall. Vid lika delas platsen. Räknas inte i nivåer, apelsin eller dagar i rad. Namnen sparas bara på enheten.
+- **Prispallen som bild (steg 3, del 3).** Prispallen och utmaningens resultat går att dela som en bild (1080 × 1350 px) med Klyftan, namnen, "Vem är klyftigast hemma hos er?" och adressen. Ritas i webbläsaren, laddas aldrig upp.
+- **Föräldrar mot barn: orden (steg 5, del 1).** Skriv 50 ord som unga använder nu och 50 som mest äldre känner till, i en egen källfil, med fyra fel alternativ och en förklaring. Inga svordomar, inget nedsättande, inget sexuellt och inget om droger. Orden får inte användas i dagens pass eller i träningen. Visa dem **inte** i spelet: ägaren ska läsa igenom dem först. Lägg en rad under "Frågor till ägaren" om var de finns.
 
-### Senare: appbutikerna (vänta på ägaren)
+### Senare: appbutikerna (steg 6, vänta på ägaren)
 
-- **Appbutiker, del 3: bred bild för Google Play.** Google Play kräver en bild på 1024 × 500 px ("feature graphic"). Rita den i kod på samma sätt som ikonerna (`web/pwa.mjs`, `npm run icons`): ikonen, namnet och en kort mening på blå botten, utan små texter. Spara den i `assets/` och testa storleken i `game.test.ts`. Uppdatera avsnittet Skärmbilder i `docs/BUTIK.md`.
+- **Bred bild för Google Play.** 1024 × 500 px. Rita den i kod med Klyftan ur `src/game/art.ts`, namnet och löftet, utan små texter. Spara i `assets/` och testa storleken i `game.test.ts`.
+- **Notiser från telefonen** och samma utmaningar i appen som på webben.
 
 ## Frågor till ägaren
 
-- **Välj namn (förslag 26 december).** Ett bra namn är kort, svenskt, lätt att säga och visar att det handlar om högskoleprovet utan att se officiellt ut. Konkurrenterna i App Store heter oftast "Högskoleprovet …" eller "HP …" (till exempel "Maxa Högskoleprovet" och "HP Verbal ORD"), så ett eget namn syns bättre. Förslag:
-  1. **Provpass** (nuvarande). Kort och neutralt, men säger inte HP och liknar ord som "pass" för resor och arbetspass.
-  2. **Provform**. "I provform" = i form inför provet, och passar dagliga korta pass. Jag hittade ingen app med det namnet i en snabb sökning.
-  3. **HP-koll**. Tydligt för den som säger "HP", men "HP" är också ett datorföretag.
-  4. **Dagens HP**. Säger vad man gör varje dag, men kan uppfattas som en nyhetssida.
-  5. **Ordblixt**. Roligt och lätt att dela, men handlar bara om ord.
-  Säg vilket du vill ha. Innan det används bör du söka i PRV:s varumärkesdatabas och i båda appbutikerna. Byter du namn ändrar agenten texter, ikoner och adresser i samma körning.
+- **Köp klyftig.app och klyftigast.se.** Båda var lediga den 28 december. klyftig.app blir huvudadress, klyftigast.se skickar vidare. Sedan flyttas sidan till Cloudflare tillsammans med dig.
+- **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
+- **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
 
@@ -35,13 +33,10 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
   4. **Diagram och kartor.** I Diagram och tabeller: går det att få reda på värdena i diagrammet och vilka kommuner som gränsar till varandra bara genom att lyssna?
   5. **Största textstorleken.** Stäng av skärmläsaren och ställ in största textstorleken (iPhone: Hjälpmedel → Skärm och textstorlek → Större text, dra reglaget längst till höger; Android: Skärm → Teckenstorlek). Gå igenom samma skärmar. Hamnar någon text utanför skärmen, blir avklippt eller täcker en knapp?
   6. **Minska rörelse.** Slå på "Minska rörelse" (iPhone) eller "Ta bort animationer" (Android) och svara rätt på en fråga. Bocken ska då visas direkt utan att ritas upp.
-- **Vad ska komma härnäst?** Kön under "Nästa" var tom igen. Eftersom du inte hade svarat tog körningarna den 12–17 december förslagen fler svenska lästexter (nu 30), fler uppgifter i Diagram och tabeller (nu 120), fler uppgifter i Räcker informationen? (nu 140), fler meningar med luckor (nu 158) och fler engelska lästexter (nu 30). Körningen den 18 december gjorde 80 nya ordfrågor (nu 476), körningen den 19 december 56 nya uppgifter i Matteproblem (nu 192), körningen den 20 december 79 nya uppgifter i Jämför storlekar (nu 291) och körningen den 21 december 47 nya frågor i Diagram och tabeller (nu 167) körningen den 22 december 50 nya uppgifter i Räcker informationen? (nu 190) körningen den 23 december 40 nya meningar med luckor (nu 198) körningen den 24 december 6 nya engelska lästexter (nu 36) körningen den 25 december 6 nya svenska lästexter (nu 36) och körningen den 26 december 80 nya ordfrågor (nu 556). Nästa körning tar fler uppgifter i Matteproblem (står under "Nästa"). Annat förslag: att besluta om prognosen nedan. Skriv vad du vill ha.
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
-- Ska appen få ett annat namn än "Provpass"? Namnet behöver kontrolleras mot varumärken och appbutikerna.
-- Vilka datum har högskoleproven 2027? Behövs för nedräkning och säsonger.
-
 ## Klart
 
+- Klyftig, steg 1 (28 december 2026): namn, färger, ikon, figuren Klyftan, prova på, "Varför tränar du?", nedräkning till provet, dagens pass med fyra frågor, apelsinen, valfri klocka, länk i delningen och ett enda träningsråd. Webb och app.
 - Webbplatsen anpassad för webben (28 december 2026): gemensam meny och sidfot, bred layout på dator, text bredvid fråga, förklaring i sidan, direktlänkar till varje del och Frågor och svar på hemsidan.
 - Ordblixt (ORD) och Vågen (KVA) med adaptiv svårighet och repetition.
 - Dagens HP med delning och streak.

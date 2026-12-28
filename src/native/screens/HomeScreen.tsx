@@ -1,51 +1,61 @@
-import React, { useState } from 'react';
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import {
   archiveDays,
   dailyStreak,
-  formatDuration,
   freezesLeft,
   KVANT,
+  localDay,
   masteryProgress,
   nextReleaseAt,
   puzzleDay,
   puzzleNumber,
+  showExtras,
   suggestDelprov,
   VERBAL,
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { ARCHIVE_INTRO, ARCHIVE_TITLE, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, HOW_IT_WORKS, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN } from '../../game/copy';
-import { dailyStarted } from '../../game/dailyFlow';
+import { ARCHIVE_INTRO, ARCHIVE_TITLE, CLOCK, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, PROMISE, TRIAL } from '../../game/copy';
+import { mascot, mascotHead } from '../../game/art';
+import { dailyStarted, passItems } from '../../game/dailyFlow';
+import { examText } from '../../game/exam';
 import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
-import { Meter, Squares, useStyles } from '../components/ui';
-import { radius, space, type Palette } from '../theme';
+import { Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
+import { radius, space, usePalette, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onPractice, onArchive, onProgress, onDismissNotice }: {
+export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed }: {
   player: PlayerState;
   onDaily: () => void;
+  onTrial: () => void;
   onProgress: () => void;
   onPractice: (d: Delprov) => void;
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
+  onTimed: (timed: boolean) => void;
 }) {
   const st = useStyles(makeStyles);
+  const p = usePalette();
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
   const today = player.daily[dayKey];
   const days = dailyStreak(Object.keys(player.daily), dayKey, player.frozenDays);
   const started = dailyStarted(player, dayKey);
+  const items = useMemo(() => passItems(dayKey), [dayKey]);
   const freezes = freezesLeft(player, dayKey);
-  // Ny spelare: inga nollor, inget streak-piller, utan en kort förklaring.
-  const isNew = Object.keys(player.daily).length === 0 && player.xp === 0;
+  const extras = showExtras(player);
+  const isNew = !player.trialDone;
   const suggested = suggestDelprov(player);
-  const onCard = today ? st.onDone : st.onAccent;
+  const onCard = today ? st.onDone : isNew ? st.onQuiet : st.onAccent;
 
   return (
     <ScrollView contentContainerStyle={st.screen}>
-      <Text style={st.brand}>Provpass</Text>
-      <Text style={st.sub}>Träna inför högskoleprovet, fem minuter i taget.</Text>
+      <View style={st.brandRow}>
+        <Pic picture={mascotHead()} width={48} decorative />
+        <Text style={st.brand} accessibilityRole="header">Klyftig</Text>
+      </View>
+      <Text style={st.sub}>{examText(player.goal, localDay(now)) ?? `${PROMISE}.`}</Text>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <View style={st.notice}>
@@ -54,61 +64,70 @@ export function HomeScreen({ player, onDaily, onPractice, onArchive, onProgress,
         </View>
       )}
 
-      <View style={[st.daily, today && st.dailyDone]}>
+      {isNew && (
+        <View style={st.trial}>
+          <Pic picture={mascot('glad')} width={112} decorative />
+          <View style={{ flex: 1, gap: space(1) }}>
+            <Text style={[st.dailyTitle, st.onAccent]}>{TRIAL.cardTitle}</Text>
+            <Text style={[st.dailyInfo, st.onAccent]}>{TRIAL.cardText}</Text>
+            <Pressable onPress={onTrial} style={({ pressed }) => [st.dailyPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+              <Text style={st.dailyPlayText}>{TRIAL.cardButton}</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
+
+      <View style={[st.daily, isNew && st.dailyQuiet, today && st.dailyDone]}>
         <View style={st.dailyHead}>
-          <Text style={[st.dailyTitle, onCard]}>Dagens pussel #{puzzleNumber(dayKey)}</Text>
-          {!isNew && <Text style={[st.streak, onCard]}>{days} {days === 1 ? 'dag' : 'dagar'} i rad</Text>}
+          <Text style={[st.dailyTitle, onCard]}>Dagens pass #{puzzleNumber(dayKey)}</Text>
+          {days > 0 && <Text style={[st.streak, onCard]}>{days} {days === 1 ? 'dag' : 'dagar'} i rad</Text>}
         </View>
         {today ? (
           <>
             <Squares grid={today.grid} />
-            <Text style={[st.dailyScore, onCard]}>{today.correct} av {today.total} rätt · {formatDuration(today.timeMs)}</Text>
+            <Text style={[st.dailyScore, onCard]}>{today.correct} av {today.total} rätt</Text>
             <ShareButton result={today} color={st.onDone.color} />
-            <Text style={[st.dailyInfo, onCard]}>Klart för idag. Nytt pussel om {countdownText(nextReleaseAt(now) - now)}.</Text>
+            <Text style={[st.dailyInfo, onCard]}>Klart för idag. Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</Text>
+            <View style={{ alignItems: 'flex-end' }}><Pic picture={mascot('sover')} width={112} ink={p.onDailyDone} decorative /></View>
           </>
         ) : (
           <>
             {started !== null ? (
-              <Text style={[st.dailyInfo, onCard]}>{pausedText(started)}</Text>
+              <Text style={[st.dailyInfo, onCard]}>{pausedText(started, items.length)}</Text>
             ) : (
               <>
-                <Text style={[st.dailyInfo, onCard]}>8 frågor, en från varje del av högskoleprovet. Samma för alla i dag.</Text>
-                <Text style={[st.dailyInfo, st.soft]}>{dailyDifficultyLabel(dayKey)} · cirka 10 minuter</Text>
+                <Text style={[st.dailyInfo, onCard]}>{passLengthText(items)}. Samma frågor för alla i dag.</Text>
+                {!isNew && <Text style={[st.dailyInfo, st.soft]}>{dailyDifficultyLabel(dayKey)}</Text>}
               </>
             )}
-            <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
-              <Text style={st.dailyPlayText}>{started !== null ? 'Fortsätt dagens pussel' : 'Spela dagens pussel'}</Text>
+            <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, isNew && st.dailyPlayQuiet, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+              <Text style={st.dailyPlayText}>{started !== null ? 'Fortsätt dagens pass' : 'Starta dagens pass'}</Text>
             </Pressable>
           </>
         )}
-        {!isNew && <Text style={[st.freezes, today ? st.onDone : st.soft]}>Streakfrysar kvar den här månaden: {freezes}</Text>}
       </View>
 
-      {isNew ? (
-        <View style={st.how}>
-          <Text style={st.howTitle} accessibilityRole="header">Så funkar det</Text>
-          {HOW_IT_WORKS.map((t, i) => (
-            <View key={t} style={{ flexDirection: 'row', gap: space(2) }}>
-              <Text style={st.howText}>{i + 1}.</Text>
-              <Text style={[st.howText, { flex: 1 }]}>{t}</Text>
-            </View>
-          ))}
-        </View>
-      ) : (
-        <View style={st.stats}>
-          <Stat value={String(days)} label={days === 1 ? 'dag i rad' : 'dagar i rad'} />
-          <Stat value={String(Object.keys(player.daily).length)} label="dagspussel" />
-          <Stat value={String(player.xp)} label="XP" />
-        </View>
-      )}
+      <View style={st.orangeCard}>
+        <OrangeStatus player={player} width={104} />
+        {!isNew && (
+          <Pressable onPress={onProgress} style={({ pressed }) => [st.progressOpen, pressed && { opacity: 0.8 }]} accessibilityRole="button">
+            <Text style={st.progressOpenText}>{PROGRESS_OPEN}</Text>
+          </Pressable>
+        )}
+        {extras && <Text style={st.statLabel}>{player.xp} XP · fridagar kvar den här månaden: {freezes}</Text>}
+      </View>
       {!isNew && (
-        <Pressable onPress={onProgress} style={({ pressed }) => [st.progressOpen, pressed && { opacity: 0.8 }]} accessibilityRole="button">
-          <Text style={st.progressOpenText}>{PROGRESS_OPEN}</Text>
+        <Pressable onPress={() => onTimed(!player.timed)} style={st.clockSwitch} accessibilityRole="switch" accessibilityState={{ checked: player.timed }} accessibilityLabel={CLOCK.title} accessibilityHint={player.timed ? CLOCK.on : CLOCK.off}>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={st.clockTitle}>{CLOCK.title}</Text>
+            <Text style={st.statLabel}>{player.timed ? CLOCK.on : CLOCK.off}</Text>
+          </View>
+          <View pointerEvents="none"><Switch value={player.timed} trackColor={{ true: p.accent, false: p.track }} thumbColor={player.timed ? p.onAccent : p.border} /></View>
         </Pressable>
       )}
 
       <Text style={st.section}>Träna en del i taget</Text>
-      <Text style={st.intro}>Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</Text>
+      <Text style={st.intro}>Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.</Text>
       {([['Ord och text', VERBAL], ['Siffror och logik', KVANT]] as const).map(([title, list]) => (
         <View key={title}>
           <Text style={st.groupTitle}>{title}</Text>
@@ -144,11 +163,11 @@ export function HomeScreen({ player, onDaily, onPractice, onArchive, onProgress,
         </View>
       ))}
 
-      <Strategy player={player} />
+      {extras && <Strategy player={player} />}
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
 
       <Text style={st.footer}>
-        Uppgifterna är skrivna för Provpass. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+        Uppgifterna är skrivna för Klyftig. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </Text>
       <Pressable
         onPress={() => { Linking.openURL(PRIVACY_URL).catch(() => {}); }}
@@ -191,7 +210,7 @@ function Strategy({ player }: { player: PlayerState }) {
   );
 }
 
-/** Tidigare dagars pussel. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
+/** Tidigare dagars pass. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
 function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
   const st = useStyles(makeStyles);
   const days = archiveDays(dayKey);
@@ -215,7 +234,7 @@ function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: s
                   <Text style={st.statLabel}>{played.correct}/{played.total}</Text>
                 </View>
               ) : (
-                <Pressable onPress={() => onArchive(d)} style={({ pressed }) => [st.archivePlay, pressed && { opacity: 0.8 }]} accessibilityRole="button" accessibilityLabel={`Spela pussel ${puzzleNumber(d)}, ${dayLabel(d)}`}>
+                <Pressable onPress={() => onArchive(d)} style={({ pressed }) => [st.archivePlay, pressed && { opacity: 0.8 }]} accessibilityRole="button" accessibilityLabel={`Spela pass ${puzzleNumber(d)}, ${dayLabel(d)}`}>
                   <Text style={st.archivePlayText}>Spela</Text>
                 </Pressable>
               )}
@@ -227,19 +246,17 @@ function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: s
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
-  const st = useStyles(makeStyles);
-  return (
-    <View style={st.stat}>
-      <Text style={st.statValue}>{value}</Text>
-      <Text style={st.statLabel}>{label}</Text>
-    </View>
-  );
-}
-
 const makeStyles = (p: Palette) => ({
   screen: { padding: space(5), backgroundColor: p.bg, flexGrow: 1 },
-  brand: { fontSize: 32, fontWeight: '900' as const, color: p.ink, marginTop: space(4) },
+  brandRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(2), marginTop: space(3) },
+  brand: { fontSize: 32, fontWeight: '900' as const, color: p.ink },
+  trial: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(4), backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4) },
+  dailyQuiet: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.line },
+  dailyPlayQuiet: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: p.accentText },
+  onQuiet: { color: p.ink },
+  orangeCard: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), gap: space(3) },
+  clockSwitch: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), marginTop: space(3) },
+  clockTitle: { fontSize: 16, fontWeight: '700' as const, color: p.ink },
   sub: { fontSize: 15, color: p.muted, marginTop: space(1), marginBottom: space(5) },
   daily: { backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4), gap: space(1.5) },
   dailyDone: { backgroundColor: p.dailyDone },
@@ -256,15 +273,9 @@ const makeStyles = (p: Palette) => ({
   notice: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.accentSoft, borderRadius: radius.md, padding: space(3), marginBottom: space(3) },
   noticeText: { flex: 1, fontSize: 14, color: p.ink, lineHeight: 20 },
   noticeOk: { color: p.accentText, fontWeight: '700' as const, fontSize: 15, padding: space(1) },
-  freezes: { fontSize: 13, marginTop: space(1) },
-  how: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(5), gap: space(2), marginBottom: space(2) },
-  howTitle: { fontSize: 18, fontWeight: '800' as const, color: p.ink },
   howText: { fontSize: 15, color: p.ink, lineHeight: 22 },
   progressOpen: { borderWidth: 1.5, borderColor: p.accentText, backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(3), alignItems: 'center' as const, justifyContent: 'center' as const, minHeight: 48, marginTop: space(1) },
   progressOpenText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
-  stats: { flexDirection: 'row' as const, gap: space(3), marginBottom: space(2) },
-  stat: { flex: 1, backgroundColor: p.surface, borderRadius: radius.md, padding: space(3), borderWidth: 1, borderColor: p.line },
-  statValue: { fontSize: 22, fontWeight: '800' as const, color: p.ink },
   statLabel: { fontSize: 13, color: p.muted, marginTop: 2 },
   section: { fontSize: 20, fontWeight: '800' as const, color: p.ink, marginTop: space(5), marginBottom: space(1) },
   intro: { fontSize: 14, color: p.muted, lineHeight: 20, marginBottom: space(2) },

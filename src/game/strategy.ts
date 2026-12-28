@@ -3,7 +3,7 @@ import { ALL_ITEMS } from './content';
 
 // Strategikort: korta tips (under en minut att läsa) som låses upp när spelaren har gjort
 // samma typ av fel tre gånger. Typen är ett ämne (en tagg på uppgiften) om det finns ett kort
-// för det, annars delprovet som helhet. Texterna är skrivna för Provpass.
+// för det, annars delprovet som helhet. Texterna är skrivna för Klyftig.
 
 export interface StrategyCard {
   id: string;

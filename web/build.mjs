@@ -36,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? PWA_HEAD + '\n' : ''}<title>${pwa ? 'Träna inför högskoleprovet – Provpass' : 'Provpass – spela'}</title>
+${pwa ? PWA_HEAD + '\n' : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
 <style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>
@@ -56,8 +56,15 @@ writeFileSync(join(dist, 'provpass.html'), html);
 console.log(`dist/provpass.html: ${(html.length / 1024).toFixed(0)} kB`);
 
 // Hemsidan får färger och antal uppgifter från samma källor som spelet.
-const theme = await build({ entryPoints: [join(root, 'src', 'game', 'theme.ts')], bundle: true, write: false, format: 'esm', tsconfigRaw: '{}' });
-const { cssVariables, LIGHT, DARK } = await import('data:text/javascript;base64,' + Buffer.from(theme.outputFiles[0].text).toString('base64'));
+const load = async (name) => {
+  const out = await build({ entryPoints: [join(root, 'src', 'game', name)], bundle: true, write: false, format: 'esm', loader: { '.json': 'json' }, tsconfigRaw: '{}' });
+  return import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'));
+};
+const { cssVariables, LIGHT, DARK } = await load('theme.ts');
+const art = await load('art.ts');
+const trial = await load('trialPick.ts');
+const copy = await load('copy.ts');
+const { TRIAL_KEY } = await load('trial.ts');
 const content = (name) => JSON.parse(readFileSync(join(root, 'src', 'content', name), 'utf8'));
 const ord = content('ord.json');
 // Byggdagen i svensk tid. Ordet för den dagen skrivs in i sidan; webbläsaren byter till rätt dag.
@@ -68,6 +75,10 @@ const landing = landingPage({
   count: ord.length + content('kva.json').length + content('mc.json').length,
   ord,
   buildDate,
+  art,
+  trial,
+  copy,
+  trialKey: TRIAL_KEY,
 });
 const SITE_URL = 'https://bashirmohamed-sv.github.io/Provpass/';
 
@@ -78,7 +89,7 @@ const files = {
   'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'spela.html', 'integritet.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
   'spela.html': page(true),
   'manifest.webmanifest': manifest(),
-  'icon.svg': iconSvg(),
+  'icon.svg': iconSvg(art.pictureSvg(art.mascotHead(), { width: 82 }, '#5B4A3E')),
   ...Object.fromEntries(ICON_SIZES.map((s) => [`icon-${s}.png`, iconPng(s)])),
 };
 for (const [name, data] of Object.entries(files)) writeFileSync(join(site, name), data);

@@ -1,7 +1,8 @@
 // Små återanvändbara delar för webbversionen.
 import React, { useEffect, useState } from 'react';
 import type { GridCell } from '../src/core';
-import { GRID_LEGEND } from '../src/game/copy';
+import type { Mood, Picture } from '../src/game/art';
+import { mascot } from '../src/game/art';
 
 export function useNow(intervalMs: number) {
   const [now, setNow] = useState(Date.now);
@@ -36,7 +37,30 @@ export function Icon({ name, size = 18, className }: { name: 'check' | 'cross' |
   );
 }
 
-const CELL_LABEL: Record<GridCell, string> = { G: 'rätt i provtakt', Y: 'rätt men långsamt', X: 'fel' };
+/** Klyftan och apelsinen (src/game/art.ts). Utan etikett är bilden dekor. */
+export function Pic({ picture, width, className }: { picture: Picture; width: number; className?: string }) {
+  return (
+    <svg className={className} width={width} height={Math.round((width * picture.height) / picture.width)} viewBox={`0 0 ${picture.width} ${picture.height}`} role={picture.label ? 'img' : undefined} aria-label={picture.label || undefined} aria-hidden={picture.label ? undefined : true}>
+      <g transform={picture.transform || undefined}>
+        {picture.shapes.map((s, i) => (
+          <path key={i} d={s.d} fill={s.fill ?? 'none'} stroke={s.stroke === 'ink' ? 'currentColor' : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/** Klyftan med en pratbubbla. En replik per skärm, aldrig medan man läser en fråga. */
+export function Guide({ mood = 'glad', children, width = 104 }: { mood?: Mood; children: React.ReactNode; width?: number }) {
+  return (
+    <div className="guide" data-testid="guide">
+      <Pic picture={{ ...mascot(mood), label: '' }} width={width} />
+      <p className="bubble">{children}</p>
+    </div>
+  );
+}
+
+const CELL_LABEL: Record<GridCell, string> = { G: 'rätt', Y: 'rätt men långsamt', X: 'fel' };
 
 /**
  * En resultatruta. Tre former så att de går att skilja åt utan färg:
@@ -59,11 +83,12 @@ export function Squares({ grid, size = 26 }: { grid: string; size?: number }) {
   );
 }
 
-export function SquaresLegend() {
+/** Förklaringen till rutorna. "Långsamt" nämns bara för den som spelar med klocka. */
+export function SquaresLegend({ timed }: { timed: boolean }) {
   return (
-    <p className="legend" aria-label={GRID_LEGEND}>
-      <span><Cell cell="G" size={16} /> rätt i provtakt</span>
-      <span><Cell cell="Y" size={16} /> rätt men långsamt</span>
+    <p className="legend">
+      <span><Cell cell="G" size={16} /> {timed ? 'rätt i provtakt' : 'rätt'}</span>
+      {timed && <span><Cell cell="Y" size={16} /> rätt men långsamt</span>}
       <span><Cell cell="X" size={16} /> fel</span>
     </p>
   );

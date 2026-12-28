@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   applyAnswer,
   createRng,
+  fillOrange,
   finishArchive,
   finishDaily,
   finishSession,
@@ -54,7 +55,7 @@ export interface SessionResult extends SessionOutcome {
 
 /** Avslutar ett träningspass. */
 export function completePractice(o: SessionOutcome, now = Date.now()): SessionResult {
-  const s = applyStrategy(finishSession(o.playerAfterAnswers, o.summary, now), o.records);
+  const s = applyStrategy(fillOrange(finishSession(o.playerAfterAnswers, o.summary, now), o.records.map((r) => r.delprov)), o.records);
   return { ...o, player: s.state, ratingAfter: s.state.rating, newCards: s.unlocked };
 }
 
@@ -85,11 +86,13 @@ export interface UseSessionOptions {
   /** Svar som redan har getts (när ett pausat Dagens HP återupptas). Passet fortsätter efter dem. */
   initialRecords?: AnswerRecord[];
   onProgress?: (event: SessionProgress) => void;
+  /** Klocka i provtakt. Utan klocka räknas inget svar som långsamt. */
+  timed?: boolean;
   /** Frö för urval och blandning. Standard: tiden när passet startar. */
   seed?: number;
 }
 
-export function useSession({ source, player, onFinish, seed: seedOpt, initialRecords, onProgress }: UseSessionOptions) {
+export function useSession({ source, player, onFinish, seed: seedOpt, initialRecords, onProgress, timed = true }: UseSessionOptions) {
   const [seed] = useState(() => seedOpt ?? Date.now());
   const [startPlayer] = useState(player);
   const [items] = useState<readonly Item[]>(() =>
@@ -138,6 +141,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
         // Högst tre gånger provtakten, så att en kvarglömd fråga inte ger en orimlig tid.
         timeMs: Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
         timedOut: false,
+        ...(timed ? {} : { untimed: true }),
         at: now,
       };
       playerRef.current = applyAnswer(playerRef.current, item, record);
@@ -146,7 +150,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
       setLastChoice(choice);
       setPhase('feedback');
     },
-    [item, presentation, paceMs],
+    [item, presentation, paceMs, timed],
   );
 
   const finished = useRef(false);
@@ -192,13 +196,13 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   // Klockan: provtakten räknas ned. När tiden är slut går det
   // fortfarande att svara, och remainingMs blir negativ (tid över provtakten).
   useEffect(() => {
-    if (phase !== 'question' || !item || paused) return;
+    if (phase !== 'question' || !item || paused || !timed) return;
     const id = setInterval(() => {
       const left = paceMs - (Date.now() - startedAt.current);
       setRemainingMs(left);
     }, 100);
     return () => clearInterval(id);
-  }, [phase, item, paceMs, paused]);
+  }, [phase, item, paceMs, paused, timed]);
 
   const last = records[records.length - 1];
   let combo = 0;
@@ -217,6 +221,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     lastCorrect: phase === 'feedback' ? last?.correct ?? false : null,
     /** Svaret gavs efter att provtakten var slut. */
     lastSlow: phase === 'feedback' && !!last && !withinPace(last),
+    timed,
     remainingMs,
     paceMs,
     combo,

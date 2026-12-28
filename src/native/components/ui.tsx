@@ -1,9 +1,10 @@
 // Återanvändbara delar för appen. Rätt och fel visas alltid med ikon, aldrig bara med färg.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, Easing, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
-import Svg, { Circle, Path } from 'react-native-svg';
-import { gridFor, type GridCell } from '../../core';
-import { clockText } from '../../game/copy';
+import Svg, { Circle, G, Path } from 'react-native-svg';
+import { DELPROV, gridFor, type GridCell, type PlayerState } from '../../core';
+import { mascot, orange, type Mood, type Picture } from '../../game/art';
+import { clockText, orangeText } from '../../game/copy';
 import type { Session } from '../../game/useSession';
 import { radius, space, usePalette, type Palette } from '../theme';
 
@@ -40,6 +41,48 @@ export function Icon({ name, size = 18, color }: { name: 'check' | 'cross' | 'cl
   );
 }
 
+/** Klyftan och apelsinen (src/game/art.ts). ink = färgen på armar och ben. */
+export function Pic({ picture, width, ink, decorative = false }: { picture: Picture; width: number; ink?: string; decorative?: boolean }) {
+  const p = usePalette();
+  const limb = ink ?? p.ink;
+  return (
+    <View accessible={!decorative} accessibilityRole={decorative ? undefined : 'image'} accessibilityLabel={decorative ? undefined : picture.label} importantForAccessibility={decorative ? 'no-hide-descendants' : 'auto'} accessibilityElementsHidden={decorative}>
+      <Svg width={width} height={(width * picture.height) / picture.width} viewBox={`0 0 ${picture.width} ${picture.height}`}>
+        <G transform={picture.transform || undefined}>
+          {picture.shapes.map((s, i) => (
+            <Path key={i} d={s.d} fill={s.fill ?? 'none'} stroke={s.stroke === 'ink' ? limb : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
+          ))}
+        </G>
+      </Svg>
+    </View>
+  );
+}
+
+/** Klyftan med en pratbubbla. En replik per skärm, aldrig medan man läser en fråga. */
+export function Guide({ mood = 'glad', text, width = 104 }: { mood?: Mood; text: string; width?: number }) {
+  const p = usePalette();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space(3) }}>
+      <Pic picture={mascot(mood)} width={width} decorative />
+      <View style={{ flexShrink: 1, backgroundColor: p.surface, borderWidth: 2, borderColor: p.line, borderRadius: 18, paddingVertical: space(3), paddingHorizontal: space(4) }}>
+        <Text style={{ fontSize: 16, lineHeight: 22, fontWeight: '700', color: p.ink }}>{text}</Text>
+      </View>
+    </View>
+  );
+}
+
+/** Apelsinen med en rad om hur långt spelaren har kommit. */
+export function OrangeStatus({ player, width = 112 }: { player: PlayerState; width?: number }) {
+  const p = usePalette();
+  const { parts, whole } = player.orange;
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(4) }}>
+      <Pic picture={orange(DELPROV.map((d) => parts.includes(d)))} width={width} />
+      <Text style={{ flex: 1, fontSize: 15, lineHeight: 21, fontWeight: '600', color: p.ink }}>{orangeText(parts.length, whole)}</Text>
+    </View>
+  );
+}
+
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 /** Sant om telefonen är inställd på "minska rörelse". */
@@ -71,7 +114,7 @@ export function DrawCheck({ size = 22, color }: { size?: number; color: string }
   );
 }
 
-const CELL_LABEL: Record<GridCell, string> = { G: 'rätt i provtakt', Y: 'rätt men långsamt', X: 'fel' };
+const CELL_LABEL: Record<GridCell, string> = { G: 'rätt', Y: 'rätt men långsamt', X: 'fel' };
 
 /** Resultatruta med tre former: fylld med bock, kontur med klocka, kontur med kryss. */
 export function Cell({ cell, size = 26 }: { cell: GridCell | 'current' | 'future'; size?: number }) {
@@ -100,7 +143,8 @@ export function Squares({ grid, size = 26, center = false }: { grid: string; siz
   );
 }
 
-export function SquaresLegend() {
+/** "Långsamt" nämns bara för den som spelar med klocka. */
+export function SquaresLegend({ timed }: { timed: boolean }) {
   const p = usePalette();
   const item = (cell: GridCell, text: string) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -110,8 +154,8 @@ export function SquaresLegend() {
   );
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: space(2.5) }}>
-      {item('G', 'rätt i provtakt')}
-      {item('Y', 'rätt men långsamt')}
+      {item('G', timed ? 'rätt i provtakt' : 'rätt')}
+      {timed && item('Y', 'rätt men långsamt')}
       {item('X', 'fel')}
     </View>
   );

@@ -1,15 +1,15 @@
-# Provpass i App Store och Google Play
+# Klyftig i App Store och Google Play
 
 Allt som behövs för att lägga upp appen i appbutikerna, utom kontona. Konton och betalning gör ägaren (se "Frågor till ägaren" i `BACKLOG.md`). Texterna i kodblocken nedan kan klistras in direkt. Testet i `src/game/game.test.ts` kontrollerar att de håller butikernas längdgränser.
 
-**Innan något laddas upp:** bestäm appens namn. Namnet och appens id (`se.provpass.app` i `app.json`) syns i butikerna, och id:t går inte att ändra när appen väl är publicerad. Byter du namn ändrar agenten båda i samma körning.
+**Innan något laddas upp:** appens id (`app.klyftig` i `app.json`) går inte att ändra när appen väl är publicerad. När påminnelser och insamling av svar byggs (steg 4 i `BACKLOG.md`) måste beskrivningen och svaren om dataskydd nedan skrivas om innan appen skickas in.
 
 ## Namn
 
 Högst 30 tecken i båda butikerna.
 
 ```text
-Provpass
+Klyftig
 ```
 
 ## Undertitel (App Store)
@@ -17,7 +17,7 @@ Provpass
 Högst 30 tecken. Visas under namnet.
 
 ```text
-Träna inför högskoleprovet
+Träna till högskoleprovet
 ```
 
 ## Kort beskrivning (Google Play)
@@ -25,7 +25,7 @@ Träna inför högskoleprovet
 Högst 80 tecken.
 
 ```text
-Dagens pussel och korta träningspass inför högskoleprovet. Gratis, utan konto.
+Träna till högskoleprovet, fem minuter om dagen. Gratis och utan konto.
 ```
 
 ## Lång beskrivning
@@ -33,10 +33,13 @@ Dagens pussel och korta träningspass inför högskoleprovet. Gratis, utan konto
 Samma text i båda butikerna (App Store: högst 4 000 tecken).
 
 ```text
-Provpass hjälper dig att träna inför högskoleprovet, fem minuter i taget.
+Klyftig hjälper dig att träna till högskoleprovet, fem minuter om dagen.
 
-DAGENS PUSSEL
-Varje dag kommer ett nytt pussel med åtta frågor, en från varje del av provet. Pusslet är samma för alla, så du kan jämföra med vänner och dela ditt resultat utan att avslöja frågorna. Måndagar är lätta, och svårigheten ökar fram till fredag.
+DAGENS PASS
+Varje dag kommer ett nytt pass med fyra frågor. Alla får samma, så du kan utmana en vän utan att avslöja svaren. Måndagar är lätta, och svårigheten ökar fram till fredag.
+
+FYLL APELSINEN
+Provet har åtta delar. Varje del du tränar fyller en klyfta. Efter fyra pass är din första apelsin hel.
 
 TRÄNA EN DEL I TAGET
 Välj den del du tycker är svårast och kör ett kort pass:
@@ -51,8 +54,8 @@ Välj den del du tycker är svårast och kör ett kort pass:
 
 Frågorna anpassar sig efter din nivå. Det du svarar fel på kommer tillbaka senare, så att du lär dig det.
 
-TRÄNA I PROVTAKT
-En klocka visar hur lång tid man har per fråga på det riktiga provet. Du får alltid svara klart, och ser om du var snabb nog.
+KLOCKA NÄR DU VILL
+Klockan är av från början. Slå på den när du vill öva i samma takt som på det riktiga provet. Du får alltid svara klart.
 
 SE DIN UTVECKLING
 Följ din nivå i varje del de senaste 30 dagarna. Efter några fel av samma slag får du ett strategikort med ett konkret tips.
@@ -62,7 +65,7 @@ SCHYSST OCH GRATIS
 • Inga uppgifter samlas in. Allt sparas bara i din telefon.
 • Inga påminnelser och inget tjat. När du är klar för dagen säger appen det.
 
-Alla uppgifter är skrivna för Provpass. Inga frågor är hämtade från riktiga högskoleprov, och alla diagram bygger på påhittade siffror. Provpass är inte kopplat till Universitets- och högskolerådet (UHR).
+Alla uppgifter är skrivna för Klyftig. Inga frågor är hämtade från riktiga högskoleprov, och alla diagram bygger på påhittade siffror. Klyftig är inte kopplat till Universitets- och högskolerådet (UHR).
 ```
 
 ## Nyckelord (App Store)
@@ -110,7 +113,7 @@ Det som står här måste stämma med hur appen faktiskt fungerar. Ändras appen
 
 - Svar, nivå, streak och inställningar sparas bara i telefonens lagring (`src/native/storage.ts`). Inget skickas någonstans.
 - Appen har ingen inloggning, ingen statistiktjänst, ingen reklam och inga felrapporter som skickas.
-- "Dela resultatet" öppnar telefonens vanliga delningsmeny. Det är den app man väljer som skickar texten, inte Provpass.
+- "Utmana någon" öppnar telefonens vanliga delningsmeny. Det är den app man väljer som skickar texten, inte Klyftig.
 - Appen ber inte om några behörigheter. På Android läggs bara vibration till (för den korta vibrationen vid svar), och den räknas inte som data.
 
 ### Export av kryptering (App Store)
@@ -123,12 +126,12 @@ Speltestet (`npm run e2e`) tar butiksbilderna i rätt storlek och lägger dem i 
 
 | Bild | Visar |
 | --- | --- |
-| 1 `start` | Startsidan med dagens pussel |
+| 1 `start` | Startsidan med dagens pass |
 | 2 `ordfraga` | En ordfråga med klockan |
 | 3 `jamfor-storlekar` | Jämför storlekar med svepkortet |
 | 4 `ratt-svar` | Rätt svar med förklaring |
 | 5 `diagram` | En fråga i Diagram och tabeller |
-| 6 `resultat` | Resultatet av dagens pussel |
+| 6 `resultat` | Resultatet av dagens pass |
 
 - **App Store (iPhone):** filerna `iphone-*.png`, 1290 × 2796 px. Det är storleken för de största iPhone-skärmarna och räcker för alla iPhone-storlekar. Minst 1, högst 10. Appen stöder inte iPad, så inga iPad-bilder behövs.
 - **Google Play (telefon):** filerna `android-*.png`, 1080 × 1920 px. Minst 2, högst 8.

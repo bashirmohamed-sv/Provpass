@@ -2,7 +2,7 @@ import { createRng, shuffle } from './random';
 import { withinPace } from './scoring';
 import { groupOf, type AnswerRecord, type Delprov, type Difficulty, type Item } from './types';
 
-// Dagens HP (se designdokumentet). Alla spelare får samma uppgifter samma dag.
+// Dagens pass (hette tidigare Dagens HP och Dagens pussel). Alla spelare får samma uppgifter samma dag.
 // Ett nytt pussel släpps kl. 06:00 lokal tid. Svårigheten växer under veckan:
 // måndag lätt, fredag svår.
 
@@ -11,6 +11,21 @@ export const RELEASE_HOUR = 6;
 export const LAUNCH_DAY = '2026-11-29';
 /** Dagens HP: en uppgift per delprov, i den här ordningen (designdokumentet, "Dagens HP"). */
 export const DAILY_ORDER: readonly Delprov[] = ['ORD', 'KVA', 'MEK', 'XYZ', 'LÄS', 'NOG', 'ELF', 'DTK'];
+
+/**
+ * Från och med den här dagen har passet fyra frågor i stället för åtta, så att det tar högst fem minuter:
+ * dagens ord, två snabba frågor och en längre. Äldre dagar behåller sina åtta frågor.
+ */
+export const SHORT_PASS_START = '2026-12-29';
+const QUICK_PAIRS: ReadonlyArray<readonly [Delprov, Delprov]> = [['MEK', 'KVA'], ['XYZ', 'MEK'], ['KVA', 'XYZ']];
+const LONG_PARTS: readonly Delprov[] = ['LÄS', 'NOG', 'ELF', 'DTK'];
+
+/** Vilka delar som ingår i en dags pass, i ordning. Fyra pass i rad täcker alla åtta delar. */
+export function passParts(dayKey: string): readonly Delprov[] {
+  if (dayKey < SHORT_PASS_START) return DAILY_ORDER;
+  const n = Math.round((keyToUtc(dayKey) - keyToUtc(SHORT_PASS_START)) / (24 * HOUR_MS));
+  return ['ORD', ...QUICK_PAIRS[n % QUICK_PAIRS.length], LONG_PARTS[n % LONG_PARTS.length]];
+}
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -74,7 +89,7 @@ export const DAILY_COOLDOWN_DAYS = 28;
 const dailyCache = new Map<string, Item[]>();
 
 /**
- * Plockar dagens uppgifter: en per delprov. Urvalet räknas fram dag för dag från
+ * Plockar dagens uppgifter: en per del som ingår i dagens pass (passParts). Urvalet räknas fram dag för dag från
  * lanseringen, så att alla spelare får samma uppgifter. En uppgift återkommer inte
  * inom DAILY_COOLDOWN_DAYS dagar så länge poolen räcker; för texter och diagram
  * gäller spärren hela texten/diagrammet. Räcker poolen inte tas det som använts
@@ -115,7 +130,7 @@ export function selectDaily(items: readonly Item[], dayKey: string): Item[] {
     const rng = createRng(n * 7919);
     const inBand = (i: Item) => i.difficulty >= lo && i.difficulty <= hi;
     result = [];
-    for (const d of DAILY_ORDER) {
+    for (const d of passParts(key)) {
       // Innehåll som lagts till senare finns inte med för dagar före sitt startdatum.
       const list = units.get(d)!.filter((u) => u.since <= key);
       if (list.length === 0) continue;
@@ -153,7 +168,9 @@ export function gridFor(records: readonly AnswerRecord[]): GridCell[] {
   return records.map((r) => (r.correct ? (withinPace(r) ? 'G' : 'Y') : 'X'));
 }
 
-const EMOJI: Record<GridCell, string> = { G: '🟩', Y: '🟨', X: '⬜' };
+const EMOJI: Record<GridCell, string> = { G: '🍊', Y: '🍊', X: '⬜' };
+/** Adressen som följer med när ett resultat delas. */
+export const SITE_URL = 'https://bashirmohamed-sv.github.io/Provpass/';
 
 export function formatDuration(ms: number): string {
   const total = Math.round(ms / 1000);
@@ -194,7 +211,7 @@ export function archiveDays(todayKey: string): string[] {
 /** Text att dela. Visar aldrig uppgifterna, så att ingen får facit. */
 export function shareText(r: DailyResult): string {
   const squares = r.grid.split('').map((c) => EMOJI[c as GridCell] ?? '⬜').join('');
-  return `Provpass #${r.number} · ${r.correct}/${r.total} · ${formatDuration(r.timeMs)}\n${squares}\nDagens pussel – träna inför högskoleprovet`;
+  return `Klyftig #${r.number}: ${r.correct} av ${r.total}\n${squares}\nKlarar du dagens pass? ${SITE_URL}`;
 }
 
 /**

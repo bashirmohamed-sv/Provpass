@@ -1,15 +1,32 @@
 # Design – principer och färger
 
-Från designgranskningen 29 november 2026. Agenter ska följa detta när de ändrar utseendet.
+Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provpass blev Klyftig. Agenter ska följa detta när de ändrar utseendet.
 
 ## Principer
 
 1. **Lugn koncentration, inte stress.** Varm ljus bakgrund, en accentfärg, mycket luft. Inga blinkande effekter eller konfetti.
 2. **Färg är aldrig enda bärare av information.** Rätt och fel visas alltid med ✓/✗ och text, och resultatrutor har olika former.
-3. **Accentfärgen betyder "tryck här".** Den används för primärknappar, länkar och Dagens HP-kortet, inte för etiketter eller dekor.
-4. **Förklara innan spelaren behöver det.** Nya begrepp (provtakt, streak, frys, NOG-alternativen) förklaras första gången de dyker upp.
+3. **Mörk orange betyder "tryck här".** Den används för primärknappar, länkar och kortet för dagens pass. Den ljusa apelsinfärgen (`#F28C1B`) är bara till för figuren och apelsinen, aldrig för text eller knappar.
+4. **Spela först, förklara sen.** En ny besökare ska svara på en fråga inom tio sekunder. Nya begrepp visas först när de behövs. XP, stjärnor, kombo, strategikort och fridagar syns från tredje speldagen (`showExtras`).
 5. **Förklaringen är inlärningen.** Spelaren ska alltid hinna läsa förklaringen och själv välja att gå vidare.
 6. **Minsta textstorlek 12 px.** Gäller även diagram.
+
+## Klyftan och apelsinen
+
+- **Klyftan** är figuren: en apelsinklyfta med ansikte. Den ritas i `src/game/art.ts` och ser likadan ut på hemsidan, i spelet, i appen och i ikonen.
+- **En replik per skärm, högst tolv ord,** som säger vad nästa steg är eller reagerar på resultatet. Aldrig skuld.
+- **Den syns** på hemsidan, i prova på, vid resultat och när dagens pass är klart. Den syns aldrig medan man läser en fråga.
+- **Lägen:** `glad`, `fundersam`, `oj` (hel apelsin, utmaning) och `sover` (klart för idag).
+- **Apelsinen** har åtta klyftor, en för varje del av provet. Varje del som tränas fyller en klyfta (`fillOrange`). Fyra dagars pass gör den hel.
+
+## Den första minuten
+
+1. Hemsidan: löftet (`PROMISE`), en mening om provet och ett ord att svara på direkt.
+2. Två lätta frågor till, utan klocka (`src/game/trial.ts`).
+3. Första vinsten: tre fyllda klyftor. Sedan en enda fråga: "Varför tränar du?"
+4. Dagens pass: fyra frågor, högst fem minuter i provtakt (`passParts`).
+
+Säg "Dagens pass", aldrig "pussel". Säg "dagar i rad" och "fridag", aldrig "streak" och "streakfrys". Ge ett enda träningsråd, samma överallt (`suggestDelprov`).
 
 ## Webbplatsen är en webbplats, inte en telefonapp
 
@@ -28,22 +45,20 @@ Alla par är uppmätta mot WCAG 2.2: minst 4,5:1 för text och 3:1 för grafik.
 
 | Roll | Färg | Används till | Kontrast |
 | --- | --- | --- | --- |
-| Bakgrund | `#F6F4EF` | Sidans bakgrund | – |
+| Bakgrund | `#FFF6E6` | Sidans bakgrund | – |
 | Yta | `#FFFFFF` | Kort och svarsknappar | – |
-| Text | `#1C1B1A` | Brödtext | 15,65:1 mot bakgrund |
-| Text, sekundär | `#5E5A54` | Hjälptext, etiketter | 6,23:1 mot bakgrund, 6,85:1 mot vitt |
-| Accent | `#2B55E0` | Primärknappar, Dagens HP-kortet | Vit text 6,04:1 |
-| Accent, text | `#2449C7` | Länkar och textknappar | 6,70:1 mot bakgrund |
-| Text på accent, sekundär | `#E3E9FF` | Mindre text på blått kort | 4,99:1 |
-| Kant | `#8F897F` | Svarsknappar och kort | 3,47:1 mot vitt |
-| Rätt | `#1A7F45` text, `#1E8E4F` fyllning | "Rätt!", rätt-rutor med ✓ | 4,59:1 text, 3,79:1 ruta |
-| Fel | `#B3261E` | "Inte riktigt", ✗ | 5,95:1 |
-| Långsamt | `#B26A00` | Rätt men långsamt, alltid med klocksymbol | 3,86:1 mot bakgrund |
-| Missad | vit fyllning, kant `#6B6760` | Fel-rutor, alltid med ✗ | 5,12:1 |
-| Varning, tid | `#B45309` | Klockan de sista sekunderna | 3,81:1 mot spåret `#E4E0D8` |
+| Text | `#2A2320` | Brödtext | 14,40:1 mot bakgrund |
+| Text, sekundär | `#6B5D50` | Hjälptext, etiketter | 5,92:1 mot bakgrund |
+| Accent | `#B85200` | Primärknappar, dagens pass | Vit text 4,95:1 |
+| Accent, text | `#A84A00` | Länkar och textknappar | 5,37:1 mot bakgrund |
+| Kant | `#A08A68` | Svarsknappar och kort | 3,32:1 mot vitt |
+| Rätt | `#19763F` text, `#1E8E4F` fyllning | "Rätt!", rätt-rutor med ✓ | 5,28:1 text |
+| Fel | `#B3261E` | "Inte riktigt", ✗, klockans sista sekunder | 6,09:1 |
+| Långsamt | `#2B62C4` | Rätt men långsamt, alltid med klocksymbol. Blå, så att den inte liknar accenten | 5,37:1 |
+| Figur och apelsin | `#F28C1B`, `#FFC46B`, `#FFF6E6` | Bara i `art.ts` och ikonen | dekor |
 | Diagramserier | `#2B55E0`, `#C2410C`, `#15803D` | Serie 1–3 | 6,04 / 5,18 / 5,02:1 mot vitt |
 
-Rätt-fyllningen och Långsamt är nästan lika ljusa. De skiljs åt med form och symbol, inte med ljushet.
+Mörkt läge finns i `src/game/theme.ts`. `npm test` mäter alla par i båda lägena.
 
 ## Tillgänglighet (WCAG 2.2 AA)
 

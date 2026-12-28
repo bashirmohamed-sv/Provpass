@@ -1,4 +1,4 @@
-# Provpass
+# Klyftig
 
 Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. Spelet har alla åtta delar av provet och ett gemensamt dagspussel, Dagens HP.
 

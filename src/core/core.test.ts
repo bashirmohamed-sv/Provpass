@@ -322,8 +322,9 @@ test('resultat och delningstext visar inga uppgifter', () => {
   assert.equal(r.grid, 'GYX');
   assert.equal(r.correct, 2);
   const text = shareText(r);
-  assert.equal(text.split('\n')[0], 'Provpass #3 · 2/3 · 1:33');
-  assert.ok(text.includes('🟩🟨⬜'));
+  assert.equal(text.split('\n')[0], 'Klyftig #3: 2 av 3');
+  assert.ok(text.includes('🍊🍊⬜'));
+  assert.match(text, /https:\/\//, 'den som får resultatet ska kunna klicka sig in');
   assert.ok(!text.includes('a') || !text.includes('itemId'));
   assert.equal(formatDuration(65000), '1:05');
 });
@@ -697,4 +698,56 @@ test('parseState ersätter trasiga nivåer med startvärdet', () => {
   assert.equal(s.rating.ORD, 1000);
   assert.equal(s.rating.KVA, 1200);
   assert.equal(s.answered.ORD, 0);
+});
+
+// ---------- Dagens pass med fyra frågor, apelsinen och valfri klocka (28 december 2026) ----------
+import { fillOrange, passParts, SHORT_PASS_START, showExtras, withinPace, PACE_SECONDS } from './index';
+
+test('dagens pass: fyra frågor, ordet först, och högst fem minuter i provtakt', () => {
+  assert.deepEqual(passParts('2026-12-28'), DAILY_ORDER, 'äldre dagar behåller sina åtta frågor');
+  for (let k = 0; k < 120; k++) {
+    const day = addDays(SHORT_PASS_START, k);
+    const parts = selectDaily(ALL, day).map((i) => i.delprov);
+    assert.deepEqual(parts, [...passParts(day)], day);
+    assert.equal(parts.length, 4);
+    assert.equal(parts[0], 'ORD');
+    assert.equal(new Set(parts).size, 4, `${day}: samma del två gånger`);
+    const seconds = parts.reduce((sum, d) => sum + PACE_SECONDS[d], 0);
+    assert.ok(seconds <= 300, `${day}: ${seconds} sekunder`);
+  }
+});
+
+test('fyra pass i rad täcker alla åtta delar, oavsett vilken dag man börjar', () => {
+  for (let k = 0; k < 24; k++) {
+    const seen = new Set<string>();
+    for (let i = 0; i < 4; i++) for (const d of passParts(addDays(SHORT_PASS_START, k + i))) seen.add(d);
+    assert.equal(seen.size, 8, `från dag ${k}`);
+  }
+});
+
+test('apelsinen: fylls, blir hel och börjar om först när nästa del tränas', () => {
+  let s = fillOrange(initialState(), ['ORD', 'KVA', 'ORD']);
+  assert.deepEqual(s.orange, { parts: ['ORD', 'KVA'].sort((a, b) => DELPROV.indexOf(a as never) - DELPROV.indexOf(b as never)), whole: 0 });
+  s = fillOrange(s, ['LÄS', 'MEK', 'ELF', 'XYZ', 'NOG', 'DTK']);
+  assert.equal(s.orange.parts.length, 8);
+  assert.equal(s.orange.whole, 1);
+  s = fillOrange(s, ['MEK']);
+  assert.deepEqual(s.orange, { parts: ['MEK'], whole: 1 });
+});
+
+test('utan klocka räknas inget svar som långsamt', () => {
+  assert.equal(withinPace({ delprov: 'ORD', timeMs: 60000 }), false);
+  assert.equal(withinPace({ delprov: 'ORD', timeMs: 60000, untimed: true }), true);
+});
+
+test('äldre sparningar: den som har spelat slipper prova på och behåller klockan', () => {
+  const old = parseState(JSON.stringify({ version: 1, xp: 40, tipCounts: { pace: 1 } }));
+  assert.equal(old.trialDone, true);
+  assert.equal(old.timed, true);
+  assert.deepEqual(old.orange, { parts: [], whole: 0 });
+  const fresh = parseState(null);
+  assert.equal(fresh.trialDone, false);
+  assert.equal(fresh.timed, false);
+  assert.equal(parseState(JSON.stringify({ ...old, timed: false })).timed, false, 'den som stänger av klockan får ha den avstängd');
+  assert.equal(showExtras(fresh), false);
 });

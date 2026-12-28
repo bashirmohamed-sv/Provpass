@@ -7,8 +7,9 @@ export const BASE_POINTS = 100;
 export const MAX_TIME_BONUS = 50;
 export const MAX_COMBO_STEPS = 10;
 
-export function withinPace(record: Pick<AnswerRecord, 'delprov' | 'timeMs'>): boolean {
-  return record.timeMs <= PACE_SECONDS[record.delprov] * 1000;
+/** Svarade spelaren inom provtakten? Utan klocka räknas inget svar som långsamt. */
+export function withinPace(record: Pick<AnswerRecord, 'delprov' | 'timeMs' | 'untimed'>): boolean {
+  return !!record.untimed || record.timeMs <= PACE_SECONDS[record.delprov] * 1000;
 }
 
 /** Kombomultiplikator för Ordblixt: +10 % per rätt svar i rad, högst 2,0. */
