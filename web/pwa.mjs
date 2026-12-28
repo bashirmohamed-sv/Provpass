@@ -209,6 +209,32 @@ export const PWA_HEAD = [
   '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
 ].join('\n');
 
+/**
+ * Flytten till klyftig.app. Läggs först på sidan och gör en av två saker:
+ * - På den gamla adressen: är klyftig.app i gång (flytt.json svarar) skickas spelaren dit, med sina framsteg i adressen efter #.
+ *   Det som står efter # skickas aldrig till någon server.
+ * - På den nya adressen: tar emot framstegen, om spelaren kommer från den gamla adressen och inte redan har några här.
+ */
+export const MOVE_SCRIPT = `(function(){
+var OLD='bashirmohamed-sv.github.io',NEW='https://klyftig.app/',KEY='provpass.player.v1';
+try{
+if(location.hostname===OLD){
+fetch(NEW+'flytt.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+if(!j||j.klyftig!==true||(document.body&&document.body.classList.contains('focused')))return;
+var file=location.pathname.split('/').pop(),raw=localStorage.getItem(KEY);
+location.replace(NEW+(file==='index.html'?'':file)+(raw?'#flytt='+btoa(unescape(encodeURIComponent(raw)))+'&'+location.hash.slice(1):location.hash));
+}).catch(function(){});
+}else if(location.hash.indexOf('#flytt=')===0){
+var parts=location.hash.slice(7).split('&');
+history.replaceState(null,'',location.pathname+location.search+(parts[1]?'#'+parts[1]:''));
+if(document.referrer.indexOf('https://'+OLD+'/')===0&&!localStorage.getItem(KEY)){
+var data=decodeURIComponent(escape(atob(parts[0])));
+if(JSON.parse(data).version===1)localStorage.setItem(KEY,data);
+}
+}
+}catch(e){}
+})();`;
+
 /** Registrerar service workern. Bara över http(s); en lokal fil (file://) kan inte ha någon. */
 export const PWA_REGISTER = `if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}`;
 

@@ -1,7 +1,7 @@
 // Bygger webbprototypen till en enda fristående HTML-fil: dist/provpass.html
 // och den publicerade, installerbara sidan med manifest, ikoner och service worker: dist/site/
 import { build } from 'esbuild';
-import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
+import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { FOOTER, landingPage, privacyPage, SITE_CSS, SITE_HEADER } from './landing.mjs';
 import { dirname, join } from 'node:path';
@@ -36,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? PWA_HEAD + '\n' : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
+${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n` : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
 <style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>

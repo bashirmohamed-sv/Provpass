@@ -2,6 +2,11 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Förberett för klyftig.app
+
+- När klyftig.app är i gång skickas alla från den gamla adressen dit automatiskt, och framstegen följer med. Till dess fungerar den gamla adressen som vanligt.
+- **Testa:** när adressen är i gång, öppna den gamla länken i den webbläsare du brukar spela i. Du ska hamna på klyftig.app med samma dagar i rad.
+
 ## 28 december 2026 – Provpass blir Klyftig
 
 - **Nytt namn och utseende:** Klyftig, med varma apelsinfärger, ny ikon och figuren Klyftan som visar vägen.

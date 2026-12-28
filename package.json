@@ -8,7 +8,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "content": "tsx scripts/build-content.ts",
-    "test": "tsx --test src/core/core.test.ts src/game/game.test.ts",
+    "test": "tsx --test src/core/core.test.ts src/game/game.test.ts server/worker.test.mjs",
     "typecheck": "tsc --noEmit",
     "web-prototype": "node web/build.mjs",
     "icons": "node scripts/gen-app-icons.mjs",

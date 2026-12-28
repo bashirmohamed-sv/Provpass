@@ -20,7 +20,7 @@ Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kr�
 
 ## Frågor till ägaren
 
-- **Köp klyftig.app och klyftigast.se.** Båda var lediga den 28 december. klyftig.app blir huvudadress, klyftigast.se skickar vidare. Sedan flyttas sidan till Cloudflare tillsammans med dig.
+- **Byt namnservrar hos GoDaddy** för klyftig.app och klyftigast.se till `gabe.ns.cloudflare.com` och `peaches.ns.cloudflare.com`. Sedan är klyftig.app i gång (se `docs/SERVER.md`).
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.

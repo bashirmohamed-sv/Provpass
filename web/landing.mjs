@@ -1,6 +1,6 @@
 // Hemsidan (dist/site/index.html): säger vad Klyftig är, låter besökaren svara på en fråga direkt och länkar till spelet (spela.html).
 // Ren HTML utan React, så att den syns direkt och kan läsas av sökmotorer. Regler: docs/DESIGN.md.
-import { BG_DARK, BG_LIGHT, PWA_HEAD, PWA_REGISTER } from './pwa.mjs';
+import { BG_DARK, BG_LIGHT, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER } from './pwa.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -215,6 +215,7 @@ export function landingPage({ light, dark, count, ord, buildDate, art, trial, co
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
+<script>${MOVE_SCRIPT}</script>
 ${PWA_HEAD}
 <style>:root{color-scheme:light dark;${light}}@media(prefers-color-scheme:dark){:root{${dark}}}${CSS}</style>
 </head>
@@ -282,6 +283,7 @@ export function privacyPage({ light, dark }) {
 <title>Integritet – Klyftig</title>
 <meta name="description" content="Så hanterar Klyftig dina uppgifter: inget konto, ingen spårning, allt sparas bara på din enhet.">
 <link rel="canonical" href="${URL}integritet.html">
+<script>${MOVE_SCRIPT}</script>
 ${PWA_HEAD}
 <style>:root{color-scheme:light dark;${light}}@media(prefers-color-scheme:dark){:root{${dark}}}${CSS}</style>
 </head>

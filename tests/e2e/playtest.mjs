@@ -629,6 +629,39 @@ check(pwaErrors.length === 0, 'konsolfel på den installerbara sidan: ' + pwaErr
 await pwaContext.close();
 console.log('Hemskärm och utan nät OK');
 
+// ---- 6b. Flytten till klyftig.app: spelaren skickas vidare och framstegen följer med ----
+{
+  const move = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  let ready = false;
+  const serve = (base) => (route) => {
+    const path = new URL(route.request().url()).pathname.slice(base.length) || 'index.html';
+    if (path === 'flytt.json') return ready ? route.fulfill({ json: { klyftig: true }, headers: { 'access-control-allow-origin': 'https://bashirmohamed-sv.github.io' } }) : route.abort();
+    return route.fulfill({ body: readFileSync(join(siteDir, path)), contentType: TYPES[path.slice(path.lastIndexOf('.'))] });
+  };
+  await move.route('https://bashirmohamed-sv.github.io/**', serve('/Provpass/'));
+  await move.route('https://klyftig.app/**', serve('/'));
+  const p = await move.newPage();
+  await p.goto('https://bashirmohamed-sv.github.io/Provpass/spela.html');
+  await p.getByTestId('daily-play').waitFor();
+  await p.waitForTimeout(300);
+  check(p.url().includes('github.io'), 'så länge klyftig.app inte svarar ska den gamla adressen fungera som vanligt');
+  await p.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, xp: 321, trialDone: true, playedDays: ['2026-12-01', '2026-12-02', '2026-12-03'], daily: {}, goal: 'next', tipCounts: {}, test: 'åäö' })));
+  ready = true;
+  await p.goto('about:blank');
+  await p.goto('https://bashirmohamed-sv.github.io/Provpass/spela.html#trana');
+  await p.waitForURL('https://klyftig.app/spela.html#trana');
+  await p.getByTestId('extras').waitFor();
+  check((await p.getByTestId('extras').innerText()).includes('321 XP'), 'framstegen ska följa med till klyftig.app');
+  // En länk från någon annan får inte skriva in framsteg.
+  await p.evaluate(() => localStorage.clear());
+  await p.goto('about:blank');
+  await p.goto('https://klyftig.app/spela.html#flytt=' + Buffer.from('{"version":1,"xp":999,"trialDone":true}').toString('base64'));
+  await p.getByTestId('trial-card').waitFor();
+  check(!p.url().includes('flytt'), 'framstegen ska inte ligga kvar i adressen');
+  await move.close();
+}
+console.log('Flytten till klyftig.app OK');
+
 // ---- 7. Skärmbilder för appbutikerna (se docs/BUTIK.md) ----
 // iPhone 6,7–6,9 tum: 1290 × 2796 px. Google Play: 1080 × 1920 px (långsidan högst dubbelt så lång).
 const storeDir = join(shots, 'butik');
