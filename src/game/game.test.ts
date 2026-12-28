@@ -16,12 +16,6 @@ test('kontrastformeln stämmer med kända värden', () => {
   assert.equal(contrast('#FFFFFF', '#FFFFFF').toFixed(1), '1.0');
 });
 
-import { dayLabel } from './copy';
-test('datum i arkivet skrivs på svenska', () => {
-  assert.equal(dayLabel('2026-12-04'), 'fredag 4 december');
-  assert.equal(dayLabel('2026-11-29'), 'söndag 29 november');
-});
-
 import { mapFills } from './chartLayout';
 for (const [name, palette] of [['ljust', LIGHT], ['mörkt', DARK]] as const) {
   test(`kartor (${name} läge): texten syns på alla färgklasser och klasserna går att skilja åt`, () => {
@@ -738,4 +732,126 @@ test('startsidan: första dagen, dag två och sedan ingen replik', () => {
 test('bilden för delade länkar har rätt storlek', () => {
   const { width, height } = pngInfo(readFileSync('assets/dela.png'));
   assert.deepEqual([width, height], [1200, 630]);
+});
+
+// ---- Öva så länge du vill, missar och miniprov (28 december 2026) ----
+import { freeBubble, handInText, miniprovBubble, sessionTitle } from './copy';
+import { answerMiniprov, bestMiniprov, finishMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES, miniprovItems, miniprovOptions, pickMiniprov, startMiniprov } from './miniprov';
+import { missedItems, missesPass, mixBatch } from './practice';
+import { choiceText, itemById, optionsOf, questionText, rightText } from './review';
+import { applyAnswer, groupOf, isMiniprovOver, type Item as GameItem, type PlayerState as Player } from '../core';
+
+const NOW = Date.parse('2027-01-05T12:00:00');
+const answerItem = (p: Player, item: GameItem, correct: boolean, at = NOW) => applyAnswer(p, item, { itemId: item.id, delprov: item.delprov, correct, timeMs: 1, timedOut: false, untimed: true, at });
+
+test('blandade frågor: tar aldrig slut, upprepar inget och når alla åtta delar', () => {
+  let p = parseState(null);
+  const used: string[] = [];
+  const kinds = new Set<string>();
+  for (let round = 0; round < 12; round++) {
+    const batch = mixBatch(p, NOW + round, used);
+    assert.ok(batch.length >= 10, `omgång ${round}: ${batch.length}`);
+    for (const i of batch) {
+      assert.ok(!used.includes(i.id), `${i.id} kom två gånger`);
+      used.push(i.id);
+      kinds.add(i.delprov);
+      p = answerItem(p, i, true, NOW + round);
+    }
+  }
+  assert.equal(kinds.size, 8);
+  assert.ok(used.length >= 120);
+});
+
+test('blandade frågor: gamla missar blandas in när det är dags', () => {
+  const miss = ALL_ITEMS.find((i) => i.delprov === 'ORD')!;
+  const p = answerItem(parseState(null), miss, false, NOW - 3 * 864e5);
+  assert.ok(mixBatch(p, NOW).some((i) => i.id === miss.id));
+  assert.ok(!mixBatch(p, NOW, [miss.id]).some((i) => i.id === miss.id), 'inte två gånger i samma pass');
+});
+
+test('missar: ett fel hamnar i listan, ett rätt svar tar bort det', () => {
+  const [a, b] = ALL_ITEMS.filter((i) => i.delprov === 'KVA');
+  let p = answerItem(answerItem(parseState(null), a, false), b, false, NOW + 1);
+  assert.deepEqual(missedItems(p).map((i) => i.id), [a.id, b.id]);
+  p = answerItem(p, a, true, NOW + 2);
+  assert.deepEqual(missesPass(p).map((i) => i.id), [b.id]);
+  // Frågor om samma text hamnar efter varandra.
+  const text = ALL_ITEMS.filter((i) => groupOf(i) === groupOf(ALL_ITEMS.find((x) => x.delprov === 'LÄS')!));
+  let q = answerItem(parseState(null), text[0], false, NOW);
+  q = answerItem(q, a, false, NOW + 1);
+  q = answerItem(q, text[1], false, NOW + 2);
+  assert.deepEqual(missesPass(q).map((i) => i.id), [text[0].id, text[1].id, a.id]);
+  assert.deepEqual(missedItems({ ...p, reviews: { finnsinte: { itemId: 'finnsinte', stage: 0, dueAt: 1 } } }), [], 'borttagna frågor hoppas över');
+});
+
+test('miniprov: två frågor per del, en lättare och en svårare, och två om samma text', () => {
+  for (let seed = 1; seed < 60; seed++) {
+    const items = pickMiniprov(parseState(null), seed);
+    assert.equal(items.length, MINIPROV_COUNT);
+    assert.equal(new Set(items.map((i) => i.id)).size, MINIPROV_COUNT);
+    for (const d of DELPROV) {
+      const own = items.filter((i) => i.delprov === d);
+      assert.equal(own.length, 2, d);
+      if (groupOf(own[0])) assert.equal(groupOf(own[0]), groupOf(own[1]));
+      else assert.ok(own[0].difficulty <= 2 && own[1].difficulty >= 3, `${d} ${own.map((i) => i.difficulty)}`);
+    }
+  }
+  assert.equal(MINIPROV_MINUTES, 22);
+  // Nästa prov har nya frågor.
+  let p = parseState(null);
+  const first = pickMiniprov(p, 7);
+  for (const i of first) p = answerItem(p, i, true);
+  assert.ok(!pickMiniprov(p, 7).some((i) => first.some((f) => f.id === i.id)));
+});
+
+test('miniprov: rättar alla sorter, sparar svaren och räknar obesvarade som fel utan att straffa nivån', () => {
+  let p = startMiniprov(parseState(null), NOW);
+  const items = miniprovItems(p.miniprov!)!;
+  assert.equal(p.miniprov!.deadline, NOW + 22 * 60000);
+  assert.ok(!isMiniprovOver(p.miniprov!, NOW + 21 * 60000) && isMiniprovOver(p.miniprov!, NOW + 22 * 60000));
+  // Alla rätt, via de alternativ som visas.
+  const right = (state: Player, upTo: number) => items.slice(0, upTo).reduce((s, item, i) => answerMiniprov(s, item.id, miniprovOptions(s.miniprov!, item, i).indexOf(rightText(item))), state);
+  const all = finishMiniprov(right(p, 16), NOW + 1000)!;
+  assert.equal(all.result.correct, 16);
+  assert.equal(all.player.miniprov, null);
+  assert.equal(bestMiniprov(all.player)!.correct, 16);
+  assert.equal(all.player.orange.whole, 1, 'alla åtta delar gör apelsinen hel');
+  // Tre rätt, ett fel, resten obesvarade.
+  p = right(p, 3);
+  const fourth = items[3];
+  const opts = miniprovOptions(p.miniprov!, fourth, 3);
+  const wrong = opts.findIndex((o) => o !== rightText(fourth));
+  const some = finishMiniprov(answerMiniprov(p, fourth.id, wrong), NOW + 1000)!;
+  assert.deepEqual([some.result.correct, some.result.answered, some.result.total], [3, 4, 16]);
+  assert.equal(some.records[3].choice, opts[wrong]);
+  assert.equal(some.records[5].choice, undefined);
+  assert.deepEqual(missedItems(some.player).map((i) => i.id), [fourth.id], 'obesvarade är inte missar');
+  assert.equal(some.player.answered.DTK, 0);
+  // Tomt prov sparas inte som resultat.
+  assert.equal(finishMiniprov(startMiniprov(parseState(null), NOW), NOW + 1)!.player.miniprovs.length, 0);
+  // Sparningen går att läsa in igen, och trasiga värden ger inget prov.
+  assert.deepEqual(parseState(JSON.stringify(p)).miniprov, p.miniprov);
+  assert.equal(parseState(JSON.stringify({ version: 1, miniprov: { ids: 3 } })).miniprov, null);
+  assert.deepEqual(parseState(JSON.stringify({ version: 1 })).miniprovs, []);
+  assert.equal(miniprovItems({ ...p.miniprov!, ids: ['finnsinte'] }), null);
+});
+
+test('genomgången: rätt svar och frågan finns som text för alla uppgifter', () => {
+  for (const i of ALL_ITEMS) {
+    assert.ok(rightText(i).length > 0 && questionText(i).length > 0, i.id);
+    assert.ok(optionsOf(i).includes(rightText(i)), i.id);
+    assert.equal(itemById(i.id), i);
+  }
+  const kva = ALL_ITEMS.find((i) => i.delprov === 'KVA')!;
+  assert.equal(choiceText(kva, 'C'), 'I är lika med II');
+});
+
+test('texterna runt fri träning är korta och skuldbelägger aldrig', () => {
+  const all = [freeBubble('MIX', 5, 5, 0), freeBubble('MIX', 3, 5, 2), freeBubble('MIX', 1, 9, 8), freeBubble('MISSES', 2, 2, 0), freeBubble('MISSES', 1, 3, 2), freeBubble('MISSES', 0, 3, 3), miniprovBubble(16, 16, null), miniprovBubble(9, 16, 8), miniprovBubble(9, 16, 9), miniprovBubble(2, 16, null)];
+  for (const t of all) {
+    assert.ok(words(t) <= 12, t);
+    assert.doesNotMatch(t, /dålig|synd|tyvärr|borde/i);
+  }
+  assert.equal(handInText(1), 'Du har 1 obesvarad fråga. Det kostar inget att gissa.');
+  for (const k of ['MIX', 'MISSES', 'MINIPROV', 'DAILY', 'NOG'] as const) assert.ok(sessionTitle(k).length > 3);
 });

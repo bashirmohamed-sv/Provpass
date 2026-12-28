@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Öva så länge du vill
+
+- **Du blir inte längre hemskickad** efter dagens pass. "Fortsätt öva" ger blandade frågor som aldrig tar slut. Avsluta när du är nöjd, så får du ett resultat.
+- **Öva på dina missar:** frågor du har svarat fel på samlas på startsidan. Svarar du rätt försvinner de.
+- **Miniprov på tid:** 16 frågor på 22 minuter. Hoppa mellan frågorna, ändra dina svar och lämna in. Facit kommer efteråt. Ditt bästa resultat sparas, och provet finns kvar om du råkar stänga sidan.
+- **Gå igenom dina svar** finns efter varje pass, med ditt svar, rätt svar och förklaringen.
+- **Tidigare pass** är borttaget från startsidan och menyn.
+- Dina framsteg är kvar.
+- **Testa:** gör dagens pass och tryck på "Fortsätt öva". Svara fel på ett par frågor, avsluta och öva på missarna. Gör sedan ett miniprov på mobilen. Är det tydligt hur man hoppar mellan frågorna?
+
 ## 28 december 2026 – Klyftan visar vägen
 
 - **Klyftan hjälper till från första sekunden.** Den säger hej, ställer första frågan och pekar på det du ska göra.

@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import {
-  archiveDays,
   dailyStreak,
   freezesLeft,
   KVANT,
@@ -17,26 +16,26 @@ import {
   type Goal,
   type PlayerState,
 } from '../../core';
-import { ARCHIVE_INTRO, ARCHIVE_TITLE, CLOCK, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, FUN_TITLE, goalText, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
+import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, FUN_TITLE, goalText, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
 import { mascot, mascotHead } from '../../game/art';
 import { dailyStarted, passItems } from '../../game/dailyFlow';
 import { examText } from '../../game/exam';
 import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
+import { FreePractice, type FreeActions } from '../components/FreePractice';
 import { Guide, Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
 import { radius, space, usePalette, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed, onGoal }: {
+export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onGoal }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
   onProgress: () => void;
   onPractice: (d: Delprov) => void;
-  onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
   onGoal: (goal: Goal) => void;
-}) {
+} & FreeActions) {
   const st = useStyles(makeStyles);
   const p = usePalette();
   const now = useNow(30000);
@@ -94,9 +93,11 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
           <>
             <Squares grid={today.grid} />
             <Text style={[st.dailyScore, onCard]}>{today.correct} av {today.total} rätt</Text>
+            <Pressable onPress={onMix} style={({ pressed }) => [st.dailyPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+              <Text style={st.dailyPlayText}>{FREE.more}</Text>
+            </Pressable>
             <ShareButton result={today} color={st.onDone.color} />
-            <Text style={[st.dailyInfo, onCard]}>Klart för idag. Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</Text>
-            <View style={{ alignItems: 'flex-end' }}><Pic picture={mascot('sover')} width={112} ink={p.onDailyDone} decorative /></View>
+            <Text style={[st.dailyInfo, onCard]}>Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</Text>
           </>
         ) : (
           <>
@@ -114,6 +115,8 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
           </>
         )}
       </View>
+
+      {!isNew && <FreePractice player={player} title={today ? FREE.after : FREE.title} only={firstDay ? 'mix' : undefined} onMix={onMix} onMisses={onMisses} onMiniprov={onMiniprov} />}
 
       <View style={st.orangeCard}>
         <OrangeStatus player={player} width={104} />
@@ -142,7 +145,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
       )}
 
       <Text style={st.section}>Träna en del i taget</Text>
-      <Text style={st.intro}>{firstDay ? 'Resten väntar tills du vill. ' : ''}{partsIntro(player.goal)}</Text>
+      <Text style={st.intro}>{partsIntro(player.goal)}</Text>
       {([['Ord och text', VERBAL], ['Siffror och logik', KVANT]] as const).map(([title, list]) => (
         <View key={title}>
           <Text style={st.groupTitle}>{title}</Text>
@@ -179,7 +182,6 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
       ))}
 
       {extras && <Strategy player={player} />}
-      <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
 
       <Text style={st.footer}>
         Uppgifterna är skrivna för Klyftig. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
@@ -214,50 +216,13 @@ function Strategy({ player }: { player: PlayerState }) {
           accessibilityRole="button"
           accessibilityState={{ expanded: open === c.id }}
         >
-          <Text style={st.archiveDay}>
+          <Text style={st.strategyTitle}>
             <Text style={{ fontWeight: '800' }}>{c.title}</Text>
             <Text style={st.statLabel}> · {DELPROV_INFO[c.delprov].title}</Text>
           </Text>
           {open === c.id && <Text style={[st.howText, { marginTop: space(2) }]}>{c.text}</Text>}
         </Pressable>
       ))}
-    </View>
-  );
-}
-
-/** Tidigare dagars pass. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
-function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
-  const st = useStyles(makeStyles);
-  const days = archiveDays(dayKey);
-  if (days.length === 0) return null;
-  return (
-    <View>
-      <Text style={st.section}>{ARCHIVE_TITLE}</Text>
-      <Text style={st.intro}>{ARCHIVE_INTRO}</Text>
-      <View style={st.archiveList}>
-        {days.map((d, i) => {
-          const played = player.daily[d] ?? player.archive[d];
-          return (
-            <View key={d} style={[st.archiveRow, i > 0 && st.archiveBorder]}>
-              <Text style={st.archiveDay}>
-                <Text style={{ fontWeight: '800' }}>#{puzzleNumber(d)}</Text> {dayLabel(d)}
-                {player.archive[d] && !player.daily[d] ? <Text style={st.statLabel}> · i efterhand</Text> : null}
-                {!played && <Text style={st.statLabel}> · {passItems(d).length} frågor</Text>}
-              </Text>
-              {played ? (
-                <View style={{ alignItems: 'flex-end', gap: 2 }}>
-                  <Squares grid={played.grid} size={12} />
-                  <Text style={st.statLabel}>{played.correct}/{played.total}</Text>
-                </View>
-              ) : (
-                <Pressable onPress={() => onArchive(d)} style={({ pressed }) => [st.archivePlay, pressed && { opacity: 0.8 }]} accessibilityRole="button" accessibilityLabel={`Spela pass ${puzzleNumber(d)}, ${dayLabel(d)}`}>
-                  <Text style={st.archivePlayText}>Spela</Text>
-                </Pressable>
-              )}
-            </View>
-          );
-        })}
-      </View>
     </View>
   );
 }
@@ -305,12 +270,7 @@ const makeStyles = (p: Palette) => ({
   gameHow: { fontSize: 14, color: p.muted, lineHeight: 19 },
   level: { fontSize: 13, fontWeight: '700' as const, color: p.muted, marginTop: space(1) },
   strategyItem: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, padding: space(3.5), marginTop: space(2), minHeight: 48 },
-  archiveList: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, marginTop: space(2) },
-  archiveRow: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'space-between' as const, gap: space(2), paddingVertical: space(2.5), paddingHorizontal: space(3.5), minHeight: 52 },
-  archiveBorder: { borderTopWidth: 1, borderTopColor: p.line },
-  archiveDay: { fontSize: 15, color: p.ink, flexShrink: 1 },
-  archivePlay: { borderWidth: 1.5, borderColor: p.accentText, borderRadius: 12, paddingVertical: space(2), paddingHorizontal: space(4), minHeight: 40, justifyContent: 'center' as const },
-  archivePlayText: { color: p.accentText, fontWeight: '700' as const, fontSize: 15 },
+  strategyTitle: { fontSize: 15, color: p.ink, flexShrink: 1 },
   footer: { fontSize: 12, color: p.muted, marginTop: space(6), lineHeight: 17 },
   privacy: { alignSelf: 'flex-start' as const, paddingVertical: space(2), minHeight: 44, justifyContent: 'center' as const },
   privacyText: { fontSize: 14, fontWeight: '600' as const, color: p.accentText, textDecorationLine: 'underline' as const },

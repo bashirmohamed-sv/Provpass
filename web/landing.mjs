@@ -26,13 +26,13 @@ const FAQ = [
   ['Behöver jag skapa ett konto?', 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
   ['Går det på tid?', 'Bara om du vill. Klockan är av från början. Slår du på den ser du hur lång tid du har per fråga på det riktiga provet.'],
   ['Kan jag träna på mobilen?', 'Ja, sidan fungerar på mobil, surfplatta och dator. Du kan också lägga till den på hemskärmen. Har du öppnat den en gång fungerar träningen även utan nät.'],
-  ['Hur ofta behöver jag träna?', 'Ett pass om dagen räcker långt. Det är fyra frågor och tar högst fem minuter. Har du mer tid kan du träna en del i taget så länge du vill.'],
+  ['Hur ofta behöver jag träna?', 'Ett pass om dagen räcker långt. Det är fyra frågor och tar högst fem minuter. Har du mer tid kan du fortsätta med blandade frågor, en del i taget eller ett miniprov på tid, så länge du vill.'],
 ];
 
 const STEPS = [
-  [3, 'Fem minuter om dagen', 'Varje dag kommer ett nytt pass med fyra frågor. Alla får samma.'],
+  [3, 'Fem minuter om dagen', 'Varje dag kommer ett nytt pass med fyra frågor. Sedan kan du öva hur länge du vill.'],
   [8, 'Fyll apelsinen', 'Provet har åtta delar. Varje del du tränar fyller en klyfta.'],
-  [0, 'Lär dig av felen', 'Du får en förklaring efter varje svar. Det du missar kommer tillbaka.'],
+  [0, 'Lär dig av felen', 'Du får en förklaring efter varje svar. Det du missar samlas, så att du kan ta revansch.'],
 ];
 
 /** Sidhuvud och sidfot. Samma på hemsidan, integritetssidan och spelsidan (se build.mjs). */
@@ -58,7 +58,7 @@ export const SITE_HEADER = `<header class="site-head"><div class="wrap">
   <nav class="site-nav" aria-label="Huvudmeny">
     <a href="spela.html#dagens">Dagens pass</a>
     <a href="spela.html#trana">Träna</a>
-    <a class="wide" href="spela.html#tidigare">Tidigare pass</a>
+    <a class="wide" href="spela.html#miniprov">Miniprov</a>
     <a class="wide" href="./#fragor">Frågor och svar</a>
   </nav>
 </div></header>`;
@@ -137,9 +137,10 @@ function client(words, trialKey, dayIndex) {
     if (t.getHours() < 6) t.setDate(t.getDate() - 1);
     const key = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
     if (player.daily && player.daily[key]) {
-      back.querySelector('.bubble').textContent = 'Klart för idag! Nytt pass kommer klockan 6.';
-      back.querySelector('.play').textContent = 'Se ditt resultat';
-      document.querySelectorAll('.end .play').forEach((a) => { a.href = 'spela.html#trana'; a.textContent = 'Träna lite till'; });
+      back.querySelector('.bubble').textContent = 'Dagens pass är klart! Vill du fortsätta öva?';
+      back.querySelector('.play').textContent = 'Fortsätt öva';
+      back.querySelector('.play').href = 'spela.html#ova';
+      document.querySelectorAll('.end .play').forEach((a) => { a.href = 'spela.html#ova'; a.textContent = 'Fortsätt öva'; });
       return;
     }
     document.querySelectorAll('.end .play').forEach((a) => { a.href = 'spela.html#dagens'; a.textContent = 'Till dagens pass'; });

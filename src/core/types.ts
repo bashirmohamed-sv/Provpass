@@ -15,7 +15,8 @@ export function perDelprov<T>(value: T): Record<Delprov, T> {
 }
 
 /** Ett pass är antingen träning i ett delprov eller Dagens HP. */
-export type SessionKind = Delprov | 'DAILY';
+/** Ett pass: en del, dagens pass, blandade frågor, missade frågor eller ett miniprov. */
+export type SessionKind = Delprov | 'DAILY' | 'MIX' | 'MISSES' | 'MINIPROV';
 
 /** Svårighet 1 (lätt) – 5 (svår). Startvärde innan uppgiften har kalibrerats. */
 export type Difficulty = 1 | 2 | 3 | 4 | 5;
@@ -169,6 +170,8 @@ export interface AnswerRecord {
   timedOut: boolean;
   /** Satt när spelaren tränade utan klocka: svaret räknas då aldrig som långsamt. */
   untimed?: boolean;
+  /** Texten i det valda svaret, till genomgången efter passet. Saknas i äldre sparningar. */
+  choice?: string;
   /** Tidpunkt (ms sedan epoch). */
   at: number;
 }
@@ -204,8 +207,6 @@ export interface PlayerState {
   freezeNotice: string[] | null;
   /** Hur många gånger varje förklaring/tips har visats, t.ex. { pace: 1, nog: 2 }. */
   tipCounts: Record<string, number>;
-  /** Gamla pussel som spelats i efterhand från arkivet. Räknas inte i streaken. */
-  archive: Record<string, DailyResult>;
   /** Strategikort: antal fel per kort och vilka kort som har låsts upp (i ordning). */
   strategy: { errors: Record<string, number>; unlocked: string[] };
   /**
@@ -222,6 +223,28 @@ export interface PlayerState {
   goal: Goal | null;
   /** Klockan i provtakt. Av tills spelaren slår på den. */
   timed: boolean;
+  /** Påbörjat miniprov. Klockan går även om man lämnar sidan. */
+  miniprov: MiniprovProgress | null;
+  /** De senaste miniprovens resultat, äldst först. */
+  miniprovs: MiniprovResult[];
+}
+
+export interface MiniprovProgress {
+  ids: string[];
+  /** Valt alternativ per fråga (index i den visade ordningen). */
+  choices: Record<string, number>;
+  /** När tiden är slut (ms sedan epoch). */
+  deadline: number;
+  seed: number;
+}
+
+export interface MiniprovResult {
+  at: number;
+  correct: number;
+  total: number;
+  answered: number;
+  /** Antal rätt per del. */
+  parts: Partial<Record<Delprov, number>>;
 }
 
 export type Goal = 'next' | 'later' | 'fun';

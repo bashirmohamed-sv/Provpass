@@ -6,6 +6,7 @@ import { LESSON_TEXT, lessonTip } from '../../game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { Lesson } from '../components/Lesson';
 import { McQuestion } from '../components/McQuestion';
+import { Quantities } from '../components/Quantities';
 import { LETTERS, Option, optionState } from '../components/Option';
 import { Clock, DrawCheck, GhostButton, Guide, Icon, PrimaryButton, ProgressDots, useStyles } from '../components/ui';
 import { feedback } from '../feedback';
@@ -43,7 +44,12 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
   useEffect(() => {
     s.setPaused(asking || help);
   }, [asking, help, s.setPaused]);
-  const quit = () => (confirmQuit ? setAsking(true) : onQuit());
+  // Ett pass utan slut (blandade frågor): "Avsluta" visar resultatet i stället för att bara gå ut.
+  const quit = () => {
+    if (confirmQuit) setAsking(true);
+    else if (s.endless && s.records.length > 0) s.finish();
+    else onQuit();
+  };
   const quitRef = useRef(quit);
   quitRef.current = quit;
   // Androids bakåtknapp gör samma sak som "Pausa"/"Avsluta". (En öppen ruta stängs av sig själv.)
@@ -117,9 +123,10 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
       </View>
       {lesson ? <Lesson key={`${lesson}-${s.index}`} kind={lesson} onDone={closeLesson} /> : <>
       <View style={{ paddingHorizontal: space(5) }}>
-        <ProgressDots s={s} />
+        {!s.endless && <ProgressDots s={s} />}
         <View style={st.progressRow}>
-          <Text style={st.progressText}>{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</Text>
+          <Text style={st.progressText}>{s.endless ? `Fråga ${s.index + 1}` : `${s.index + 1} av ${s.total}`} · {DELPROV_INFO[s.item.delprov].title}</Text>
+          {s.endless && s.records.length > 0 && <Text style={st.progressText}>{s.correctCount} rätt av {s.records.length}</Text>}
           {showCombo && <Text style={st.combo}>Kombo ×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</Text>}
           {!answered && !s.coach && (
             <Pressable onPress={() => setHelp(true)} accessibilityRole="button" hitSlop={10}><Text style={st.link}>{LESSON_TEXT.open}</Text></Pressable>
@@ -183,7 +190,7 @@ function FeedbackSheet({ s }: { s: Session }) {
   const p = usePalette();
   const st = useStyles(makeStyles);
   const item = s.item!;
-  const isLast = s.index + 1 >= s.total;
+  const isLast = !s.endless && s.index + 1 >= s.total;
   const color = s.lastCorrect ? p.goodText : p.bad;
   return (
     <View style={[st.sheet, { borderTopColor: color }]} accessibilityLiveRegion="polite">
@@ -224,22 +231,14 @@ function OrdQuestion({ s, item }: { s: Session; item: OrdItem }) {
 
 const KVA_KEYS: readonly KvaAnswer[] = ['A', 'B', 'C', 'D'];
 
-/** Två storheter och fyra svar. Korta storheter ligger bredvid varandra, långa under varandra. */
+/** Två storheter och fyra svar. */
 function KvaQuestion({ s, item }: { s: Session; item: KvaItem }) {
   const st = useStyles(makeStyles);
   const answered = s.phase === 'feedback';
-  const side = Math.max(item.quantityI.length, item.quantityII.length) <= 12;
   return (
     <>
       <Text style={st.instruction}>{DELPROV_INFO.KVA.how}</Text>
-      <View style={st.card}>
-        {item.premise ? <Text style={st.premise}>{item.premise}</Text> : null}
-        <View style={{ flexDirection: side ? 'row' : 'column' }}>
-          <View style={[st.quantityBox, side && { flex: 1 }]}><Text style={st.qLabel}>I</Text><Text style={st.quantity}>{item.quantityI}</Text></View>
-          <View style={side ? st.dividerSide : st.divider} />
-          <View style={[st.quantityBox, side && { flex: 1 }]}><Text style={st.qLabel}>II</Text><Text style={st.quantity}>{item.quantityII}</Text></View>
-        </View>
-      </View>
+      <Quantities item={item} />
       <View style={{ gap: space(2), marginTop: space(4) }}>
         {KVA_KEYS.map((a) => (
           <Option key={a} letter={a} text={KVA_OPTIONS[a]} state={optionState(0, item.answer, s.lastChoice, answered, a)} onPress={() => s.answer(a)} />
@@ -260,15 +259,8 @@ const makeStyles = (p: Palette) => ({
   label: { color: p.muted, fontSize: 15, marginBottom: space(2) },
   word: { fontSize: 36, fontWeight: '800' as const, color: p.ink },
   instruction: { fontSize: 14, color: p.muted, fontWeight: '600' as const, marginTop: space(3), marginBottom: space(2), textAlign: 'center' as const },
-  card: { backgroundColor: p.surface, borderRadius: radius.lg, padding: space(5), borderWidth: 1.5, borderColor: p.line },
-  quantityBox: { paddingVertical: space(2), paddingHorizontal: space(1) },
-  dividerSide: { width: 1, backgroundColor: p.line },
   link: { fontSize: 14, color: p.accentText, fontWeight: '700' as const, textDecorationLine: 'underline' as const },
   report: { alignSelf: 'flex-start' as const, minHeight: 40, justifyContent: 'center' as const, marginTop: space(1) },
-  premise: { fontSize: 15, color: p.muted, textAlign: 'center' as const, marginBottom: space(4) },
-  qLabel: { fontSize: 13, fontWeight: '800' as const, color: p.accentText, textAlign: 'center' as const },
-  quantity: { fontSize: 22, fontWeight: '700' as const, color: p.ink, textAlign: 'center' as const, marginVertical: space(1) },
-  divider: { height: 1, backgroundColor: p.line, marginVertical: space(2) },
   jump: { alignSelf: 'center' as const, position: 'absolute' as const, bottom: space(3), backgroundColor: p.ink, borderRadius: 999, paddingVertical: space(3), paddingHorizontal: space(5) },
   jumpText: { color: p.bg, fontWeight: '700' as const, fontSize: 16 },
   sheet: { backgroundColor: p.surface, borderTopWidth: 3, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: space(5), paddingBottom: space(4), shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 8 },

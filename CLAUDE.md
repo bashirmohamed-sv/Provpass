@@ -28,7 +28,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 ## Struktur
 
 - `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, dagens pass, apelsinen, sparat tillstånd.
-- `src/game/` – spellogik som delas av webb och app: `useSession`, texter (`copy.ts`), figuren (`art.ts`), prova på (`trial.ts`), provdatum (`exam.ts`), innehåll, diagramlayout.
+- `src/game/` – spellogik som delas av webb och app: `useSession`, fri träning och missar (`practice.ts`), miniprov (`miniprov.ts`), genomgången (`review.ts`), lektioner (`lessons.ts`), texter (`copy.ts`), figuren (`art.ts`), prova på (`trial.ts`), provdatum (`exam.ts`), innehåll, diagramlayout.
 - `src/native/` – React Native-skärmar. `web/` – webbversionen (React DOM), samma logik.
 - `web/landing.mjs` – hemsidan (`index.html`) på den publicerade sidan. Spelet ligger på `spela.html`. `404.html` och `.nojekyll` i roten visas bara medan en ny version publiceras.
 - `scripts/` – källor och generatorer för uppgifter. `src/content/*.json` genereras; ändra aldrig dem för hand.
@@ -48,7 +48,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 Läs designdokumentets etiska principer. Kortfattat:
 
 - Sälj aldrig poäng, prognos eller inlärning. Inga lootboxar, inga dolda valutor, inga falska nedräkningar.
-- Inga notiser nattetid och ingen skuldbeläggning ("vi saknar dig"). Spelet ska kunna säga "Klart för idag".
+- Inga notiser nattetid och ingen skuldbeläggning ("vi saknar dig"). Dagens pass har ett tydligt slut, men spelet skickar aldrig iväg någon: det erbjuder alltid mer träning (ägarens beslut 28 december 2026). Den som vill sluta får göra det utan skuld.
 - Texterna i appen är på svenska, sakliga och vänliga. Använd vardagliga namn på delproven (se `DELPROV_INFO` i `src/game/copy.ts`). Testare förstod inte förkortningar eller spelnamn.
 - Appen får inte se ut att vara kopplad till UHR.
 - **Utseende:** följ principerna och färgerna i `docs/DESIGN.md`. Rätt och fel får aldrig visas enbart med färg.

@@ -6,14 +6,17 @@ import { createRoot } from 'react-dom/client';
 import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { sessionTitle, TRIAL } from '../src/game/copy';
-import { applyProgress, finishPass, passItems, startDaily } from '../src/game/dailyFlow';
+import { applyProgress, finishPass, startDaily } from '../src/game/dailyFlow';
 import { answeredOnSite, applySiteAnswers, finishTrial, TRIAL_KEY, trialItems } from '../src/game/trial';
 import { cssVariables, DARK, LIGHT } from '../src/game/theme';
 import { type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
+import { finishMiniprov, answerMiniprov, bestMiniprov, miniprovItems, startMiniprov, type MiniprovOutcome } from '../src/game/miniprov';
+import { missesPass, mixBatch } from '../src/game/practice';
 import { Home } from './home';
+import { Miniprov, MiniprovIntro, MiniprovResultScreen } from './miniprov';
 import { Play } from './play';
 import { Progress } from './progress';
-import { ArchiveResult, DailyResultScreen, PracticeResult, TrialResult } from './result';
+import { DailyResultScreen, FreeResult, PracticeResult, TrialResult } from './result';
 import { useNow } from './ui';
 
 // Färgerna kommer från src/game/theme.ts, samma som i appen. Mörkt läge följer telefonens inställning.
@@ -50,8 +53,6 @@ type PlayScreen = {
   name: 'play';
   source: SessionSource;
   dayKey?: string;
-  /** Satt när ett gammalt pussel spelas från arkivet. */
-  archiveDay?: string;
   initialRecords?: AnswerRecord[];
   player?: PlayerState;
   /** "Prova på": tre lätta frågor utan klocka. */
@@ -61,7 +62,7 @@ type PlayScreen = {
 /** Länkarna från hemsidan (web/landing.mjs), utan å, ä och ö i adressen. */
 const PART_LINKS: Record<string, Delprov> = Object.fromEntries([...VERBAL, ...KVANT].map((d) => [`trana-${d.replace('Ä', 'A')}`, d]));
 
-type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult };
+type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult } | { name: 'miniprov-intro' } | { name: 'miniprov' } | { name: 'miniprov-result'; outcome: MiniprovOutcome; previousBest: number | null; timeUp: boolean };
 
 function App() {
   const [player, setPlayerState] = useState<PlayerState>(() => {
@@ -162,8 +163,8 @@ function App() {
     go({ name: 'play', source: { kind: d, pool: itemsFor(d) }, key: Date.now() });
   }, [go]);
 
-  const finish = useCallback((outcome: SessionOutcome, dayKey?: string, archiveDay?: string) => {
-    const result = finishPass(current.current, outcome, dayKey, archiveDay);
+  const finish = useCallback((outcome: SessionOutcome, dayKey?: string) => {
+    const result = finishPass(current.current, outcome, dayKey);
     setPlayer(() => result.player);
     setScreen({ name: 'result', result });
   }, [setPlayer]);
@@ -180,9 +181,35 @@ function App() {
     go({ name: 'play', source: { kind: 'DAILY', fixed: start.items }, dayKey: start.dayKey, initialRecords: start.records, player: start.player, key: Date.now() });
   }, [setPlayer, finish, go]);
 
-  const archive = useCallback((day: string) => {
-    go({ name: 'play', source: { kind: 'DAILY', fixed: passItems(day) }, archiveDay: day, key: Date.now() });
+  /** Blandade frågor utan slut: när en omgång tar slut kommer nästa. */
+  const mix = useCallback(() => {
+    const more = (p: PlayerState, used: readonly string[]) => mixBatch(p, Date.now(), used);
+    go({ name: 'play', source: { kind: 'MIX', fixed: more(current.current, []), more }, key: Date.now() });
   }, [go]);
+  const misses = useCallback(() => {
+    const items = missesPass(current.current);
+    if (items.length > 0) go({ name: 'play', source: { kind: 'MISSES', fixed: items }, key: Date.now() });
+  }, [go]);
+
+  // Miniprovet sparas i spelaren, så att det finns kvar om sidan laddas om.
+  const miniprov = useCallback(() => {
+    const open = current.current.miniprov;
+    if (open && !miniprovItems(open)) setPlayer((p) => ({ ...p, miniprov: null }));
+    setScreen(current.current.miniprov ? { name: 'miniprov' } : { name: 'miniprov-intro' });
+  }, [setPlayer]);
+  const beginMiniprov = useCallback(() => {
+    setPlayer((p) => startMiniprov(p, Date.now()));
+    setScreen({ name: 'miniprov' });
+  }, [setPlayer]);
+  const handIn = useCallback(() => {
+    const now = Date.now();
+    const before = current.current;
+    const outcome = finishMiniprov(before, now);
+    if (!outcome) return setScreen({ name: 'home' });
+    setPlayer(() => outcome.player);
+    setScreen({ name: 'miniprov-result', outcome, previousBest: bestMiniprov(before)?.correct ?? null, timeUp: now >= before.miniprov!.deadline });
+  }, [setPlayer]);
+  const answerExam = useCallback((id: string, choice: number) => setPlayer((p) => answerMiniprov(p, id, choice)), [setPlayer]);
 
   /** Prova på. Har första ordet redan besvarats på hemsidan börjar spelet på fråga två. */
   const trial = useCallback(() => {
@@ -200,18 +227,20 @@ function App() {
     go({ name: 'play', trial: true, source: { kind: 'DAILY', fixed: items }, initialRecords: records, key: now });
   }, [setPlayer, go]);
 
-  // Länkar från menyn och hemsidan: #dagens, #trana, #tidigare, #prova och #trana-ORD (börjar träna den delen direkt).
+  // Länkar från menyn och hemsidan: #dagens, #trana, #ova, #prova, #miniprov, #blandat och #trana-ORD (börjar träna den delen direkt).
   const route = useRef(() => {});
   route.current = () => {
     const target = decodeURIComponent(window.location.hash.slice(1));
     const part = PART_LINKS[target];
-    if (part || target === 'prova') {
+    if (part || ['prova', 'miniprov', 'blandat'].includes(target)) {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
       if (part) practice(part);
+      else if (target === 'miniprov') miniprov();
+      else if (target === 'blandat') mix();
       else if (!current.current.trialDone) trial();
       return;
     }
-    if (!['dagens', 'trana', 'tidigare'].includes(target)) return;
+    if (!['dagens', 'trana', 'ova'].includes(target)) return;
     if (screen.name !== 'play') setScreen({ name: 'home' });
     setTimeout(() => document.getElementById(target)?.scrollIntoView({ block: 'start' }), 60);
   };
@@ -223,7 +252,7 @@ function App() {
   }, []);
 
   // Under ett pass visas bara frågan: menyn och sidfoten döljs (styles.css).
-  const focused = screen.name === 'play';
+  const focused = screen.name === 'play' || screen.name === 'miniprov';
   useLayoutEffect(() => {
     document.body.classList.toggle('focused', focused);
   }, [focused]);
@@ -231,9 +260,19 @@ function App() {
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'progress') return <Progress player={player} onBack={home} />;
+  if (screen.name === 'miniprov-intro') return <MiniprovIntro player={player} onStart={beginMiniprov} onBack={home} />;
+  if (screen.name === 'miniprov') {
+    const items = player.miniprov && miniprovItems(player.miniprov);
+    // Inlämnat i en annan flik: tillbaka till startsidan.
+    if (!player.miniprov || !items) return <MiniprovIntro player={player} onStart={beginMiniprov} onBack={home} />;
+    return <Miniprov progress={player.miniprov} items={items} onAnswer={answerExam} onHandIn={handIn} onLeave={home} />;
+  }
+  if (screen.name === 'miniprov-result') {
+    return <MiniprovResultScreen outcome={screen.outcome} previousBest={screen.previousBest} timeUp={screen.timeUp} onAgain={() => setScreen({ name: 'miniprov-intro' })} onMisses={missesPass(player).length > 0 ? misses : undefined} onHome={home} />;
+  }
   if (screen.name === 'trial-result') {
     return (
       <TrialResult
@@ -247,7 +286,7 @@ function App() {
     );
   }
   if (screen.name === 'play') {
-    const { dayKey, archiveDay, trial: isTrial } = screen;
+    const { dayKey, trial: isTrial } = screen;
     const isDaily = screen.source.kind === 'DAILY' && !!dayKey;
     return (
       <Play
@@ -261,9 +300,9 @@ function App() {
         quitLabel={isTrial ? TRIAL.skip : undefined}
         timed={player.timed && !isTrial}
         extras={showExtras(player)}
-        title={isTrial ? TRIAL.title : archiveDay ? `Pass #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pass #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
+        title={isTrial ? TRIAL.title : isDaily ? `Dagens pass #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
         onFinish={(o) => {
-          if (!isTrial) return finish(o, dayKey, archiveDay);
+          if (!isTrial) return finish(o, dayKey);
           setPlayer((p) => finishTrial(p, o.records));
           setScreen({ name: 'trial-result', records: o.records });
         }}
@@ -276,9 +315,9 @@ function App() {
     );
   }
   const r = screen.result;
-  if (r.archive) return <ArchiveResult result={r} onHome={home} />;
+  if (r.kind === 'MIX' || r.kind === 'MISSES') return <FreeResult result={r} onAgain={mix} onMisses={misses} onHome={home} />;
   return r.daily ? (
-    <DailyResultScreen result={r} onHome={home} onPractice={practice} />
+    <DailyResultScreen result={r} onHome={home} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} />
   ) : (
     <PracticeResult result={r} onAgain={() => practice(r.kind as Delprov)} onHome={home} />
   );

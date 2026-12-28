@@ -195,19 +195,6 @@ export function dailyResult(dayKey: string, records: readonly AnswerRecord[]): D
   };
 }
 
-/** Så många tidigare dagars pussel går att spela i efterhand. */
-export const ARCHIVE_DAYS = 7;
-
-/** Tidigare pusseldagar som finns i arkivet, nyast först. Inga dagar före lanseringen. */
-export function archiveDays(todayKey: string): string[] {
-  const days: string[] = [];
-  for (let i = 1; i <= ARCHIVE_DAYS; i++) {
-    const d = addDays(todayKey, -i);
-    if (d >= LAUNCH_DAY) days.push(d);
-  }
-  return days;
-}
-
 /** Text att dela. Visar aldrig uppgifterna, så att ingen får facit. */
 export function shareText(r: DailyResult): string {
   const squares = r.grid.split('').map((c) => EMOJI[c as GridCell] ?? '⬜').join('');

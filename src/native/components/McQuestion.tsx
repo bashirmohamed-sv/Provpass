@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Rect, Text as SvgText } from 'react-native-svg';
-import { NOG_OPTIONS, type ChartSpec, type McItem } from '../../core';
+import { NOG_OPTIONS, type ChartSpec, type Item, type McItem } from '../../core';
 import { layoutChart, type Layout } from '../../game/chartLayout';
 import { CHARTS, PASSAGES } from '../../game/content';
 import { DELPROV_INFO } from '../../game/copy';
@@ -13,23 +13,16 @@ import { useStyles } from './ui';
 
 // Flervalsfrågor: LÄS, MEK, ELF, XYZ, NOG och DTK.
 
-export function McQuestion({ s, item, onPromptY, onOptionsBottom }: {
-  s: Session;
-  item: McItem;
-  /** Var frågan börjar i sidan (för "Till frågan"). */
-  onPromptY: (y: number) => void;
-  /** Var alternativen slutar i sidan (för att visa dem ovanför feedbackpanelen). */
-  onOptionsBottom: (y: number) => void;
-}) {
-  const st = useStyles(makeStyles);
-  const answered = s.phase === 'feedback';
-  const passage = item.passageId ? PASSAGES.get(item.passageId) : undefined;
-  const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
-  const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
+const passageOf = (item: Item) => ('passageId' in item && item.passageId ? PASSAGES.get(item.passageId) : undefined);
+export const langOf = (item: Item): string | undefined => passageOf(item)?.lang;
 
+/** Texten eller diagrammet som frågan handlar om. */
+export function Source({ item }: { item: McItem }) {
+  const st = useStyles(makeStyles);
+  const passage = passageOf(item);
+  const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
   return (
-    <View>
-      <Text style={st.instruction}>{DELPROV_INFO[item.delprov].how}</Text>
+    <>
       {passage && (
         // Texten ligger i sidans flöde: ingen scroll i scrollen.
         <View style={st.passage}>
@@ -40,23 +33,51 @@ export function McQuestion({ s, item, onPromptY, onOptionsBottom }: {
         </View>
       )}
       {chart && <ChartView chart={chart} />}
+    </>
+  );
+}
+
+/** Själva frågan. fill = rätt ord i luckorna, efter svaret. */
+export function Prompt({ item, fill = null, clue }: { item: McItem; fill?: string | null; clue?: string }) {
+  const st = useStyles(makeStyles);
+  return (
+    <View>
+      {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={fill} clue={clue} /> : <Text accessibilityLanguage={langOf(item)} style={st.prompt}>{item.prompt}</Text>}
+      {item.statements && (
+        <View style={{ gap: space(1.5), marginTop: space(2) }}>
+          <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(1) </Text>{item.statements[0]}</Text>
+          <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(2) </Text>{item.statements[1]}</Text>
+        </View>
+      )}
+      {item.delprov === 'NOG' && <Text style={st.nogHelp}>Tillräcklig information för lösningen erhålls</Text>}
+    </View>
+  );
+}
+
+export function McQuestion({ s, item, onPromptY, onOptionsBottom }: {
+  s: Session;
+  item: McItem;
+  /** Var frågan börjar i sidan (för "Till frågan"). */
+  onPromptY: (y: number) => void;
+  /** Var alternativen slutar i sidan (för att visa dem ovanför feedbackpanelen). */
+  onOptionsBottom: (y: number) => void;
+}) {
+  const st = useStyles(makeStyles);
+  const answered = s.phase === 'feedback';
+  const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
+
+  return (
+    <View>
+      <Text style={st.instruction}>{DELPROV_INFO[item.delprov].how}</Text>
+      <Source item={item} />
 
       <View style={{ marginVertical: space(3) }} onLayout={(e) => onPromptY(e.nativeEvent.layout.y)}>
-        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} /> : <Text accessibilityLanguage={passage?.lang} style={st.prompt}>{item.prompt}</Text>}
-        {item.statements && (
-          <View style={{ gap: space(1.5), marginTop: space(2) }}>
-            <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(1) </Text>{item.statements[0]}</Text>
-            <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(2) </Text>{item.statements[1]}</Text>
-          </View>
-        )}
-        {item.delprov === 'NOG' && (
-          <Text style={st.nogHelp}>Tillräcklig information för lösningen erhålls</Text>
-        )}
+        <Prompt item={item} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} />
       </View>
 
       <View style={{ gap: space(2) }} onLayout={(e) => onOptionsBottom(e.nativeEvent.layout.y + e.nativeEvent.layout.height)}>
         {labels.map((opt, i) => (
-          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} lang={passage?.lang} />
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} lang={langOf(item)} />
         ))}
       </View>
     </View>

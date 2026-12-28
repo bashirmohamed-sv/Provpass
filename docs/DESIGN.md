@@ -17,7 +17,7 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 - **En replik per skärm, högst tolv ord,** som säger vad nästa steg är eller reagerar på resultatet. Aldrig skuld.
 - **Den visar vägen** (ägarens beslut 28 december 2026). Första gången något är nytt pekar Klyftan och förklarar: på hemsidan, ovanför den första frågan av varje sort, på startsidan de första dagarna och vid resultat. När man har gjort det en gång håller den sig borta från frågorna.
 - **Lektionerna** ligger i `src/game/lessons.ts` och delas av webb och app. Ett till fyra steg, en sak i taget, från det enkla (apelsiner) till det riktiga. Fel svar ger en ledtråd och ett nytt försök. Lektionen visas av sig själv innan den första frågan av en ny sort, går alltid att hoppa över och finns sedan bakom "Hur gör man?". Frågan räknas inte som sedd och klockan går inte under lektionen (`lesson` i `useSession`).
-- **Lägen:** `pekar` (gör det här), `glad`, `fundersam` (ledtråd vid fel), `oj` (hel apelsin, utmaning) och `sover` (klart för idag).
+- **Lägen:** `pekar` (gör det här), `glad`, `fundersam` (ledtråd vid fel), `oj` (hel apelsin, utmaning) och `sover` (används inte just nu).
 - **Apelsinen** har åtta klyftor, en för varje del av provet. Varje del som tränas fyller en klyfta (`fillOrange`). Fyra dagars pass gör den hel.
 
 ## Den första minuten
@@ -26,6 +26,17 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 2. En mening med lucka och en jämförelse, utan klocka (`src/game/trial.ts`). Jämförelsen börjar med lektionen: apelsiner före tal.
 3. Första vinsten: tre fyllda klyftor. Sedan en enda fråga: "Varför är du här?" Den som svarar "Bara för skoj" möts inte av provet på startsidan. Valet går att ändra där.
 4. Dagens pass: fyra frågor, högst fem minuter i provtakt (`passParts`).
+
+## Öva så länge man vill
+
+Ägarens beslut 28 december 2026: dagens pass är en början, inte ett slut. Den som har mer tid ska kunna sitta kvar.
+
+- Efter dagens pass är "Fortsätt öva" den tydligaste knappen, i resultatet, på startsidan och på hemsidan.
+- **Blandade frågor** har inget slut. Spelaren avslutar själv och får då ett resultat (`mixBatch` och `endless` i `useSession`).
+- **Öva på dina missar** visas bara när det finns missar. Ett rätt svar tar bort frågan ur listan.
+- **Miniprov på tid:** 16 frågor på 22 minuter, inget facit under provet, och klockan går även om man lämnar sidan. Alla får lika svåra frågor, så att resultaten går att jämföra. Räkna aldrig om det till ett resultat på högskoleprovet.
+- **Gå igenom dina svar** finns efter varje pass och visar facit och förklaring.
+- Tidigare dagars pass finns inte längre.
 
 Säg "Dagens pass", aldrig "pussel". Säg "dagar i rad" och "fridag", aldrig "streak" och "streakfrys". Ge ett enda träningsråd, samma överallt (`suggestDelprov`).
 

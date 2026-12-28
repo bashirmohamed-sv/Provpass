@@ -3,7 +3,6 @@ import {
   applyAnswer,
   createRng,
   fillOrange,
-  finishArchive,
   finishDaily,
   finishSession,
   PACE_SECONDS,
@@ -21,6 +20,7 @@ import {
   type SessionSummary,
 } from '../core';
 import { isNewKind, LESSONS } from './lessons';
+import { choiceText } from './review';
 import { applyStrategy, type StrategyCard } from './strategy';
 
 // Plattformsoberoende spellogik för ett pass. Används av både Expo-appen och webbversionen.
@@ -33,7 +33,12 @@ export type Choice = number | KvaAnswer;
 
 export type SessionSource =
   | { kind: Delprov; pool: readonly Item[] }
-  | { kind: 'DAILY'; fixed: readonly Item[] };
+  | {
+      kind: 'DAILY' | 'MIX' | 'MISSES';
+      fixed: readonly Item[];
+      /** Fler frågor när de första tar slut: passet har inget slut, utan spelaren avslutar själv. */
+      more?: (player: PlayerState, used: readonly string[]) => Item[];
+    };
 
 export interface SessionOutcome {
   kind: SessionKind;
@@ -48,8 +53,6 @@ export interface SessionResult extends SessionOutcome {
   player: PlayerState;
   ratingAfter: Record<Delprov, number>;
   daily?: { dayKey: string; result: DailyResult };
-  /** Satt när ett gammalt pussel spelats från arkivet. */
-  archive?: { dayKey: string; result: DailyResult };
   /** Strategikort som låstes upp av det här passet. */
   newCards: StrategyCard[];
 }
@@ -58,13 +61,6 @@ export interface SessionResult extends SessionOutcome {
 export function completePractice(o: SessionOutcome, now = Date.now()): SessionResult {
   const s = applyStrategy(fillOrange(finishSession(o.playerAfterAnswers, o.summary, now), o.records.map((r) => r.delprov)), o.records);
   return { ...o, player: s.state, ratingAfter: s.state.rating, newCards: s.unlocked };
-}
-
-/** Avslutar ett gammalt pussel från arkivet. */
-export function completeArchive(o: SessionOutcome, dayKey: string, now = Date.now()): SessionResult {
-  const { state, result } = finishArchive(o.playerAfterAnswers, o.summary, dayKey, o.records, now);
-  const s = applyStrategy(state, o.records);
-  return { ...o, player: s.state, ratingAfter: s.state.rating, archive: { dayKey, result }, newCards: s.unlocked };
 }
 
 /** Avslutar Dagens HP och sparar resultatet för dagen. */
@@ -96,7 +92,7 @@ export interface UseSessionOptions {
 export function useSession({ source, player, onFinish, seed: seedOpt, initialRecords, onProgress, timed = true }: UseSessionOptions) {
   const [seed] = useState(() => seedOpt ?? Date.now());
   const [startPlayer] = useState(player);
-  const [items] = useState<readonly Item[]>(() =>
+  const [items, setItems] = useState<readonly Item[]>(() =>
     'fixed' in source
       ? source.fixed
       : selectItems(source.pool, startPlayer, source.kind, Date.now(), createRng(seed)),
@@ -160,6 +156,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
         timeMs: Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
         timedOut: false,
         ...(timed ? {} : { untimed: true }),
+        choice: choiceText(item, choice, presentation?.options),
         at: now,
       };
       playerRef.current = applyAnswer(playerRef.current, item, record);
@@ -171,30 +168,38 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     [item, presentation, paceMs, timed],
   );
 
+  const more = 'fixed' in source ? source.more : undefined;
   const finished = useRef(false);
+  /** Avslutar passet med svaren hittills. Används av "Se resultatet" och när ett pass utan slut avslutas. */
+  const finish = useCallback(() => {
+    if (finished.current || records.length === 0) return;
+    finished.current = true;
+    onFinish({
+      kind: source.kind,
+      summary: summarize(source.kind, records),
+      records,
+      playerAfterAnswers: playerRef.current,
+      ratingBefore: startPlayer.rating,
+    });
+  }, [records, onFinish, startPlayer, source.kind]);
+
   const next = useCallback(() => {
     // Pausad (dialog öppen): gå inte vidare bakom dialogen.
     if (phase !== 'feedback' || pausedRef.current) return;
-    if (index + 1 >= items.length) {
-      if (finished.current) return;
-      finished.current = true;
-      onFinish({
-        kind: source.kind,
-        summary: summarize(source.kind, records),
-        records,
-        playerAfterAnswers: playerRef.current,
-        ratingBefore: startPlayer.rating,
-      });
-      return;
+    let upcoming = items[index + 1] as Item | undefined;
+    if (!upcoming && more) {
+      const extra = more(playerRef.current, items.map((i) => i.id));
+      setItems([...items, ...extra]);
+      upcoming = extra[0];
     }
-    const upcoming = items[index + 1];
+    if (!upcoming) return finish();
     setIndex((i) => i + 1);
     setLastChoice(null);
     setPhase('question');
     setRemainingMs(PACE_SECONDS[upcoming.delprov] * 1000);
     startedAt.current = Date.now();
     answering.current = false;
-  }, [phase, index, items, records, onFinish, startPlayer, source.kind]);
+  }, [phase, index, items, more, finish]);
 
   // Meddela när en ny fråga visas (en gång per fråga).
   useEffect(() => {
@@ -234,6 +239,9 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     phase,
     answer,
     next,
+    finish,
+    /** Passet har inget slut: det finns alltid fler frågor. */
+    endless: !!more,
     presentation,
     lastChoice,
     lastCorrect: phase === 'feedback' ? last?.correct ?? false : null,

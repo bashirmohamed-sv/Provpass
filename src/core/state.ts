@@ -2,7 +2,7 @@ import { itemRating, outcome, START_RATING, updateRating } from './elo';
 import { summarize, withinPace, type SessionSummary } from './scoring';
 import { addDays, DAILY_ORDER, dailyResult, type DailyResult } from './daily';
 import { onCorrect, onWrong } from './srs';
-import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type PlayerState } from './types';
+import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type MiniprovProgress, type PlayerState } from './types';
 
 export function initialState(): PlayerState {
   return {
@@ -19,13 +19,14 @@ export function initialState(): PlayerState {
     frozenDays: [],
     freezeNotice: null,
     tipCounts: {},
-    archive: {},
     strategy: { errors: {}, unlocked: [] },
     history: {},
     orange: { parts: [], whole: 0 },
     trialDone: false,
     goal: null,
     timed: false,
+    miniprov: null,
+    miniprovs: [],
   };
 }
 
@@ -270,21 +271,8 @@ export function masteryLevel(rating: number): { name: string; next: number | nul
   return { name, next };
 }
 
-/**
- * Avslutar ett gammalt pussel som spelats från arkivet. Ger XP och påverkar nivån som vanligt,
- * men räknas inte som dagens pussel och påverkar alltså inte streaken.
- */
-export function finishArchive(
-  state: PlayerState,
-  summary: SessionSummary,
-  dayKey: string,
-  records: AnswerRecord[],
-  now: number,
-): { state: PlayerState; result: DailyResult } {
-  const result = state.archive[dayKey] ?? dailyResult(dayKey, records);
-  const base = fillOrange(finishSession(state, summary, now), records.map((r) => r.delprov));
-  return { state: { ...base, archive: { ...state.archive, [dayKey]: result } }, result };
-}
+/** Tiden är slut. */
+export const isMiniprovOver = (p: MiniprovProgress, now: number): boolean => now >= p.deadline;
 
 /** Behåller bara riktiga tal; trasiga värden ersätts av startvärdet. */
 function numbers<T extends Record<string, number>>(base: T, saved: Partial<T> | undefined): T {
@@ -311,7 +299,6 @@ export function parseState(raw: string | null | undefined): PlayerState {
       frozenDays: parsed.frozenDays ?? [],
       freezeNotice: parsed.freezeNotice ?? null,
       tipCounts: { ...(parsed.tipCounts ?? {}) },
-      archive: { ...(parsed.archive ?? {}) },
       strategy: { errors: { ...(parsed.strategy?.errors ?? {}) }, unlocked: [...(parsed.strategy?.unlocked ?? [])] },
       history: parsed.history && typeof parsed.history === 'object' ? { ...parsed.history } : {},
       orange: { parts: DELPROV.filter((d) => parsed.orange?.parts?.includes(d)), whole: parsed.orange?.whole ?? 0 },
@@ -319,6 +306,8 @@ export function parseState(raw: string | null | undefined): PlayerState {
       trialDone: parsed.trialDone ?? ((parsed.xp ?? 0) > 0 || Object.keys(parsed.daily ?? {}).length > 0),
       goal: parsed.goal ?? null,
       timed: parsed.timed ?? (parsed.tipCounts?.pace ?? 0) > 0,
+      miniprov: Array.isArray(parsed.miniprov?.ids) && typeof parsed.miniprov.deadline === 'number' ? { ...parsed.miniprov, choices: { ...(parsed.miniprov.choices ?? {}) } } : null,
+      miniprovs: Array.isArray(parsed.miniprovs) ? [...parsed.miniprovs] : [],
     } as PlayerState;
   } catch {
     return initialState();

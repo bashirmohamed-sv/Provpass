@@ -3,9 +3,12 @@ import React, { useState } from 'react';
 import { dailyStreak, DELPROV, masteryProgress, shareText, showExtras, suggestDelprov, type DailyResult, type Delprov, type Goal, type PlayerState } from '../src/core';
 import { orange } from '../src/game/art';
 import { GOAL_OPTIONS } from '../src/game/exam';
-import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, orangeText, passBubble, resultHeadline, SHARE_LABEL, TRIAL, trialHeadline } from '../src/game/copy';
+import { DELPROV_INFO, FREE, freeBubble, freeHeadline, nextPuzzleText, orangeText, passBubble, resultHeadline, SHARE_LABEL, TRIAL, trialHeadline } from '../src/game/copy';
 import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
+import { missedItems } from '../src/game/practice';
+import { FreePractice } from './home';
+import { Review } from './review';
 import { Guide, Meter, Pic, Squares, SquaresLegend, useNow } from './ui';
 
 /** Dela med telefonens delningsmeny om den finns, annars kopiera texten. */
@@ -52,7 +55,9 @@ export function OrangeStatus({ player, width = 132 }: { player: PlayerState; wid
   );
 }
 
-export function DailyResultScreen({ result, onHome, onPractice }: { result: SessionResult; onHome: () => void; onPractice: (d: Delprov) => void }) {
+type FreeActions = { onMix: () => void; onMisses: () => void; onMiniprov: () => void };
+
+export function DailyResultScreen({ result, onHome, onPractice, ...free }: { result: SessionResult; onHome: () => void; onPractice: (d: Delprov) => void } & FreeActions) {
   const now = useNow(30000);
   const p = result.player;
   const d = result.daily!.result;
@@ -71,9 +76,11 @@ export function DailyResultScreen({ result, onHome, onPractice }: { result: Sess
       <p className="days"><b data-testid="result-streak">{days}</b> {days === 1 ? 'dag i rad' : 'dagar i rad'}</p>
       <ShareButton result={d} />
       {extras && <NewCards cards={result.newCards} />}
-      {advice && <button className="primary" onClick={() => onPractice(advice)}>Träna {DELPROV_INFO[advice].title.toLowerCase()}</button>}
-      <button className="ghost wide" onClick={onHome}>Klart för idag</button>
+      <FreePractice player={p} title={FREE.after} {...free} />
+      {advice && <button className="share" onClick={() => onPractice(advice)}>Träna {DELPROV_INFO[advice].title.toLowerCase()}</button>}
+      <button className="ghost wide" onClick={onHome}>{FREE.home}</button>
       <p className="next-line">{nextPuzzleText(result.daily!.dayKey, now)}{extras ? ` · +${result.summary.xp} XP` : ''}</p>
+      <Review records={result.records} />
     </main>
   );
 }
@@ -112,21 +119,23 @@ export function TrialResult({ correct, total, player, onGoal, onDaily, onHome }:
   );
 }
 
-/** Resultat för ett gammalt pussel från arkivet. Ingen streak och ingen nedräkning. */
-export function ArchiveResult({ result, onHome }: { result: SessionResult; onHome: () => void }) {
-  const a = result.archive!;
-  const d = a.result;
+/** Efter blandade frågor och "Öva på dina missar". */
+export function FreeResult({ result, onAgain, onMisses, onHome }: { result: SessionResult; onAgain: () => void; onMisses: () => void; onHome: () => void }) {
+  const { summary: s, kind, player } = result;
+  const left = missedItems(player).length;
+  const misses = kind === 'MISSES';
   return (
     <main className="screen result" data-testid="result">
-      <span className="eyebrow">Pass #{d.number} · {dayLabel(a.dayKey)}</span>
-      <h1 className="headline" data-testid="score">{d.correct} av {d.total} rätt</h1>
-      <Squares grid={d.grid} size={34} />
-      <SquaresLegend timed={result.player.timed} />
-      <p className="center muted" data-testid="archive-note">{ARCHIVE_NOTE}</p>
-      <OrangeStatus player={result.player} />
-      <ShareButton result={d} />
-      {showExtras(result.player) && <NewCards cards={result.newCards} />}
-      <button className="primary" onClick={onHome}>Till startsidan</button>
+      <span className="eyebrow">{misses ? FREE.misses.title : FREE.mix.title}</span>
+      <h1 className="headline" data-testid="score">{freeHeadline(s.correct, s.total)}</h1>
+      <Guide mood={s.correct * 2 >= s.total ? 'glad' : 'fundersam'}>{freeBubble(kind, s.correct, s.total, left)}</Guide>
+      <OrangeStatus player={player} />
+      {showExtras(player) && <p className="next-line">+{s.xp} XP</p>}
+      {showExtras(player) && <NewCards cards={result.newCards} />}
+      <button className="primary" onClick={misses && left > 0 ? onMisses : onAgain} data-testid="again">{misses && left > 0 ? `Öva på ${left} till` : FREE.more}</button>
+      {!misses && left > 0 && <button className="share" onClick={onMisses} data-testid="result-misses">{FREE.misses.title} ({left})</button>}
+      <button className="ghost wide" onClick={onHome}>{FREE.home}</button>
+      <Review records={result.records} />
     </main>
   );
 }
@@ -158,14 +167,15 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
       <OrangeStatus player={result.player} />
       {extras && <p className="next-line">+{s.xp} XP</p>}
       {extras && <NewCards cards={result.newCards} />}
-      <button className="primary" onClick={onAgain}>Spela ett pass till</button>
-      <button className="ghost wide" onClick={onHome}>Klart för nu</button>
+      <button className="primary" onClick={onAgain}>{FREE.more}</button>
+      <button className="ghost wide" onClick={onHome}>{FREE.home}</button>
+      <Review records={result.records} />
     </main>
   );
 }
 
 /** Strategikort som låstes upp i passet. */
-function NewCards({ cards }: { cards: StrategyCard[] }) {
+export function NewCards({ cards }: { cards: StrategyCard[] }) {
   if (cards.length === 0) return null;
   return (
     <>

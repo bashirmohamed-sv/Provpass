@@ -271,7 +271,7 @@ for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
   const score = await page.getByTestId('score').innerText();
   console.log(`Träning ${d.padEnd(4)} ${score}`);
   check(score === `${n - 1}/${n}`, `${d}: fel resultat ${score}`);
-  await page.getByText('Klart för nu').click();
+  await page.getByText('Till startsidan').click();
 }
 
 await page.setViewportSize({ width: 390, height: 844 });
@@ -292,7 +292,7 @@ check((await page.getByTestId('strategy-card').count()) === 1, 'ett strategikort
 check((await page.getByTestId('strategy-card').innerText()).includes('Dela upp ordet'), 'fel strategikort');
 await page.getByTestId('strategy-card').scrollIntoViewIfNeeded();
 await shot('12-strategikort');
-await page.getByText('Klart för nu').click();
+await page.getByText('Till startsidan').click();
 check((await page.locator('.strategy-item').count()) === 1, 'startsidan ska visa det upplåsta kortet');
 
 // ---- 2. Dagens HP dag 1: ett fel, delning, låst efter spel ----
@@ -312,7 +312,7 @@ const legendCells = page.locator('.legend .cell');
 const grey = await Promise.all([0, 1, 2].map((i) => legendCells.nth(i).screenshot()));
 check(!grey[0].equals(grey[1]) && !grey[1].equals(grey[2]) && !grey[0].equals(grey[2]), 'resultatrutorna går inte att skilja åt i gråskala');
 await page.addStyleTag({ content: 'html { filter: none; }' });
-await page.getByText('Klart för idag').click();
+await page.getByText('Till startsidan').click();
 check((await page.getByTestId('daily-play').count()) === 0, 'Dagens HP ska inte gå att spela två gånger');
 await page.reload();
 check((await page.getByTestId('daily-play').count()) === 0, 'status försvann vid omladdning');
@@ -353,7 +353,7 @@ check((await page.getByTestId('score').innerText()) === '7 av 8 rätt', 'frågan
 check((await page.getByTestId('result-streak').innerText()) === '2', 'streak ska vara 2');
 
 // ---- 4. En missad dag räddas av en streakfrys, fler missade dagar bryter streaken ----
-await page.getByText('Klart för idag').click();
+await page.getByText('Till startsidan').click();
 await page.clock.setSystemTime(new Date('2026-12-02T08:00:00'));
 await page.reload();
 check((await page.getByTestId('streak').innerText()).startsWith('2 dagar'), 'streakfrysen ska rädda streaken');
@@ -366,27 +366,110 @@ await page.clock.setSystemTime(new Date('2026-12-06T08:00:00'));
 await page.reload();
 check((await page.getByTestId('streak').count()) === 0, 'fyra missade dagar ska bryta streaken, och noll dagar visas inte');
 
-// ---- 4b. Arkivet: spela ett missat pussel i efterhand. Det räknas inte i streaken ----
-const archiveRows = await page.locator('[data-testid^=archive-2026]').count();
-check(archiveRows === 7, 'arkivet ska visa 7 dagar, visar ' + archiveRows);
-check((await page.getByTestId('archive-2026-11-29').innerText()).includes('7/8'), 'arkivet ska visa resultatet från dag 1');
-check((await page.getByTestId('archive-play-2026-11-29').count()) === 0, 'ett spelat pussel ska inte gå att spela igen');
-await page.getByTestId('archive').scrollIntoViewIfNeeded();
-await a11y('startsidan med arkiv');
-await shot('25-arkiv');
-await page.getByTestId('archive-play-2026-12-04').click();
-for (let i = 0; i < 8; i++) {
-  await answerCurrent(true);
-  await advance(true);
+// ---- 4b. Öva så länge man vill: blandade frågor utan slut, genomgång, missar och miniprov ----
+check((await page.locator('#tidigare').count()) === 0, 'tidigare pass ska vara borttagna');
+await a11y('startsidan med fri träning');
+await shot('25-start-fri-traning', true);
+await page.getByTestId('start-mix').click();
+{
+  // Fler än en omgång: det ska alltid komma en ny fråga.
+  const seen = new Set();
+  for (let i = 0; i < 14; i++) {
+    const correct = i !== 1 && i !== 4;
+    const got = await answerCurrent(correct, i === 2 ? '26-blandat' : null);
+    check(!seen.has(got.id), 'samma fråga kom två gånger i blandade frågor');
+    seen.add(got.id);
+    await advance(correct);
+  }
+  check((await page.getByTestId('so-far').innerText()) === '12 rätt av 14', 'blandade frågor ska visa hur det har gått');
+  check((await page.locator('.dots').count()) === 0, 'ett pass utan slut ska inte visa hur många frågor som är kvar');
+  await page.getByTestId('quit').click();
 }
 await page.getByTestId('result').waitFor();
-check((await page.getByTestId('score').innerText()) === '8 av 8 rätt', 'arkivpusslet ska ge 8 av 8');
-check((await page.getByTestId('archive-note').count()) === 1, 'arkivresultatet ska säga att det inte räknas i streaken');
-await shot('26-arkiv-resultat');
+check((await page.getByTestId('score').innerText()) === '12 av 14 rätt', 'blandade frågor ska ge ett resultat när man avslutar');
+await a11y('resultat, blandade frågor');
+check((await page.getByTestId('review-row').count()) === 14, 'genomgången ska visa alla frågor');
+await page.getByTestId('review-row').nth(1).locator('summary').click();
+await page.locator('.review-answers').waitFor();
+{
+  const row = await page.getByTestId('review-row').nth(1).innerText();
+  check(row.includes('Ditt svar') && row.includes('Rätt svar') && row.includes('Något fel?'), 'genomgången ska visa båda svaren: ' + row);
+}
+await a11y('genomgången');
+await shot('26b-genomgang', true);
+// Missarna: svarar man rätt försvinner de.
+await page.getByTestId('result-misses').click();
+{
+  const n = Number((await page.getByTestId('progress-label').innerText()).match(/av (\d+)/)[1]);
+  check(n >= 2, 'minst två missar ska finnas, finns ' + n);
+  for (let i = 0; i < n; i++) {
+    await answerCurrent(true);
+    await advance(true);
+  }
+  await page.getByTestId('result').waitFor();
+  check((await page.getByTestId('score').innerText()) === `${n} av ${n} rätt`, 'fel resultat för missarna');
+  await shot('26c-missar-resultat');
+  await page.getByText('Till startsidan').click();
+  check((await page.getByTestId('start-misses').count()) === 0, 'rätta missar ska försvinna från startsidan');
+}
+check((await page.getByTestId('streak').count()) === 0, 'fri träning ska inte räknas som dagens pass');
+check((await page.getByTestId('daily-play').count()) === 1, 'dagens pass ska fortfarande gå att spela');
+
+// Miniprovet: hoppa, ändra sig, ladda om mitt i och lämna in.
+const exam = () => page.evaluate(() => JSON.parse(localStorage.getItem('provpass.player.v1')).miniprov);
+const itemBy = Object.fromEntries([...ord, ...kva, ...mc].map((i) => [i.id, i]));
+const KVA_TEXT = { A: 'I är större än II', B: 'II är större än I', C: 'I är lika med II', D: 'Informationen är otillräcklig' };
+const NOG_TEXT = ['i (1) men ej i (2)', 'i (2) men ej i (1)', 'i (1) tillsammans med (2)', 'i (1) och (2) var för sig', 'ej genom de båda påståendena'];
+const rightOf = (i) => i.delprov === 'KVA' ? KVA_TEXT[i.answer] : i.delprov === 'NOG' ? NOG_TEXT[i.answer] : i.options[i.answer];
+const answerExam = async (n, correct) => {
+  await page.getByTestId('q-' + n).click();
+  const it = itemBy[(await exam()).ids[n - 1]];
+  const texts = await page.locator('.option-text').allInnerTexts();
+  const k = correct ? texts.indexOf(rightOf(it)) : texts.findIndex((t) => t !== rightOf(it));
+  check(k >= 0, `miniprovet: rätt svar saknas för ${it.id}`);
+  await page.getByTestId('opt-' + k).click();
+};
+await page.getByTestId('open-miniprov').click();
+await a11y('miniprovets startsida');
+await shot('27a-miniprov-start');
+await page.getByTestId('miniprov-start').click();
+await page.setViewportSize({ width: 360, height: 740 });
+await answerExam(1, false);
+await a11y('miniprovet');
+await answerExam(1, true); // ändrar sig
+await answerExam(16, true);
+await shot('27b-miniprov');
+await answerExam(6, false);
+check((await page.getByTestId('feedback').count()) === 0, 'miniprovet får inte visa facit under provet');
+await page.reload();
+check((await page.getByTestId('open-miniprov').innerText()).includes('påbörjat prov'), 'ett påbörjat miniprov ska finnas kvar efter omladdning');
+await page.getByTestId('open-miniprov').click();
+check((await page.locator('.exam-nav .done').count()) === 3, 'svaren i miniprovet ska finnas kvar');
+await page.goBack();
+await page.getByTestId('open-miniprov').click();
+for (const n of [2, 3, 4, 5]) await answerExam(n, true);
+await page.getByTestId('hand-in').click();
+check((await page.getByTestId('hand-in-dialog').innerText()).includes('9 obesvarade frågor'), 'rutan ska säga hur många som är obesvarade');
+await shot('27c-miniprov-lamna-in');
+await page.getByTestId('confirm-hand-in').click();
+await page.getByTestId('miniprov-result').waitFor();
+check((await page.getByTestId('score').innerText()) === '6 av 16 rätt', 'fel resultat på miniprovet: ' + (await page.getByTestId('score').innerText()));
+check((await page.getByTestId('review-row').count()) === 16, 'facit ska visa alla 16 frågor');
+await a11y('miniprovets resultat');
+await shot('27d-miniprov-resultat', true);
+await page.setViewportSize({ width: 390, height: 844 });
 await page.getByText('Till startsidan').click();
-check((await page.getByTestId('streak').count()) === 0, 'arkivpussel ska inte påverka streaken');
-check((await page.getByTestId('archive-2026-12-04').innerText()).includes('i efterhand'), 'arkivet ska visa att pusslet spelats i efterhand');
-check((await page.getByTestId('daily-play').count()) === 1, 'dagens pussel ska fortfarande gå att spela');
+check((await page.getByTestId('open-miniprov').innerText()).includes('Bäst hittills: 6 av 16'), 'startsidan ska visa det bästa miniprovet');
+check((await page.getByTestId('start-misses').innerText()).includes('En fråga'), 'bara den besvarade frågan är en miss');
+// Tiden tar slut: provet lämnas in av sig självt.
+await page.getByTestId('open-miniprov').click();
+await page.getByTestId('miniprov-start').click();
+await answerExam(1, true);
+await page.clock.runFor(23 * 60000);
+await page.getByTestId('miniprov-result').waitFor();
+check((await page.getByTestId('guide').innerText()).startsWith('Tiden är slut'), 'när tiden är slut ska provet lämnas in');
+await page.getByText('Till startsidan').click();
+console.log('Fri träning, missar och miniprov OK');
 
 // ---- 4c0. Din utveckling: en punkt per spelad dag (29/11, 30/11 och 6/12) ----
 await page.getByTestId('open-progress').click();
@@ -529,7 +612,7 @@ for (let n = 1; n < 10; n++) {
   await advance(true);
 }
 check((await page.locator('.star.on').count()) === 2, 'allt rätt men ett långsamt svar ska ge två stjärnor');
-await page.getByText('Klart för nu').click();
+await page.getByText('Till startsidan').click();
 // En annan flik har sparat: den här fliken får inte skriva över det.
 await page.evaluate(() => {
   const p = JSON.parse(localStorage.getItem('provpass.player.v1'));
@@ -561,12 +644,19 @@ for (let day = 0; day < 4; day++) {
   await a11y(`dagens pass, dag ${day + 1}`);
   if (day === 0) await shot('33-pass-resultat', true);
   if (day === 3) await shot('34-hel-apelsin', true);
-  if (day < 3) await page.getByText('Klart för idag').click();
+  if (day < 3) await page.getByText('Till startsidan').click();
 }
 check((await page.getByTestId('orange').innerText()).includes('första hela apelsin'), 'fyra pass ska ge en hel apelsin');
 check((await page.getByTestId('result-streak').innerText()) === '4', 'fyra dagar i rad');
-await page.getByText('Klart för idag').click();
+await page.getByText('Till startsidan').click();
 await shot('35-klart-for-idag', true);
+// Dagens pass är gjort: spelet skickar inte iväg någon, utan erbjuder mer.
+check((await page.getByTestId('free').innerText()).includes('Vill du fortsätta?'), 'efter dagens pass ska man kunna fortsätta öva');
+await page.getByTestId('keep-going').click();
+await answerCurrent(true);
+await page.getByTestId('quit').click();
+await page.getByTestId('result').waitFor();
+await page.getByText('Till startsidan').click();
 console.log('Dagens pass och apelsinen OK');
 
 // ---- 6. Hemskärmen och utan nät: den publicerade sidan (dist/site) går att installera och spela offline ----
@@ -629,7 +719,7 @@ await pwa.evaluate(() => {
   localStorage.setItem('provpass.player.v1', JSON.stringify(p));
 });
 await pwa.reload();
-check((await pwa.getByTestId('welcome-back').innerText()).includes('Klart för idag!'), 'hemsidan ska veta att passet är gjort');
+check((await pwa.getByTestId('welcome-back').innerText()).includes('Dagens pass är klart!'), 'hemsidan ska veta att passet är gjort');
 await pwa.screenshot({ path: join(shots, '53b-hemsida-klart.png') });
 check((await fetch(siteUrl + 'dela.png')).ok, 'delningsbilden ska finnas');
 // Integritetssidan finns, ryms på skärmen och nås från hemsidan.
@@ -652,9 +742,11 @@ await pwa.emulateMedia({ colorScheme: 'light' });
 // och förklaringen visas i sidan i stället för som en panel nedifrån.
 await pwa.goto(siteUrl);
 check((await pwa.locator('.parts a').count()) === 8, 'hemsidan ska länka till alla åtta delar');
-await pwa.locator('.site-nav').getByText('Tidigare pass').click();
-await pwa.waitForURL(/spela\.html#tidigare$/);
-await pwa.locator('#tidigare').waitFor();
+await pwa.locator('.site-nav').getByText('Miniprov').click();
+await pwa.getByTestId('miniprov-intro').waitFor();
+await siteFits('miniprovet på dator');
+await pwa.goBack();
+await pwa.getByTestId('daily-card').waitFor();
 await siteFits('spelsidan på dator');
 check((await pwa.locator('.home-grid').boundingBox()).width > 900, 'startsidan ska använda bredden på dator');
 await pwa.screenshot({ path: join(shots, '55-start-dator.png'), fullPage: true });

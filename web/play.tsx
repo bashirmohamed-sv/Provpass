@@ -13,11 +13,10 @@ import {
   type OrdItem,
   type PlayerState,
 } from '../src/core';
-import { CHARTS, PASSAGES } from '../src/game/content';
 import { ANSWER_LABELS, clockText, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../src/game/copy';
 import { LESSON_TEXT, lessonTip, MEK_CLUES } from '../src/game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../src/game/useSession';
-import { ChartView } from './chart';
+import { langOf, Prompt, Quantities, Source } from './item';
 import { Lesson } from './lesson';
 import { Cell, Guide, Icon, isWide, revealAboveSheet, vibrate } from './ui';
 
@@ -51,7 +50,12 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   useLayoutEffect(() => {
     s.setPaused(asking || help);
   }, [asking, help, s.setPaused]);
-  const quit = () => (confirmQuit ? setAsking(true) : onQuit());
+  // Ett pass utan slut (blandade frågor): "Avsluta" visar resultatet i stället för att bara gå ut.
+  const quit = () => {
+    if (confirmQuit) setAsking(true);
+    else if (s.endless && s.records.length > 0) s.finish();
+    else onQuit();
+  };
 
   const firstBack = useRef(backPresses);
   useEffect(() => {
@@ -123,10 +127,11 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
         {lesson ? <button className="ghost" onClick={closeLesson} data-testid="lesson-skip">{LESSON_TEXT.skip}</button> : timed ? <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} /> : <span className="no-clock" />}
       </div>
       <span className="sr-only" role="status">{timed && !answered && !lesson && s.remainingMs <= 0 ? OVERTIME_NOTICE : ''}</span>
-      <ProgressDots s={s} />
+      {!s.endless && <ProgressDots s={s} />}
       {lesson ? <Lesson key={`${lesson}-${s.index}`} kind={lesson} onDone={closeLesson} /> : <>
       <div className="progress" ref={labelRef} tabIndex={-1}>
-        <span data-testid="progress-label">{s.index + 1} av {s.total} · {DELPROV_INFO[s.item.delprov].title}</span>
+        <span data-testid="progress-label">{s.endless ? `Fråga ${s.index + 1}` : `${s.index + 1} av ${s.total}`} · {DELPROV_INFO[s.item.delprov].title}</span>
+        {s.endless && s.records.length > 0 && <span data-testid="so-far">{s.correctCount} rätt av {s.records.length}</span>}
         {showCombo && <b className="accent-text">Kombo ×{comboMultiplier('ORD', s.combo).toFixed(1).replace('.', ',')}</b>}
         {!answered && !s.coach && <button className="link how" onClick={() => setHelp(true)} data-testid="how">{LESSON_TEXT.open}</button>}
       </div>
@@ -258,17 +263,10 @@ const KVA_KEYS: readonly KvaAnswer[] = ['A', 'B', 'C', 'D'];
 function KvaQuestion({ s, item, feedback }: { s: Session; item: KvaItem; feedback: React.ReactNode }) {
   const answered = s.phase === 'feedback';
   useOptionKeys(s, 4, KVA_KEYS);
-  const short = Math.max(item.quantityI.length, item.quantityII.length) <= 12;
   return (
     <>
       <p className="instruction">{DELPROV_INFO.KVA.how}</p>
-      <div className="card" data-testid="card">
-        {item.premise && <p className="premise">{item.premise}</p>}
-        <div className={short ? 'quantities side' : 'quantities'}>
-          <div><span className="qlabel">I</span><span className="quantity" data-testid="q1">{item.quantityI}</span></div>
-          <div><span className="qlabel">II</span><span className="quantity" data-testid="q2">{item.quantityII}</span></div>
-        </div>
-      </div>
+      <Quantities item={item} />
       <div className="options">
         {KVA_KEYS.map((a) => (
           <Option key={a} letter={a} text={KVA_OPTIONS[a]} state={optionState(0, item.answer, s.lastChoice, answered, a)} onClick={() => s.answer(a)} testId={`kva-${a}`} />
@@ -281,8 +279,7 @@ function KvaQuestion({ s, item, feedback }: { s: Session; item: KvaItem; feedbac
 
 function McQuestion({ s, item, feedback }: { feedback: React.ReactNode; s: Session; item: McItem }) {
   const answered = s.phase === 'feedback';
-  const passage = item.passageId ? PASSAGES.get(item.passageId) : undefined;
-  const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
+  const lang = langOf(item);
   const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
   useOptionKeys(s, labels.length);
 
@@ -290,47 +287,28 @@ function McQuestion({ s, item, feedback }: { feedback: React.ReactNode; s: Sessi
   const promptRef = useRef<HTMLDivElement>(null);
   const [promptVisible, setPromptVisible] = useState(true);
   useEffect(() => {
-    if (!passage || !promptRef.current || typeof IntersectionObserver === 'undefined') return;
+    if (!item.passageId || !promptRef.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => setPromptVisible(e.isIntersecting), { threshold: 0.1 });
     io.observe(promptRef.current);
     return () => io.disconnect();
-  }, [passage]);
+  }, [item.passageId]);
 
   return (
     <>
       <p className="instruction">{DELPROV_INFO[item.delprov].how}</p>
-      {(passage || chart) && <div className="source">
-      {passage && (
-        <article className="passage" lang={passage.lang} data-testid="passage">
-          <h3>{passage.title}</h3>
-          {passage.text.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}
-        </article>
-      )}
-      {chart && <ChartView chart={chart} />}
-      </div>}
+      <Source item={item} />
       <div className="task">
       <div className="mc-prompt" data-testid="mc-prompt" ref={promptRef}>
-        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} /> : <p lang={passage?.lang}>{item.prompt}</p>}
-        {item.statements && (
-          <ol className="statements">
-            <li><b>(1)</b> {item.statements[0]}</li>
-            <li><b>(2)</b> {item.statements[1]}</li>
-          </ol>
-        )}
-        {item.delprov === 'NOG' && (
-          <p className="nog-help">
-            Tillräcklig information för lösningen erhålls
-          </p>
-        )}
+        <Prompt item={item} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} />
       </div>
       <div className="options">
         {labels.map((opt, i) => (
-          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} lang={passage?.lang} />
+          <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onClick={() => s.answer(i)} testId={`opt-${i}`} lang={lang} />
         ))}
       </div>
       {feedback ?? <KeyHint>Du kan också svara med tangenterna A–{LETTERS[labels.length - 1]}.</KeyHint>}
       </div>
-      {passage && !promptVisible && !answered && (
+      {item.passageId && !promptVisible && !answered && (
         <button className="jump" onClick={() => promptRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="jump-to-question">Till frågan ↓</button>
       )}
     </>
@@ -338,7 +316,7 @@ function McQuestion({ s, item, feedback }: { feedback: React.ReactNode; s: Sessi
 }
 
 /** Dialogruta. Webbläsarens egen dialog håller kvar fokus i rutan och stängs med Escape. */
-function Modal({ labelledBy, testId, onClose, children }: { labelledBy: string; testId: string; onClose: () => void; children: React.ReactNode }) {
+export function Modal({ labelledBy, testId, onClose, children }: { labelledBy: string; testId: string; onClose: () => void; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
     const d = ref.current!;
@@ -353,26 +331,10 @@ function Modal({ labelledBy, testId, onClose, children }: { labelledBy: string; 
   );
 }
 
-/** Mening med luckor. Efter svaret fylls luckorna med rätt ord, och ledtråden lyser upp om den är känd. */
-function MekSentence({ prompt, fill, clue }: { prompt: string; fill: string | null; clue?: string }) {
-  const parts = prompt.split('___');
-  const words = fill ? fill.split(' – ') : [];
-  return (
-    <p className="mek">
-      {parts.map((p, i) => (
-        <React.Fragment key={i}>
-          {clue && p.includes(clue) ? <>{p.slice(0, p.indexOf(clue))}<mark>{clue}</mark>{p.slice(p.indexOf(clue) + clue.length)}</> : p}
-          {i < parts.length - 1 && <span className={fill ? 'blank filled' : 'blank'}>{fill ? words[i] : ' '.repeat(8)}</span>}
-        </React.Fragment>
-      ))}
-    </p>
-  );
-}
-
 /** Panel längst ned efter svaret: rätt/fel med ikon, förklaring och "Nästa". */
 function FeedbackSheet({ s }: { s: Session }) {
   const item = s.item!;
-  const isLast = s.index + 1 >= s.total;
+  const isLast = !s.endless && s.index + 1 >= s.total;
   return (
     <section className={s.lastCorrect ? 'sheet good' : 'sheet bad'} data-testid="feedback" aria-live="polite">
       <b className="verdict">

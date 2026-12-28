@@ -12,7 +12,7 @@ import {
   type PlayerState,
 } from '../core';
 import { ALL_ITEMS } from './content';
-import { completeArchive, completeDaily, completePractice, type SessionOutcome, type SessionProgress, type SessionResult } from './useSession';
+import { completeDaily, completePractice, type SessionOutcome, type SessionProgress, type SessionResult } from './useSession';
 
 // Flödet för dagens pass som delas av webb och app: starta eller återuppta,
 // spara efter varje fråga, och avsluta direkt om alla frågor redan är besvarade.
@@ -28,7 +28,7 @@ export interface DailyStart {
   outcome: SessionOutcome | null;
 }
 
-/** Uppgifterna i en dags pass, i dag eller tidigare (samma som alla fick den dagen). */
+/** Uppgifterna i en dags pass, samma för alla. */
 export function passItems(dayKey: string): Item[] {
   return selectDaily(ALL_ITEMS, dayKey);
 }
@@ -52,7 +52,7 @@ export function startDaily(player: PlayerState, now = Date.now()): DailyStart {
 /**
  * Uppdaterar sparat tillstånd när en fråga visas eller besvaras. Svaret räknas in i det senast
  * sparade tillståndet, så att inget som hänt under tiden (t.ex. i en annan flik) skrivs över.
- * dayKey anges bara för dagens pussel; i träning och arkiv sparas svaren men inte platsen i passet.
+ * dayKey anges bara för dagens pussel; i träning sparas svaren men inte platsen i passet.
  */
 export function applyProgress(current: PlayerState, event: SessionProgress, dayKey?: string): PlayerState {
   if (event.type === 'open') return dayKey ? markDailyOpen(current, dayKey, event.item.id) : current;
@@ -61,9 +61,8 @@ export function applyProgress(current: PlayerState, event: SessionProgress, dayK
 }
 
 /** Avslutar ett pass. current är det sparade tillståndet, där passets svar redan är inräknade. */
-export function finishPass(current: PlayerState, outcome: SessionOutcome, dayKey?: string, archiveDay?: string): SessionResult {
+export function finishPass(current: PlayerState, outcome: SessionOutcome, dayKey?: string): SessionResult {
   const o = { ...outcome, playerAfterAnswers: current };
-  if (archiveDay) return completeArchive(o, archiveDay);
   if (outcome.kind === 'DAILY' && dayKey) return completeDaily(o, dayKey);
   return completePractice(o);
 }

@@ -1,7 +1,6 @@
 // Startsidan i webbversionen.
 import React, { useMemo } from 'react';
 import {
-  archiveDays,
   dailyStreak,
   freezesLeft,
   KVANT,
@@ -19,9 +18,11 @@ import {
 } from '../src/core';
 import { cardById, type StrategyCard } from '../src/game/strategy';
 import {
-  ARCHIVE_INTRO,
-  ARCHIVE_TITLE,
+  FREE,
   FUN_TITLE,
+  MINIPROV,
+  miniprovLength,
+  missesText,
   goalText,
   homeBubble,
   homeIntro,
@@ -29,7 +30,6 @@ import {
   partsIntro,
   CLOCK,
   countdownText,
-  dayLabel,
   dailyDifficultyLabel,
   DELPROV_INFO,
   freezeNoticeText,
@@ -45,19 +45,23 @@ import {
 import { mascot, mascotHead } from '../src/game/art';
 import { dailyStarted, passItems } from '../src/game/dailyFlow';
 import { examText } from '../src/game/exam';
+import { bestMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES } from '../src/game/miniprov';
+import { missedItems } from '../src/game/practice';
 import { OrangeStatus, ShareButton } from './result';
 import { Guide, Meter, Pic, Squares, useNow } from './ui';
 
 /** På webbplatsen står namnet i sidhuvudet, så sidan får en egen rubrik. */
 const onSite = () => document.documentElement.classList.contains('site');
 
-export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed, onGoal }: {
+export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onGoal }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
   onProgress: () => void;
   onPractice: (d: Delprov) => void;
-  onArchive: (dayKey: string) => void;
+  onMix: () => void;
+  onMisses: () => void;
+  onMiniprov: () => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
   onGoal: (goal: Goal) => void;
@@ -77,8 +81,9 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
   // Första dagen finns bara en sak att trycka på. Klockan och valen kommer när man har kommit i gång.
   const firstDay = isFirstDay(player);
   const bubble = today ? null : homeBubble(player, started !== null, items.length);
+  const showStrategy = extras && player.strategy.unlocked.length > 0;
   const goal = goalText(player.goal);
-  const title = isNew ? PROMISE : today ? 'Klart för idag!' : player.goal === 'fun' ? FUN_TITLE : 'Dags att träna';
+  const title = isNew ? PROMISE : today ? 'Dagens pass är klart!' : player.goal === 'fun' ? FUN_TITLE : 'Dags att träna';
 
   return (
     <main className="screen home" id="dagens">
@@ -115,9 +120,10 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
           <>
             <Squares grid={today.grid} />
             <p className="daily-score">{today.correct} av {today.total} rätt</p>
+            <button className="daily-play" onClick={onMix} data-testid="keep-going">{FREE.more}</button>
             <ShareButton result={today} onDark />
-            <p className="daily-next">Klart för idag. Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</p>
-            <Pic picture={{ ...mascot('sover'), label: '' }} width={120} className="daily-pic" />
+            <Pic picture={{ ...mascot('glad'), label: '' }} width={150} className="daily-pic" />
+            <p className="daily-next">Nytt pass om {countdownText(nextReleaseAt(now) - now)}.</p>
           </>
         ) : started !== null ? (
           <>
@@ -132,6 +138,8 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
           </>
         )}
       </section>
+
+      {!isNew && <FreePractice player={player} title={today ? FREE.after : FREE.title} only={firstDay ? 'mix' : undefined} onMix={onMix} onMisses={onMisses} onMiniprov={onMiniprov} />}
 
       <div className="home-info">
         <section className="orange-card">
@@ -150,16 +158,14 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
         )}
       </div>
 
-      <div className="home-train" id="trana">
+
+      <div className={showStrategy ? 'home-train' : 'home-train full'} id="trana">
       <h2 className="section-title">Träna en del i taget</h2>
-      <p className="section-intro">{firstDay && 'Resten väntar tills du vill. '}{partsIntro(player.goal)}</p>
+      <p className="section-intro">{partsIntro(player.goal)}</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
       </div>
-      <div className="home-more">
-      <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
-      {extras && <Strategy player={player} />}
-      </div>
+      {showStrategy && <div className="home-more"><Strategy player={player} /></div>}
       </div>
       <p className="footer">
         Uppgifterna är skrivna för Klyftig och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
@@ -187,32 +193,41 @@ function Strategy({ player }: { player: PlayerState }) {
   );
 }
 
-/** Tidigare dagars pass. Spelade dagar visar rutorna, ospelade går att spela i efterhand. */
-function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: string; onArchive: (d: string) => void }) {
-  const days = archiveDays(dayKey);
-  if (days.length === 0) return null;
+/** Öva utöver dagens pass: blandat utan slut, missade frågor och miniprov. */
+export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov }: {
+  player: PlayerState;
+  title: string;
+  /** Första dagen visas bara de blandade frågorna. */
+  only?: 'mix';
+  onMix: () => void;
+  onMisses: () => void;
+  onMiniprov: () => void;
+}) {
+  const now = useNow(15000);
+  const misses = useMemo(() => missedItems(player).length, [player.reviews]);
+  const best = bestMiniprov(player);
+  const open = player.miniprov;
   return (
-    <section className="archive" id="tidigare" data-testid="archive">
-      <h2 className="section-title">{ARCHIVE_TITLE}</h2>
-      <p className="section-intro">{ARCHIVE_INTRO}</p>
-      <ul className="archive-list">
-        {days.map((d) => {
-          const played = player.daily[d] ?? player.archive[d];
-          return (
-            <li key={d} className="archive-row" data-testid={`archive-${d}`}>
-              <span className="archive-day">
-                <b>#{puzzleNumber(d)}</b> {dayLabel(d)}
-                {player.archive[d] && !player.daily[d] && <small className="muted"> · i efterhand</small>}
-              </span>
-              {played ? (
-                <span className="archive-done"><Squares grid={played.grid} size={14} /><span className="muted">{played.correct}/{played.total}</span></span>
-              ) : (
-                <span className="archive-done"><span className="archive-length">{passItems(d).length} frågor</span><button className="archive-play" onClick={() => onArchive(d)} data-testid={`archive-play-${d}`}>Spela</button></span>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+    <section className="free" id="ova" data-testid="free">
+      <h2 className="section-title">{title}</h2>
+      <p className="section-intro">{FREE.intro}</p>
+      <div className="free-cards">
+        <button className="free-card main" onClick={onMix} data-testid="start-mix">
+          <b>{FREE.mix.title}</b><span>{FREE.mix.text}</span><em>{FREE.mix.button}</em>
+        </button>
+        {!only && misses > 0 && (
+          <button className="free-card" onClick={onMisses} data-testid="start-misses">
+            <b>{FREE.misses.title}</b><span>{missesText(misses)}</span><em>{FREE.misses.button}</em>
+          </button>
+        )}
+        {!only && (
+          <button className="free-card" onClick={onMiniprov} data-testid="open-miniprov">
+            <b>{MINIPROV.title}</b>
+            <span>{open ? `Du har ett påbörjat prov. ${Math.max(0, Math.ceil((open.deadline - now) / 60000))} minuter kvar.` : `${miniprovLength(MINIPROV_COUNT, MINIPROV_MINUTES)}. Facit när du har lämnat in.${best ? ` Bäst hittills: ${best.correct} av ${best.total}.` : ''}`}</span>
+            <em>{open ? MINIPROV.resume : MINIPROV.button}</em>
+          </button>
+        )}
+      </div>
     </section>
   );
 }

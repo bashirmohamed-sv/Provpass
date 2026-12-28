@@ -20,8 +20,75 @@ export const DELPROV_INFO: Record<Delprov, { title: string; how: string; officia
 };
 
 export function sessionTitle(kind: SessionKind): string {
-  return kind === 'DAILY' ? 'Dagens pass' : DELPROV_INFO[kind].title;
+  if (kind === 'DAILY') return 'Dagens pass';
+  if (kind === 'MIX') return FREE.mix.title;
+  if (kind === 'MISSES') return FREE.misses.title;
+  return kind === 'MINIPROV' ? MINIPROV.title : DELPROV_INFO[kind].title;
 }
+
+// ---------- Öva så länge du vill ----------
+
+export const FREE = {
+  title: 'Öva så länge du vill',
+  intro: 'Det finns alltid fler frågor. Sluta när du själv vill.',
+  after: 'Vill du fortsätta?',
+  mix: { title: 'Blandade frågor', text: 'Lite av allt, på din nivå. Avsluta när du är nöjd.', button: 'Öva blandat' },
+  misses: { title: 'Öva på dina missar', button: 'Ta revansch' },
+  more: 'Fortsätt öva',
+  home: 'Till startsidan',
+};
+
+export function missesText(n: number): string {
+  return n === 1 ? 'En fråga som du svarade fel på. Klarar du den nu?' : `${n} frågor som du har svarat fel på. Svarar du rätt försvinner de härifrån.`;
+}
+
+/** Rubriken efter fri träning. */
+export function freeHeadline(correct: number, total: number): string {
+  return `${correct} av ${total} rätt`;
+}
+
+/** Klyftans replik efter fri träning. Högst tolv ord, aldrig skuld. */
+export function freeBubble(kind: SessionKind, correct: number, total: number, missesLeft: number): string {
+  if (kind === 'MISSES') return missesLeft === 0 ? 'Inga missar kvar. Snyggt jobbat!' : correct > 0 ? 'Bra revansch! Resten ligger kvar till nästa gång.' : 'De ligger kvar. Läs förklaringarna, så sitter de snart.';
+  if (total >= 5 && correct === total) return 'Alla rätt! Klyftigt.';
+  return correct * 2 >= total ? 'Bra jobbat! Vill du fortsätta?' : 'Svåra frågor. Titta gärna på förklaringarna här nedanför.';
+}
+
+// ---------- Miniprov ----------
+
+export const MINIPROV = {
+  title: 'Miniprov på tid',
+  button: 'Till miniprovet',
+  resume: 'Fortsätt miniprovet',
+  intro: 'Som ett litet högskoleprov: två frågor från varje del.',
+  rules: ['Hoppa mellan frågorna som du vill och ändra dina svar.', 'Klockan går hela tiden, även om du lämnar sidan.', 'Du får facit och förklaringar när du har lämnat in.'],
+  start: 'Starta klockan',
+  handIn: 'Lämna in',
+  leave: 'Lämna',
+  timeUp: 'Tiden är slut. Här är ditt resultat.',
+  note: 'Det här är träning. Antal rätt går inte att räkna om till ett resultat på högskoleprovet.',
+  again: 'Gör ett nytt miniprov',
+};
+
+export function miniprovLength(count: number, minutes: number): string {
+  return `${count} frågor · ${minutes} minuter`;
+}
+
+/** Texten i rutan när man vill lämna in. */
+export function handInText(unanswered: number): string {
+  if (unanswered === 0) return 'Du har svarat på alla frågor.';
+  return `Du har ${unanswered} ${unanswered === 1 ? 'obesvarad fråga' : 'obesvarade frågor'}. Det kostar inget att gissa.`;
+}
+
+export function miniprovBubble(correct: number, total: number, previousBest: number | null): string {
+  if (previousBest !== null && correct > previousBest) return 'Ditt bästa miniprov hittills!';
+  if (correct === total) return 'Alla rätt! Klyftigt.';
+  return correct * 2 >= total ? 'Starkt! Titta på det du missade här nedanför.' : 'Nu vet du vad du kan träna på.';
+}
+
+// ---------- Genomgången ----------
+
+export const REVIEW = { title: 'Gå igenom dina svar', intro: 'Tryck på en fråga för att se förklaringen.', none: 'Inget svar', yours: 'Ditt svar', right: 'Rätt svar' };
 
 export function resultHeadline(s: SessionSummary): string {
   // "Fullträff" bara när allt var rätt; tre stjärnor kan ges även med något fel.
@@ -190,21 +257,6 @@ export function passLengthText(items: readonly { delprov: Delprov }[]): string {
 
 /** Etiketter på svarsalternativ efter svaret, så att rätt och fel inte bara visas med färg. */
 export const ANSWER_LABELS = { correct: 'Rätt svar', yours: 'Ditt svar' };
-
-// ---------- Arkiv ----------
-
-export const ARCHIVE_TITLE = 'Tidigare pass';
-export const ARCHIVE_INTRO = 'Missade du en dag? Spela den i efterhand. Det räknas inte som en dag i rad.';
-export const ARCHIVE_NOTE = 'Spelat i efterhand. Räknas inte som en dag i rad.';
-
-const WEEKDAYS = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
-
-/** "fredag 4 december" för en pusseldag (YYYY-MM-DD). */
-export function dayLabel(dayKey: string): string {
-  const [y, m, d] = dayKey.split('-').map(Number);
-  const wd = new Date(y, m - 1, d).getDay();
-  return `${WEEKDAYS[wd]} ${d} ${MONTHS[m - 1]}`;
-}
 
 // ---------- Din utveckling ----------
 

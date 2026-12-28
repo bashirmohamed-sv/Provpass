@@ -3,18 +3,21 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { dailyStreak, DELPROV, masteryProgress, showExtras, suggestDelprov, type Delprov, type Goal, type PlayerState } from '../../core';
 import { orange } from '../../game/art';
 import { GOAL_OPTIONS } from '../../game/exam';
-import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../../game/copy';
+import { DELPROV_INFO, FREE, freeBubble, freeHeadline, nextPuzzleText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../../game/copy';
+import { missedItems } from '../../game/practice';
 import type { StrategyCard } from '../../game/strategy';
 import type { SessionResult } from '../../game/useSession';
 import { ShareButton, useNow } from '../components/daily';
+import { FreePractice, type FreeActions } from '../components/FreePractice';
+import { Review } from '../components/Review';
 import { GhostButton, Guide, Meter, OrangeStatus, Pic, PrimaryButton, Squares, SquaresLegend, Stars, useStyles } from '../components/ui';
 import { radius, space, type Palette } from '../theme';
 
-export function DailyResultScreen({ result, onHome, onPractice }: {
+export function DailyResultScreen({ result, onHome, onPractice, ...free }: {
   result: SessionResult;
   onHome: () => void;
   onPractice: (d: Delprov) => void;
-}) {
+} & FreeActions) {
   const st = useStyles(makeStyles);
   const now = useNow(30000);
   const p = result.player;
@@ -34,9 +37,11 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
       <Text style={st.days}>{days} {days === 1 ? 'dag i rad' : 'dagar i rad'}</Text>
       <ShareButton result={d} />
       {extras && <NewCards cards={result.newCards} />}
-      {advice && <PrimaryButton label={`Träna ${DELPROV_INFO[advice].title.toLowerCase()}`} onPress={() => onPractice(advice)} />}
-      <GhostButton label="Klart för idag" onPress={onHome} />
+      <FreePractice player={p} title={FREE.after} {...free} />
+      {advice && <GhostButton label={`Träna ${DELPROV_INFO[advice].title.toLowerCase()}`} onPress={() => onPractice(advice)} />}
+      <GhostButton label={FREE.home} onPress={onHome} />
       <Text style={st.next}>{nextPuzzleText(result.daily!.dayKey, now)}{extras ? ` · +${result.summary.xp} XP` : ''}</Text>
+      <Review records={result.records} />
     </ScrollView>
   );
 }
@@ -78,22 +83,24 @@ export function TrialResultScreen({ correct, total, player, onGoal, onDaily, onH
   );
 }
 
-/** Resultat för ett gammalt pussel från arkivet. Ingen streak och ingen nedräkning. */
-export function ArchiveResultScreen({ result, onHome }: { result: SessionResult; onHome: () => void }) {
+/** Efter blandade frågor och "Öva på dina missar". */
+export function FreeResultScreen({ result, onAgain, onMisses, onHome }: { result: SessionResult; onAgain: () => void; onMisses: () => void; onHome: () => void }) {
   const st = useStyles(makeStyles);
-  const a = result.archive!;
-  const d = a.result;
+  const { summary: s, kind, player } = result;
+  const left = missedItems(player).length;
+  const misses = kind === 'MISSES';
   return (
     <ScrollView contentContainerStyle={st.screen}>
-      <Text style={st.eyebrow}>Pass #{d.number} · {dayLabel(a.dayKey)}</Text>
-      <Text style={st.headline}>{d.correct} av {d.total} rätt</Text>
-      <Squares grid={d.grid} size={34} center />
-      <SquaresLegend timed={result.player.timed} />
-      <Text style={st.next}>{ARCHIVE_NOTE}</Text>
-      <View style={st.orange}><OrangeStatus player={result.player} /></View>
-      <ShareButton result={d} />
-      {showExtras(result.player) && <NewCards cards={result.newCards} />}
-      <PrimaryButton label="Till startsidan" onPress={onHome} />
+      <Text style={st.eyebrow}>{misses ? FREE.misses.title : FREE.mix.title}</Text>
+      <Text style={st.headline} accessibilityRole="header">{freeHeadline(s.correct, s.total)}</Text>
+      <Guide mood={s.correct * 2 >= s.total ? 'glad' : 'fundersam'} text={freeBubble(kind, s.correct, s.total, left)} />
+      <View style={st.orange}><OrangeStatus player={player} /></View>
+      {showExtras(player) && <Text style={st.next}>+{s.xp} XP</Text>}
+      {showExtras(player) && <NewCards cards={result.newCards} />}
+      <PrimaryButton label={misses && left > 0 ? `Öva på ${left} till` : FREE.more} onPress={misses && left > 0 ? onMisses : onAgain} />
+      {!misses && left > 0 && <GhostButton label={`${FREE.misses.title} (${left})`} onPress={onMisses} />}
+      <GhostButton label={FREE.home} onPress={onHome} />
+      <Review records={result.records} />
     </ScrollView>
   );
 }
@@ -126,14 +133,15 @@ export function PracticeResultScreen({ result, onAgain, onHome }: { result: Sess
       <View style={st.orange}><OrangeStatus player={result.player} /></View>
       {extras && <Text style={st.next}>+{s.xp} XP</Text>}
       {extras && <NewCards cards={result.newCards} />}
-      <PrimaryButton label="Spela ett pass till" onPress={onAgain} />
-      <GhostButton label="Klart för nu" onPress={onHome} />
+      <PrimaryButton label={FREE.more} onPress={onAgain} />
+      <GhostButton label={FREE.home} onPress={onHome} />
+      <Review records={result.records} />
     </ScrollView>
   );
 }
 
 /** Strategikort som låstes upp i passet. */
-function NewCards({ cards }: { cards: StrategyCard[] }) {
+export function NewCards({ cards }: { cards: StrategyCard[] }) {
   const st = useStyles(makeStyles);
   return (
     <>
