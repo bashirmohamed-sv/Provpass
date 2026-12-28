@@ -311,6 +311,7 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
 @media (max-width: 24em) { .trial { flex-direction: column; align-items: flex-start; } }
 .daily { position: relative; }
 .daily.quiet { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.daily.quiet .daily-info.soft { color: var(--muted); }
 .daily.quiet .daily-play { background: transparent; border: 1.5px solid var(--accent-text); }
 .daily-pic { display: none; }
 .orange-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; }
