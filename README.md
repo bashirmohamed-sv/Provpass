@@ -4,6 +4,7 @@ Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. 
 
 - **Spela i webbläsaren:** https://bashirmohamed-sv.github.io/Provpass/ (stort P i adressen)
 - **Vill du låta en agent bygga vidare?** Läs `docs/AGENT-SETUP.md`.
+- **Lägga upp appen i App Store och Google Play?** Läs `docs/BUTIK.md`.
 - **Är du en agent eller utvecklare?** Läs `CLAUDE.md`.
 - **Vad är nytt?** Se `CHANGELOG.md`. **Vad är nästa steg?** Se `BACKLOG.md`.
 

@@ -558,7 +558,41 @@ test('appens ikoner är ritade med samma ritning som webbens ikon (kör npm run 
   }
 });
 
-import { PRIVACY_URL } from './copy';
+import { DELPROV_INFO, PRIVACY_URL } from './copy';
 test('länken till integritetssidan pekar på den publicerade sidan', () => {
   assert.equal(PRIVACY_URL, 'https://bashirmohamed-sv.github.io/Provpass/integritet.html');
+});
+
+/** Texten i kodblocket under en rubrik i docs/BUTIK.md. */
+function storeText(heading: string): string {
+  const doc = readFileSync('docs/BUTIK.md', 'utf8');
+  const start = doc.indexOf(`## ${heading}\n`);
+  assert.ok(start >= 0, `rubriken "${heading}" saknas i docs/BUTIK.md`);
+  const m = doc.slice(start).match(/```text\n([\s\S]*?)\n```/);
+  assert.ok(m, `kodblock saknas under "${heading}"`);
+  return m[1];
+}
+
+test('texterna för appbutikerna håller butikernas längdgränser', () => {
+  assert.equal(storeText('Namn'), JSON.parse(readFileSync('app.json', 'utf8')).expo.name);
+  assert.ok(storeText('Namn').length <= 30);
+  assert.ok(storeText('Undertitel (App Store)').length <= 30);
+  assert.ok(storeText('Kort beskrivning (Google Play)').length <= 80);
+  const long = storeText('Lång beskrivning');
+  assert.ok(long.length <= 4000 && long.length > 500);
+  assert.match(long, /inte kopplat till Universitets- och högskolerådet/, 'beskrivningen ska säga att appen inte är kopplad till UHR');
+  for (const d of Object.values(DELPROV_INFO)) assert.ok(long.includes(d.title), `beskrivningen ska nämna ${d.title}`);
+  const keywords = storeText('Nyckelord (App Store)');
+  assert.ok(keywords.length <= 100 && !/\s/.test(keywords), 'nyckelord: högst 100 tecken, inga mellanslag');
+  assert.ok(!/uhr/i.test(keywords));
+  assert.ok(readFileSync('docs/BUTIK.md', 'utf8').includes(PRIVACY_URL));
+});
+
+test('bygginställningarna för appbutikerna finns', () => {
+  const eas = JSON.parse(readFileSync('eas.json', 'utf8'));
+  assert.ok(eas.build.production && eas.build.preview, 'eas.json ska ha profilerna production och preview');
+  assert.equal(eas.build.preview.android.buildType, 'apk');
+  const app = JSON.parse(readFileSync('app.json', 'utf8')).expo;
+  assert.equal(app.ios.config.usesNonExemptEncryption, false);
+  assert.deepEqual(app.android.permissions, [], 'appen ska inte be om behörigheter (svaren om dataskydd bygger på det)');
 });

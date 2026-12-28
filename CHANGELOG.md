@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Allt klart för appbutikerna, utom kontona
+
+- Ny fil `docs/BUTIK.md` med allt som ska fyllas i när appen läggs upp i App Store och Google Play: beskrivningar, sökord, åldersgräns, svar på frågorna om dataskydd och hur appen byggs. Texterna kan klistras in direkt.
+- Spelet tar nu själv skärmbilder i de storlekar butikerna kräver. De finns på GitHub under Actions → senaste körningen → skarmdumpar → mappen `butik`.
+- Inget har ändrats i själva spelet.
+- **Testa:** läs `docs/BUTIK.md`. Låter beskrivningen som du vill? Titta på skärmbilderna i mappen `butik`. Är det rätt skärmar att visa upp? Kom ihåg att namnet och e-postadressen behöver ditt beslut innan appen kan läggas upp.
+
 ## 27 december 2026 – Appikon, startbild och länk om integritet
 
 - Appen har fått en egen ikon (vit bock på blå botten, samma som på webben) och en startbild som visas medan appen laddar. De behövs för appbutikerna.

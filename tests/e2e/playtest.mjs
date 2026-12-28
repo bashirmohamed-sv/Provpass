@@ -2,7 +2,7 @@
 // Kör: npm run e2e   (bygg först med npm run web-prototype)
 // Spelar alla åtta delprov och Dagens HP över flera simulerade dagar.
 // Avbryter med felkod vid första fel. Skärmdumpar sparas i tests/e2e/screenshots/.
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,10 +19,12 @@ const mc = J('mc.json');
 const ordBy = Object.fromEntries(ord.map((o) => [o.word, o]));
 const kvaBy = Object.fromEntries(kva.map((k) => [`${k.premise}|${k.quantityI}|${k.quantityII}`, k]));
 const check = (c, m) => { if (!c) throw new Error(m); };
+// Texten i ett svarsalternativ utan bokstaven framför. Jämför hela texten: "vanlig" får inte matcha "ovanlig".
+const optionText = (t) => t.replace(/^[A-E]\s*/, '').trim();
 
 const browser = await chromium.launch();
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, permissions: ['clipboard-read', 'clipboard-write'] });
-const page = await context.newPage();
+let page = await context.newPage(); // byts mot en ny sida i avsnitt 7 (skärmbilder för appbutikerna)
 await page.clock.install({ time: new Date('2026-11-29T10:00:00') });
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
@@ -98,7 +100,7 @@ async function answerCurrent(correct, shotName) {
     check(it, 'okänt ORD-ord');
     const right = it.options[it.answer];
     const opts = await page.locator('.option').allInnerTexts();
-    const idx = correct ? opts.findIndex((t) => t.endsWith(right)) : opts.findIndex((t) => !t.endsWith(right));
+    const idx = correct ? opts.findIndex((t) => optionText(t) === right) : opts.findIndex((t) => optionText(t) !== right);
     if (shotName) await shot(shotName);
     await page.getByTestId('opt-' + idx).click();
     return { d: 'ORD', id: it.id };
@@ -412,7 +414,7 @@ await shot('28-over-tiden');
 {
   const it = ordBy[await page.getByTestId('word').innerText()];
   const opts = await page.locator('.option').allInnerTexts();
-  await page.getByTestId('opt-' + opts.findIndex((t) => t.endsWith(it.options[it.answer]))).click();
+  await page.getByTestId('opt-' + opts.findIndex((t) => optionText(t) === it.options[it.answer])).click();
 }
 check((await page.getByTestId('feedback').innerText()).includes('Rätt, men långsamt.'), 'ett sent rätt svar ska vara rätt men långsamt');
 check((await page.locator('.dots .cell-Y').count()) === 1, 'rutan ska visa rätt men långsamt');
@@ -556,6 +558,57 @@ check((await pwa.getByTestId('play').innerText()) === 'Fortsätt spela', 'hemsid
 check(pwaErrors.length === 0, 'konsolfel på den installerbara sidan: ' + pwaErrors.join(' | '));
 await pwaContext.close();
 console.log('Hemskärm och utan nät OK');
+
+// ---- 7. Skärmbilder för appbutikerna (se docs/BUTIK.md) ----
+// iPhone 6,7–6,9 tum: 1290 × 2796 px. Google Play: 1080 × 1920 px (långsidan högst dubbelt så lång).
+const storeDir = join(shots, 'butik');
+mkdirSync(storeDir, { recursive: true });
+const STORE_SIZES = [
+  { name: 'iphone', width: 430, height: 932, scale: 3, px: [1290, 2796] },
+  { name: 'android', width: 360, height: 640, scale: 3, px: [1080, 1920] },
+];
+const mainPage = page;
+for (const size of STORE_SIZES) {
+  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: size.scale });
+  page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.clock.install({ time: new Date('2027-01-11T10:00:00') });
+  await page.goto('file://' + join(root, 'dist', 'provpass.html'));
+  // Förklaringarna är redan visade, så att bilderna visar själva spelet.
+  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, tipCounts: { pace: 1, nog: 3 } })));
+  await page.reload();
+  await page.getByTestId('daily-card').waitFor();
+  const storeShot = (n, label) => page.screenshot({ path: join(storeDir, `${size.name}-${n}-${label}.png`) });
+  await storeShot(1, 'start');
+  await page.getByTestId('daily-play').click();
+  for (let i = 0; i < 8; i++) {
+    await clearOverlays();
+    await page.clock.runFor(7000); // en rimlig svarstid, så att klockan och resultatet ser verkliga ut
+    if (i === 0) await storeShot(2, 'ordfraga');
+    if (i === 1) await storeShot(3, 'jamfor-storlekar');
+    if (i === 7) await storeShot(5, 'diagram');
+    await answerCurrent(true);
+    await page.getByTestId('feedback').waitFor();
+    if (i === 0) {
+      await page.waitForTimeout(300); // panelen glider in
+      await storeShot(4, 'ratt-svar');
+    }
+    await page.getByTestId('next').click();
+  }
+  await page.getByTestId('result').waitFor();
+  await page.waitForTimeout(300);
+  await storeShot(6, 'resultat');
+  await ctx.close();
+  const files = readdirSync(storeDir).filter((f) => f.startsWith(size.name + '-'));
+  check(files.length === 6, `${size.name}: 6 skärmbilder för butiken ska finnas, finns ${files.length}`);
+  for (const f of files) {
+    const head = readFileSync(join(storeDir, f)).subarray(16, 24);
+    const got = [head.readUInt32BE(0), head.readUInt32BE(4)];
+    check(got[0] === size.px[0] && got[1] === size.px[1], `${f} ska vara ${size.px.join(' × ')} px, är ${got.join(' × ')}`);
+  }
+}
+page = mainPage;
+console.log('Skärmbilder för appbutikerna OK');
 
 check(paceTipSeen === 1, `förklaringen av klockan ska visas exakt en gång, visades ${paceTipSeen}`);
 check(nogHelpSeen === 3, `NOG-hjälpen ska visas automatiskt tre gånger, visades ${nogHelpSeen}`);
