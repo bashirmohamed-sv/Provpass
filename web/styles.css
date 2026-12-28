@@ -235,3 +235,107 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
 .progress-item h2 { font-size: 1.0625rem; font-weight: 800; margin: 0; }
 .progress-summary { margin: 2px 0 6px; font-size: 0.9375rem; }
 .progress-item svg { width: 100%; height: auto; display: block; }
+
+/* Bara på smal eller bred skärm */
+.wide-only, .key-hint { display: none; }
+
+/* Webbplatsen: sidhuvud och sidfot kommer från web/landing.mjs. Under ett pass visas bara frågan. */
+.focused .site-head, .focused .site-foot { display: none; }
+.site .home { min-height: 0; }
+.site .home .footer, .site .home .privacy-link { display: none; }
+.site .home .brand { font-size: 1.75rem; line-height: 1.15; }
+#trana, #tidigare { scroll-margin-top: 12px; }
+
+/* ---------- Bred skärm (dator, liggande surfplatta) ----------
+   Samma gräns som isWide() i play.tsx. Här är Provpass en webbsida, inte en telefonskärm:
+   hela bredden används, text och fråga ligger sida vid sida och förklaringen visas i sidan. */
+@media (min-width: 860px) {
+  .narrow-only { display: none; }
+  .wide-only { display: inline; }
+  .screen { max-width: 640px; padding: 40px 20px 56px; }
+  .screen.with-sheet { padding-bottom: 56px; }
+  .primary { width: auto; min-width: 200px; padding: 14px 28px; align-self: center; border-radius: 14px; }
+  .ghost.wide { width: auto; align-self: center; padding: 12px 20px; }
+  .primary:hover, .daily-play:hover { filter: brightness(1.08); }
+  .ghost:hover, .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Startsidan */
+  .screen.home { max-width: 1120px; }
+  .site .home .brand, .home .brand { font-size: 2.5rem; margin: 0 0 6px; letter-spacing: -.02em; }
+  .home .sub { font-size: 1.125rem; margin-bottom: 28px; }
+  .home-grid { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px 32px; align-items: start; }
+  .home-grid > .daily, .home-info { margin: 0; height: 100%; }
+  .daily { padding: 28px 32px; border-radius: 18px; }
+  .daily-title { font-size: 1.75rem; }
+  .daily-info { font-size: 1.0625rem; }
+  .daily-info.soft { margin-bottom: 14px; }
+  .daily-play { align-self: flex-start; padding: 14px 28px; margin-top: auto; border-radius: 14px; }
+  .daily .share { width: auto; align-self: flex-start; padding: 12px 24px; }
+  .how { height: 100%; margin: 0; padding: 24px; border-radius: 18px; }
+  .how h2 { font-size: 1.1875rem; margin-bottom: 10px; }
+  .home .stat { padding: 16px; }
+  .section-title { font-size: 1.5rem; margin-top: 0; }
+  .section-intro { font-size: 1rem; margin-bottom: 12px; }
+  .group-title { font-size: 1rem; color: var(--ink); margin: 20px 0 10px; }
+  .home .cards { gap: 12px; }
+  .game { min-height: 124px; padding: 18px 20px; border-radius: 14px; border-color: var(--line); }
+  .game:hover { border-color: var(--accent); }
+  .game:active { transform: none; }
+  .game-name { font-size: 1.125rem; }
+  .game-how { font-size: 0.9375rem; }
+  .game-level { font-size: 0.8125rem; }
+  .archive-row { padding: 8px 16px; }
+  .archive-play:hover, .share:hover, .progress-open:hover { background: var(--accent-soft); color: var(--accent-text); }
+  .strategy { margin-top: 32px; }
+
+  /* Under ett pass */
+  .screen.play { max-width: 720px; padding-top: 24px; }
+  .screen.play.split { max-width: 1120px; }
+  .topbar-title { font-size: 1.0625rem; }
+  .progress { font-size: 0.9375rem; }
+  .instruction { font-size: 0.9375rem; }
+  .word-box { padding: 40px 0 32px; font-size: 1rem; }
+  .word { font-size: 3rem; }
+  .option { border-radius: 12px; padding: 14px 18px; font-size: 1.0625rem; }
+  .option.idle:hover, .dpad-btn.state-idle:hover { border-color: var(--accent); background: var(--accent-soft); }
+  .mc-prompt { font-size: 1.1875rem; }
+  .key-hint { display: block; margin: 14px 0 0; color: var(--muted); font-size: 0.875rem; }
+  .jump { display: none; }
+  .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 40px; align-items: start; }
+  .split > * { grid-column: 1 / -1; }
+  .split > .source { grid-column: 1; }
+  .split > .task { grid-column: 2; position: sticky; top: 24px; }
+  .split .mc-prompt { margin-top: 0; }
+  .passage { padding: 28px 32px; font-size: 1.0625rem; line-height: 1.65; border-radius: 14px; }
+  .passage h3 { font-size: 1.375rem; margin-bottom: 12px; }
+  .passage p:last-child { margin-bottom: 0; }
+  .chart { padding: 20px; border-radius: 14px; }
+
+  /* Jämför storlekar: ett vanligt val med knappar. Kortet går fortfarande att dra. */
+  .card { min-height: 200px; border-radius: 14px; box-shadow: none; border-color: var(--line); padding: 28px; }
+  .quantity { font-size: 1.625rem; }
+  .dpad { grid-template-columns: repeat(4, 1fr); grid-template-areas: "left right up down"; }
+  .dpad-btn.up, .dpad-btn.down { width: auto; justify-self: stretch; }
+
+  /* Förklaringen visas i sidan under svaren, inte som en panel nedifrån */
+  .sheet { position: static; max-height: none; overflow: visible; margin-top: 16px; padding: 20px 24px; border: 1px solid var(--line); border-left: 5px solid var(--good-fill); border-radius: 12px; box-shadow: none; animation: none; scroll-margin: 24px; }
+  .sheet.bad { border-color: var(--line); border-left-color: var(--bad); }
+  .sheet > * { max-width: none; margin-left: 0; margin-right: 0; }
+  .sheet p { margin: 8px 0 0; font-size: 1rem; }
+  .sheet .primary { margin-top: 16px; }
+
+  /* Resultat, förklaringar och dialoger */
+  .result { justify-content: flex-start; max-width: 600px; padding-top: 56px; }
+  .headline { font-size: 2rem; }
+  .result .share { width: auto; min-width: 200px; align-self: center; padding: 12px 24px; }
+  .result .infobox { font-size: 1rem; }
+  .tip-screen { max-width: 560px; }
+  dialog.modal-backdrop { align-items: center; }
+  .modal { max-width: 560px; padding: 28px 32px; border-radius: 18px; }
+
+  /* Din utveckling */
+  .screen[data-testid=progress] { max-width: 1120px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-content: start; }
+  .screen[data-testid=progress] > :not(.progress-item) { grid-column: 1 / -1; justify-self: start; }
+  .progress-item { margin-top: 20px; height: calc(100% - 20px); }
+  .page-title { font-size: 2.25rem; }
+}

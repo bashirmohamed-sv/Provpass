@@ -11,6 +11,17 @@ Från designgranskningen 29 november 2026. Agenter ska följa detta när de änd
 5. **Förklaringen är inlärningen.** Spelaren ska alltid hinna läsa förklaringen och själv välja att gå vidare.
 6. **Minsta textstorlek 12 px.** Gäller även diagram.
 
+## Webbplatsen är en webbplats, inte en telefonapp
+
+Ägarens beslut 28 december 2026: den publicerade sidan ska kännas gjord för webben.
+
+- Hemsidan, integritetssidan och spelsidan har samma sidhuvud med meny och samma sidfot (`SITE_HEADER` och `FOOTER` i `web/landing.mjs`). De döljs under ett pass och när sidan öppnas från hemskärmen.
+- Från 860 px bredd används hela bredden: startsidan har två kolumner, texter och diagram ligger bredvid frågan, och förklaringen visas i sidan under svaren. Paneler nedifrån, svep och knappar över hela bredden hör till mobilen.
+- Skriv "Träna" och "Spela dagens pussel", inte "Öppna appen" eller "Spela i webbläsaren". Hemskärmen nämns bara i Frågor och svar.
+- Delarna har egna adresser, till exempel `spela.html#trana-ORD`.
+- Titta alltid på både 390 px och 1280 px bredd när webben ändras.
+- `dist/provpass.html` saknar sidhuvud och används till skärmbilderna för appbutikerna.
+
 ## Färger
 
 Alla par är uppmätta mot WCAG 2.2: minst 4,5:1 för text och 3:1 för grafik.

@@ -42,6 +42,7 @@ Mängden uppgifter är den största risken: den som spelar varje dag ska inte k�
 
 ## Klart
 
+- Webbplatsen anpassad för webben (28 december 2026): gemensam meny och sidfot, bred layout på dator, text bredvid fråga, förklaring i sidan, direktlänkar till varje del och Frågor och svar på hemsidan.
 - Ordblixt (ORD) och Vågen (KVA) med adaptiv svårighet och repetition.
 - Dagens HP med delning och streak.
 - Alla åtta delprov, begripliga namn på delarna, diagram och texter.

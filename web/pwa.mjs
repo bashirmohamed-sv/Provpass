@@ -154,7 +154,7 @@ export function manifest() {
     start_url: './spela.html',
     scope: './',
     display: 'standalone',
-    orientation: 'portrait',
+    orientation: 'any',
     background_color: BG_LIGHT,
     theme_color: BG_LIGHT,
     icons: [

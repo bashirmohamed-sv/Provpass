@@ -3,7 +3,7 @@
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { landingPage, privacyPage } from './landing.mjs';
+import { FOOTER, landingPage, privacyPage, SITE_CSS, SITE_HEADER } from './landing.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,19 +28,21 @@ const result = await build({
 
 const js = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const css = readFileSync(join(here, 'styles.css'), 'utf8');
-/** Sidan. Med pwa = true får den manifest, ikoner och service worker (bara för den publicerade sidan). */
+/** Sidan. Med pwa = true blir den en del av webbplatsen: sidhuvud, sidfot, manifest, ikoner och service worker. */
 const page = (pwa) => `<!DOCTYPE html>
-<html lang="sv">
+<html lang="sv"${pwa ? ' class="site"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? PWA_HEAD + '\n' : ''}<title>Provpass – spela</title>
-<style>${css}</style>
+${pwa ? PWA_HEAD + '\n' : ''}<title>${pwa ? 'Träna inför högskoleprovet – Provpass' : 'Provpass – spela'}</title>
+<style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>
+${pwa ? SITE_HEADER : ''}
 <div id="root"></div>
+${pwa ? FOOTER : ''}
 <script>${js}</script>
 ${pwa ? `<script>${PWA_REGISTER}</script>\n` : ''}</body>
 </html>

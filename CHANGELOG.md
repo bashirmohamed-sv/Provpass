@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – En riktig webbplats
+
+- Webben ser inte längre ut som en telefonapp på datorn. Alla sidor har en meny högst upp och hela bredden används.
+- **Läsa och räkna:** på datorn ligger texten eller diagrammet till vänster och frågan till höger, så att du slipper bläddra fram och tillbaka.
+- **Efter svaret** visas förklaringen direkt under alternativen i stället för i en panel som glider upp nedifrån.
+- På hemsidan går det att klicka på en av de åtta delarna och börja träna direkt. Rutan om att spara på hemskärmen är borta. I stället finns "Frågor och svar".
+- Mobilen har kvar sin smala layout, men med samma meny som hemsidan. Dina framsteg är kvar.
+- **Testa:** öppna hemsidan på datorn, klicka på Läsförståelse och svara på en fråga. Prova också att svara med tangenterna A–D.
+
 ## 28 december 2026 – Allt klart för appbutikerna, utom kontona
 
 - Ny fil `docs/BUTIK.md` med allt som ska fyllas i när appen läggs upp i App Store och Google Play: beskrivningar, sökord, åldersgräns, svar på frågorna om dataskydd och hur appen byggs. Texterna kan klistras in direkt.

@@ -1,9 +1,9 @@
 // Webbversion av Provpass. Samma spellogik och innehåll som Expo-appen
 // (src/core, src/game, src/content); bara utseende och gester skiljer sig.
 // Filer: home.tsx (startsida), play.tsx (spel), result.tsx (resultat), chart.tsx, ui.tsx.
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { countTip, parseState, puzzleDay, puzzleNumber, refreshForDay, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
+import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { PACE_TIP, sessionTitle } from '../src/game/copy';
 import { applyProgress, archiveItems, finishPass, startDaily } from '../src/game/dailyFlow';
@@ -19,6 +19,9 @@ import { useNow } from './ui';
 const themeStyle = document.createElement('style');
 themeStyle.textContent = `:root{color-scheme:light dark;${cssVariables(LIGHT)}}@media (prefers-color-scheme: dark){:root{${cssVariables(DARK)}}}`;
 document.head.appendChild(themeStyle);
+
+// Öppnad från hemskärmen: ingen webbmeny, spelet fyller hela skärmen.
+if (window.matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.remove('site');
 
 // ---------- Lagring ----------
 
@@ -52,6 +55,9 @@ type PlayScreen = {
   player?: PlayerState;
   key: number;
 };
+/** Länkarna från hemsidan (web/landing.mjs), utan å, ä och ö i adressen. */
+const PART_LINKS: Record<string, Delprov> = Object.fromEntries([...VERBAL, ...KVANT].map((d) => [`trana-${d.replace('Ä', 'A')}`, d]));
+
 type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'pace-tip'; then: PlayScreen } | { name: 'result'; result: SessionResult };
 
 function App() {
@@ -177,6 +183,33 @@ function App() {
   const archive = useCallback((day: string) => {
     go({ name: 'play', source: { kind: 'DAILY', fixed: archiveItems(day) }, archiveDay: day, key: Date.now() });
   }, [go]);
+
+  // Länkar från menyn och hemsidan: #dagens, #trana, #tidigare och #trana-ORD (börjar träna den delen direkt).
+  const route = useRef(() => {});
+  route.current = () => {
+    const target = decodeURIComponent(window.location.hash.slice(1));
+    const part = PART_LINKS[target];
+    if (part) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      practice(part);
+      return;
+    }
+    if (!['dagens', 'trana', 'tidigare'].includes(target)) return;
+    if (screen.name !== 'play') setScreen({ name: 'home' });
+    setTimeout(() => document.getElementById(target)?.scrollIntoView({ block: 'start' }), 60);
+  };
+  useEffect(() => {
+    const onHash = () => route.current();
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Under ett pass visas bara frågan: menyn och sidfoten döljs (styles.css).
+  const focused = screen.name === 'play' || screen.name === 'pace-tip';
+  useLayoutEffect(() => {
+    document.body.classList.toggle('focused', focused);
+  }, [focused]);
 
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 

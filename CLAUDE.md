@@ -7,7 +7,7 @@ Provpass är ett mobilspel som tränar spelaren inför högskoleprovet. Ägaren 
 1. **Läs** `BACKLOG.md` och ta den översta punkten under "Nästa". Gör en punkt per körning. Är punkten för stor, dela upp den i backloggen och gör första delen.
 2. **Bygg** ändringen. Håll webbversionen (`web/`) och Expo-appen (`App.tsx`, `src/native/`) i takt: samma funktion ska finnas i båda.
 3. **Kör `npm run check`.** Allt måste gå igenom: enhetstester, innehållskontroll, webbygge och speltest i webbläsare. Lägg till tester för det du bygger.
-4. **Titta** på skärmdumparna i `tests/e2e/screenshots/` för de skärmar du har ändrat. Rätta det som ser trasigt, trångt eller oläsligt ut på en 390 px bred skärm.
+4. **Titta** på skärmdumparna i `tests/e2e/screenshots/` för de skärmar du har ändrat. Rätta det som ser trasigt, trångt eller oläsligt ut på en 390 px bred skärm. För webben: titta även på 1280 px bredd (55–57). Webbplatsen ska kännas gjord för webben, se `docs/DESIGN.md`.
 5. **Skriv** en kort post överst i `CHANGELOG.md` på enkel svenska, utan tekniska ord: vad är nytt för spelaren, och vad ska ägaren testa. Flytta punkten i `BACKLOG.md` till "Klart".
 6. **Spara** bara om steg 3 gick igenom. Om du inte blir klar: lämna koden som den var, och skriv i `BACKLOG.md` vad som stoppade dig.
 7. **Kontrollera GitHub.** Efter att du har sparat: vänta tills körningen i GitHub Actions är klar (`gh run list`). Den kör också typkontrollen av appen, som inte går att köra i sandlådan. Är den röd, rätta direkt.

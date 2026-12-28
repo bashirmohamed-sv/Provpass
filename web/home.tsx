@@ -34,6 +34,9 @@ import { dailyStarted } from '../src/game/dailyFlow';
 import { ShareButton } from './result';
 import { Meter, Squares, useNow } from './ui';
 
+/** På webbplatsen står namnet i sidhuvudet, så sidan får en egen rubrik. */
+const onSite = () => document.documentElement.classList.contains('site');
+
 export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDismissNotice }: {
   player: PlayerState;
   onDaily: () => void;
@@ -53,9 +56,9 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
   const suggested = suggestDelprov(player);
 
   return (
-    <main className="screen">
-      <h1 className="brand">Provpass</h1>
-      <p className="sub">Träna inför högskoleprovet, fem minuter i taget.</p>
+    <main className="screen home" id="dagens">
+      <h1 className="brand">{onSite() ? 'Träna inför högskoleprovet' : 'Provpass'}</h1>
+      <p className="sub">{onSite() ? 'Börja med dagens pussel eller välj en del av provet.' : 'Träna inför högskoleprovet, fem minuter i taget.'}</p>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <div className="notice" role="status" data-testid="freeze-notice">
@@ -64,6 +67,7 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
         </div>
       )}
 
+      <div className="home-grid">
       <section className={today ? 'daily done' : 'daily'} data-testid="daily-card">
         <div className="daily-head">
           <h2 className="daily-title">Dagens pussel <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
@@ -91,6 +95,7 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
         {!isNew && <p className="freezes soft" data-testid="freezes">Streakfrysar kvar den här månaden: {freezes}</p>}
       </section>
 
+      <div className="home-info">
       {isNew ? (
         <section className="how" data-testid="how-it-works">
           <h2>Så funkar det</h2>
@@ -104,13 +109,19 @@ export function Home({ player, onDaily, onPractice, onArchive, onProgress, onDis
         </div>
       )}
       {!isNew && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
+      </div>
 
+      <div className="home-train" id="trana">
       <h2 className="section-title">Träna en del i taget</h2>
       <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror. Ett pass tar cirka fem minuter.</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
-      <Strategy player={player} />
+      </div>
+      <div className="home-more">
       <Archive player={player} dayKey={dayKey} onArchive={onArchive} />
+      <Strategy player={player} />
+      </div>
+      </div>
       <p className="footer">
         Uppgifterna är skrivna för Provpass och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
       </p>
@@ -142,7 +153,7 @@ function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: s
   const days = archiveDays(dayKey);
   if (days.length === 0) return null;
   return (
-    <section className="archive" data-testid="archive">
+    <section className="archive" id="tidigare" data-testid="archive">
       <h2 className="section-title">{ARCHIVE_TITLE}</h2>
       <p className="section-intro">{ARCHIVE_INTRO}</p>
       <ul className="archive-list">
@@ -185,7 +196,7 @@ function DelprovGroup({ title, list, player, suggested, onPractice }: {
             <button key={d} className={d === suggested ? 'game suggested' : 'game'} onClick={() => onPractice(d)} data-testid={`practice-${d}`}>
               {d === suggested && <span className="badge">Föreslås i dag</span>}
               <span className="game-name">{info.title}</span>
-              <span className="game-how">{info.how}</span>
+              <span className="game-how">{d === 'KVA' && onSite() ? 'Vilket är störst, I eller II?' : info.how}</span>
               {player.answered[d] === 0 ? (
                 <span className="game-level muted">Inte tränat än</span>
               ) : (
