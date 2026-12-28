@@ -2,7 +2,7 @@
 // Regler för när figuren får synas: docs/DESIGN.md.
 
 export type Mood = 'glad' | 'fundersam' | 'oj' | 'sover' | 'pekar';
-/** En form. Färgen 'ink' byts mot textfärgen, så att armar och ben syns även i mörkt läge. */
+/** En form. Färgen 'ink' byts mot textfärgen (armar och ben) och 'empty' mot färgen på tomma klyftor, så att bilden passar i mörkt läge. */
 export interface Shape { d: string; fill?: string; stroke?: string; width?: number }
 export interface Picture { width: number; height: number; transform: string; shapes: Shape[]; label: string }
 
@@ -11,7 +11,8 @@ const PITH = '#FFF6E6';
 const FLESH = '#FFC46B';
 const FACE = '#2A2320';
 const LEAF = '#3F9A56';
-const EMPTY = '#F0DDBD';
+/** Tom klyfta. Byts mot palettens `slice`, så att den inte lyser i mörkt läge. */
+const EMPTY = 'empty';
 
 const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 
@@ -100,12 +101,15 @@ export function orange(filled: readonly boolean[]): Picture {
   return { width: 200, height: 200, transform: '', label: `Apelsin med ${n} av 8 klyftor fyllda`, shapes };
 }
 
+/** Tom klyfta på webben. Reservfärgen gäller bilder utan sidans färger. */
+export const WEB_SLICE = 'var(--slice, #F0DDBD)';
+
 /** Bilden som SVG-text, för sidor utan React. ink = färgen på armar och ben, t.ex. 'var(--ink)'. */
 export function pictureSvg(p: Picture, size: { width: number }, ink: string, attrs = ''): string {
   const h = Math.round((size.width * p.height) / p.width);
   const label = p.label ? `role="img" aria-label="${p.label}"` : 'aria-hidden="true"';
   const body = p.shapes
-    .map((s) => `<path d="${s.d}" fill="${s.fill ?? 'none'}"${s.stroke ? ` stroke="${s.stroke === 'ink' ? ink : s.stroke}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round"` : ''}/>`)
+    .map((s) => `<path d="${s.d}" fill="${s.fill === EMPTY ? WEB_SLICE : s.fill ?? 'none'}"${s.stroke ? ` stroke="${s.stroke === 'ink' ? ink : s.stroke === EMPTY ? WEB_SLICE : s.stroke}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round"` : ''}/>`)
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${h}" viewBox="0 0 ${p.width} ${p.height}" ${label}${attrs}><g${p.transform ? ` transform="${p.transform}"` : ''}>${body}</g></svg>`;
 }

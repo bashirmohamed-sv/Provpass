@@ -11,6 +11,8 @@ export interface Palette {
   line: string;
   /** Kant på det man kan trycka på. */
   border: string;
+  /** Kant på stora kort. I mörkt läge bärs korten av ytan, så kanten är dämpad. */
+  cardLine: string;
   accent: string;
   onAccent: string;
   onAccentMuted: string;
@@ -28,6 +30,16 @@ export interface Palette {
   star: string;
   dailyDone: string;
   onDailyDone: string;
+  /** Knappen på det orange kortet (dagens pass, planens start). */
+  playButton: string;
+  onPlayButton: string;
+  /** Kortet "Prova på" med figuren. I mörkt läge är accenten samma orange som figuren, så kortet får en annan färg. */
+  trial: string;
+  onTrial: string;
+  trialButton: string;
+  onTrialButton: string;
+  /** Tomma klyftor i apelsinen. */
+  slice: string;
   series: [string, string, string];
 }
 
@@ -38,6 +50,7 @@ export const LIGHT: Palette = {
   muted: '#6B5D50',
   line: '#F0E0C4',
   border: '#A08A68',
+  cardLine: '#A08A68',
   accent: '#B85200',
   onAccent: '#FFFFFF',
   onAccentMuted: '#FFF3E4',
@@ -55,34 +68,50 @@ export const LIGHT: Palette = {
   star: '#A87700',
   dailyDone: '#2A2320',
   onDailyDone: '#FFFFFF',
+  playButton: '#FFFFFF',
+  onPlayButton: '#A84A00',
+  trial: '#B85200',
+  onTrial: '#FFFFFF',
+  trialButton: '#FFFFFF',
+  onTrialButton: '#A84A00',
+  slice: '#F0DDBD',
   series: ['#2B55E0', '#C2410C', '#15803D'],
 };
 
+/** Mörkt läge: plommonlila kväll med lysande apelsin. Lila gör att figuren och knapparna syns tydligt utan att allt blir brunt. */
 export const DARK: Palette = {
-  bg: '#1A1512',
-  surface: '#271F1A',
-  ink: '#F7EFE4',
-  muted: '#BFB0A0',
-  line: '#3B3029',
-  border: '#8A7763',
-  accent: '#B85200',
-  onAccent: '#FFFFFF',
-  onAccentMuted: '#FFF3E4',
-  accentText: '#FFB066',
-  accentSoft: '#3A2614',
-  goodText: '#5CCB8A',
-  goodFill: '#2E9E5B',
-  goodSoft: '#16331F',
-  bad: '#FF8A80',
-  badSoft: '#3B1C1A',
-  slow: '#7CA6FF',
-  miss: '#A39D93',
-  warn: '#FF8A80',
-  track: '#40352D',
-  star: '#F2B01E',
-  dailyDone: '#33291F',
-  onDailyDone: '#F7EFE4',
-  series: ['#7C9BFF', '#F08A4B', '#4FC27F'],
+  bg: '#1E1630',
+  surface: '#2B2143',
+  ink: '#FCF3E7',
+  muted: '#BFB3D1',
+  line: '#3F335D',
+  border: '#8B7BB0',
+  cardLine: '#4A3C6B',
+  accent: '#FF9B3D',
+  onAccent: '#2A1436',
+  onAccentMuted: '#3D2140',
+  accentText: '#FFB56B',
+  accentSoft: '#48304A',
+  goodText: '#6BDCA2',
+  goodFill: '#4CC98A',
+  goodSoft: '#1F4043',
+  bad: '#FF8F87',
+  badSoft: '#4B2440',
+  slow: '#8FB4FF',
+  miss: '#A99DBD',
+  warn: '#FF8F87',
+  track: '#43375F',
+  star: '#FFC24B',
+  dailyDone: '#3A2E59',
+  onDailyDone: '#FCF3E7',
+  playButton: '#1E1630',
+  onPlayButton: '#FCF3E7',
+  trial: '#2B2143',
+  onTrial: '#FCF3E7',
+  trialButton: '#FF9B3D',
+  onTrialButton: '#2A1436',
+  slice: '#4A3C6B',
+  series: ['#8FA8FF', '#FF9F5F', '#5FD39A'],
 };
 
 type Key = Exclude<keyof Palette, 'series'>;
@@ -94,7 +123,8 @@ export const CONTRAST_PAIRS: Array<[Key | `series${0 | 1 | 2}`, Key, number]> = 
   ['onAccent', 'accent', 4.5], ['onAccentMuted', 'accent', 4.5],
   ['goodText', 'bg', 4.5], ['goodText', 'surface', 4.5], ['bad', 'bg', 4.5], ['bad', 'surface', 4.5],
   ['ink', 'goodSoft', 4.5], ['ink', 'badSoft', 4.5], ['ink', 'accentSoft', 4.5],
-  ['onDailyDone', 'dailyDone', 4.5],
+  ['onDailyDone', 'dailyDone', 4.5], ['onPlayButton', 'playButton', 4.5], ['onTrial', 'trial', 4.5], ['onTrialButton', 'trialButton', 4.5],
+  ['playButton', 'accent', 3], ['trialButton', 'trial', 3],
   ['border', 'surface', 3], ['goodFill', 'bg', 3], ['slow', 'bg', 3], ['miss', 'bg', 3],
   ['warn', 'track', 3], ['star', 'bg', 3], ['onAccent', 'goodFill', 3],
   ['series0', 'surface', 4.5], ['series1', 'surface', 4.5], ['series2', 'surface', 4.5],

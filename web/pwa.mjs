@@ -7,7 +7,7 @@ import { deflateSync } from 'node:zlib';
 /** Färger från src/game/theme.ts (LIGHT.accent, LIGHT.bg, DARK.bg). */
 export const ACCENT = '#B85200';
 export const BG_LIGHT = '#FFF6E6';
-export const BG_DARK = '#1A1512';
+export const BG_DARK = '#1E1630';
 /** Bakgrunden i ikonen: ljus apelsin, så att klyftan syns tydligt. */
 export const ICON_BG = '#FFD9A0';
 

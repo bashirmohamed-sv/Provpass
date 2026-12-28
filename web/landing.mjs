@@ -105,7 +105,7 @@ p{margin:0}
 .steps p{color:var(--muted);max-width:26em}
 .play{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 28px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.125rem;text-decoration:none}
 .small{color:var(--muted);font-size:.9375rem;margin-top:12px}
-.try{background:var(--surface);border:1.5px solid var(--border);border-radius:24px;padding:22px}
+.try{background:var(--surface);border:1.5px solid var(--card-line);border-radius:24px;padding:22px}
 .word{font-size:2.25rem;font-weight:900;margin:0 0 14px;text-align:center;overflow-wrap:anywhere}
 .opts{display:grid;gap:8px}
 .opts button{font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:11px 14px;min-height:48px;text-align:left;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
@@ -127,7 +127,7 @@ section.band{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0
 .faq{display:grid;gap:28px;margin-top:24px}
 .faq h3{margin-bottom:6px}
 .faq p{color:var(--muted);max-width:36em}
-.hp{display:grid;gap:16px;align-items:center;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:24px 28px}.hp p{color:var(--muted);max-width:36em}
+.hp{display:grid;gap:16px;align-items:center;background:var(--surface);border:1.5px solid var(--card-line);border-radius:18px;padding:24px 28px}.hp p{color:var(--muted);max-width:36em}
 .pick{display:grid;gap:10px}.pick h2{font-size:1.375rem;margin:0}.pick a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.pick a:hover{border-color:var(--accent);background:var(--accent-soft)}.pick a span{color:var(--muted);font-size:.9375rem}.pick .skip{display:inline-block;border:0;background:none;padding:8px 0;color:var(--accent-text);font-weight:700;text-decoration:underline}
 .date{margin-top:14px;font-weight:700}.parts em{font-style:normal;font-weight:700;font-size:.8125rem;color:var(--accent-text)}
 .end{text-align:center}.end p{margin:0 auto 20px;max-width:32em}

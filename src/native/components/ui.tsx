@@ -50,7 +50,7 @@ export function Pic({ picture, width, ink, decorative = false }: { picture: Pict
       <Svg width={width} height={(width * picture.height) / picture.width} viewBox={`0 0 ${picture.width} ${picture.height}`}>
         <G transform={picture.transform || undefined}>
           {picture.shapes.map((s, i) => (
-            <Path key={i} d={s.d} fill={s.fill ?? 'none'} stroke={s.stroke === 'ink' ? limb : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
+            <Path key={i} d={s.d} fill={s.fill === 'empty' ? p.slice : s.fill ?? 'none'} stroke={s.stroke === 'ink' ? limb : s.stroke === 'empty' ? p.slice : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
           ))}
         </G>
       </Svg>

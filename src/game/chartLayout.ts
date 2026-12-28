@@ -58,10 +58,10 @@ export function mix(a: string, b: string, t: number): string {
 
 /**
  * Andel blått i varje färgklass, från svag till stark. Valda så att texten har minst 4,5:1 i kontrast
- * och att närliggande klasser skiljer sig (testas i game.test.ts). I mörkt läge går det inte att
- * gå lika långt mot blått utan att texten blir svårläst.
+ * och att närliggande klasser skiljer sig (testas i game.test.ts). I mörkt läge har de tre första
+ * klasserna ljus text och den starkaste mörk text.
  */
-export const MAP_SHADES = { light: [0.12, 0.35, 0.6, 1], dark: [0.1, 0.28, 0.46, 0.65] };
+export const MAP_SHADES = { light: [0.12, 0.35, 0.6, 1], dark: [0.08, 0.3, 0.5, 0.8] };
 
 /** Klassfärgerna och den textfärg som syns bäst på var och en. */
 export function mapFills(p: Palette): { fill: string; text: string }[] {

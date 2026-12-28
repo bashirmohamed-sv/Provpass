@@ -2,6 +2,12 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Finare mörkt läge
+
+- Det mörka läget är omgjort: djupt plommonlila i stället för brunt, lysande orange knappar och mjukare kort. Det ljusa läget är som förut.
+- Tomma klyftor i apelsinen är lila i mörkt läge, så att de du har fyllt syns tydligt.
+- **Testa:** slå på mörkt läge i telefonen eller datorn och öppna klyftig.app. Titta på startsidan och svara på en fråga.
+
 ## 28 december 2026 – Två ingångar
 
 - **Förstasidan är för alla:** "Hur klyftig är du?" och ett ord att svara på direkt. Provet nämns först längre ned.

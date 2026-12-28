@@ -6,7 +6,7 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 
 1. **Lugn koncentration, inte stress.** Varm ljus bakgrund, en accentfärg, mycket luft. Inga blinkande effekter eller konfetti.
 2. **Färg är aldrig enda bärare av information.** Rätt och fel visas alltid med ✓/✗ och text, och resultatrutor har olika former.
-3. **Mörk orange betyder "tryck här".** Den används för primärknappar, länkar och kortet för dagens pass. Den ljusa apelsinfärgen (`#F28C1B`) är bara till för figuren och apelsinen, aldrig för text eller knappar.
+3. **Mörk orange betyder "tryck här".** Den används för primärknappar, länkar och kortet för dagens pass. Den ljusa apelsinfärgen (`#F28C1B`) är bara till för figuren och apelsinen, aldrig för text eller knappar. I mörkt läge är det tvärtom: där är knapparna ljust orange, se "Mörkt läge".
 4. **Spela först, förklara sen.** En ny besökare ska svara på en fråga inom tio sekunder. Nya begrepp visas först när de behövs. XP, stjärnor, kombo, strategikort och fridagar syns från tredje speldagen (`showExtras`).
 5. **Förklaringen är inlärningen.** Spelaren ska alltid hinna läsa förklaringen och själv välja att gå vidare.
 6. **Minsta textstorlek 12 px.** Gäller även diagram.
@@ -81,7 +81,15 @@ Alla par är uppmätta mot WCAG 2.2: minst 4,5:1 för text och 3:1 för grafik.
 | Figur och apelsin | `#F28C1B`, `#FFC46B`, `#FFF6E6` | Bara i `art.ts` och ikonen | dekor |
 | Diagramserier | `#2B55E0`, `#C2410C`, `#15803D` | Serie 1–3 | 6,04 / 5,18 / 5,02:1 mot vitt |
 
-Mörkt läge finns i `src/game/theme.ts`. `npm test` mäter alla par i båda lägena.
+### Mörkt läge
+
+Plommonlila kväll med lysande apelsin (ägarens önskemål 28 december 2026: det mörka läget ska vara lika fint som det ljusa). Värdena finns i `DARK` i `src/game/theme.ts` och `npm test` mäter alla par i båda lägena.
+
+- **Aldrig brunt eller grått.** Bakgrund `#1E1630`, ytor `#2B2143`. Lila är valt för att figuren och knapparna är orange.
+- **Knappar är ljust orange med mörk text** (`#FF9B3D`), inte mörkt orange med vit text som i ljust läge.
+- **Korten bärs av ytan, inte av ramen** (`cardLine`). Bara det man svarar med har en tydlig kant (`border`).
+- **Figuren står aldrig på orange** i mörkt läge, eftersom den då försvinner (`trial`).
+- **Tomma klyftor är lila** (`slice`), så att de fyllda syns.
 
 ## Tillgänglighet (WCAG 2.2 AA)
 

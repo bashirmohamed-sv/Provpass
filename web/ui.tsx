@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import type { GridCell } from '../src/core';
 import type { Mood, Picture } from '../src/game/art';
-import { mascot } from '../src/game/art';
+import { mascot, WEB_SLICE } from '../src/game/art';
 
 export function useNow(intervalMs: number) {
   const [now, setNow] = useState(Date.now);
@@ -43,7 +43,7 @@ export function Pic({ picture, width, className }: { picture: Picture; width: nu
     <svg className={className} width={width} height={Math.round((width * picture.height) / picture.width)} viewBox={`0 0 ${picture.width} ${picture.height}`} role={picture.label ? 'img' : undefined} aria-label={picture.label || undefined} aria-hidden={picture.label ? undefined : true}>
       <g transform={picture.transform || undefined}>
         {picture.shapes.map((s, i) => (
-          <path key={i} d={s.d} fill={s.fill ?? 'none'} stroke={s.stroke === 'ink' ? 'currentColor' : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
+          <path key={i} d={s.d} fill={s.fill === 'empty' ? WEB_SLICE : s.fill ?? 'none'} stroke={s.stroke === 'ink' ? 'currentColor' : s.stroke === 'empty' ? WEB_SLICE : s.stroke} strokeWidth={s.width} strokeLinecap="round" strokeLinejoin="round" />
         ))}
       </g>
     </svg>

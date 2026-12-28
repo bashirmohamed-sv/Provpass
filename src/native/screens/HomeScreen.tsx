@@ -81,10 +81,10 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
         <View style={st.trial}>
           <Pic picture={mascot('glad')} width={112} decorative />
           <View style={{ flex: 1, gap: space(1) }}>
-            <Text style={[st.dailyTitle, st.onAccent]}>{TRIAL.cardTitle}</Text>
-            <Text style={[st.dailyInfo, st.onAccent]}>{TRIAL.cardText}</Text>
-            <Pressable onPress={onTrial} style={({ pressed }) => [st.dailyPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
-              <Text style={st.dailyPlayText}>{TRIAL.cardButton}</Text>
+            <Text style={[st.dailyTitle, st.onTrial]}>{TRIAL.cardTitle}</Text>
+            <Text style={[st.dailyInfo, st.onTrial]}>{TRIAL.cardText}</Text>
+            <Pressable onPress={onTrial} style={({ pressed }) => [st.dailyPlay, st.trialPlay, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+              <Text style={[st.dailyPlayText, st.trialPlayText]}>{TRIAL.cardButton}</Text>
             </Pressable>
           </View>
         </View>
@@ -116,7 +116,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
               </>
             )}
             <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, quiet && st.dailyPlayQuiet, pressed && { opacity: 0.9 }]} accessibilityRole="button">
-              <Text style={st.dailyPlayText}>{started !== null ? 'Fortsätt dagens pass' : 'Starta dagens pass'}</Text>
+              <Text style={[st.dailyPlayText, quiet && { color: p.accentText }]}>{started !== null ? 'Fortsätt dagens pass' : 'Starta dagens pass'}</Text>
             </Pressable>
           </>
         )}
@@ -232,7 +232,10 @@ const makeStyles = (p: Palette) => ({
   screen: { padding: space(5), backgroundColor: p.bg, flexGrow: 1 },
   brandRow: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(2), marginTop: space(3) },
   brand: { fontSize: 32, fontWeight: '900' as const, color: p.ink },
-  trial: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(4), backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4) },
+  trial: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(4), backgroundColor: p.trial, borderRadius: radius.lg, padding: space(5), marginBottom: space(4) },
+  onTrial: { color: p.onTrial },
+  trialPlay: { backgroundColor: p.trialButton },
+  trialPlayText: { color: p.onTrialButton },
   dailyQuiet: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.line },
   dailyPlayQuiet: { backgroundColor: 'transparent', borderWidth: 1.5, borderColor: p.accentText },
   onQuiet: { color: p.ink },
@@ -249,8 +252,8 @@ const makeStyles = (p: Palette) => ({
   dailyTitle: { fontSize: 22, fontWeight: '900' as const },
   streak: { fontSize: 14, fontWeight: '700' as const, backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, overflow: 'hidden' as const },
   dailyInfo: { fontSize: 15, lineHeight: 21 },
-  dailyPlay: { marginTop: space(2), backgroundColor: p.surface, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' as const, minHeight: 52 },
-  dailyPlayText: { color: p.accentText, fontWeight: '800' as const, fontSize: 17 },
+  dailyPlay: { marginTop: space(2), backgroundColor: p.playButton, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' as const, minHeight: 52 },
+  dailyPlayText: { color: p.onPlayButton, fontWeight: '800' as const, fontSize: 17 },
   dailyScore: { fontWeight: '700' as const, marginTop: space(1) },
   notice: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.accentSoft, borderRadius: radius.md, padding: space(3), marginBottom: space(3) },
   noticeText: { flex: 1, fontSize: 14, color: p.ink, lineHeight: 20 },
@@ -263,7 +266,7 @@ const makeStyles = (p: Palette) => ({
   intro: { fontSize: 14, color: p.muted, lineHeight: 20, marginBottom: space(2) },
   groupTitle: { fontSize: 14, fontWeight: '800' as const, color: p.muted, marginTop: space(3), marginBottom: space(2) },
   cards: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, justifyContent: 'space-between' as const, rowGap: space(3) },
-  game: { width: '48.5%' as const, minHeight: 150, backgroundColor: p.surface, borderRadius: radius.lg, padding: space(3.5), borderWidth: 1, borderColor: p.border, gap: space(1) },
+  game: { width: '48.5%' as const, minHeight: 150, backgroundColor: p.surface, borderRadius: radius.lg, padding: space(3.5), borderWidth: 1, borderColor: p.cardLine, gap: space(1) },
   gameSuggested: { borderColor: p.accent, borderWidth: 2 },
   badge: { alignSelf: 'flex-start' as const, fontSize: 12, fontWeight: '800' as const, color: p.accentText, backgroundColor: p.accentSoft, borderRadius: 999, paddingVertical: 2, paddingHorizontal: 8, overflow: 'hidden' as const },
   gameName: { fontSize: 17, fontWeight: '800' as const, color: p.ink },

@@ -46,7 +46,7 @@ export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov 
 
 const makeStyles = (p: Palette) => ({
   title: { fontSize: 20, fontWeight: '800' as const, color: p.ink },
-  card: { backgroundColor: p.surface, borderWidth: 1.5, borderColor: p.border, borderRadius: radius.lg, padding: space(4), gap: space(1), alignItems: 'flex-start' as const },
+  card: { backgroundColor: p.surface, borderWidth: 1.5, borderColor: p.cardLine, borderRadius: radius.lg, padding: space(4), gap: space(1), alignItems: 'flex-start' as const },
   main: { borderColor: p.accent, borderWidth: 2.5 },
   name: { fontSize: 17, fontWeight: '800' as const, color: p.ink },
   text: { fontSize: 14, lineHeight: 20, color: p.muted },
