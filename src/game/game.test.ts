@@ -595,7 +595,7 @@ test('bygginställningarna för appbutikerna finns', () => {
 // ---- Den nya starten (28 december 2026) ----
 import { orange, mascot, pictureSvg } from './art';
 import { orangeText, passBubble, passLengthText, trialHeadline } from './copy';
-import { examText, GOAL_OPTIONS, nextExam } from './exam';
+import { dateText, examText, nextExam, signupText } from './exam';
 import { answeredOnSite, applySiteAnswers, finishTrial, trialItems } from './trial';
 import { TRIAL_KVA, TRIAL_MEK, TRIAL_WORDS } from './trialPick';
 
@@ -633,7 +633,8 @@ test('nedräkningen till provet, anmälan och dagen efter', () => {
   assert.match(examText('next', '2027-04-10')!, /i dag/);
   assert.equal(examText('fun', '2027-01-01'), null);
   assert.equal(nextExam('2099-01-01'), null);
-  assert.deepEqual(GOAL_OPTIONS.map((g) => g.goal), ['next', 'fun']);
+  assert.equal(signupText(nextExam('2026-12-28')!), '7–14 januari');
+  assert.equal(dateText('2027-04-10', true), '10 april 2027');
 });
 
 test('figurens repliker är korta och skuldbelägger aldrig', () => {
@@ -654,7 +655,7 @@ test('figuren och apelsinen har beskrivningar och åtta klyftor', () => {
 });
 
 // ---- Klyftan visar vägen (28 december 2026) ----
-import { dailyDifficultyLabel, goalText, homeBubble, homeIntro, isFirstDay, reportUrl } from './copy';
+import { dailyDifficultyLabel, homeBubble, homeIntro, isFirstDay, partsIntro, reportUrl } from './copy';
 import { choiceCount, hintFor, isNewKind, LESSONS, lessonTip, MEK_CLUES } from './lessons';
 import { countTip, DELPROV } from '../core';
 
@@ -722,9 +723,10 @@ test('startsidan: första dagen, dag två och sedan ingen replik', () => {
   assert.match(homeBubble({ ...p, playedDays: ['2027-01-01'] }, false)!, /Hej igen/);
   assert.equal(homeBubble({ ...p, playedDays: ['2027-01-01', '2027-01-02', '2027-01-03'] }, false), null);
   assert.equal(homeBubble(parseState(null), false), null);
-  assert.doesNotMatch(homeIntro('fun'), /högskoleprov/i);
-  assert.equal(goalText('fun').next, 'next');
-  assert.equal(goalText('next').next, 'fun');
+  // Den som inte har valt provet möts inte av det.
+  for (const g of ['fun', null] as const) assert.doesNotMatch(homeIntro(g) + partsIntro(g), /högskoleprov/i);
+  assert.match(homeIntro('later'), /högskoleprovet/);
+  assert.equal(homeBubble(applyPlan(p, { goal: 'ny', when: 'next', minutes: 5 }), false), null, 'planen visar vägen i stället');
   assert.equal(dailyDifficultyLabel('2026-12-29'), 'Medelsvårt i dag.');
   assert.equal(reportUrl('ord-059').split('&')[0], 'mailto:hej@klyftig.app?subject=Fel%20i%20fr%C3%A5ga%20ord-059');
 });
@@ -854,4 +856,69 @@ test('texterna runt fri träning är korta och skuldbelägger aldrig', () => {
   }
   assert.equal(handInText(1), 'Du har 1 obesvarad fråga. Det kostar inget att gissa.');
   for (const k of ['MIX', 'MISSES', 'MINIPROV', 'DAILY', 'NOG'] as const) assert.ok(sessionTitle(k).length > 3);
+});
+
+// ---- Två ingångar och planen (28 december 2026) ----
+import { answeredToday, applyPlan, dailyTarget, dailyText, GOALS, MINUTES, planRows, planStart, removePlan, startDone, TOUR_MINUTES, TOUR_ORDER, tourLeft, trainText, weakestPart, whenOptions } from './plan';
+
+test('planen: varje val ändrar något', () => {
+  assert.equal(new Set(GOALS.map((g) => planStart({ goal: g.value, when: 'next', minutes: 5 }).action)).size, 3, 'målet bestämmer var man börjar');
+  assert.equal(new Set(MINUTES.map((m) => dailyText(m.value))).size, 3);
+  assert.equal(new Set(MINUTES.map((m) => dailyTarget(m.value))).size, 3);
+  const p = parseState(null);
+  assert.equal(applyPlan(p, { goal: 'ny', when: 'next', minutes: 5 }).goal, 'next', 'nedräkning till nästa prov');
+  assert.equal(applyPlan(p, { goal: 'ny', when: 'unsure', minutes: 5 }).goal, 'later');
+  assert.deepEqual(whenOptions('2026-12-28').map((o) => o.label), ['Den 10 april', 'Vid ett senare prov', 'Vet inte än']);
+  assert.equal(whenOptions('2099-01-01').length, 2, 'utan känt datum går det inte att välja ett');
+  assert.equal(removePlan(applyPlan(p, { goal: 'ny', when: 'next', minutes: 5 })).goal, 'fun');
+  // Den som vill se om provet passar får prova på; de andra går förbi det.
+  assert.equal(applyPlan(p, { goal: 'kolla', when: 'unsure', minutes: 5 }).trialDone, false);
+  assert.equal(applyPlan(p, { goal: 'hoj', when: 'unsure', minutes: 5 }).trialDone, true);
+});
+
+test('planen: sparas, och en trasig plan ignoreras', () => {
+  const p = applyPlan(parseState(null), { goal: 'hoj', when: 'later', minutes: 30 });
+  assert.deepEqual(parseState(JSON.stringify(p)).plan, p.plan);
+  for (const plan of [null, 3, {}, { goal: 'x', when: 'next', minutes: 5 }, { goal: 'ny', when: 'next', minutes: 7 }]) assert.equal(parseState(JSON.stringify({ version: 1, plan })).plan, null);
+});
+
+test('planen i dag: börja här, dagens mål i frågor och miniprov en gång i veckan', () => {
+  let p = applyPlan(parseState(null), { goal: 'hoj', when: 'next', minutes: 15 });
+  const rows = () => planRows(p, p.plan!, NOW);
+  assert.deepEqual(rows().map((x) => x.key), ['start', 'today'], 'miniprovet ska inte stå två gånger');
+  assert.equal(startDone(p, p.plan!), false);
+  // Ett miniprov med två svar.
+  p = startMiniprov(p, NOW - 1000);
+  const [a, b] = miniprovItems(p.miniprov!)!;
+  p = finishMiniprov(answerMiniprov(answerMiniprov(p, a.id, 0), b.id, 0), NOW)!.player;
+  assert.deepEqual(rows().map((x) => [x.key, x.done]), [['today', false], ['week', true]]);
+  assert.equal(answeredToday(p, NOW), 2);
+  assert.match(rows()[0].text, /^2 av 15 frågor\. Börja med dagens pass/);
+  assert.equal(planRows(p, p.plan!, NOW + 8 * 864e5)[1].done, false, 'nästa vecka är det dags igen');
+  assert.equal(answeredToday(p, NOW + 864e5), 0, 'målet börjar om nästa dag');
+  // Dagens pass och 15 frågor: målet är klart.
+  for (const i of ALL_ITEMS.slice(0, 15)) p = answerItem(p, i, true);
+  assert.equal(rows()[0].done, false, 'dagens pass ingår i målet');
+  p = { ...p, daily: { '2027-01-05': { number: 38, correct: 4, total: 4, timeMs: 1, grid: 'GGGG' } } };
+  assert.equal(rows()[0].done, true);
+  assert.equal(planRows(applyPlan(p, { goal: 'kolla', when: 'unsure', minutes: 5 }), { goal: 'kolla', when: 'unsure', minutes: 5 }, NOW).some((x) => x.key === 'week'), false);
+});
+
+test('rundturen: alla åtta delar en gång, och den går att ta lite i taget', () => {
+  assert.deepEqual([...TOUR_ORDER].sort(), [...DELPROV].sort());
+  assert.ok(TOUR_MINUTES >= 4 && TOUR_MINUTES <= 8, String(TOUR_MINUTES));
+  let p = parseState(null);
+  assert.equal(tourLeft(p).length, 8);
+  p = countTip(p, lessonTip('ORD'));
+  assert.equal(tourLeft(p)[0], 'MEK');
+  for (const d of DELPROV) p = countTip(p, lessonTip(d));
+  assert.ok(startDone(p, { goal: 'ny', when: 'next', minutes: 5 }));
+});
+
+test('miniprovet pekar ut den svagaste delen, men bara om något gick fel', () => {
+  const all = Object.fromEntries(DELPROV.map((d) => [d, 2]));
+  const base = { at: NOW, correct: 16, total: 16, answered: 16 };
+  assert.equal(weakestPart({ ...base, parts: all }, parseState(null)), null);
+  assert.equal(weakestPart({ ...base, parts: { ...all, NOG: 0, ORD: 1 } }, parseState(null)), 'NOG');
+  assert.equal(trainText('NOG'), 'Träna "Räcker informationen?"');
 });

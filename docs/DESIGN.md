@@ -20,12 +20,23 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 - **Lägen:** `pekar` (gör det här), `glad`, `fundersam` (ledtråd vid fel), `oj` (hel apelsin, utmaning) och `sover` (används inte just nu).
 - **Apelsinen** har åtta klyftor, en för varje del av provet. Varje del som tränas fyller en klyfta (`fillOrange`). Fyra dagars pass gör den hel.
 
-## Den första minuten
+## Två ingångar, samma spel
 
-1. Hemsidan: löftet (`PROMISE`), en mening om provet och ett ord att svara på direkt.
+Ägarens beslut 28 december 2026: man möts av olika saker beroende på varför man kommer.
+
+**Direkt till sidan (klyftig.app).** För den som är nyfiken eller får en länk av en vän.
+
+1. "Hur klyftig är du?" och ett ord att svara på direkt. Provet nämns inte överst.
 2. En mening med lucka och en jämförelse, utan klocka (`src/game/trial.ts`). Jämförelsen börjar med lektionen: apelsiner före tal.
-3. Första vinsten: tre fyllda klyftor. Sedan en enda fråga: "Varför är du här?" Den som svarar "Bara för skoj" möts inte av provet på startsidan. Valet går att ändra där.
-4. Dagens pass: fyra frågor, högst fem minuter i provtakt (`passParts`).
+3. Tre fyllda klyftor, sedan dagens pass eller blandade frågor. Provet nämns på en rad: "Ska du skriva högskoleprovet?" (`PlanAsk`).
+
+**Via provet (klyftig.app/hogskoleprovet).** Dit leder all reklam och alla länkar om högskoleprovet. Rubriken ska säga det som reklamen lovade.
+
+1. Tre val: mål, provdatum och tid per dag (`src/game/plan.ts`). Varje val måste ändra något i planen, annars ska det bort. Lägg inte till ett fjärde.
+2. Planen visar **en** sak att börja med: rundturen "Lär känna provet", ett miniprov eller tre provfrågor.
+3. Planen ligger sedan överst på startsidan: börja här, dagens mål i frågor och miniprov en gång i veckan. Ett missat mål nämns aldrig.
+
+Den som inte har valt provet ska inte se nedräkning eller provspråk på startsidan (`forExam` i `copy.ts`). Provets förkortningar (ORD, LÄS ...) visas bara på provets sida.
 
 ## Öva så länge man vill
 

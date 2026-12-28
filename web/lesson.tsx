@@ -76,7 +76,7 @@ function SceneView({ scene, done, mark, onTap }: { scene: Scene; done: boolean; 
 }
 
 /** En kort lektion. Fel svar ger en ledtråd och ett nytt försök; det går alltid att hoppa till frågan. */
-export function Lesson({ kind, onDone }: { kind: Delprov; onDone: () => void }) {
+export function Lesson({ kind, onDone, lastLabel = LESSON_TEXT.last }: { kind: Delprov; onDone: () => void; /** Knappen efter sista steget. */ lastLabel?: string }) {
   const { steps } = LESSONS[kind];
   const [index, setIndex] = useState(0);
   const [wrong, setWrong] = useState<number | null>(null);
@@ -139,7 +139,7 @@ export function Lesson({ kind, onDone }: { kind: Delprov; onDone: () => void }) 
         <section className="sheet good" data-testid="lesson-why" aria-live="polite">
           <b className="verdict"><Icon name="check" size={22} className="draw" />Rätt!</b>
           <p>{step.why}</p>
-          <button className="primary" onClick={next} data-testid="lesson-next" autoFocus>{last ? LESSON_TEXT.last : LESSON_TEXT.next}</button>
+          <button className="primary" onClick={next} data-testid="lesson-next" autoFocus>{last ? lastLabel : LESSON_TEXT.next}</button>
         </section>
       )}
     </div>

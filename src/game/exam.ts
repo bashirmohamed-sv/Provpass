@@ -8,18 +8,16 @@ export const EXAMS: readonly Exam[] = [{ date: '2027-04-10', signupFrom: '2027-0
 
 const MONTHS = ['januari', 'februari', 'mars', 'april', 'maj', 'juni', 'juli', 'augusti', 'september', 'oktober', 'november', 'december'];
 const utc = (key: string) => { const [y, m, d] = key.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+/** "10 april" eller "10 april 2027". */
+export const dateText = (key: string, year = false) => `${short(key)}${year ? ` ${key.slice(0, 4)}` : ''}`;
+/** "7–14 januari". */
+export const signupText = (e: Exam) => (e.signupFrom.slice(0, 7) === e.signupTo.slice(0, 7) ? `${Number(e.signupFrom.slice(8))}–${short(e.signupTo)}` : `${short(e.signupFrom)}–${short(e.signupTo)}`);
 const short = (key: string) => { const [, m, d] = key.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; };
 
 /** Nästa högskoleprov, räknat från dagen (YYYY-MM-DD), eller null om inget datum är känt. */
 export function nextExam(today: string): Exam | null {
   return EXAMS.find((e) => e.date >= today) ?? null;
 }
-
-/** Svaren på "Varför är du här?". 'later' finns kvar för den som valde det tidigare. */
-export const GOAL_OPTIONS: ReadonlyArray<{ goal: Goal; label: string }> = [
-  { goal: 'next', label: 'Jag ska skriva högskoleprovet' },
-  { goal: 'fun', label: 'Bara för skoj' },
-];
 
 /** Nedräkningen på startsidan. Visas bara för den som siktar på nästa prov. */
 export function examText(goal: Goal | null, today: string): string | null {

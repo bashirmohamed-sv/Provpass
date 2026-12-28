@@ -1,9 +1,9 @@
 import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { dailyStreak, DELPROV, masteryProgress, showExtras, suggestDelprov, type Delprov, type Goal, type PlayerState } from '../../core';
+import { dailyStreak, DELPROV, masteryProgress, showExtras, suggestDelprov, type Delprov, type PlayerState } from '../../core';
 import { orange } from '../../game/art';
-import { GOAL_OPTIONS } from '../../game/exam';
 import { DELPROV_INFO, FREE, freeBubble, freeHeadline, nextPuzzleText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../../game/copy';
+import { trainText } from '../../game/plan';
 import { missedItems } from '../../game/practice';
 import type { StrategyCard } from '../../game/strategy';
 import type { SessionResult } from '../../game/useSession';
@@ -11,6 +11,7 @@ import { ShareButton, useNow } from '../components/daily';
 import { FreePractice, type FreeActions } from '../components/FreePractice';
 import { Review } from '../components/Review';
 import { GhostButton, Guide, Meter, OrangeStatus, Pic, PrimaryButton, Squares, SquaresLegend, Stars, useStyles } from '../components/ui';
+import { PlanAsk } from './PlanScreen';
 import { radius, space, type Palette } from '../theme';
 
 export function DailyResultScreen({ result, onHome, onPractice, ...free }: {
@@ -38,7 +39,7 @@ export function DailyResultScreen({ result, onHome, onPractice, ...free }: {
       <ShareButton result={d} />
       {extras && <NewCards cards={result.newCards} />}
       <FreePractice player={p} title={FREE.after} {...free} />
-      {advice && <GhostButton label={`Träna ${DELPROV_INFO[advice].title.toLowerCase()}`} onPress={() => onPractice(advice)} />}
+      {advice && <GhostButton label={trainText(advice)} onPress={() => onPractice(advice)} />}
       <GhostButton label={FREE.home} onPress={onHome} />
       <Text style={st.next}>{nextPuzzleText(result.daily!.dayKey, now)}{extras ? ` · +${result.summary.xp} XP` : ''}</Text>
       <Review records={result.records} />
@@ -46,13 +47,14 @@ export function DailyResultScreen({ result, onHome, onPractice, ...free }: {
   );
 }
 
-/** Efter "prova på": första vinsten, sedan en enda fråga om varför man tränar. */
-export function TrialResultScreen({ correct, total, player, onGoal, onDaily, onHome }: {
+/** Efter "prova på": första vinsten, sedan vidare till dagens pass. Provet nämns på en rad. */
+export function TrialResultScreen({ correct, total, player, onDaily, onMix, onPlan, onHome }: {
   correct: number;
   total: number;
   player: PlayerState;
-  onGoal: (g: Goal) => void;
   onDaily: () => void;
+  onMix: () => void;
+  onPlan: () => void;
   onHome: () => void;
 }) {
   const st = useStyles(makeStyles);
@@ -62,23 +64,12 @@ export function TrialResultScreen({ correct, total, player, onGoal, onDaily, onH
       <View style={{ alignItems: 'center' }}>
         <Pic picture={orange(DELPROV.map((d) => player.orange.parts.includes(d)))} width={168} />
       </View>
-      <Text style={st.days}>Du har provat tre av högskoleprovets åtta delar. Varje del du tränar fyller en klyfta.</Text>
-      {player.goal === null ? (
-        <>
-          <Guide text={TRIAL.why} />
-          {GOAL_OPTIONS.map((o) => (
-            <Pressable key={o.goal} onPress={() => onGoal(o.goal)} style={({ pressed }) => [st.goal, pressed && { opacity: 0.8 }]} accessibilityRole="button">
-              <Text style={st.goalText}>{o.label}</Text>
-            </Pressable>
-          ))}
-        </>
-      ) : (
-        <>
-          <Guide mood="pekar" text={TRIAL.ready} />
-          <PrimaryButton label={TRIAL.start} onPress={onDaily} />
-          <GhostButton label="Till startsidan" onPress={onHome} />
-        </>
-      )}
+      <Text style={st.days}>{player.plan ? TRIAL.partsExam : TRIAL.parts}</Text>
+      <Guide text={TRIAL.ready} />
+      <PrimaryButton label={TRIAL.start} onPress={onDaily} />
+      <GhostButton label={`${FREE.mix.title}, så länge du vill`} onPress={onMix} />
+      <GhostButton label="Till startsidan" onPress={onHome} />
+      {!player.plan && <PlanAsk onPlan={onPlan} />}
     </ScrollView>
   );
 }
@@ -161,8 +152,6 @@ const makeStyles = (p: Palette) => ({
   screen: { padding: space(5), paddingTop: space(10), backgroundColor: p.bg, flexGrow: 1, gap: space(3) },
   orange: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.line, borderRadius: radius.lg, padding: space(4) },
   days: { textAlign: 'center' as const, fontSize: 16, lineHeight: 23, fontWeight: '700' as const, color: p.ink },
-  goal: { backgroundColor: p.surface, borderWidth: 1.5, borderColor: p.border, borderRadius: radius.md, paddingVertical: space(4), paddingHorizontal: space(4), minHeight: 52, justifyContent: 'center' as const },
-  goalText: { fontSize: 16, fontWeight: '600' as const, color: p.ink },
   eyebrow: { textAlign: 'center' as const, fontSize: 14, fontWeight: '800' as const, color: p.muted },
   headline: { textAlign: 'center' as const, fontSize: 28, fontWeight: '900' as const, color: p.ink },
   bigScore: { textAlign: 'center' as const, fontSize: 56, fontWeight: '900' as const, color: p.ink },

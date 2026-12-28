@@ -13,17 +13,17 @@ import {
   suggestDelprov,
   VERBAL,
   type Delprov,
-  type Goal,
   type PlayerState,
 } from '../src/core';
 import { cardById, type StrategyCard } from '../src/game/strategy';
 import {
   FREE,
+  forExam,
+  FUN_LEAD,
   FUN_TITLE,
   MINIPROV,
   miniprovLength,
   missesText,
-  goalText,
   homeBubble,
   homeIntro,
   isFirstDay,
@@ -38,22 +38,22 @@ import {
   PRIVACY_LINK,
   PRIVACY_URL,
   PROGRESS_OPEN,
-  PROMISE,
   TRIAL,
-  WHAT_IS_IT,
 } from '../src/game/copy';
 import { mascot, mascotHead } from '../src/game/art';
 import { dailyStarted, passItems } from '../src/game/dailyFlow';
 import { examText } from '../src/game/exam';
 import { bestMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES } from '../src/game/miniprov';
 import { missedItems } from '../src/game/practice';
+import { startDone, type PlanAction } from '../src/game/plan';
+import { PlanAsk, PlanCard } from './plan';
 import { OrangeStatus, ShareButton } from './result';
 import { Guide, Meter, Pic, Squares, useNow } from './ui';
 
 /** På webbplatsen står namnet i sidhuvudet, så sidan får en egen rubrik. */
 const onSite = () => document.documentElement.classList.contains('site');
 
-export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onGoal }: {
+export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
@@ -64,7 +64,9 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
   onMiniprov: () => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
-  onGoal: (goal: Goal) => void;
+  /** Gör eller ändra planen. */
+  onPlan: () => void;
+  onPlanAction: (a: PlanAction) => void;
 }) {
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
@@ -75,20 +77,21 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
   const freezes = freezesLeft(player, dayKey);
   const extras = showExtras(player);
   // Ny besökare: "prova på" är det enda som lyfts fram. Allt annat finns, men viskar.
-  const isNew = !player.trialDone;
+  const isNew = !player.trialDone && !player.plan;
   const suggested = suggestDelprov(player);
   const site = onSite();
   // Första dagen finns bara en sak att trycka på. Klockan och valen kommer när man har kommit i gång.
-  const firstDay = isFirstDay(player);
+  const firstDay = isFirstDay(player) && !player.plan;
   const bubble = today ? null : homeBubble(player, started !== null, items.length);
+  // Så länge planen har något att börja med är det den som lyfts fram, inte dagens pass.
+  const startFirst = !!player.plan && !startDone(player, player.plan);
   const showStrategy = extras && player.strategy.unlocked.length > 0;
-  const goal = goalText(player.goal);
-  const title = isNew ? PROMISE : today ? 'Dagens pass är klart!' : player.goal === 'fun' ? FUN_TITLE : 'Dags att träna';
+  const title = isNew ? FUN_TITLE : today ? 'Dagens pass är klart!' : forExam(player.goal) ? 'Dags att träna' : FUN_TITLE;
 
   return (
     <main className="screen home" id="dagens">
       <h1 className="brand">{site ? (title) : <><Pic picture={mascotHead()} width={52} /> Klyftig</>}</h1>
-      <p className="sub" data-testid="sub">{examText(player.goal, localDay(now)) ?? (isNew && site ? WHAT_IS_IT : homeIntro(player.goal))}</p>
+      <p className="sub" data-testid="sub">{examText(player.goal, localDay(now)) ?? (isNew && site ? FUN_LEAD : homeIntro(player.goal))}</p>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <div className="notice" role="status" data-testid="freeze-notice">
@@ -96,6 +99,8 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
           <button className="ghost" onClick={onDismissNotice}>OK</button>
         </div>
       )}
+
+      {player.plan && <PlanCard player={player} plan={player.plan} passLength={items.length} onAction={onPlanAction} onChange={onPlan} />}
 
       {bubble && <Guide mood="pekar" hop>{bubble}</Guide>}
 
@@ -111,7 +116,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
       )}
 
       <div className="home-grid">
-      <section className={today ? 'daily done' : isNew ? 'daily quiet' : firstDay ? 'daily look' : 'daily'} data-testid="daily-card">
+      <section className={today ? 'daily done' : isNew || startFirst ? 'daily quiet' : firstDay ? 'daily look' : 'daily'} data-testid="daily-card">
         <div className="daily-head">
           <h2 className="daily-title">Dagens pass <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
           {days > 0 && <span className="streak" data-testid="streak">{days} {days === 1 ? 'dag' : 'dagar'} i rad</span>}
@@ -153,9 +158,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
             <span className="knob" aria-hidden="true" />
           </button>
         )}
-        {!isNew && !firstDay && (
-          <p className="goal-row"><span>{goal.text}</span><button className="link" onClick={() => onGoal(goal.next)} data-testid="switch-goal">{goal.button}</button></p>
-        )}
+        {!player.plan && <PlanAsk onPlan={onPlan} />}
       </div>
 
 

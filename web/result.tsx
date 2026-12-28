@@ -1,13 +1,14 @@
 // Resultatskärmar och delning i webbversionen.
 import React, { useState } from 'react';
-import { dailyStreak, DELPROV, masteryProgress, shareText, showExtras, suggestDelprov, type DailyResult, type Delprov, type Goal, type PlayerState } from '../src/core';
+import { dailyStreak, DELPROV, masteryProgress, shareText, showExtras, suggestDelprov, type DailyResult, type Delprov, type PlayerState } from '../src/core';
 import { orange } from '../src/game/art';
-import { GOAL_OPTIONS } from '../src/game/exam';
 import { DELPROV_INFO, FREE, freeBubble, freeHeadline, nextPuzzleText, orangeText, passBubble, resultHeadline, SHARE_LABEL, TRIAL, trialHeadline } from '../src/game/copy';
 import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
+import { trainText } from '../src/game/plan';
 import { missedItems } from '../src/game/practice';
 import { FreePractice } from './home';
+import { PlanAsk } from './plan';
 import { Review } from './review';
 import { Guide, Meter, Pic, Squares, SquaresLegend, useNow } from './ui';
 
@@ -77,7 +78,7 @@ export function DailyResultScreen({ result, onHome, onPractice, ...free }: { res
       <ShareButton result={d} />
       {extras && <NewCards cards={result.newCards} />}
       <FreePractice player={p} title={FREE.after} {...free} />
-      {advice && <button className="share" onClick={() => onPractice(advice)}>Träna {DELPROV_INFO[advice].title.toLowerCase()}</button>}
+      {advice && <button className="share" onClick={() => onPractice(advice)}>{trainText(advice)}</button>}
       <button className="ghost wide" onClick={onHome}>{FREE.home}</button>
       <p className="next-line">{nextPuzzleText(result.daily!.dayKey, now)}{extras ? ` · +${result.summary.xp} XP` : ''}</p>
       <Review records={result.records} />
@@ -85,13 +86,14 @@ export function DailyResultScreen({ result, onHome, onPractice, ...free }: { res
   );
 }
 
-/** Efter "prova på": första vinsten, sedan en enda fråga om varför man tränar. */
-export function TrialResult({ correct, total, player, onGoal, onDaily, onHome }: {
+/** Efter "prova på": första vinsten, sedan vidare till dagens pass. Provet nämns på en rad. */
+export function TrialResult({ correct, total, player, onDaily, onMix, onPlan, onHome }: {
   correct: number;
   total: number;
   player: PlayerState;
-  onGoal: (g: Goal) => void;
   onDaily: () => void;
+  onMix: () => void;
+  onPlan: () => void;
   onHome: () => void;
 }) {
   return (
@@ -99,22 +101,13 @@ export function TrialResult({ correct, total, player, onGoal, onDaily, onHome }:
       <h1 className="headline" data-testid="score">{trialHeadline(correct, total)}</h1>
       <div className="orange-status" data-testid="orange">
         <Pic picture={orange(DELPROV.map((d) => player.orange.parts.includes(d)))} width={168} />
-        <p>Du har provat tre av högskoleprovets åtta delar. Varje del du tränar fyller en klyfta.</p>
+        <p>{player.plan ? TRIAL.partsExam : TRIAL.parts}</p>
       </div>
-      {player.goal === null ? (
-        <>
-          <Guide mood="glad" hop>{TRIAL.why}</Guide>
-          <div className="goals" role="group" aria-label={TRIAL.why}>
-            {GOAL_OPTIONS.map((o) => <button key={o.goal} className="option idle" onClick={() => onGoal(o.goal)} data-testid={`goal-${o.goal}`}>{o.label}</button>)}
-          </div>
-        </>
-      ) : (
-        <>
-          <Guide mood="pekar" hop>{TRIAL.ready}</Guide>
-          <button className="primary" onClick={onDaily} data-testid="trial-daily" autoFocus>{TRIAL.start}</button>
-          <button className="ghost wide" onClick={onHome}>Till startsidan</button>
-        </>
-      )}
+      <Guide mood="glad" hop>{TRIAL.ready}</Guide>
+      <button className="primary" onClick={onDaily} data-testid="trial-daily" autoFocus>{TRIAL.start}</button>
+      <button className="share" onClick={onMix}>{FREE.mix.title}, så länge du vill</button>
+      <button className="ghost wide" onClick={onHome}>Till startsidan</button>
+      {!player.plan && <PlanAsk onPlan={onPlan} />}
     </main>
   );
 }

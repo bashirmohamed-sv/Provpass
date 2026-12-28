@@ -1,4 +1,5 @@
-// Hemsidan (dist/site/index.html): säger vad Klyftig är, låter besökaren svara på en fråga direkt och länkar till spelet (spela.html).
+// Webbplatsens två ingångar. Förstasidan (index.html): ett ord att svara på direkt, för den som är nyfiken.
+// Provets sida (hogskoleprovet.html): tre val och en plan, för den som kommer via reklam eller sökning. Båda leder till samma spel (spela.html).
 // Ren HTML utan React, så att den syns direkt och kan läsas av sökmotorer. Regler: docs/DESIGN.md.
 import { BG_DARK, BG_LIGHT, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER } from './pwa.mjs';
 
@@ -19,20 +20,38 @@ const PARTS = [
   ]],
 ];
 
+/** Provets förkortningar visas bara på provets sida, där besökaren kan ha sett dem förut. */
+const EXAM_NAMES = { ORD: 'ORD', LAS: 'LÄS', MEK: 'MEK', ELF: 'ELF', XYZ: 'XYZ', KVA: 'KVA', NOG: 'NOG', DTK: 'DTK' };
+
 /** Svaren ska stämma med hur Klyftig fungerar i dag. Ändras något: ändra här också. */
-const FAQ = [
+const ANSWERS = {
+  konto: ['Behöver jag skapa ett konto?', 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
+  kostar: ['Kostar det något?', 'Nej, Klyftig är gratis.'],
+  mobil: ['Fungerar det på mobilen?', 'Ja, sidan fungerar på mobil, surfplatta och dator. Du kan också lägga till den på hemskärmen. Har du öppnat den en gång fungerar frågorna även utan nät.'],
+};
+const FAQ_FUN = [
+  ['Vad är Klyftig?', 'Ett spel med kluriga frågor om ord, texter, siffror och logik. Varje dag kommer fyra nya, samma för alla. Sedan kan du fortsätta så länge du vill.'],
+  ['Måste jag vara bra på matte?', 'Nej. Klyftan visar hur varje sorts fråga fungerar, och svårigheten anpassas efter dig.'],
+  ANSWERS.konto, ANSWERS.kostar, ANSWERS.mobil,
+  ['Har det med högskoleprovet att göra?', 'Frågorna är av samma sorter som på provet, men alla är skrivna för Klyftig. Ska du skriva provet kan du göra en plan på sidan Högskoleprovet.'],
+];
+const FAQ_EXAM = [
   ['Vad är högskoleprovet?', 'Ett prov som du kan skriva på våren och på hösten. Ett bra resultat ger dig en extra chans att komma in på universitet och högskola, vid sidan av betygen. Du måste fortfarande vara behörig till utbildningen.'],
   ['Kommer frågorna från riktiga högskoleprov?', 'Nej, alla frågor är skrivna för Klyftig. Riktiga gamla prov finns gratis på studera.nu, och de är bra att göra i sin helhet inför provdagen.'],
-  ['Behöver jag skapa ett konto?', 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
-  ['Går det på tid?', 'Bara om du vill. Klockan är av från början. Slår du på den ser du hur lång tid du har per fråga på det riktiga provet.'],
-  ['Kan jag träna på mobilen?', 'Ja, sidan fungerar på mobil, surfplatta och dator. Du kan också lägga till den på hemskärmen. Har du öppnat den en gång fungerar träningen även utan nät.'],
-  ['Hur ofta behöver jag träna?', 'Ett pass om dagen räcker långt. Det är fyra frågor och tar högst fem minuter. Har du mer tid kan du fortsätta med blandade frågor, en del i taget eller ett miniprov på tid, så länge du vill.'],
+  ['Går det på tid?', 'I miniprovet, ja. Annars bara om du vill: slår du på klockan ser du hur lång tid du har per fråga på det riktiga provet.'],
+  ['Hur ofta behöver jag träna?', 'Hellre lite varje dag än mycket på en gång. Du väljer själv hur mycket planen ska innehålla, och du kan ändra den när du vill.'],
+  ANSWERS.konto, ANSWERS.mobil,
 ];
 
-const STEPS = [
-  [3, 'Fem minuter om dagen', 'Varje dag kommer ett nytt pass med fyra frågor. Sedan kan du öva hur länge du vill.'],
-  [8, 'Fyll apelsinen', 'Provet har åtta delar. Varje del du tränar fyller en klyfta.'],
+const STEPS_FUN = [
+  [3, 'Fyra frågor om dagen', 'Alla får samma frågor. Sedan kan du öva hur länge du vill.'],
+  [8, 'Fyll apelsinen', 'Det finns åtta sorters frågor. Varje sort du tränar fyller en klyfta.'],
   [0, 'Lär dig av felen', 'Du får en förklaring efter varje svar. Det du missar samlas, så att du kan ta revansch.'],
+];
+const STEPS_EXAM = [
+  [1, 'Tre val ger dig en plan', 'Mål, provdatum och hur mycket tid du har. Sedan vet du var du ska börja.'],
+  [5, 'Träna varje dag', 'Alla åtta delar av provet, på din nivå. Du får en förklaring efter varje svar.'],
+  [8, 'Se om det går framåt', 'Gör ett miniprov på tid varje vecka: 16 frågor på 22 minuter.'],
 ];
 
 /** Sidhuvud och sidfot. Samma på hemsidan, integritetssidan och spelsidan (se build.mjs). */
@@ -59,7 +78,7 @@ export const SITE_HEADER = `<header class="site-head"><div class="wrap">
     <a href="spela.html#dagens">Dagens pass</a>
     <a href="spela.html#trana">Träna</a>
     <a class="wide" href="spela.html#miniprov">Miniprov</a>
-    <a class="wide" href="./#fragor">Frågor och svar</a>
+    <a class="wide" href="hogskoleprovet">Högskoleprovet</a>
   </nav>
 </div></header>`;
 
@@ -108,9 +127,12 @@ section.band{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0
 .faq{display:grid;gap:28px;margin-top:24px}
 .faq h3{margin-bottom:6px}
 .faq p{color:var(--muted);max-width:36em}
+.hp{display:grid;gap:16px;align-items:center;background:var(--surface);border:1.5px solid var(--border);border-radius:18px;padding:24px 28px}.hp p{color:var(--muted);max-width:36em}
+.pick{display:grid;gap:10px}.pick h2{font-size:1.375rem;margin:0}.pick a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.pick a:hover{border-color:var(--accent);background:var(--accent-soft)}.pick a span{color:var(--muted);font-size:.9375rem}.pick .skip{display:inline-block;border:0;background:none;padding:8px 0;color:var(--accent-text);font-weight:700;text-decoration:underline}
+.date{margin-top:14px;font-weight:700}.parts em{font-style:normal;font-weight:700;font-size:.8125rem;color:var(--accent-text)}
 .end{text-align:center}.end p{margin:0 auto 20px;max-width:32em}
 .doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}.doc a{color:var(--accent-text);font-weight:700}
-@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:48px;padding-bottom:72px}.lead{font-size:1.25rem}.steps{grid-template-columns:repeat(3,1fr);gap:40px}.faq{grid-template-columns:1fr 1fr;gap:36px 56px}}
+@media(min-width:760px){.hp{grid-template-columns:1fr auto}.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:48px;padding-bottom:72px}.lead{font-size:1.25rem}.steps{grid-template-columns:repeat(3,1fr);gap:40px}.faq{grid-template-columns:1fr 1fr;gap:36px 56px}}
 `;
 
 /**
@@ -201,9 +223,53 @@ export const shareMeta = () => `<meta property="og:image" content="${URL}dela.pn
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Klyftan, en apelsinklyfta, och texten Hur klyftig är du?">
 <meta name="twitter:card" content="summary_large_image">`;
-export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
+export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="hogskoleprovet">Högskoleprovet</a><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
 
-/** art: funktionerna i src/game/art.ts. trial: src/game/trialPick.ts. copy: texterna i src/game/copy.ts. */
+/** Sidans huvud. Samma på förstasidan och provets sida. */
+const head = ({ light, dark, title, about, url }) => `<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${about}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${about}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+${shareMeta()}
+<link rel="canonical" href="${url}">
+<meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
+<script>${MOVE_SCRIPT}</script>
+${PWA_HEAD}
+<style>:root{color-scheme:light dark;${light}}@media(prefers-color-scheme:dark){:root{${dark}}}${CSS}</style>
+</head>`;
+
+/** Bilder ur src/game/art.ts som dekor, utan beskrivning. */
+const drawings = (art) => {
+  const pic = (p, width) => art.pictureSvg({ ...p, label: '' }, { width }, 'currentColor');
+  return { pic, fruit: (n) => art.orange(Array.from({ length: 8 }, (_, i) => i < n)) };
+};
+const stepsHtml = (steps, art) => {
+  const { pic, fruit } = drawings(art);
+  return `<div class="steps">
+      ${steps.map(([n, t, p]) => `<div>${n === 0 ? pic(art.mascot('fundersam'), 116) : pic(fruit(n), 96)}<h3>${t}</h3><p>${p}</p></div>`).join('\n      ')}
+    </div>`;
+};
+const partsHtml = (names) => PARTS.map(([title, list]) => `<h3 class="group">${title}</h3><ul class="parts">${list.map(([d, n, t]) => `<li><a href="spela.html#trana-${d}">${names ? `<em>${names[d]}</em>` : ''}<strong>${n}</strong><span>${t}</span></a></li>`).join('')}</ul>`).join('\n    ');
+const faqHtml = (faq) => `<section class="band" id="fragor"><div class="wrap">
+    <h2>Frågor och svar</h2>
+    <div class="faq">
+      ${faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('\n      ')}
+    </div>
+  </div></section>`;
+const rounded = (count) => Math.floor(count / 100) * 100;
+
+/**
+ * Förstasidan: för den som surfar direkt eller får en länk av en vän. Ett ord att svara på, och provet nämns på en rad längre ned.
+ * art: funktionerna i src/game/art.ts. trial: src/game/trialPick.ts. copy: texterna i src/game/copy.ts.
+ */
 export function landingPage({ light, dark, count, ord, buildDate, art, trial, copy, trialKey }) {
   const words = trial.TRIAL_WORDS.map((id) => {
     const o = ord.find((x) => x.id === id);
@@ -215,36 +281,15 @@ export function landingPage({ light, dark, count, ord, buildDate, art, trial, co
   const first = words[trial.dayIndex(y, m, d) % words.length];
   const data = JSON.stringify([words, trialKey]).replace(/</g, '\\u003c').slice(1, -1);
   const script = `(${client})(${data},${trial.dayIndex})`;
-  const about = `${copy.PROMISE}. Alla åtta delar av provet, ett nytt pass varje dag och en förklaring till varje svar. Gratis och utan konto.`;
-  const url = URL;
-  const pic = (p, width) => art.pictureSvg({ ...p, label: '' }, { width }, 'currentColor');
-  const fruit = (n) => art.orange(Array.from({ length: 8 }, (_, i) => i < n));
-  return `<!DOCTYPE html>
-<html lang="sv">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klyftig – träna till högskoleprovet</title>
-<meta name="description" content="${about}">
-<meta property="og:title" content="Klyftig – träna till högskoleprovet">
-<meta property="og:description" content="${about}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${url}">
-${shareMeta()}
-<link rel="canonical" href="${url}">
-<meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-<script>${MOVE_SCRIPT}</script>
-${PWA_HEAD}
-<style>:root{color-scheme:light dark;${light}}@media(prefers-color-scheme:dark){:root{${dark}}}${CSS}</style>
-</head>
+  const { pic } = drawings(art);
+  return `${head({ light, dark, title: 'Klyftig – hur klyftig är du?', about: `${copy.FUN_LEAD} Gratis och utan konto.`, url: URL })}
 <body>
 ${SITE_HEADER}
 <main>
   <div class="wrap hero">
     <div>
-      <h1>${copy.PROMISE}</h1>
-      <p class="lead">${copy.WHAT_IS_IT}</p>
+      <h1>${copy.FUN_TITLE}</h1>
+      <p class="lead">${copy.FUN_LEAD}</p>
     </div>
     <div class="try" data-testid="try">
       <div class="guide">${pic(art.mascot('pekar'), 104)}<p class="bubble" aria-live="polite">${copy.TRIAL.bubble}</p></div>
@@ -263,21 +308,17 @@ ${SITE_HEADER}
   </div>
   <section class="band"><div class="wrap">
     <h2>Så funkar det</h2>
-    <div class="steps">
-      ${STEPS.map(([n, t, p], i) => `<div>${i === 2 ? pic(art.mascot('fundersam'), 116) : pic(fruit(n), 96)}<h3>${t}</h3><p>${p}</p></div>`).join('\n      ')}
-    </div>
+    ${stepsHtml(STEPS_FUN, art)}
   </div></section>
   <section class="band"><div class="wrap">
-    <h2>Alla åtta delar av provet</h2>
-    <p class="intro">Över ${Math.floor(count / 100) * 100} frågor, alla skrivna för Klyftig. Välj en del och börja direkt. Efter varje svar får du en förklaring.</p>
-    ${PARTS.map(([title, list]) => `<h3 class="group">${title}</h3><ul class="parts">${list.map(([d, n, t]) => `<li><a href="spela.html#trana-${d}"><strong>${n}</strong><span>${t}</span></a></li>`).join('')}</ul>`).join('\n    ')}
+    <div class="hp" data-testid="hp-band"><div><h2>Ska du skriva högskoleprovet?</h2><p>Klyftig tränar alla åtta delar av provet. Svara på tre snabba frågor, så får du en plan.</p></div><a class="play" href="hogskoleprovet">Gör en plan</a></div>
   </div></section>
-  <section class="band" id="fragor"><div class="wrap">
-    <h2>Frågor och svar</h2>
-    <div class="faq">
-      ${FAQ.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('\n      ')}
-    </div>
+  <section class="band"><div class="wrap">
+    <h2>Åtta sorters frågor</h2>
+    <p class="intro">Över ${rounded(count)} frågor, alla skrivna för Klyftig. Välj en sort och börja direkt.</p>
+    ${partsHtml()}
   </div></section>
+  ${faqHtml(FAQ_FUN)}
   <section class="band end"><div class="wrap">
     <h2>Hur klyftig är du?</h2>
     <p>Tre snabba frågor. Tar en minut.</p>
@@ -286,6 +327,75 @@ ${SITE_HEADER}
 </main>
 ${FOOTER}
 <script>${script}</script>
+<script>${PWA_REGISTER}</script>
+</body>
+</html>
+`;
+}
+
+/**
+ * Körs på provets sida. Räknar dagarna till provet och visar anmälan medan den är öppen.
+ * Den som redan har en plan möts av den i stället för av valen.
+ */
+function examClient(exam) {
+  const now = new Date();
+  const utc = (key) => { const [y, m, d] = key.split('-').map(Number); return Date.UTC(y, m - 1, d); };
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((utc(exam.date) - today) / 864e5);
+  const el = document.querySelector('.date');
+  if (days < 0) el.hidden = true;
+  else if (days > 0) el.querySelector('b').textContent = `${days} ${days === 1 ? 'dag' : 'dagar'} kvar.`;
+  if (today > utc(exam.signupTo)) el.querySelector('.signup').hidden = true;
+  try {
+    const player = JSON.parse(localStorage.getItem('provpass.player.v1') || 'null');
+    if (!player || !player.plan) return;
+    document.querySelector('.pick').hidden = true;
+    document.querySelector('.back').hidden = false;
+  } catch { /* lagring är inte tillgänglig */ }
+}
+
+/** Provets sida (dist/site/hogskoleprovet.html), dit reklam för högskoleprovet leder. exam: nästa prov ur src/game/exam.ts, eller null. */
+export function examPage({ light, dark, count, art, copy, plan, exam, examDates }) {
+  const { pic } = drawings(art);
+  return `${head({ light, dark, title: 'Plugga till högskoleprovet gratis – Klyftig', about: 'Träna alla åtta delar av högskoleprovet gratis, med förklaringar, miniprov på tid och en plan som passar dig. Inget konto behövs.', url: `${URL}hogskoleprovet` })}
+<body>
+${SITE_HEADER}
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>${plan.PLAN.setupTitle}</h1>
+      <p class="lead">${copy.WHAT_IS_IT}</p>
+      ${exam ? `<p class="date" data-testid="exam-date">Nästa prov är den ${examDates.date}. <b></b> <span class="signup">Anmälan är öppen ${examDates.signup}.</span></p>` : ''}
+    </div>
+    <div class="pick" data-testid="exam-pick">
+      <div class="guide">${pic(art.mascot('glad'), 104)}<p class="bubble">${plan.PLAN.welcome}</p></div>
+      <h2>${plan.PLAN_QUESTIONS[0]}</h2>
+      ${plan.GOALS.map((g) => `<a href="spela.html#plan-${g.value}"><strong>${g.label}</strong><span>${g.text}</span></a>`).join('\n      ')}
+      <a class="skip" href="spela.html#trana">${plan.PLAN.skip}</a>
+    </div>
+    <div class="back" data-testid="exam-back" hidden>
+      <div class="guide">${pic(art.mascot('pekar'), 150)}<p class="bubble">Din plan väntar på dig.</p></div>
+      <a class="play" href="spela.html">Till min plan</a>
+    </div>
+  </div>
+  <section class="band"><div class="wrap">
+    <h2>Så funkar det</h2>
+    ${stepsHtml(STEPS_EXAM, art)}
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Alla åtta delar av provet</h2>
+    <p class="intro">Över ${rounded(count)} frågor, alla skrivna för Klyftig. Första gången du möter en del visar Klyftan hur man gör.</p>
+    ${partsHtml(EXAM_NAMES)}
+  </div></section>
+  ${faqHtml(FAQ_EXAM)}
+  <section class="band end"><div class="wrap">
+    <h2>Börja i dag</h2>
+    <p>Tre snabba val, sedan vet du var du ska börja.</p>
+    <a class="play" href="spela.html#plan">Gör en plan</a>
+  </div></section>
+</main>
+${FOOTER}
+${exam ? `<script>(${examClient})(${JSON.stringify(exam)})</script>` : ''}
 <script>${PWA_REGISTER}</script>
 </body>
 </html>

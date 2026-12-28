@@ -1,8 +1,9 @@
 // Miniprovet i webbversionen: startsida, själva provet och resultatet. Logiken ligger i src/game/miniprov.ts.
 import React, { useEffect, useRef, useState } from 'react';
-import { DELPROV, isMiniprovOver, type Item, type MiniprovProgress, type PlayerState } from '../src/core';
+import { DELPROV, isMiniprovOver, type Delprov, type Item, type MiniprovProgress, type PlayerState } from '../src/core';
 import { clockText, DELPROV_INFO, handInText, MINIPROV, miniprovBubble, miniprovLength } from '../src/game/copy';
 import { MINIPROV_COUNT, MINIPROV_MINUTES, miniprovOptions, bestMiniprov, type MiniprovOutcome } from '../src/game/miniprov';
+import { trainText, weakestPart } from '../src/game/plan';
 import { hasSource, langOf, Prompt, Quantities, Source } from './item';
 import { Modal } from './play';
 import { NewCards, OrangeStatus } from './result';
@@ -124,17 +125,19 @@ export function Miniprov({ progress, items, onAnswer, onHandIn, onLeave }: {
   );
 }
 
-export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, onMisses, onHome }: {
+export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, onMisses, onPractice, onHome }: {
   outcome: MiniprovOutcome;
   previousBest: number | null;
   timeUp: boolean;
   onAgain: () => void;
   /** Saknas när det inte finns några missar. */
   onMisses?: () => void;
+  onPractice: (d: Delprov) => void;
   onHome: () => void;
 }) {
   const { result: r } = outcome;
   const per = r.total / DELPROV.length;
+  const weakest = weakestPart(r, outcome.player);
   return (
     <main className="screen result" data-testid="miniprov-result">
       <span className="eyebrow">{MINIPROV.title}</span>
@@ -148,6 +151,7 @@ export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, o
         })}
       </ul>
       {onMisses && <button className="primary" onClick={onMisses} data-testid="result-misses">Öva på dina missar</button>}
+      {weakest && <button className="share" onClick={() => onPractice(weakest)} data-testid="train-weakest">{trainText(weakest)}</button>}
       <button className={onMisses ? 'share' : 'primary'} onClick={onAgain}>{MINIPROV.again}</button>
       <button className="ghost wide" onClick={onHome}>Till startsidan</button>
       <p className="next-line">{MINIPROV.note}</p>

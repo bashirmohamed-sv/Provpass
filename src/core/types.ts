@@ -227,6 +227,16 @@ export interface PlayerState {
   miniprov: MiniprovProgress | null;
   /** De senaste miniprovens resultat, äldst först. */
   miniprovs: MiniprovResult[];
+  /** Planen för den som ska skriva högskoleprovet (src/game/plan.ts). null = ingen plan. */
+  plan: Plan | null;
+}
+
+export interface Plan {
+  /** Skriva för första gången, höja sitt resultat eller se om provet passar. Styr var man börjar. */
+  goal: 'ny' | 'hoj' | 'kolla';
+  when: 'next' | 'later' | 'unsure';
+  /** Minuter om dagen. */
+  minutes: 5 | 15 | 30;
 }
 
 export interface MiniprovProgress {

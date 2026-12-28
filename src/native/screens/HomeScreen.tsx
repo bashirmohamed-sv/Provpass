@@ -13,20 +13,21 @@ import {
   suggestDelprov,
   VERBAL,
   type Delprov,
-  type Goal,
   type PlayerState,
 } from '../../core';
-import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, FUN_TITLE, goalText, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
+import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, forExam, FUN_TITLE, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
 import { mascot, mascotHead } from '../../game/art';
 import { dailyStarted, passItems } from '../../game/dailyFlow';
 import { examText } from '../../game/exam';
+import { startDone, type PlanAction } from '../../game/plan';
 import { cardById, type StrategyCard } from '../../game/strategy';
+import { PlanAsk, PlanCard } from './PlanScreen';
 import { ShareButton, useNow } from '../components/daily';
 import { FreePractice, type FreeActions } from '../components/FreePractice';
 import { Guide, Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
 import { radius, space, usePalette, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onGoal }: {
+export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
@@ -34,7 +35,9 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
   onPractice: (d: Delprov) => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
-  onGoal: (goal: Goal) => void;
+  /** Gör eller ändra planen. */
+  onPlan: () => void;
+  onPlanAction: (a: PlanAction) => void;
 } & FreeActions) {
   const st = useStyles(makeStyles);
   const p = usePalette();
@@ -46,13 +49,14 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
   const items = useMemo(() => passItems(dayKey), [dayKey]);
   const freezes = freezesLeft(player, dayKey);
   const extras = showExtras(player);
-  const isNew = !player.trialDone;
+  const isNew = !player.trialDone && !player.plan;
   const suggested = suggestDelprov(player);
   // Första dagen finns bara en sak att trycka på. Klockan och valen kommer när man har kommit i gång.
-  const firstDay = isFirstDay(player);
+  const firstDay = isFirstDay(player) && !player.plan;
   const bubble = today ? null : homeBubble(player, started !== null, items.length);
-  const goal = goalText(player.goal);
-  const onCard = today ? st.onDone : isNew ? st.onQuiet : st.onAccent;
+  // Så länge planen har något att börja med är det den som lyfts fram, inte dagens pass.
+  const quiet = isNew || (!!player.plan && !startDone(player, player.plan));
+  const onCard = today ? st.onDone : quiet ? st.onQuiet : st.onAccent;
 
   return (
     <ScrollView contentContainerStyle={st.screen}>
@@ -60,7 +64,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
         <Pic picture={mascotHead()} width={48} decorative />
         <Text style={st.brand} accessibilityRole="header">Klyftig</Text>
       </View>
-      <Text style={st.sub}>{examText(player.goal, localDay(now)) ?? (player.goal === 'fun' ? `${FUN_TITLE} ${homeIntro(player.goal)}` : homeIntro(player.goal))}</Text>
+      <Text style={st.sub}>{examText(player.goal, localDay(now)) ?? (forExam(player.goal) ? homeIntro(player.goal) : `${FUN_TITLE} ${homeIntro(player.goal)}`)}</Text>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <View style={st.notice}>
@@ -68,6 +72,8 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
           <Pressable onPress={onDismissNotice} accessibilityRole="button" hitSlop={8}><Text style={st.noticeOk}>OK</Text></Pressable>
         </View>
       )}
+
+      {player.plan && <PlanCard player={player} plan={player.plan} passLength={items.length} onAction={onPlanAction} onChange={onPlan} />}
 
       {bubble && <View style={{ marginBottom: space(4) }}><Guide mood="pekar" text={bubble} /></View>}
 
@@ -84,7 +90,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
         </View>
       )}
 
-      <View style={[st.daily, isNew && st.dailyQuiet, today && st.dailyDone]}>
+      <View style={[st.daily, quiet && !today && st.dailyQuiet, today && st.dailyDone]}>
         <View style={st.dailyHead}>
           <Text style={[st.dailyTitle, onCard]}>Dagens pass #{puzzleNumber(dayKey)}</Text>
           {days > 0 && <Text style={[st.streak, onCard]}>{days} {days === 1 ? 'dag' : 'dagar'} i rad</Text>}
@@ -106,10 +112,10 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
             ) : (
               <>
                 <Text style={[st.dailyInfo, onCard]}>{passLengthText(items)}. Samma frågor för alla i dag.</Text>
-                {!isNew && <Text style={[st.dailyInfo, st.soft]}>{dailyDifficultyLabel(dayKey)}</Text>}
+                {!isNew && <Text style={[st.dailyInfo, quiet ? { color: p.muted } : st.soft]}>{dailyDifficultyLabel(dayKey)}</Text>}
               </>
             )}
-            <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, isNew && st.dailyPlayQuiet, pressed && { opacity: 0.9 }]} accessibilityRole="button">
+            <Pressable onPress={onDaily} style={({ pressed }) => [st.dailyPlay, quiet && st.dailyPlayQuiet, pressed && { opacity: 0.9 }]} accessibilityRole="button">
               <Text style={st.dailyPlayText}>{started !== null ? 'Fortsätt dagens pass' : 'Starta dagens pass'}</Text>
             </Pressable>
           </>
@@ -137,12 +143,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
         </Pressable>
       )}
 
-      {!isNew && !firstDay && (
-        <View style={st.goalRow}>
-          <Text style={st.statLabel}>{goal.text}</Text>
-          <Pressable onPress={() => onGoal(goal.next)} accessibilityRole="button" hitSlop={8}><Text style={st.privacyText}>{goal.button}</Text></Pressable>
-        </View>
-      )}
+      {!player.plan && <PlanAsk onPlan={onPlan} />}
 
       <Text style={st.section}>Träna en del i taget</Text>
       <Text style={st.intro}>{partsIntro(player.goal)}</Text>
@@ -237,7 +238,6 @@ const makeStyles = (p: Palette) => ({
   onQuiet: { color: p.ink },
   orangeCard: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), gap: space(3) },
   clockSwitch: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), marginTop: space(3) },
-  goalRow: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, alignItems: 'center' as const, gap: space(3), marginTop: space(3) },
   clockTitle: { fontSize: 16, fontWeight: '700' as const, color: p.ink },
   sub: { fontSize: 15, color: p.muted, marginTop: space(1), marginBottom: space(5) },
   daily: { backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4), gap: space(1.5) },

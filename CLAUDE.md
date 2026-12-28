@@ -28,9 +28,9 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 ## Struktur
 
 - `src/core/` – ren TypeScript utan React: typer, Elo, repetition, urval, poäng, dagens pass, apelsinen, sparat tillstånd.
-- `src/game/` – spellogik som delas av webb och app: `useSession`, fri träning och missar (`practice.ts`), miniprov (`miniprov.ts`), genomgången (`review.ts`), lektioner (`lessons.ts`), texter (`copy.ts`), figuren (`art.ts`), prova på (`trial.ts`), provdatum (`exam.ts`), innehåll, diagramlayout.
+- `src/game/` – spellogik som delas av webb och app: `useSession`, fri träning och missar (`practice.ts`), miniprov (`miniprov.ts`), genomgången (`review.ts`), lektioner (`lessons.ts`), texter (`copy.ts`), figuren (`art.ts`), prova på (`trial.ts`), planen inför provet (`plan.ts`), provdatum (`exam.ts`), innehåll, diagramlayout.
 - `src/native/` – React Native-skärmar. `web/` – webbversionen (React DOM), samma logik.
-- `web/landing.mjs` – hemsidan (`index.html`) på den publicerade sidan. Spelet ligger på `spela.html`. `404.html` och `.nojekyll` i roten visas bara medan en ny version publiceras.
+- `web/landing.mjs` – webbplatsens två ingångar: förstasidan (`index.html`) och provets sida (`hogskoleprovet.html`, visas på klyftig.app/hogskoleprovet). Spelet ligger på `spela.html`. `404.html` och `.nojekyll` i roten visas bara medan en ny version publiceras.
 - `scripts/` – källor och generatorer för uppgifter. `src/content/*.json` genereras; ändra aldrig dem för hand.
 - `server/` – servern för klyftig.app (Cloudflare). Läggs upp i chatten med ägaren, se `docs/SERVER.md`.
 - `tests/e2e/` – speltest i webbläsare.

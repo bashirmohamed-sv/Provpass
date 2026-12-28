@@ -169,7 +169,7 @@ export const PRIVACY_LINK = 'Integritet: inga uppgifter samlas in';
 
 // ---------- Första mötet ----------
 
-/** Det enda löftet. Samma ord på hemsidan, i spelet och i butikerna. */
+/** Löftet till den som siktar på provet. Samma ord på provets sida, i spelet och i butikerna. */
 export const PROMISE = 'Träna till högskoleprovet, fem minuter om dagen';
 /** En mening för den som inte känner till provet. */
 export const WHAT_IS_IT = 'Med ett bra resultat på högskoleprovet kan du komma in på universitet och högskola utan toppbetyg.';
@@ -182,8 +182,9 @@ export const TRIAL = {
   cardText: 'Tar en minut. Ingen klocka.',
   cardButton: 'Starta',
   skip: 'Hoppa över',
-  why: 'Varför är du här?',
-  ready: 'Bra! Då kör vi dagens pass.',
+  parts: 'Du har provat tre av åtta sorters frågor. Varje sort du tränar fyller en klyfta.',
+  partsExam: 'Du har provat tre av högskoleprovets åtta delar. Varje del du tränar fyller en klyfta.',
+  ready: 'Snyggt! Vill du fortsätta?',
   start: 'Starta dagens pass',
 };
 
@@ -199,13 +200,18 @@ export function reportUrl(itemId: string): string {
 
 // ---------- Startsidan ----------
 
-/** Raden under rubriken. Den som spelar för skoj ska inte mötas av provet. */
-export function homeIntro(goal: Goal | null): string {
-  return goal === 'fun' ? 'Fyra kluriga frågor om dagen.' : `${PROMISE}.`;
-}
 export const FUN_TITLE = 'Hur klyftig är du?';
+/** En mening om vad Klyftig är, för den som kommer direkt till sidan. */
+export const FUN_LEAD = 'Kluriga frågor om ord, siffror och logik. Fyra nya varje dag, och fler om du vill.';
+/** Siktar spelaren på högskoleprovet? Alla andra slipper provet på startsidan. */
+export const forExam = (goal: Goal | null): boolean => goal === 'next' || goal === 'later';
+
+/** Raden under rubriken. */
+export function homeIntro(goal: Goal | null): string {
+  return forExam(goal) ? `${PROMISE}.` : 'Fyra kluriga frågor om dagen.';
+}
 export function partsIntro(goal: Goal | null): string {
-  return goal === 'fun' ? 'Åtta sorters frågor: fyra med ord och text, fyra med siffror.' : 'Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.';
+  return forExam(goal) ? 'Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.' : 'Åtta sorters frågor: fyra med ord och text, fyra med siffror.';
 }
 
 /** Första gången på startsidan efter "prova på": bara en sak att trycka på. */
@@ -215,16 +221,10 @@ export function isFirstDay(player: PlayerState): boolean {
 
 /** Klyftans replik på startsidan de första dagarna. Sedan hittar man själv. */
 export function homeBubble(player: PlayerState, started: boolean, questions = 4): string | null {
-  if (!player.trialDone || started) return null;
+  // Har man en plan visar den vägen i stället.
+  if (!player.trialDone || started || player.plan) return null;
   if (isFirstDay(player)) return `Här börjar du varje dag. ${questions === 4 ? 'Fyra' : questions} frågor, sedan är du klar.`;
   return player.playedDays.length <= 2 && Object.keys(player.daily).length <= 2 ? `Hej igen! ${questions === 4 ? 'Fyra' : questions} nya frågor väntar.` : null;
-}
-
-/** Valet av mål går att ändra på startsidan. */
-export function goalText(goal: Goal | null): { text: string; button: string; next: Goal } {
-  return goal === 'fun'
-    ? { text: 'Du spelar för skoj.', button: 'Jag ska skriva provet', next: 'next' }
-    : { text: 'Du tränar till högskoleprovet.', button: 'Byt till bara för skoj', next: 'fun' };
 }
 
 export function trialHeadline(correct: number, total: number): string {

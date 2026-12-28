@@ -3,7 +3,7 @@
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { FOOTER, landingPage, privacyPage, shareMeta, SITE_CSS, SITE_HEADER } from './landing.mjs';
+import { examPage, FOOTER, landingPage, privacyPage, shareMeta, SITE_CSS, SITE_HEADER } from './landing.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
+${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}<title>${pwa ? 'Klyftig – spela och träna' : 'Klyftig'}</title>
 <style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>
@@ -65,6 +65,8 @@ const art = await load('art.ts');
 const trial = await load('trialPick.ts');
 const copy = await load('copy.ts');
 const { TRIAL_KEY } = await load('trial.ts');
+const plan = await load('plan.ts');
+const { nextExam, signupText, dateText } = await load('exam.ts');
 const content = (name) => JSON.parse(readFileSync(join(root, 'src', 'content', name), 'utf8'));
 const ord = content('ord.json');
 // Byggdagen i svensk tid. Ordet för den dagen skrivs in i sidan; webbläsaren byter till rätt dag.
@@ -81,12 +83,15 @@ const landing = landingPage({
   trialKey: TRIAL_KEY,
 });
 const SITE_URL = 'https://klyftig.app/';
+const exam = nextExam(buildDate);
+const total = ord.length + content('kva.json').length + content('mc.json').length;
 
 const files = {
   'index.html': landing,
+  'hogskoleprovet.html': examPage({ ...themeVars, count: total, art, copy, plan, exam, examDates: exam && { date: dateText(exam.date, true), signup: signupText(exam) } }),
   'integritet.html': privacyPage(themeVars),
   'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`,
-  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'spela.html', 'integritet.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
+  'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'hogskoleprovet', 'spela.html', 'integritet.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`,
   'spela.html': page(true),
   'manifest.webmanifest': manifest(),
   'icon.svg': iconSvg(art.pictureSvg(art.mascotHead(), { width: 82 }, '#5B4A3E')),

@@ -96,7 +96,7 @@ function SceneView({ step, done, mark, onTap }: { step: LessonStep; done: boolea
 }
 
 /** En kort lektion. Fel svar ger en ledtråd och ett nytt försök; det går alltid att hoppa till frågan. */
-export function Lesson({ kind, onDone }: { kind: Delprov; onDone: () => void }) {
+export function Lesson({ kind, onDone, lastLabel = LESSON_TEXT.last }: { kind: Delprov; onDone: () => void; /** Knappen efter sista steget. */ lastLabel?: string }) {
   const p = usePalette();
   const st = useStyles(makeStyles);
   const { steps } = LESSONS[kind];
@@ -178,7 +178,7 @@ export function Lesson({ kind, onDone }: { kind: Delprov; onDone: () => void }) 
             <Text style={st.verdict}>Rätt!</Text>
           </View>
           <Text style={st.text}>{step.why}</Text>
-          <PrimaryButton label={last ? LESSON_TEXT.last : LESSON_TEXT.next} onPress={next} style={{ marginTop: space(2) }} />
+          <PrimaryButton label={last ? lastLabel : LESSON_TEXT.next} onPress={next} style={{ marginTop: space(2) }} />
         </View>
       )}
     </View>

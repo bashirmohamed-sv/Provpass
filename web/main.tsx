@@ -3,7 +3,7 @@
 // Filer: home.tsx (startsida), play.tsx (spel), result.tsx (resultat), chart.tsx, ui.tsx.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
+import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, localDay, type AnswerRecord, type Delprov, type Plan, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { sessionTitle, TRIAL } from '../src/game/copy';
 import { applyProgress, finishPass, startDaily } from '../src/game/dailyFlow';
@@ -12,10 +12,13 @@ import { cssVariables, DARK, LIGHT } from '../src/game/theme';
 import { type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { finishMiniprov, answerMiniprov, bestMiniprov, miniprovItems, startMiniprov, type MiniprovOutcome } from '../src/game/miniprov';
 import { missesPass, mixBatch } from '../src/game/practice';
+import { applyPlan, removePlan, type PlanAction } from '../src/game/plan';
+import { lessonTip } from '../src/game/lessons';
 import { Home } from './home';
 import { Miniprov, MiniprovIntro, MiniprovResultScreen } from './miniprov';
 import { Play } from './play';
 import { Progress } from './progress';
+import { PlanReady, PlanSetup, Tour } from './plan';
 import { DailyResultScreen, FreeResult, PracticeResult, TrialResult } from './result';
 import { useNow } from './ui';
 
@@ -62,7 +65,7 @@ type PlayScreen = {
 /** Länkarna från hemsidan (web/landing.mjs), utan å, ä och ö i adressen. */
 const PART_LINKS: Record<string, Delprov> = Object.fromEntries([...VERBAL, ...KVANT].map((d) => [`trana-${d.replace('Ä', 'A')}`, d]));
 
-type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult } | { name: 'miniprov-intro' } | { name: 'miniprov' } | { name: 'miniprov-result'; outcome: MiniprovOutcome; previousBest: number | null; timeUp: boolean };
+type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult } | { name: 'plan-setup'; goal?: Plan['goal'] } | { name: 'plan-ready' } | { name: 'tour' } | { name: 'miniprov-intro' } | { name: 'miniprov' } | { name: 'miniprov-result'; outcome: MiniprovOutcome; previousBest: number | null; timeUp: boolean };
 
 function App() {
   const [player, setPlayerState] = useState<PlayerState>(() => {
@@ -227,14 +230,23 @@ function App() {
     go({ name: 'play', trial: true, source: { kind: 'DAILY', fixed: items }, initialRecords: records, key: now });
   }, [setPlayer, go]);
 
-  // Länkar från menyn och hemsidan: #dagens, #trana, #ova, #prova, #miniprov, #blandat och #trana-ORD (börjar träna den delen direkt).
+  // Planen för den som ska skriva högskoleprovet.
+  const planSetup = useCallback((goal?: Plan['goal']) => setScreen({ name: 'plan-setup', goal }), []);
+  const planAction = useCallback((a: PlanAction) => {
+    if (a === 'tour') setScreen({ name: 'tour' });
+    else ({ miniprov, trial, daily, mix })[a]();
+  }, [miniprov, trial, daily, mix]);
+
+  // Länkar från menyn och hemsidan: #dagens, #trana, #ova, #prova, #miniprov, #blandat, #plan, #plan-ny (målet är valt) och #trana-ORD (börjar träna den delen direkt).
   const route = useRef(() => {});
   route.current = () => {
     const target = decodeURIComponent(window.location.hash.slice(1));
     const part = PART_LINKS[target];
-    if (part || ['prova', 'miniprov', 'blandat'].includes(target)) {
+    const goal = (['ny', 'hoj', 'kolla'] as const).find((g) => target === `plan-${g}`);
+    if (part || goal || ['prova', 'miniprov', 'blandat', 'plan'].includes(target)) {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
       if (part) practice(part);
+      else if (goal || target === 'plan') planSetup(goal);
       else if (target === 'miniprov') miniprov();
       else if (target === 'blandat') mix();
       else if (!current.current.trialDone) trial();
@@ -252,7 +264,7 @@ function App() {
   }, []);
 
   // Under ett pass visas bara frågan: menyn och sidfoten döljs (styles.css).
-  const focused = screen.name === 'play' || screen.name === 'miniprov';
+  const focused = ['play', 'miniprov', 'tour'].includes(screen.name);
   useLayoutEffect(() => {
     document.body.classList.toggle('focused', focused);
   }, [focused]);
@@ -260,10 +272,31 @@ function App() {
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={() => planSetup()} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'progress') return <Progress player={player} onBack={home} />;
-  if (screen.name === 'miniprov-intro') return <MiniprovIntro player={player} onStart={beginMiniprov} onBack={home} />;
+  if (screen.name === 'plan-setup') {
+    return (
+      <PlanSetup
+        key={screen.goal ?? 'alla'}
+        today={localDay(Date.now())}
+        goal={screen.goal}
+        hasPlan={!!player.plan}
+        onDone={(plan) => {
+          setPlayer((p) => applyPlan(p, plan));
+          setScreen({ name: 'plan-ready' });
+        }}
+        onSkip={home}
+        onRemove={() => {
+          setPlayer(removePlan);
+          home();
+        }}
+      />
+    );
+  }
+  if (screen.name === 'plan-ready' && player.plan) return <PlanReady plan={player.plan} today={localDay(Date.now())} onAction={planAction} onChange={() => planSetup()} onHome={home} />;
+  if (screen.name === 'tour') return <Tour player={player} onSeen={(d) => tipShown(lessonTip(d))} played={!!player.daily[dayKeyNow]} onDaily={player.daily[dayKeyNow] ? mix : daily} onQuit={home} />;
+  if (screen.name === 'miniprov-intro' || screen.name === 'plan-ready') return <MiniprovIntro player={player} onStart={beginMiniprov} onBack={home} />;
   if (screen.name === 'miniprov') {
     const items = player.miniprov && miniprovItems(player.miniprov);
     // Inlämnat i en annan flik: tillbaka till startsidan.
@@ -271,7 +304,7 @@ function App() {
     return <Miniprov progress={player.miniprov} items={items} onAnswer={answerExam} onHandIn={handIn} onLeave={home} />;
   }
   if (screen.name === 'miniprov-result') {
-    return <MiniprovResultScreen outcome={screen.outcome} previousBest={screen.previousBest} timeUp={screen.timeUp} onAgain={() => setScreen({ name: 'miniprov-intro' })} onMisses={missesPass(player).length > 0 ? misses : undefined} onHome={home} />;
+    return <MiniprovResultScreen outcome={screen.outcome} previousBest={screen.previousBest} timeUp={screen.timeUp} onAgain={() => setScreen({ name: 'miniprov-intro' })} onMisses={missesPass(player).length > 0 ? misses : undefined} onPractice={practice} onHome={home} />;
   }
   if (screen.name === 'trial-result') {
     return (
@@ -279,7 +312,8 @@ function App() {
         correct={screen.records.filter((r) => r.correct).length}
         total={screen.records.length}
         player={player}
-        onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))}
+        onMix={mix}
+        onPlan={() => planSetup()}
         onDaily={daily}
         onHome={home}
       />

@@ -1,9 +1,10 @@
 // Miniprovet i appen: startsida, själva provet och resultatet. Samma som web/miniprov.tsx, logiken ligger i src/game/miniprov.ts.
 import React, { useEffect, useRef, useState } from 'react';
 import { BackHandler, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { DELPROV, isMiniprovOver, type Item, type MiniprovProgress, type PlayerState } from '../../core';
+import { DELPROV, isMiniprovOver, type Delprov, type Item, type MiniprovProgress, type PlayerState } from '../../core';
 import { clockText, DELPROV_INFO, FREE, handInText, MINIPROV, miniprovBubble, miniprovLength } from '../../game/copy';
 import { bestMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES, miniprovOptions, type MiniprovOutcome } from '../../game/miniprov';
+import { trainText, weakestPart } from '../../game/plan';
 import { useNow } from '../components/daily';
 import { langOf, Prompt, Source } from '../components/McQuestion';
 import { Quantities } from '../components/Quantities';
@@ -136,18 +137,20 @@ export function MiniprovScreen({ progress, items, onAnswer, onHandIn, onLeave }:
   );
 }
 
-export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, onMisses, onHome }: {
+export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, onMisses, onPractice, onHome }: {
   outcome: MiniprovOutcome;
   previousBest: number | null;
   timeUp: boolean;
   onAgain: () => void;
   /** Saknas när det inte finns några missar. */
   onMisses?: () => void;
+  onPractice: (d: Delprov) => void;
   onHome: () => void;
 }) {
   const st = useStyles(makeStyles);
   const { result: r } = outcome;
   const per = r.total / DELPROV.length;
+  const weakest = weakestPart(r, outcome.player);
   return (
     <ScrollView contentContainerStyle={[st.page, { paddingTop: space(10) }]}>
       <Text style={[st.muted, st.center]}>{MINIPROV.title}</Text>
@@ -164,6 +167,7 @@ export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, o
         ))}
       </View>
       {onMisses && <PrimaryButton label={FREE.misses.title} onPress={onMisses} />}
+      {weakest && <GhostButton label={trainText(weakest)} onPress={() => onPractice(weakest)} />}
       <GhostButton label={MINIPROV.again} onPress={onAgain} />
       <GhostButton label={FREE.home} onPress={onHome} />
       <Text style={[st.muted, st.center]}>{MINIPROV.note}</Text>

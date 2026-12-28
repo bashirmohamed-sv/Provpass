@@ -2,6 +2,17 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Två ingångar
+
+- **Förstasidan är för alla:** "Hur klyftig är du?" och ett ord att svara på direkt. Provet nämns först längre ned.
+- **Ny sida för högskoleprovet:** klyftig.app/hogskoleprovet. Den visar hur många dagar som är kvar och när anmälan är öppen. Använd den adressen i all reklam om provet.
+- **Din plan:** tre val (mål, provdatum och tid) ger en plan. Den säger var man ska börja och ligger sedan överst på startsidan, med dagens mål och veckans miniprov. Planen går att ändra eller ta bort.
+- **Lär känna provet:** åtta korta lektioner i rad för den som ska skriva för första gången. Man kan ta dem lite i taget.
+- **Efter tre provfrågor** går det direkt vidare till dagens pass eller blandade frågor. Frågan "Varför är du här?" är borta.
+- **Efter ett miniprov** föreslås delen som gick sämst.
+- Den som inte har valt provet ser ingen nedräkning på startsidan. Dina framsteg är kvar.
+- **Testa:** öppna klyftig.app och klyftig.app/hogskoleprovet i varsitt privat fönster. Är det tydligt på fem sekunder vad man ska göra på båda?
+
 ## 28 december 2026 – Öva så länge du vill
 
 - **Du blir inte längre hemskickad** efter dagens pass. "Fortsätt öva" ger blandade frågor som aldrig tar slut. Avsluta när du är nöjd, så får du ett resultat.

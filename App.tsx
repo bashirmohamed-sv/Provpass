@@ -2,11 +2,13 @@ import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, BackHandler, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { countTip, puzzleDay, puzzleNumber, refreshForDay, showExtras, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
+import { countTip, localDay, puzzleDay, puzzleNumber, refreshForDay, showExtras, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
 import { itemsFor } from './src/game/content';
 import { sessionTitle, TRIAL } from './src/game/copy';
 import { applyProgress, finishPass, startDaily } from './src/game/dailyFlow';
 import { answerMiniprov, bestMiniprov, finishMiniprov, miniprovItems, startMiniprov, type MiniprovOutcome } from './src/game/miniprov';
+import { applyPlan, removePlan, type PlanAction } from './src/game/plan';
+import { lessonTip } from './src/game/lessons';
 import { missesPass, mixBatch } from './src/game/practice';
 import { finishTrial, trialItems } from './src/game/trial';
 import {
@@ -17,6 +19,7 @@ import {
 import { useNow } from './src/native/components/daily';
 import { HomeScreen } from './src/native/screens/HomeScreen';
 import { MiniprovIntroScreen, MiniprovResultScreen, MiniprovScreen } from './src/native/screens/MiniprovScreen';
+import { PlanReadyScreen, PlanSetupScreen, TourScreen } from './src/native/screens/PlanScreen';
 import { PlayScreen } from './src/native/screens/PlayScreen';
 import { ProgressScreen } from './src/native/screens/ProgressScreen';
 import { DailyResultScreen, FreeResultScreen, PracticeResultScreen, TrialResultScreen } from './src/native/screens/ResultScreen';
@@ -30,6 +33,9 @@ type Screen =
   | PlayScreenState
   | { name: 'trial-result'; records: AnswerRecord[] }
   | { name: 'result'; result: SessionResult }
+  | { name: 'plan-setup' }
+  | { name: 'plan-ready' }
+  | { name: 'tour' }
   | { name: 'miniprov-intro' }
   | { name: 'miniprov' }
   | { name: 'miniprov-result'; outcome: MiniprovOutcome; previousBest: number | null; timeUp: boolean };
@@ -136,6 +142,14 @@ export default function App() {
   }, [setPlayer]);
   const answerExam = useCallback((id: string, choice: number) => setPlayer((p) => answerMiniprov(p, id, choice)), [setPlayer]);
 
+  // Planen för den som ska skriva högskoleprovet.
+  const planSetup = useCallback(() => setScreen({ name: 'plan-setup' }), []);
+  const planAction = useCallback((a: PlanAction) => {
+    if (a === 'tour') setScreen({ name: 'tour' });
+    else if (a === 'trial') setScreen(trialScreen());
+    else ({ miniprov, daily, mix })[a]();
+  }, [miniprov, daily, mix]);
+
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   let content: React.ReactNode;
@@ -146,7 +160,7 @@ export default function App() {
       </View>
     );
   } else if (screen.name === 'home') {
-    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={planSetup} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   } else if (screen.name === 'progress') {
     content = <ProgressScreen player={player} onBack={home} />;
   } else if (screen.name === 'trial-result') {
@@ -155,7 +169,8 @@ export default function App() {
         correct={screen.records.filter((r) => r.correct).length}
         total={screen.records.length}
         player={player}
-        onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))}
+        onMix={mix}
+        onPlan={planSetup}
         onDaily={daily}
         onHome={home}
       />
@@ -187,12 +202,32 @@ export default function App() {
         onTipShown={tipShown}
       />
     );
+  } else if (screen.name === 'plan-setup') {
+    content = (
+      <PlanSetupScreen
+        today={localDay(Date.now())}
+        hasPlan={!!player.plan}
+        onDone={(plan) => {
+          setPlayer((p) => applyPlan(p, plan));
+          setScreen({ name: 'plan-ready' });
+        }}
+        onSkip={home}
+        onRemove={() => {
+          setPlayer(removePlan);
+          home();
+        }}
+      />
+    );
+  } else if (screen.name === 'plan-ready' && player.plan) {
+    content = <PlanReadyScreen plan={player.plan} today={localDay(Date.now())} onAction={planAction} onChange={planSetup} onHome={home} />;
+  } else if (screen.name === 'tour') {
+    content = <TourScreen player={player} onSeen={(d) => tipShown(lessonTip(d))} played={!!player.daily[dayKeyNow]} onDaily={player.daily[dayKeyNow] ? mix : daily} onQuit={home} />;
   } else if (screen.name === 'miniprov' && player.miniprov && miniprovItems(player.miniprov)) {
     content = <MiniprovScreen progress={player.miniprov} items={miniprovItems(player.miniprov)!} onAnswer={answerExam} onHandIn={handIn} onLeave={home} />;
-  } else if (screen.name === 'miniprov' || screen.name === 'miniprov-intro') {
+  } else if (screen.name === 'miniprov' || screen.name === 'miniprov-intro' || screen.name === 'plan-ready') {
     content = <MiniprovIntroScreen player={player} onStart={beginMiniprov} onBack={home} />;
   } else if (screen.name === 'miniprov-result') {
-    content = <MiniprovResultScreen outcome={screen.outcome} previousBest={screen.previousBest} timeUp={screen.timeUp} onAgain={() => setScreen({ name: 'miniprov-intro' })} onMisses={missesPass(player).length > 0 ? misses : undefined} onHome={home} />;
+    content = <MiniprovResultScreen outcome={screen.outcome} previousBest={screen.previousBest} timeUp={screen.timeUp} onAgain={() => setScreen({ name: 'miniprov-intro' })} onMisses={missesPass(player).length > 0 ? misses : undefined} onPractice={practice} onHome={home} />;
   } else {
     const r = screen.result;
     content = r.kind === 'MIX' || r.kind === 'MISSES' ? (

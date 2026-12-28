@@ -182,7 +182,7 @@ export function manifest() {
   return JSON.stringify({
     name: 'Klyftig',
     short_name: 'Klyftig',
-    description: 'Träna till högskoleprovet, fem minuter om dagen.',
+    description: 'Kluriga frågor om ord, siffror och logik. Träna till högskoleprovet eller spela för skoj.',
     lang: 'sv',
     start_url: './spela.html',
     scope: './',
@@ -261,7 +261,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true }).then((hit) => {
+    // Provets sida har en adress utan .html (klyftig.app/hogskoleprovet), så att den är lätt att skriva i en annons.
+    caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true }).then((hit) => hit || (e.request.mode === 'navigate' ? c.match(new URL(e.request.url).pathname + '.html') : undefined)).then((hit) => {
       if (hit) return hit;
       // Sidan själv: visa den sparade versionen om nätet saknas.
       return fetch(e.request).catch(() => (e.request.mode === 'navigate' ? c.match('./spela.html') : Response.error()));

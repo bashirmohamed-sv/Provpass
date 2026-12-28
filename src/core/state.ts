@@ -2,7 +2,7 @@ import { itemRating, outcome, START_RATING, updateRating } from './elo';
 import { summarize, withinPace, type SessionSummary } from './scoring';
 import { addDays, DAILY_ORDER, dailyResult, type DailyResult } from './daily';
 import { onCorrect, onWrong } from './srs';
-import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type MiniprovProgress, type PlayerState } from './types';
+import { DELPROV, PACE_SECONDS, perDelprov, type AnswerRecord, type Delprov, type Item, type MiniprovProgress, type Plan, type PlayerState } from './types';
 
 export function initialState(): PlayerState {
   return {
@@ -27,6 +27,7 @@ export function initialState(): PlayerState {
     timed: false,
     miniprov: null,
     miniprovs: [],
+    plan: null,
   };
 }
 
@@ -281,6 +282,11 @@ function numbers<T extends Record<string, number>>(base: T, saved: Partial<T> | 
   return out as T;
 }
 
+function validPlan(p: Plan | null | undefined): Plan | null {
+  const ok = !!p && ['ny', 'hoj', 'kolla'].includes(p.goal) && ['next', 'later', 'unsure'].includes(p.when) && [5, 15, 30].includes(p.minutes);
+  return ok ? { goal: p.goal, when: p.when, minutes: p.minutes } : null;
+}
+
 /** Säker inläsning av sparat tillstånd; trasig eller gammal data ger ett nytt tillstånd. */
 export function parseState(raw: string | null | undefined): PlayerState {
   if (!raw) return initialState();
@@ -308,6 +314,7 @@ export function parseState(raw: string | null | undefined): PlayerState {
       timed: parsed.timed ?? (parsed.tipCounts?.pace ?? 0) > 0,
       miniprov: Array.isArray(parsed.miniprov?.ids) && typeof parsed.miniprov.deadline === 'number' ? { ...parsed.miniprov, choices: { ...(parsed.miniprov.choices ?? {}) } } : null,
       miniprovs: Array.isArray(parsed.miniprovs) ? [...parsed.miniprovs] : [],
+      plan: validPlan(parsed.plan),
     } as PlayerState;
   } catch {
     return initialState();

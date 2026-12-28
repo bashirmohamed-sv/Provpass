@@ -209,12 +209,11 @@ check((await page.getByTestId('score').innerText()) === '2 av 3 rätt!', 'prova 
 check((await page.locator('svg[aria-label="Apelsin med 3 av 8 klyftor fyllda"]').count()) === 1, 'tre klyftor ska vara fyllda');
 await a11y('prova på, resultat');
 await shot('00-prova-resultat', true);
-await page.getByTestId('goal-next').click();
-await page.getByTestId('trial-daily').waitFor();
-await shot('00-prova-redo', true);
+check(await page.getByTestId('trial-daily').isVisible(), 'efter prova på ska dagens pass erbjudas direkt');
+check((await page.getByTestId('make-plan').count()) === 1, 'provet ska nämnas på en rad efter prova på');
 await page.getByText('Till startsidan').click();
 check((await page.getByTestId('trial-card').count()) === 0, 'prova på ska bara visas en gång');
-check((await page.getByTestId('sub').innerText()).startsWith('132 dagar till högskoleprovet den 10 april'), 'nedräkningen till provet saknas: ' + (await page.getByTestId('sub').innerText()));
+check((await page.getByTestId('sub').innerText()) === 'Fyra kluriga frågor om dagen.', 'den som inte har valt provet ska inte mötas av det');
 check((await page.getByTestId('extras').count()) === 0, 'XP ska inte visas de första dagarna');
 // Första dagen: en replik och en sak att trycka på. Resten kommer senare.
 check((await page.getByTestId('guide').innerText()).startsWith('Här börjar du varje dag.'), 'Klyftan ska visa var man börjar');
@@ -228,10 +227,54 @@ await page.evaluate(() => {
 });
 await page.reload();
 check((await page.getByTestId('guide').count()) === 0, 'en van spelare behöver ingen replik på startsidan');
-await page.getByTestId('switch-goal').click();
-check((await page.getByTestId('sub').innerText()) === 'Fyra kluriga frågor om dagen.', 'den som spelar för skoj ska inte se provet');
-await page.getByTestId('switch-goal').click();
-check((await page.getByTestId('sub').innerText()).startsWith('132 dagar'), 'målet ska gå att byta tillbaka');
+// Planen: tre val, en tydlig start och dagens mål på startsidan.
+await page.getByTestId('make-plan').click();
+await a11y('planen, fråga 1');
+await shot('70-plan-mal');
+await page.getByTestId('plan-hoj').click();
+await page.getByTestId('plan-next').click();
+await a11y('planen, fråga 3');
+await page.getByTestId('plan-15').click();
+await page.getByTestId('plan-ready').waitFor();
+check((await page.getByTestId('plan-ready').innerText()).includes('Gör ett miniprov'), 'den som vill höja sitt resultat ska börja med ett miniprov');
+await a11y('planen');
+await shot('71-plan-klar', true);
+await page.getByText('Till startsidan').click();
+check((await page.getByTestId('sub').innerText()).startsWith('132 dagar till högskoleprovet den 10 april'), 'nedräkningen till provet saknas: ' + (await page.getByTestId('sub').innerText()));
+check((await page.getByTestId('plan-row-today').innerText()).includes('2 av 15 frågor') || (await page.getByTestId('plan-row-today').innerText()).includes('3 av 15 frågor'), 'dagens mål ska räkna frågorna från prova på');
+await a11y('startsidan med plan');
+await shot('72-start-med-plan', true);
+await page.getByTestId('plan-do-start').click();
+await page.getByTestId('miniprov-intro').waitFor();
+await page.goBack();
+// Första gången: rundturen genom åtta lektioner. Den som avbryter fortsätter där den var.
+await page.getByTestId('plan-change').click();
+await page.getByTestId('plan-ny').click();
+await page.getByTestId('plan-unsure').click();
+await page.getByTestId('plan-5').click();
+await page.getByTestId('plan-go').click();
+await page.getByTestId('tour').waitFor();
+await a11y('rundturen');
+check((await page.locator('.topbar-title').innerText()) === 'Del 2 av 8', 'delen som visades i prova på ska inte komma igen: ' + (await page.locator('.topbar-title').innerText()));
+await shot('73-rundtur');
+await page.getByTestId('tour-skip').click();
+await page.getByTestId('quit').click();
+await page.getByTestId('plan-do-start').click();
+check((await page.locator('.topbar-title').innerText()) === 'Del 3 av 8', 'rundturen ska fortsätta där man var');
+for (let i = 3; i <= 8; i++) await page.getByTestId('tour-skip').click();
+await page.getByTestId('tour-done').waitFor();
+await shot('74-rundtur-klar');
+await page.getByText('Till startsidan').click();
+check((await page.getByTestId('plan-row-start').count()) === 0, 'starten ska försvinna ur planen när den är klar');
+await page.getByTestId('plan-change').click();
+await page.getByTestId('plan-remove').click();
+check((await page.getByTestId('plan-card').count()) === 0 && (await page.getByTestId('make-plan').count()) === 1, 'planen ska gå att ta bort');
+// Lektionerna ska kunna visas igen i resten av testet.
+await page.evaluate(() => {
+  const p = JSON.parse(localStorage.getItem('provpass.player.v1'));
+  localStorage.setItem('provpass.player.v1', JSON.stringify({ ...p, tipCounts: { 'lektion-KVA': 1 } }));
+});
+await page.reload();
 await page.getByTestId('clock-switch').click();
 check((await page.getByTestId('clock-switch').getAttribute('aria-checked')) === 'true', 'klockan ska gå att slå på');
 clockOn = true;
@@ -665,6 +708,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const server = createServer((req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (path.endsWith('/')) path += 'index.html';
+  // GitHub Pages visar hogskoleprovet.html även utan .html i adressen.
+  if (!path.includes('.')) path += '.html';
   try {
     const data = readFileSync(join(siteDir, path.replace(/^\/+/, '').replace(/\.\./g, '')));
     res.writeHead(200, { 'content-type': TYPES[path.slice(path.lastIndexOf('.'))] ?? 'application/octet-stream' });
@@ -686,7 +731,8 @@ await pwa.goto(siteUrl);
 const siteFits = async (where) => check(await pwa.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), `hemsidan är bredare än skärmen (${where})`);
 await siteFits('mobil');
 await pwa.screenshot({ path: join(shots, '50-hemsida-mobil.png'), fullPage: true });
-check((await pwa.locator('h1').innerText()) === 'Träna till högskoleprovet, fem minuter om dagen', 'rubriken ska säga vad sidan är');
+check((await pwa.locator('h1').innerText()) === 'Hur klyftig är du?', 'förstasidan ska vara för alla');
+check(!(await pwa.locator('.hero').innerText()).includes('högskoleprov'), 'provet ska inte nämnas överst på förstasidan');
 const firstOption = await pwa.locator('.opts button').first().boundingBox();
 check(firstOption.y + firstOption.height < 844, 'första svaret ska synas utan att man scrollar');
 const trialWord = ordBy[await pwa.locator('.try .word').innerText()];
@@ -729,6 +775,28 @@ check((await pwa.locator('h1').innerText()) === 'Integritet', 'integritetssidan 
 check((await pwa.locator('a[href="mailto:hej@klyftig.app"]').count()) === 1, 'integritetssidan ska ha en kontaktadress');
 await siteFits('integritet');
 await pwa.screenshot({ path: join(shots, '54-integritet.png'), fullPage: true });
+await pwa.evaluate(() => localStorage.clear());
+// Provets ingång: dit reklamen leder. Första valet görs på sidan, resten i spelet.
+await pwa.goto(siteUrl + 'hogskoleprovet');
+check((await pwa.locator('h1').innerText()) === 'Plugga till högskoleprovet', 'provets sida ska säga vad den är');
+check(/\d+ dagar? kvar|Nästa prov/.test(await pwa.getByTestId('exam-date').innerText()), 'provets datum saknas');
+await siteFits('provets sida, mobil');
+const lastPick = await pwa.locator('.pick a').nth(2).boundingBox();
+check(lastPick.y + lastPick.height < 844, 'alla tre målen ska synas utan att man scrollar, slutar på ' + (lastPick.y + lastPick.height));
+await pwa.screenshot({ path: join(shots, '59-provet-mobil.png'), fullPage: true });
+await pwa.locator('.pick a').first().click();
+await pwa.getByTestId('plan-next').click();
+await pwa.getByTestId('plan-5').click();
+await pwa.getByTestId('plan-go').click();
+await pwa.getByTestId('tour').waitFor();
+await pwa.goto(siteUrl + 'hogskoleprovet');
+check(await pwa.getByTestId('exam-back').isVisible(), 'den som har en plan ska mötas av den');
+await pwa.setViewportSize({ width: 1280, height: 800 });
+await siteFits('provets sida, dator');
+await pwa.screenshot({ path: join(shots, '59b-provet-dator.png'), fullPage: true });
+await pwa.setViewportSize({ width: 320, height: 640 });
+await siteFits('provets sida, 320 px');
+await pwa.setViewportSize({ width: 390, height: 844 });
 await pwa.evaluate(() => localStorage.clear());
 await pwa.goto(siteUrl);
 check((await (await fetch(siteUrl + 'robots.txt')).text()).includes('sitemap.xml'), 'robots.txt ska peka på sitemap.xml');
@@ -813,7 +881,9 @@ await pwa.getByTestId('opt-0').click();
 await pwa.goto(siteUrl + 'spela.html?fran=hemskarm');
 await pwa.getByTestId('daily-play').waitFor();
 await pwa.goto(siteUrl);
-check((await pwa.locator('h1').innerText()).startsWith('Träna till'), 'hemsidan ska fungera utan nät');
+check((await pwa.locator('h1').innerText()) === 'Hur klyftig är du?', 'hemsidan ska fungera utan nät');
+await pwa.goto(siteUrl + 'hogskoleprovet');
+check((await pwa.locator('h1').innerText()) === 'Plugga till högskoleprovet', 'provets sida ska fungera utan nät och utan .html');
 check(pwaErrors.length === 0, 'konsolfel på den installerbara sidan: ' + pwaErrors.join(' | '));
 await pwaContext.close();
 console.log('Hemskärm och utan nät OK');
@@ -867,7 +937,7 @@ for (const size of STORE_SIZES) {
   await page.clock.install({ time: new Date('2027-01-13T10:00:00') });
   await page.goto('file://' + join(root, 'dist', 'provpass.html'));
   // Förklaringarna är redan visade, så att bilderna visar själva spelet.
-  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, answered: { ORD: 9, LÄS: 9, MEK: 9, ELF: 9, XYZ: 9, KVA: 9, NOG: 9, DTK: 9 }, trialDone: true, playedDays: ['2027-01-10', '2027-01-11'], goal: 'next', orange: { parts: ['ORD', 'MEK', 'KVA', 'XYZ', 'LÄS'], whole: 0 } })));
+  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, answered: { ORD: 9, LÄS: 9, MEK: 9, ELF: 9, XYZ: 9, KVA: 9, NOG: 9, DTK: 9 }, trialDone: true, playedDays: ['2027-01-10', '2027-01-11'], goal: 'next', plan: { goal: 'hoj', when: 'next', minutes: 15 }, miniprovs: [{ at: Date.parse('2027-01-12T18:00:00'), correct: 11, total: 16, answered: 16, parts: {} }], orange: { parts: ['ORD', 'MEK', 'KVA', 'XYZ', 'LÄS'], whole: 0 } })));
   await page.reload();
   await page.getByTestId('daily-card').waitFor();
   const storeShot = (n, label) => page.screenshot({ path: join(storeDir, `${size.name}-${n}-${label}.png`) });
