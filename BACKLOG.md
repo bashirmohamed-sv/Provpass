@@ -22,7 +22,6 @@ Steg 2 (egen adress och server) och steg 4 (påminnelser och procentsiffran) kr�
 
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
-- **E-post för frågor.** Integritetssidan och appbutikerna kräver ett sätt att kontakta den som ger ut appen. Vilken e-postadress ska stå där? Den läggs till på integritetssidan när du har svarat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
 
 - **Testa tillgängligheten på en riktig telefon (behöver dig).** Det går inte att testa automatiskt här. Gör så här, gärna på både iPhone och Android, i appen och i webbversionen. Skriv till mig vad som inte fungerade, och på vilken skärm.

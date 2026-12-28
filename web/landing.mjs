@@ -306,6 +306,8 @@ ${SITE_HEADER}
   <p>När du trycker på Dela öppnas telefonens eller datorns vanliga delningsmeny. Det du delar skickas av den app du väljer, inte av Klyftig.</p>
   <h2>Ta bort dina uppgifter</h2>
   <p>Rensa webbplatsdata för den här sidan i webbläsarens inställningar, eller ta bort appen från telefonen. Då försvinner allt som Klyftig har sparat.</p>
+  <h2>Kontakt</h2>
+  <p>Har du frågor eller har du hittat ett fel? Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a>. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
   <p class="small">Senast ändrad 28 december 2026.</p>
 </main>
 ${FOOTER}

@@ -6,6 +6,10 @@
 - **Ändras `server/worker.mjs`** måste den läggas upp i Cloudflare. Nattagenten har inte åtkomst dit. Det görs i chatten med ägaren.
 - **Innan reklam eller köp införs** måste webbplatsen flyttas från GitHub Pages helt, eftersom GitHub inte tillåter affärsverksamhet där. Lägg då filerna i `dist/site/` som statiska filer i Workern.
 
+## Mejl
+
+`hej@klyftig.app` är kontaktadressen. Cloudflare Email Routing skickar mejlen vidare till ägarens inkorg. Mottagaren ändras i Cloudflare, i chatten med ägaren. Skriv aldrig ägarens egen adress på sidan eller i arkivet.
+
 ## Flytten från den gamla adressen
 
 `MOVE_SCRIPT` i `web/pwa.mjs` ligger först på alla sidor. På den gamla adressen frågar den `https://klyftig.app/flytt.json`. Svarar den skickas spelaren vidare med sina framsteg efter `#` i adressen (det skickas aldrig till någon server). Så länge klyftig.app inte svarar fungerar den gamla adressen som vanligt. Ta inte bort skriptet och byt inte namn på nyckeln `provpass.player.v1`.

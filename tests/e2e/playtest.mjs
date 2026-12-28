@@ -544,6 +544,7 @@ check(!(await pwa.locator('.try').isVisible()), 'frågan ska inte visas igen');
 await pwa.getByRole('link', { name: 'Integritet' }).click();
 await pwa.waitForURL(/integritet\.html$/);
 check((await pwa.locator('h1').innerText()) === 'Integritet', 'integritetssidan ska öppnas');
+check((await pwa.locator('a[href="mailto:hej@klyftig.app"]').count()) === 1, 'integritetssidan ska ha en kontaktadress');
 await siteFits('integritet');
 await pwa.screenshot({ path: join(shots, '54-integritet.png'), fullPage: true });
 await pwa.evaluate(() => localStorage.clear());
