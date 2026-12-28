@@ -20,6 +20,7 @@ import {
   type SessionKind,
   type SessionSummary,
 } from '../core';
+import { isNewKind, LESSONS } from './lessons';
 import { applyStrategy, type StrategyCard } from './strategy';
 
 // Plattformsoberoende spellogik för ett pass. Används av både Expo-appen och webbversionen.
@@ -118,6 +119,16 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     [item, seed, index],
   );
 
+  // Första gången spelaren möter en sorts fråga visar Klyftan hur man gör. Frågan visas först efter
+  // lektionen, så den räknas inte som sedd och klockan har inte startat.
+  const [taught, setTaught] = useState<readonly Delprov[]>([]);
+  const kind = item?.delprov;
+  const newKind = !!kind && isNewKind(startPlayer, kind) && items.findIndex((i) => i.delprov === kind) === index;
+  const lesson = newKind && phase === 'question' && LESSONS[kind].auto && !taught.includes(kind) ? kind : null;
+  const coach = newKind && !lesson ? LESSONS[kind].coach : null;
+  const lessonRef = useRef(lesson);
+  lessonRef.current = lesson;
+
   const playerRef = useRef(startPlayer);
   const startedAt = useRef(Date.now());
   const answering = useRef(false);
@@ -128,9 +139,16 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     setPausedState(p);
   }, []);
 
+  const lessonDone = useCallback(() => {
+    if (!lessonRef.current) return;
+    const d = lessonRef.current;
+    startedAt.current = Date.now();
+    setTaught((t) => [...t, d]);
+  }, []);
+
   const answer = useCallback(
     (choice: Choice) => {
-      if (!item || answering.current || pausedRef.current) return;
+      if (!item || answering.current || pausedRef.current || lessonRef.current) return;
       answering.current = true;
       const now = Date.now();
       const correct = item.delprov === 'ORD' ? presentation?.answer === choice : item.answer === choice;
@@ -180,8 +198,8 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
 
   // Meddela när en ny fråga visas (en gång per fråga).
   useEffect(() => {
-    if (item) progressRef.current?.({ type: 'open', item });
-  }, [item]);
+    if (item && !lesson) progressRef.current?.({ type: 'open', item });
+  }, [item, lesson]);
 
   // Paus (dialog eller förklaring öppen): klockan står still och fortsätter där den var.
   const pausedAt = useRef<number | null>(null);
@@ -196,13 +214,13 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   // Klockan: provtakten räknas ned. När tiden är slut går det
   // fortfarande att svara, och remainingMs blir negativ (tid över provtakten).
   useEffect(() => {
-    if (phase !== 'question' || !item || paused || !timed) return;
+    if (phase !== 'question' || !item || paused || !timed || lesson) return;
     const id = setInterval(() => {
       const left = paceMs - (Date.now() - startedAt.current);
       setRemainingMs(left);
     }, 100);
     return () => clearInterval(id);
-  }, [phase, item, paceMs, paused, timed]);
+  }, [phase, item, paceMs, paused, timed, lesson]);
 
   const last = records[records.length - 1];
   let combo = 0;
@@ -229,6 +247,11 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     records,
     paused,
     setPaused,
+    /** Delen vars lektion ska visas i stället för frågan, eller null. */
+    lesson,
+    lessonDone,
+    /** Klyftans replik ovanför den första frågan av en ny sort. */
+    coach,
   };
 }
 

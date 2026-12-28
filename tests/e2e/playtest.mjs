@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 import { chromium } from 'playwright';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -17,6 +18,8 @@ const kva = J('kva.json');
 const mc = J('mc.json');
 const ordBy = Object.fromEntries(ord.map((o) => [o.word, o]));
 const kvaBy = Object.fromEntries(kva.map((k) => [`${k.premise}|${k.quantityI}|${k.quantityII}`, k]));
+const lessonBuild = await build({ entryPoints: [join(root, 'src', 'game', 'lessons.ts')], bundle: true, write: false, format: 'esm' });
+const { LESSONS } = await import('data:text/javascript;base64,' + Buffer.from(lessonBuild.outputFiles[0].text).toString('base64'));
 const check = (c, m) => { if (!c) throw new Error(m); };
 // Texten i ett svarsalternativ utan bokstaven framför. Jämför hela texten: "vanlig" får inte matcha "ovanlig".
 const optionText = (t) => t.replace(/^[A-E]\s*/, '').trim();
@@ -74,15 +77,46 @@ check((await page.getByTestId('open-progress').count()) === 0, 'en ny spelare sk
 
 /** Spelar vi med klocka just nu? Av från början. */
 let clockOn = false;
-let nogHelpSeen = 0;
-/** Stänger förklaringen som visas de första gångerna (NOG). */
+/** Delar vars lektion har visats av sig själv, i ordning. */
+const lessonsSeen = [];
+/** Hoppar över Klyftans lektion om den visas. */
 async function clearOverlays() {
-  await page.locator('[data-testid=word], [data-testid=card], [data-testid=mc-prompt]').first().waitFor();
-  await page.waitForTimeout(150); // NOG-hjälpen öppnas direkt efter att frågan visats
-  if (await page.getByTestId('nog-help').count()) {
-    nogHelpSeen++;
-    if (nogHelpSeen === 1) await shot('03-nog-hjalp', true);
-    await page.getByTestId('nog-help-close').click();
+  await page.locator('[data-testid=word], [data-testid=card], [data-testid=mc-prompt], .lesson').first().waitFor();
+  if (await page.locator('.lesson').count()) {
+    lessonsSeen.push((await page.locator('.lesson').getAttribute('data-testid')).slice(7));
+    await page.getByTestId('lesson-skip').click();
+    await page.getByTestId('coach').waitFor();
+  }
+}
+
+/** Spelar igenom lektionen som visas. Första steget svaras fel först: man ska få en ledtråd och ett nytt försök. */
+async function playLesson(kind) {
+  await page.getByTestId('lesson-' + kind).waitFor();
+  const { steps } = LESSONS[kind];
+  for (let i = 0; i < steps.length; i++) {
+    const step = steps[i];
+    check((await page.getByTestId('guide').innerText()) === step.say, `${kind}: fel replik i steg ${i + 1}`);
+    await a11y(`lektion ${kind}, steg ${i + 1}`);
+    await page.waitForTimeout(550); // Klyftan har hoppat klart
+    await shot(`60-lektion-${kind}-${i + 1}`);
+    if (step.why) {
+      const wrong = step.answer === 0 ? 1 : 0;
+      await page.getByTestId('lesson-opt-' + wrong).click();
+      check((await page.getByTestId('guide').innerText()) === (typeof step.hint === 'string' ? step.hint : step.hint[wrong]), `${kind}: ledtråden saknas`);
+      check((await page.getByTestId('lesson-why').count()) === 0, `${kind}: ett fel svar får inte gå vidare`);
+      if (i === 0) await shot(`61-lektion-${kind}-ledtrad`);
+    }
+    await page.getByTestId('lesson-opt-' + step.answer).click();
+    if (!step.why) continue;
+    await page.getByTestId('lesson-why').waitFor();
+    await page.waitForTimeout(450);
+    const next = await page.getByTestId('lesson-next').boundingBox();
+    check(next.y >= 0 && next.y + next.height <= page.viewportSize().height + 1, `${kind}: knappen ska synas utan att man scrollar`);
+    const right = page.locator('.option.yours-right, .plate.right, .sentence.right, .bar.right').first();
+    const [r, why] = [await right.boundingBox(), await page.getByTestId('lesson-why').boundingBox()];
+    check(r.y + r.height <= why.y + 2, `${kind}: rätt svar får inte döljas av panelen (steg ${i + 1})`);
+    await shot(`62-lektion-${kind}-${i + 1}-ratt`);
+    await page.getByTestId('lesson-next').click();
   }
 }
 
@@ -157,8 +191,17 @@ async function playDaily(wrongAt, shotPrefix) {
 // ---- 0. Första mötet: prova på, varför tränar du, och klockan ----
 await page.getByTestId('trial-start').click();
 for (let i = 0; i < 3; i++) {
+  // Den sista frågan är av en ny sort: då visar Klyftan hur man gör, med apelsiner före tal.
+  if (i === 2) await playLesson('KVA');
+  check((await page.getByTestId('coach').count()) === 1, 'Klyftan ska stå ovanför varje ny sorts fråga');
+  check((await page.getByTestId('how').count()) === 0, 'länken till lektionen behövs inte när Klyftan redan hjälper till');
   const got = await answerCurrent(i !== 1, `00-prova-${i + 1}`);
-  check(got.d === ['ORD', 'KVA', 'MEK'][i], 'prova på: fel del ' + got.d);
+  check(got.d === ['ORD', 'MEK', 'KVA'][i], 'prova på: fel del ' + got.d);
+  if (i === 1) {
+    check((await page.locator('.mek mark').count()) === 1, 'ledtråden i meningen ska lysa upp efter svaret');
+    await page.waitForTimeout(400);
+    await shot('00-prova-2-svar');
+  }
   await advance(i !== 1);
 }
 await page.getByTestId('trial-result').waitFor();
@@ -173,10 +216,10 @@ await page.getByText('Till startsidan').click();
 check((await page.getByTestId('trial-card').count()) === 0, 'prova på ska bara visas en gång');
 check((await page.getByTestId('sub').innerText()).startsWith('132 dagar till högskoleprovet den 10 april'), 'nedräkningen till provet saknas: ' + (await page.getByTestId('sub').innerText()));
 check((await page.getByTestId('extras').count()) === 0, 'XP ska inte visas de första dagarna');
-await page.getByTestId('clock-switch').click();
-check((await page.getByTestId('clock-switch').getAttribute('aria-checked')) === 'true', 'klockan ska gå att slå på');
-clockOn = true;
-await a11y('startsidan efter prova på');
+// Första dagen: en replik och en sak att trycka på. Resten kommer senare.
+check((await page.getByTestId('guide').innerText()).startsWith('Här börjar du varje dag.'), 'Klyftan ska visa var man börjar');
+check((await page.getByTestId('clock-switch').count()) === 0 && (await page.getByTestId('open-progress').count()) === 0, 'klockan och utvecklingen ska vänta första dagen');
+await a11y('startsidan första dagen');
 await shot('01c-start-efter-prova', true);
 // Resten av testet spelas som en van spelare, som ser XP, stjärnor och strategikort.
 await page.evaluate(() => {
@@ -184,12 +227,30 @@ await page.evaluate(() => {
   localStorage.setItem('provpass.player.v1', JSON.stringify({ ...p, playedDays: ['2026-11-26', '2026-11-27', '2026-11-28'] }));
 });
 await page.reload();
+check((await page.getByTestId('guide').count()) === 0, 'en van spelare behöver ingen replik på startsidan');
+await page.getByTestId('switch-goal').click();
+check((await page.getByTestId('sub').innerText()) === 'Fyra kluriga frågor om dagen.', 'den som spelar för skoj ska inte se provet');
+await page.getByTestId('switch-goal').click();
+check((await page.getByTestId('sub').innerText()).startsWith('132 dagar'), 'målet ska gå att byta tillbaka');
+await page.getByTestId('clock-switch').click();
+check((await page.getByTestId('clock-switch').getAttribute('aria-checked')) === 'true', 'klockan ska gå att slå på');
+clockOn = true;
+await a11y('startsidan efter prova på');
+await shot('01d-start-van', true);
 
 // ---- 1. Träna varje delprov: första svaret fel, resten rätt ----
 // Körs på en smal skärm (360 px) för att se att feedbackpanelen får plats.
 await page.setViewportSize({ width: 360, height: 740 });
 for (const d of ['ORD', 'LÄS', 'MEK', 'ELF', 'XYZ', 'KVA', 'NOG', 'DTK']) {
   await page.getByTestId('practice-' + d).click();
+  // Nya sorter börjar med lektionen; ord, meningar och jämförelser mötte spelaren i prova på.
+  if (['ORD', 'MEK', 'KVA'].includes(d)) {
+    check((await page.locator('.lesson').count()) === 0, `lektionen för ${d} ska inte visas igen`);
+    if (d !== 'KVA') {
+      await page.getByTestId('how').click();
+      await playLesson(d);
+    }
+  } else await playLesson(d);
   let n = 0;
   while (!(await page.getByTestId('result').count())) {
     const correct = n !== 0;
@@ -263,7 +324,7 @@ check((await page.getByTestId('daily-card').innerText()).includes('#1'), 'före 
 await page.clock.setSystemTime(new Date('2026-11-30T07:00:00'));
 await page.reload();
 const card2 = await page.getByTestId('daily-card').innerText();
-check(card2.includes('#2') && card2.includes('Måndag: lätt'), 'dag 2 ska vara en lätt måndag');
+check(card2.includes('#2') && card2.includes('Lätt i dag.'), 'dag 2 ska vara en lätt måndag');
 // Dag 2: svara på två frågor, pausa mitt i den tredje, ladda om sidan och fortsätt.
 await page.getByTestId('daily-play').click();
 const day2 = [];
@@ -349,7 +410,6 @@ await a11y('startsidan, dubbel text');
 await shot('30-dubbel-text-start');
 for (const d of ['KVA', 'DTK', 'LÄS']) {
   await page.getByTestId('practice-' + d).click();
-  await clearOverlays();
   await answerCurrent(false);
   await page.getByTestId('feedback').waitFor();
   await page.waitForTimeout(400); // panelen glider in
@@ -367,9 +427,13 @@ await bigText.evaluate((el) => el.remove());
 await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, rating: { ORD: 1100, KVA: 990 }, answered: { ORD: 5, KVA: 3 }, lastSeen: {}, reviews: {}, xp: 57, playedDays: [], bestCombo: 5 })));
 await page.reload();
 await page.getByTestId('practice-NOG').click();
-// En gammal sparning har inga räknade tips: NOG-hjälpen visas igen.
-await page.getByTestId('nog-help-close').click();
-await page.getByTestId('mc-prompt').waitFor();
+// Spelaren har aldrig svarat på den här sorten: lektionen visas. Avslutar man den räknas inget svar.
+await page.getByTestId('lesson-NOG').waitFor();
+await page.getByText('Avsluta').click();
+// Ordfrågor har spelaren svarat på förut: ingen lektion och ingen Klyfta över frågan.
+await page.getByTestId('practice-ORD').click();
+await page.getByTestId('word').waitFor();
+check((await page.getByTestId('coach').count()) === 0, 'den som har spelat förut ska inte få hjälpen igen');
 await page.getByText('Avsluta').click();
 
 // ---- 5b. Rättningar från granskningen 24 december: paus, bakåt, tangentbord, svep, flikar ----
@@ -393,29 +457,43 @@ await page.keyboard.press('Enter');
 await page.getByTestId('daily-paused').waitFor();
 check((await saved()).dailyProgress.openItemId === null, 'nästa fråga får inte öppnas när man pausar med Enter');
 await page.getByTestId('daily-play').click();
-check((await page.getByTestId('progress-label').innerText()).startsWith('2 av 8'), 'pausen efter ett svar får inte kosta en fråga');
+check(await page.locator('.dots .cell').nth(1).evaluate((el) => el.className.includes('current')), 'pausen efter ett svar får inte kosta en fråga');
 await page.getByTestId('quit').click();
 await page.keyboard.press('Escape');
 check((await page.getByTestId('pause-dialog').count()) === 0, 'Escape ska stänga pausrutan');
-// Jämför storlekar: ett avbrutet svep är inget svar, ett snabbt svep är det.
-const swipe = (steps, end) => page.getByTestId('card').evaluate((el, [xs, last]) => {
-  const r = el.getBoundingClientRect();
-  const fire = (type, dx) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, button: 0, clientX: r.x + 100 + dx, clientY: r.y + 100 }));
-  fire('pointerdown', 0);
-  for (const x of xs) fire('pointermove', x);
-  fire(last, xs[xs.length - 1]);
-}, [steps, end]);
-await swipe([40, 120], 'pointercancel');
-await page.waitForTimeout(100);
-check((await page.getByTestId('feedback').count()) === 0, 'ett avbrutet svep får inte räknas som svar');
-await page.keyboard.press('Alt+ArrowUp');
+// Jämför storlekar: lektionen kommer först. Pausar man mitt i den har frågan inte setts och räknas inte som fel.
+await page.getByTestId('lesson-KVA').waitFor();
+check((await saved()).dailyProgress.openItemId === null, 'frågan får inte räknas som öppnad under lektionen');
+await page.getByTestId('quit').click();
+check(!(await page.getByTestId('pause-dialog').innerText()).includes('räknas som fel'), 'under lektionen är frågan inte sedd än');
+await page.getByTestId('confirm-pause').click();
+await page.getByTestId('daily-play').click();
+await page.getByTestId('lesson-KVA').waitFor();
+check((await page.getByTestId('progress-label').count()) === 0, 'lektionen ska fortsätta efter pausen');
+const clockBefore = await page.getByTestId('lesson-skip').count();
+check(clockBefore === 1 && (await page.getByTestId('clock').count()) === 0, 'klockan ska inte gå under lektionen');
+await page.getByTestId('lesson-skip').click();
+check((await page.getByTestId('progress-label').innerText()).startsWith('2 av 8'), 'pausen under lektionen får inte kosta en fråga');
+await page.keyboard.press('Alt+a');
 check((await page.getByTestId('feedback').count()) === 0, 'kortkommandon får inte räknas som svar');
-await swipe([30, 60, 140], 'pointerup');
+await page.keyboard.press('b');
 await page.getByTestId('feedback').waitFor();
+check((await page.getByTestId('report').getAttribute('href')).startsWith('mailto:hej@klyftig.app?subject=Fel%20i%20fr%C3%A5ga%20kva-'), 'det ska gå att rapportera en fråga');
 await page.getByTestId('next').click();
 // Varje ny fråga ska börja högst upp.
 for (let i = 2; i < 8; i++) {
   check((await page.evaluate(() => window.scrollY)) === 0, `fråga ${i + 1} ska börja högst upp`);
+  await clearOverlays();
+  if (i === 2) {
+    // "Hur gör man?" mitt i en fråga: tillbaka till samma fråga, utan att något räknas.
+    const same = await page.getByTestId('mc-prompt').innerText();
+    if (await page.getByTestId('how').count()) {
+      await page.getByTestId('how').click();
+      await page.locator('.lesson').waitFor();
+      await page.getByTestId('lesson-skip').click();
+      check((await page.getByTestId('mc-prompt').innerText()) === same, 'man ska komma tillbaka till samma fråga');
+    }
+  }
   await answerCurrent(true);
   await advance(true);
 }
@@ -540,6 +618,20 @@ await pwa.getByTestId('daily-play').waitFor();
 await pwa.goto(siteUrl);
 check(await pwa.getByTestId('welcome-back').isVisible(), 'den som har varit här ska mötas av dagens pass');
 check(!(await pwa.locator('.try').isVisible()), 'frågan ska inte visas igen');
+check((await pwa.getByTestId('welcome-back').innerText()).includes('Redo för dagens pass?'), 'hemsidan ska bjuda in till dagens pass');
+// Är passet redan gjort ska hemsidan säga det.
+await pwa.evaluate(() => {
+  const t = new Date();
+  if (t.getHours() < 6) t.setDate(t.getDate() - 1);
+  const key = [t.getFullYear(), String(t.getMonth() + 1).padStart(2, '0'), String(t.getDate()).padStart(2, '0')].join('-');
+  const p = JSON.parse(localStorage.getItem('provpass.player.v1'));
+  p.daily = { [key]: { number: 30, correct: 3, total: 4, grid: 'GGXG' } };
+  localStorage.setItem('provpass.player.v1', JSON.stringify(p));
+});
+await pwa.reload();
+check((await pwa.getByTestId('welcome-back').innerText()).includes('Klart för idag!'), 'hemsidan ska veta att passet är gjort');
+await pwa.screenshot({ path: join(shots, '53b-hemsida-klart.png') });
+check((await fetch(siteUrl + 'dela.png')).ok, 'delningsbilden ska finnas');
 // Integritetssidan finns, ryms på skärmen och nås från hemsidan.
 await pwa.getByRole('link', { name: 'Integritet' }).click();
 await pwa.waitForURL(/integritet\.html$/);
@@ -568,6 +660,10 @@ check((await pwa.locator('.home-grid').boundingBox()).width > 900, 'startsidan s
 await pwa.screenshot({ path: join(shots, '55-start-dator.png'), fullPage: true });
 await pwa.goto(siteUrl);
 await pwa.locator('.parts a', { hasText: 'Korta texter' }).click();
+await pwa.getByTestId('lesson-LÄS').waitFor();
+await pwa.waitForTimeout(600);
+await pwa.screenshot({ path: join(shots, '58-lektion-dator.png') });
+await pwa.getByTestId('lesson-skip').click();
 await pwa.getByTestId('passage').waitFor();
 check(!(await pwa.locator('.site-head').isVisible()), 'menyn ska vara dold under ett pass');
 const [textBox, askBox] = [await pwa.getByTestId('passage').boundingBox(), await pwa.getByTestId('mc-prompt').boundingBox()];
@@ -679,7 +775,7 @@ for (const size of STORE_SIZES) {
   await page.clock.install({ time: new Date('2027-01-13T10:00:00') });
   await page.goto('file://' + join(root, 'dist', 'provpass.html'));
   // Förklaringarna är redan visade, så att bilderna visar själva spelet.
-  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, tipCounts: { nog: 3 }, trialDone: true, goal: 'next', orange: { parts: ['ORD', 'MEK', 'KVA', 'XYZ', 'LÄS'], whole: 0 } })));
+  await page.evaluate(() => localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, answered: { ORD: 9, LÄS: 9, MEK: 9, ELF: 9, XYZ: 9, KVA: 9, NOG: 9, DTK: 9 }, trialDone: true, playedDays: ['2027-01-10', '2027-01-11'], goal: 'next', orange: { parts: ['ORD', 'MEK', 'KVA', 'XYZ', 'LÄS'], whole: 0 } })));
   await page.reload();
   await page.getByTestId('daily-card').waitFor();
   const storeShot = (n, label) => page.screenshot({ path: join(storeDir, `${size.name}-${n}-${label}.png`) });
@@ -714,7 +810,7 @@ for (const size of STORE_SIZES) {
 page = mainPage;
 console.log('Skärmbilder för appbutikerna OK');
 
-check(nogHelpSeen === 3, `NOG-hjälpen ska visas automatiskt tre gånger, visades ${nogHelpSeen}`);
+check(lessonsSeen.length > 0, 'lektionerna ska visas av sig själva i dagens pass');
 check(errors.length === 0, 'konsolfel: ' + errors.join(' | '));
 console.log('SPELTEST OK');
 await browser.close();

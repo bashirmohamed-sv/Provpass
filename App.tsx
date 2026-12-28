@@ -1,10 +1,10 @@
 import { StatusBar } from 'expo-status-bar';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, Text, View } from 'react-native';
+import { ActivityIndicator, BackHandler, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { countTip, localDay, puzzleDay, puzzleNumber, refreshForDay, showExtras, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
+import { countTip, puzzleDay, puzzleNumber, refreshForDay, showExtras, type AnswerRecord, type Delprov, type PlayerState } from './src/core';
 import { itemsFor } from './src/game/content';
-import { PROMISE, sessionTitle, TRIAL } from './src/game/copy';
+import { sessionTitle, TRIAL } from './src/game/copy';
 import { applyProgress, finishPass, passItems, startDaily } from './src/game/dailyFlow';
 import { finishTrial, trialItems } from './src/game/trial';
 import {
@@ -13,13 +13,12 @@ import {
   type SessionSource,
 } from './src/game/useSession';
 import { useNow } from './src/native/components/daily';
-import { Guide } from './src/native/components/ui';
 import { HomeScreen } from './src/native/screens/HomeScreen';
 import { PlayScreen } from './src/native/screens/PlayScreen';
 import { ProgressScreen } from './src/native/screens/ProgressScreen';
 import { ArchiveResultScreen, DailyResultScreen, PracticeResultScreen, TrialResultScreen } from './src/native/screens/ResultScreen';
 import { loadPlayer, savePlayer } from './src/native/storage';
-import { space, usePalette } from './src/native/theme';
+import { usePalette } from './src/native/theme';
 
 type PlayScreenState = { name: 'play'; source: SessionSource; dayKey?: string; /** Gammalt pussel från arkivet. */ archiveDay?: string; initialRecords?: AnswerRecord[]; player?: PlayerState; /** "Prova på": tre lätta frågor utan klocka. */ trial?: boolean; key: number };
 type Screen =
@@ -114,7 +113,7 @@ export default function App() {
       </View>
     );
   } else if (screen.name === 'home') {
-    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   } else if (screen.name === 'progress') {
     content = <ProgressScreen player={player} onBack={home} />;
   } else if (screen.name === 'trial-result') {
@@ -123,7 +122,6 @@ export default function App() {
         correct={screen.records.filter((r) => r.correct).length}
         total={screen.records.length}
         player={player}
-        today={localDay(Date.now())}
         onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))}
         onDaily={daily}
         onHome={home}
@@ -143,12 +141,6 @@ export default function App() {
         quitLabel={trial ? TRIAL.skip : undefined}
         timed={player.timed && !trial}
         extras={showExtras(player)}
-        intro={trial ? (
-          <View style={{ gap: space(3), paddingTop: space(3) }}>
-            <Text style={{ fontSize: 26, lineHeight: 31, fontWeight: '900', color: palette.ink }} accessibilityRole="header">{PROMISE}</Text>
-            <Guide text={TRIAL.bubble} />
-          </View>
-        ) : undefined}
         title={trial ? TRIAL.title : archiveDay ? `Pass #${puzzleNumber(archiveDay)}` : isDaily ? `Dagens pass #${puzzleNumber(dayKey!)}` : sessionTitle(source.kind)}
         onFinish={(o) => {
           if (!trial) return finish(o, dayKey, archiveDay);

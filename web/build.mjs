@@ -3,7 +3,7 @@
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { FOOTER, landingPage, privacyPage, SITE_CSS, SITE_HEADER } from './landing.mjs';
+import { FOOTER, landingPage, privacyPage, shareMeta, SITE_CSS, SITE_HEADER } from './landing.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -36,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n` : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
+${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}<title>${pwa ? 'Träna till högskoleprovet – Klyftig' : 'Klyftig'}</title>
 <style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>
@@ -94,4 +94,6 @@ const files = {
 };
 for (const [name, data] of Object.entries(files)) writeFileSync(join(site, name), data);
 writeFileSync(join(site, 'sw.js'), serviceWorker(files));
+// Delningsbilden hämtas av chattappar, inte av spelet, och sparas därför inte för spel utan nät.
+writeFileSync(join(site, 'dela.png'), readFileSync(join(root, 'assets', 'dela.png')));
 console.log(`dist/site/: ${Object.keys(files).length + 1} filer (installerbar, fungerar utan nät)`);

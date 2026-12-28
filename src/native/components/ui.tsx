@@ -58,13 +58,13 @@ export function Pic({ picture, width, ink, decorative = false }: { picture: Pict
   );
 }
 
-/** Klyftan med en pratbubbla. En replik per skärm, aldrig medan man läser en fråga. */
+/** Klyftan med en pratbubbla. En replik per skärm. Vid frågor syns den bara första gången något är nytt. */
 export function Guide({ mood = 'glad', text, width = 104 }: { mood?: Mood; text: string; width?: number }) {
   const p = usePalette();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space(3) }}>
       <Pic picture={mascot(mood)} width={width} decorative />
-      <View style={{ flexShrink: 1, backgroundColor: p.surface, borderWidth: 2, borderColor: p.line, borderRadius: 18, paddingVertical: space(3), paddingHorizontal: space(4) }}>
+      <View style={{ flexShrink: 1, backgroundColor: p.surface, borderWidth: 2, borderColor: p.line, borderRadius: 18, paddingVertical: space(3), paddingHorizontal: space(4) }} accessibilityLiveRegion="polite">
         <Text style={{ fontSize: 16, lineHeight: 22, fontWeight: '700', color: p.ink }}>{text}</Text>
       </View>
     </View>

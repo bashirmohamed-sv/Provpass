@@ -10,6 +10,7 @@ export function dayIndex(y: number, m: number, d: number): number {
   return Math.round(Date.UTC(y, m - 1, d) / 864e5);
 }
 
+/** Ett ord, en mening och sist en jämförelse: från det man känner igen till det nya. */
 export function trialIds(day: number): [string, string, string] {
-  return [TRIAL_WORDS[day % TRIAL_WORDS.length], TRIAL_KVA[day % TRIAL_KVA.length], TRIAL_MEK[day % TRIAL_MEK.length]];
+  return [TRIAL_WORDS[day % TRIAL_WORDS.length], TRIAL_MEK[day % TRIAL_MEK.length], TRIAL_KVA[day % TRIAL_KVA.length]];
 }

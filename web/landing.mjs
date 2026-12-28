@@ -77,7 +77,8 @@ p{margin:0}
 .lead{font-size:1.125rem;max-width:32em}
 .guide{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--ink)}
 .guide svg{flex:none}
-.bubble{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:700;line-height:1.35}
+.bubble{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:12px 16px;font-weight:700;line-height:1.35}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;width:12px;height:12px;margin-top:-7px;background:var(--surface);border:2px solid var(--line);border-width:0 0 2px 2px;transform:rotate(45deg)}
 .next{margin-top:14px;width:100%}
 .back{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .steps{display:grid;gap:28px;margin-top:24px}
@@ -129,7 +130,18 @@ function client(words, trialKey, dayIndex) {
   const box = document.querySelector('.try');
   if (player && (player.trialDone || player.xp > 0 || Object.keys(player.daily || {}).length > 0)) {
     box.hidden = true;
-    document.querySelector('.back').hidden = false;
+    const back = document.querySelector('.back');
+    back.hidden = false;
+    // Passdagen byts klockan 6 (samma regel som puzzleDay i src/core/daily.ts). Redan spelat: säg det.
+    const t = new Date();
+    if (t.getHours() < 6) t.setDate(t.getDate() - 1);
+    const key = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    if (player.daily && player.daily[key]) {
+      back.querySelector('.bubble').textContent = 'Klart för idag! Nytt pass kommer klockan 6.';
+      back.querySelector('.play').textContent = 'Se ditt resultat';
+      document.querySelectorAll('.end .play').forEach((a) => { a.href = 'spela.html#trana'; a.textContent = 'Träna lite till'; });
+      return;
+    }
     document.querySelectorAll('.end .play').forEach((a) => { a.href = 'spela.html#dagens'; a.textContent = 'Till dagens pass'; });
     return;
   }
@@ -182,6 +194,12 @@ function client(words, trialKey, dayIndex) {
 }
 
 const URL = 'https://klyftig.app/';
+/** Bilden som visas när någon delar länken i en chatt. Ritas av scripts/gen-share-image.mjs. */
+export const shareMeta = () => `<meta property="og:image" content="${URL}dela.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Klyftan, en apelsinklyfta, och texten Hur klyftig är du?">
+<meta name="twitter:card" content="summary_large_image">`;
 export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
 
 /** art: funktionerna i src/game/art.ts. trial: src/game/trialPick.ts. copy: texterna i src/game/copy.ts. */
@@ -211,7 +229,7 @@ export function landingPage({ light, dark, count, ord, buildDate, art, trial, co
 <meta property="og:description" content="${about}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${url}icon-512.png">
+${shareMeta()}
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
@@ -228,7 +246,7 @@ ${SITE_HEADER}
       <p class="lead">${copy.WHAT_IS_IT}</p>
     </div>
     <div class="try" data-testid="try">
-      <div class="guide">${pic(art.mascot('glad'), 104)}<p class="bubble" aria-live="polite">${copy.TRIAL.bubble}</p></div>
+      <div class="guide">${pic(art.mascot('pekar'), 104)}<p class="bubble" aria-live="polite">${copy.TRIAL.bubble}</p></div>
       <h2 class="word">${esc(first[1])}</h2>
       <div class="opts">
         ${first[2].map((o) => `<button type="button"><span>${esc(o)}</span></button>`).join('\n        ')}

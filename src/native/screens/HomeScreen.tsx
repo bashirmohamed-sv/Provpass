@@ -14,18 +14,19 @@ import {
   suggestDelprov,
   VERBAL,
   type Delprov,
+  type Goal,
   type PlayerState,
 } from '../../core';
-import { ARCHIVE_INTRO, ARCHIVE_TITLE, CLOCK, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, PROMISE, TRIAL } from '../../game/copy';
+import { ARCHIVE_INTRO, ARCHIVE_TITLE, CLOCK, countdownText, dailyDifficultyLabel, dayLabel, DELPROV_INFO, freezeNoticeText, FUN_TITLE, goalText, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
 import { mascot, mascotHead } from '../../game/art';
 import { dailyStarted, passItems } from '../../game/dailyFlow';
 import { examText } from '../../game/exam';
 import { cardById, type StrategyCard } from '../../game/strategy';
 import { ShareButton, useNow } from '../components/daily';
-import { Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
+import { Guide, Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
 import { radius, space, usePalette, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed }: {
+export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed, onGoal }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
@@ -34,6 +35,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
+  onGoal: (goal: Goal) => void;
 }) {
   const st = useStyles(makeStyles);
   const p = usePalette();
@@ -47,6 +49,10 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
   const extras = showExtras(player);
   const isNew = !player.trialDone;
   const suggested = suggestDelprov(player);
+  // Första dagen finns bara en sak att trycka på. Klockan och valen kommer när man har kommit i gång.
+  const firstDay = isFirstDay(player);
+  const bubble = today ? null : homeBubble(player, started !== null, items.length);
+  const goal = goalText(player.goal);
   const onCard = today ? st.onDone : isNew ? st.onQuiet : st.onAccent;
 
   return (
@@ -55,7 +61,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
         <Pic picture={mascotHead()} width={48} decorative />
         <Text style={st.brand} accessibilityRole="header">Klyftig</Text>
       </View>
-      <Text style={st.sub}>{examText(player.goal, localDay(now)) ?? `${PROMISE}.`}</Text>
+      <Text style={st.sub}>{examText(player.goal, localDay(now)) ?? (player.goal === 'fun' ? `${FUN_TITLE} ${homeIntro(player.goal)}` : homeIntro(player.goal))}</Text>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <View style={st.notice}>
@@ -63,6 +69,8 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
           <Pressable onPress={onDismissNotice} accessibilityRole="button" hitSlop={8}><Text style={st.noticeOk}>OK</Text></Pressable>
         </View>
       )}
+
+      {bubble && <View style={{ marginBottom: space(4) }}><Guide mood="pekar" text={bubble} /></View>}
 
       {isNew && (
         <View style={st.trial}>
@@ -109,14 +117,14 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
 
       <View style={st.orangeCard}>
         <OrangeStatus player={player} width={104} />
-        {!isNew && (
+        {!isNew && !firstDay && (
           <Pressable onPress={onProgress} style={({ pressed }) => [st.progressOpen, pressed && { opacity: 0.8 }]} accessibilityRole="button">
             <Text style={st.progressOpenText}>{PROGRESS_OPEN}</Text>
           </Pressable>
         )}
         {extras && <Text style={st.statLabel}>{player.xp} XP · fridagar kvar den här månaden: {freezes}</Text>}
       </View>
-      {!isNew && (
+      {!isNew && !firstDay && (
         <Pressable onPress={() => onTimed(!player.timed)} style={st.clockSwitch} accessibilityRole="switch" accessibilityState={{ checked: player.timed }} accessibilityLabel={CLOCK.title} accessibilityHint={player.timed ? CLOCK.on : CLOCK.off}>
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={st.clockTitle}>{CLOCK.title}</Text>
@@ -126,8 +134,15 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onArchive, on
         </Pressable>
       )}
 
+      {!isNew && !firstDay && (
+        <View style={st.goalRow}>
+          <Text style={st.statLabel}>{goal.text}</Text>
+          <Pressable onPress={() => onGoal(goal.next)} accessibilityRole="button" hitSlop={8}><Text style={st.privacyText}>{goal.button}</Text></Pressable>
+        </View>
+      )}
+
       <Text style={st.section}>Träna en del i taget</Text>
-      <Text style={st.intro}>Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.</Text>
+      <Text style={st.intro}>{firstDay ? 'Resten väntar tills du vill. ' : ''}{partsIntro(player.goal)}</Text>
       {([['Ord och text', VERBAL], ['Siffror och logik', KVANT]] as const).map(([title, list]) => (
         <View key={title}>
           <Text style={st.groupTitle}>{title}</Text>
@@ -227,6 +242,7 @@ function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: s
               <Text style={st.archiveDay}>
                 <Text style={{ fontWeight: '800' }}>#{puzzleNumber(d)}</Text> {dayLabel(d)}
                 {player.archive[d] && !player.daily[d] ? <Text style={st.statLabel}> · i efterhand</Text> : null}
+                {!played && <Text style={st.statLabel}> · {passItems(d).length} frågor</Text>}
               </Text>
               {played ? (
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
@@ -256,6 +272,7 @@ const makeStyles = (p: Palette) => ({
   onQuiet: { color: p.ink },
   orangeCard: { backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), gap: space(3) },
   clockSwitch: { flexDirection: 'row' as const, alignItems: 'center' as const, gap: space(3), backgroundColor: p.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: p.line, padding: space(4), marginTop: space(3) },
+  goalRow: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, alignItems: 'center' as const, gap: space(3), marginTop: space(3) },
   clockTitle: { fontSize: 16, fontWeight: '700' as const, color: p.ink },
   sub: { fontSize: 15, color: p.muted, marginTop: space(1), marginBottom: space(5) },
   daily: { backgroundColor: p.accent, borderRadius: radius.lg, padding: space(5), marginBottom: space(4), gap: space(1.5) },

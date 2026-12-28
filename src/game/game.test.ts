@@ -601,11 +601,11 @@ test('bygginställningarna för appbutikerna finns', () => {
 // ---- Den nya starten (28 december 2026) ----
 import { orange, mascot, pictureSvg } from './art';
 import { orangeText, passBubble, passLengthText, trialHeadline } from './copy';
-import { examText, goalOptions, nextExam } from './exam';
+import { examText, GOAL_OPTIONS, nextExam } from './exam';
 import { answeredOnSite, applySiteAnswers, finishTrial, trialItems } from './trial';
 import { TRIAL_KVA, TRIAL_MEK, TRIAL_WORDS } from './trialPick';
 
-test('prova på: ett ord, en jämförelse och en mening med lucka, alla lätta', () => {
+test('prova på: ett ord, en mening med lucka och en jämförelse, alla lätta', () => {
   for (const id of [...TRIAL_WORDS, ...TRIAL_KVA, ...TRIAL_MEK]) {
     const item = ALL_ITEMS.find((i) => i.id === id);
     assert.ok(item, `${id} finns inte`);
@@ -613,7 +613,7 @@ test('prova på: ett ord, en jämförelse och en mening med lucka, alla lätta',
   }
   for (let k = 0; k < 40; k++) {
     const items = trialItems(new Date(2027, 0, 1 + k, 12).getTime());
-    assert.deepEqual(items.map((i) => i.delprov), ['ORD', 'KVA', 'MEK']);
+    assert.deepEqual(items.map((i) => i.delprov), ['ORD', 'MEK', 'KVA']);
   }
 });
 
@@ -639,7 +639,7 @@ test('nedräkningen till provet, anmälan och dagen efter', () => {
   assert.match(examText('next', '2027-04-10')!, /i dag/);
   assert.equal(examText('fun', '2027-01-01'), null);
   assert.equal(nextExam('2099-01-01'), null);
-  assert.equal(goalOptions('2099-01-01')[0].label, 'Nästa högskoleprov');
+  assert.deepEqual(GOAL_OPTIONS.map((g) => g.goal), ['next', 'fun']);
 });
 
 test('figurens repliker är korta och skuldbelägger aldrig', () => {
@@ -656,5 +656,86 @@ test('figurens repliker är korta och skuldbelägger aldrig', () => {
 test('figuren och apelsinen har beskrivningar och åtta klyftor', () => {
   assert.equal(orange(Array(8).fill(true)).shapes.length, 10);
   assert.match(orange([true, false, true]).label, /2 av 8/);
-  for (const m of ['glad', 'fundersam', 'oj', 'sover'] as const) assert.match(pictureSvg(mascot(m), { width: 100 }, '#000'), /^<svg .*<\/svg>$/);
+  for (const m of ['glad', 'fundersam', 'oj', 'sover', 'pekar'] as const) assert.match(pictureSvg(mascot(m), { width: 100 }, '#000'), /^<svg .*<\/svg>$/);
+});
+
+// ---- Klyftan visar vägen (28 december 2026) ----
+import { dailyDifficultyLabel, goalText, homeBubble, homeIntro, isFirstDay, reportUrl } from './copy';
+import { choiceCount, hintFor, isNewKind, LESSONS, lessonTip, MEK_CLUES } from './lessons';
+import { countTip, DELPROV } from '../core';
+
+const words = (t: string) => t.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+
+test('lektionerna: alla åtta delar, korta repliker, ett rätt svar och en ledtråd för varje fel', () => {
+  for (const d of DELPROV) {
+    const lesson = LESSONS[d];
+    assert.ok(lesson.steps.length >= 1 && lesson.steps.length <= 4, d);
+    assert.ok(words(lesson.coach) <= 12, lesson.coach);
+    for (const step of lesson.steps) {
+      assert.ok(words(step.say) <= 12, step.say);
+      const n = choiceCount(step);
+      assert.ok(step.answer >= 0 && step.answer < n, step.say);
+      for (let i = 0; i < n; i++) if (i !== step.answer) {
+        assert.ok(hintFor(step, i).length > 8, `${d}: ledtråd saknas för svar ${i}`);
+        assert.doesNotMatch(hintFor(step, i), /dålig|tyvärr|borde/i);
+      }
+      if (step.scene.t === 'sentence') assert.ok(step.scene.after.includes(step.scene.clue));
+    }
+    assert.ok(lesson.steps.at(-1)!.why, `${d}: sista steget behöver en förklaring`);
+  }
+});
+
+test('lektionerna: talen stämmer', () => {
+  const xyz = LESSONS.XYZ.steps[0];
+  const values = xyz.options!.map((o) => 3 * Number(o) + 7);
+  assert.equal(values[xyz.answer], 22);
+  values.forEach((v, i) => { if (i !== xyz.answer) { assert.ok(hintFor(xyz, i).includes(`= ${v}.`)); assert.match(hintFor(xyz, i), v < 22 ? /större/ : /mindre/); } });
+  const [, march, diff] = LESSONS.DTK.steps;
+  assert.ok(march.scene.t === 'bars' && diff.scene.t === 'bars');
+  if (march.scene.t !== 'bars') return;
+  const at = (m: string) => (march.scene as { bars: ReadonlyArray<readonly [string, number]> }).bars.find(([n]) => n === m)![1];
+  assert.equal(march.scene.bars[march.answer][0], 'mar');
+  assert.equal(diff.options![diff.answer], `${at('mar') - at('jun')} 000`);
+  const plates = LESSONS.KVA.steps[0];
+  assert.ok(plates.scene.t === 'plates' && plates.scene.right > plates.scene.left && plates.answer === 1);
+});
+
+test('exemplen i lektionerna finns inte bland de riktiga uppgifterna', () => {
+  const text = JSON.stringify(ALL_ITEMS);
+  for (const t of ['"belåten"', 'konserten redan hade varit', 'Varför flyter is?', 'desert sand bad for concrete']) assert.ok(!text.includes(`"word":${t}`) && (t.startsWith('"') || !text.includes(t)), t);
+});
+
+test('en sorts fråga är ny tills man har svarat på en eller sett lektionen', () => {
+  const p = parseState(null);
+  assert.ok(isNewKind(p, 'NOG'));
+  assert.ok(!isNewKind(countTip(p, lessonTip('NOG')), 'NOG'));
+  assert.ok(isNewKind(countTip(p, lessonTip('NOG')), 'KVA'));
+  assert.ok(!isNewKind({ ...p, answered: { ...p.answered, NOG: 1 } }, 'NOG'), 'den som redan har spelat ska inte få lektionen');
+});
+
+test('ledtrådarna i prova på finns i meningarna', () => {
+  for (const id of TRIAL_MEK) {
+    const item = ALL_ITEMS.find((i) => i.id === id) as { prompt: string };
+    assert.ok(MEK_CLUES[id] && item.prompt.split('___').some((part) => part.includes(MEK_CLUES[id])), id);
+  }
+});
+
+test('startsidan: första dagen, dag två och sedan ingen replik', () => {
+  const p = { ...parseState(null), trialDone: true };
+  assert.ok(isFirstDay(p));
+  assert.match(homeBubble(p, false)!, /Här börjar du varje dag\. Fyra frågor/);
+  assert.equal(homeBubble(p, true), null, 'mitt i ett pass behövs ingen replik');
+  assert.match(homeBubble({ ...p, playedDays: ['2027-01-01'] }, false)!, /Hej igen/);
+  assert.equal(homeBubble({ ...p, playedDays: ['2027-01-01', '2027-01-02', '2027-01-03'] }, false), null);
+  assert.equal(homeBubble(parseState(null), false), null);
+  assert.doesNotMatch(homeIntro('fun'), /högskoleprov/i);
+  assert.equal(goalText('fun').next, 'next');
+  assert.equal(goalText('next').next, 'fun');
+  assert.equal(dailyDifficultyLabel('2026-12-29'), 'Medelsvårt i dag.');
+  assert.equal(reportUrl('ord-059').split('&')[0], 'mailto:hej@klyftig.app?subject=Fel%20i%20fr%C3%A5ga%20ord-059');
+});
+
+test('bilden för delade länkar har rätt storlek', () => {
+  const { width, height } = pngInfo(readFileSync('assets/dela.png'));
+  assert.deepEqual([width, height], [1200, 630]);
 });

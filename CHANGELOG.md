@@ -2,6 +2,20 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Klyftan visar vägen
+
+- **Klyftan hjälper till från första sekunden.** Den säger hej, ställer första frågan och pekar på det du ska göra.
+- **En kort lektion första gången** du möter en ny sorts fråga. Jämför storlekar börjar till exempel med apelsiner i stället för tal, och Räcker informationen? blir tre enkla ja eller nej. Svarar du fel får du en ledtråd och ett nytt försök. Det går alltid att hoppa till frågan.
+- **"Hur gör man?"** finns vid varje fråga, så att du kan se lektionen igen.
+- **Prova på** går nu från ett ord till en mening och sist en jämförelse. Ledtråden i meningen lyser upp efter svaret.
+- **Jämför storlekar** har fyra vanliga svarsknappar. Svepet är borta.
+- **Varför är du här?** har två svar: provet eller bara för skoj. Väljer du skoj pratar startsidan inte om provet. Du kan byta senare på startsidan.
+- **Första dagen** finns en sak att trycka på: dagens pass. Klockan och resten kommer dagen efter.
+- **"Något fel?"** under varje förklaring öppnar ett mejl till hej@klyftig.app med frågans nummer ifyllt.
+- **Rättat:** hemsidan säger "Klart för idag!" när passet är gjort. Knappen under resultatet heter "Dela resultatet". Äldre pass visar att de har åtta frågor. Svårigheten skrivs ut, till exempel "Medelsvårt i dag". Delade länkar visar en bild med Klyftan.
+- Dina framsteg är kvar. Du som redan har spelat ser bara lektioner för de delar du aldrig har provat.
+- **Testa:** öppna klyftig.app i ett privat fönster och spela till resultatet. Ge sedan mobilen till någon som aldrig har sett Klyftig och säg ingenting. Fastnade den någonstans?
+
 ## 28 december 2026 – Klyftig.app är i gång
 
 - **Ny adress:** sidan finns nu på https://klyftig.app/. Delningar och länkar använder den nya adressen.

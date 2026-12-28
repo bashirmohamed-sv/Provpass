@@ -1,4 +1,4 @@
-import { nextReleaseAt, PACE_SECONDS, puzzleDay, WEEKDAY_NAMES, weekday, type Delprov, type SessionKind, type SessionSummary } from '../core';
+import { nextReleaseAt, PACE_SECONDS, puzzleDay, weekday, type Delprov, type Goal, type PlayerState, type SessionKind, type SessionSummary } from '../core';
 
 // Texter som delas mellan plattformarna. Tonen följer designdokumentet:
 // saklig, uppmuntrande, aldrig skuldbeläggande.
@@ -14,7 +14,7 @@ export const DELPROV_INFO: Record<Delprov, { title: string; how: string; officia
   MEK: { title: 'Meningar med luckor', how: 'Välj orden som passar bäst i luckorna.', official: 'Meningskomplettering', part: 'Verbal del', length: '8 meningar · cirka 6 min' },
   ELF: { title: 'Engelsk läsförståelse', how: 'Läs en text på engelska och svara på frågor.', official: 'Engelsk läsförståelse', part: 'Verbal del', length: '1 text · cirka 6 min' },
   XYZ: { title: 'Matteproblem', how: 'Räkna ut svaret, utan miniräknare.', official: 'Matematisk problemlösning', part: 'Kvantitativ del', length: '6 tal · cirka 6 min' },
-  KVA: { title: 'Jämför storlekar', how: 'Vilket är störst, I eller II? Svep åt rätt håll.', official: 'Kvantitativa jämförelser', part: 'Kvantitativ del', length: '8 jämförelser · cirka 8 min' },
+  KVA: { title: 'Jämför storlekar', how: 'Vilket är störst, I eller II?', official: 'Kvantitativa jämförelser', part: 'Kvantitativ del', length: '8 jämförelser · cirka 8 min' },
   NOG: { title: 'Räcker informationen?', how: 'Avgör vilka uppgifter som behövs för att kunna svara.', official: 'Kvantitativa resonemang', part: 'Kvantitativ del', length: '4 uppgifter · cirka 7 min' },
   DTK: { title: 'Diagram och tabeller', how: 'Läs av diagram och tabeller och räkna med siffrorna.', official: 'Diagram, tabeller och kartor', part: 'Kvantitativ del', length: '1 diagram · cirka 6 min' },
 };
@@ -41,9 +41,11 @@ export function ratingDeltaText(before: number, after: number): string {
 /** Hur svårt dagens pass är, utifrån veckodagen. */
 export function dailyDifficultyLabel(dayKey: string): string {
   const wd = weekday(dayKey);
-  const level = wd === 1 ? 'lätt' : wd === 2 || wd === 3 ? 'medel' : wd === 4 ? 'svår' : wd === 5 ? 'veckans svåraste' : 'blandad';
-  const name = WEEKDAY_NAMES[wd];
-  return `${name[0].toUpperCase()}${name.slice(1)}: ${level}`;
+  if (wd === 1) return 'Lätt i dag.';
+  if (wd === 2 || wd === 3) return 'Medelsvårt i dag.';
+  if (wd === 4) return 'Svårt i dag.';
+  if (wd === 5) return 'Veckans svåraste pass.';
+  return 'Blandad svårighet i dag.';
 }
 
 export function countdownText(ms: number): string {
@@ -108,15 +110,55 @@ export const WHAT_IS_IT = 'Med ett bra resultat på högskoleprovet kan du komma
 /** Prova på: tre lätta frågor utan klocka. */
 export const TRIAL = {
   title: 'Prova på',
-  bubble: 'Klarar du det här ordet?',
+  bubble: 'Hej! Jag heter Klyftan. Vad betyder det här ordet?',
   cardTitle: 'Prova på: tre snabba frågor',
   cardText: 'Tar en minut. Ingen klocka.',
   cardButton: 'Starta',
   skip: 'Hoppa över',
-  why: 'Varför tränar du?',
+  why: 'Varför är du här?',
   ready: 'Bra! Då kör vi dagens pass.',
   start: 'Starta dagens pass',
 };
+
+/** Knappen under dagens resultat. Heter "Utmana" först när man verkligen kan utmana någon. */
+export const SHARE_LABEL = 'Dela resultatet';
+
+/** Länken under förklaringen: mejl till oss om en fråga verkar fel. */
+export const REPORT_LABEL = 'Något fel?';
+export function reportUrl(itemId: string): string {
+  const body = 'Skriv vad som är fel i frågan:\n\n';
+  return `mailto:hej@klyftig.app?subject=${encodeURIComponent(`Fel i fråga ${itemId}`)}&body=${encodeURIComponent(body)}`;
+}
+
+// ---------- Startsidan ----------
+
+/** Raden under rubriken. Den som spelar för skoj ska inte mötas av provet. */
+export function homeIntro(goal: Goal | null): string {
+  return goal === 'fun' ? 'Fyra kluriga frågor om dagen.' : `${PROMISE}.`;
+}
+export const FUN_TITLE = 'Hur klyftig är du?';
+export function partsIntro(goal: Goal | null): string {
+  return goal === 'fun' ? 'Åtta sorters frågor: fyra med ord och text, fyra med siffror.' : 'Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.';
+}
+
+/** Första gången på startsidan efter "prova på": bara en sak att trycka på. */
+export function isFirstDay(player: PlayerState): boolean {
+  return player.trialDone && player.playedDays.length === 0 && Object.keys(player.daily).length === 0;
+}
+
+/** Klyftans replik på startsidan de första dagarna. Sedan hittar man själv. */
+export function homeBubble(player: PlayerState, started: boolean, questions = 4): string | null {
+  if (!player.trialDone || started) return null;
+  if (isFirstDay(player)) return `Här börjar du varje dag. ${questions === 4 ? 'Fyra' : questions} frågor, sedan är du klar.`;
+  return player.playedDays.length <= 2 && Object.keys(player.daily).length <= 2 ? `Hej igen! ${questions === 4 ? 'Fyra' : questions} nya frågor väntar.` : null;
+}
+
+/** Valet av mål går att ändra på startsidan. */
+export function goalText(goal: Goal | null): { text: string; button: string; next: Goal } {
+  return goal === 'fun'
+    ? { text: 'Du spelar för skoj.', button: 'Jag ska skriva provet', next: 'next' }
+    : { text: 'Du tränar till högskoleprovet.', button: 'Byt till bara för skoj', next: 'fun' };
+}
 
 export function trialHeadline(correct: number, total: number): string {
   if (correct === total) return `${correct} av ${total} rätt! Klyftigt.`;
@@ -145,27 +187,6 @@ export function passLengthText(items: readonly { delprov: Delprov }[]): string {
   const min = Math.max(1, Math.round(items.reduce((s, i) => s + PACE_SECONDS[i.delprov], 0) / 60));
   return `${items.length} frågor · cirka ${min} minuter`;
 }
-
-/** Förklaring av NOG-alternativen med ett löst exempel. Visas automatiskt de tre första gångerna. */
-export const NOG_HELP = {
-  title: 'Så funkar "Räcker informationen?"',
-  intro: 'Du ska inte räkna ut svaret. Du ska avgöra vilken information som behövs för att kunna räkna ut det.',
-  example: [
-    'Fråga: Hur gammal är Anna?',
-    '(1) Anna är 4 år äldre än Bo.',
-    '(2) Bo är 30 år.',
-  ],
-  solution: '(1) ensamt räcker inte: vi vet inte Bos ålder. (2) ensamt räcker inte: det säger inget om Anna. Tillsammans räcker de: Anna är 34. Svaret är alltså C, "i (1) tillsammans med (2)".',
-  options: [
-    'A – bara (1) behövs',
-    'B – bara (2) behövs',
-    'C – båda behövs tillsammans',
-    'D – vilket som helst av dem räcker ensamt',
-    'E – inte ens båda räcker',
-  ],
-  button: 'Jag förstår',
-};
-export const NOG_HELP_AUTO_TIMES = 3;
 
 /** Etiketter på svarsalternativ efter svaret, så att rätt och fel inte bara visas med färg. */
 export const ANSWER_LABELS = { correct: 'Rätt svar', yours: 'Ditt svar' };

@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { dailyStreak, DELPROV, masteryProgress, showExtras, suggestDelprov, type Delprov, type Goal, type PlayerState } from '../../core';
 import { orange } from '../../game/art';
-import { goalOptions } from '../../game/exam';
+import { GOAL_OPTIONS } from '../../game/exam';
 import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../../game/copy';
 import type { StrategyCard } from '../../game/strategy';
 import type { SessionResult } from '../../game/useSession';
@@ -42,11 +42,10 @@ export function DailyResultScreen({ result, onHome, onPractice }: {
 }
 
 /** Efter "prova på": första vinsten, sedan en enda fråga om varför man tränar. */
-export function TrialResultScreen({ correct, total, player, today, onGoal, onDaily, onHome }: {
+export function TrialResultScreen({ correct, total, player, onGoal, onDaily, onHome }: {
   correct: number;
   total: number;
   player: PlayerState;
-  today: string;
   onGoal: (g: Goal) => void;
   onDaily: () => void;
   onHome: () => void;
@@ -61,8 +60,8 @@ export function TrialResultScreen({ correct, total, player, today, onGoal, onDai
       <Text style={st.days}>Du har provat tre av högskoleprovets åtta delar. Varje del du tränar fyller en klyfta.</Text>
       {player.goal === null ? (
         <>
-          <Guide mood="fundersam" text={TRIAL.why} />
-          {goalOptions(today).map((o) => (
+          <Guide text={TRIAL.why} />
+          {GOAL_OPTIONS.map((o) => (
             <Pressable key={o.goal} onPress={() => onGoal(o.goal)} style={({ pressed }) => [st.goal, pressed && { opacity: 0.8 }]} accessibilityRole="button">
               <Text style={st.goalText}>{o.label}</Text>
             </Pressable>
@@ -70,7 +69,7 @@ export function TrialResultScreen({ correct, total, player, today, onGoal, onDai
         </>
       ) : (
         <>
-          <Guide text={TRIAL.ready} />
+          <Guide mood="pekar" text={TRIAL.ready} />
           <PrimaryButton label={TRIAL.start} onPress={onDaily} />
           <GhostButton label="Till startsidan" onPress={onHome} />
         </>

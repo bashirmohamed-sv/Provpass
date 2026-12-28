@@ -15,15 +15,16 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 
 - **Klyftan** är figuren: en apelsinklyfta med ansikte. Den ritas i `src/game/art.ts` och ser likadan ut på hemsidan, i spelet, i appen och i ikonen.
 - **En replik per skärm, högst tolv ord,** som säger vad nästa steg är eller reagerar på resultatet. Aldrig skuld.
-- **Den syns** på hemsidan, i prova på, vid resultat och när dagens pass är klart. Den syns aldrig medan man läser en fråga.
-- **Lägen:** `glad`, `fundersam`, `oj` (hel apelsin, utmaning) och `sover` (klart för idag).
+- **Den visar vägen** (ägarens beslut 28 december 2026). Första gången något är nytt pekar Klyftan och förklarar: på hemsidan, ovanför den första frågan av varje sort, på startsidan de första dagarna och vid resultat. När man har gjort det en gång håller den sig borta från frågorna.
+- **Lektionerna** ligger i `src/game/lessons.ts` och delas av webb och app. Ett till fyra steg, en sak i taget, från det enkla (apelsiner) till det riktiga. Fel svar ger en ledtråd och ett nytt försök. Lektionen visas av sig själv innan den första frågan av en ny sort, går alltid att hoppa över och finns sedan bakom "Hur gör man?". Frågan räknas inte som sedd och klockan går inte under lektionen (`lesson` i `useSession`).
+- **Lägen:** `pekar` (gör det här), `glad`, `fundersam` (ledtråd vid fel), `oj` (hel apelsin, utmaning) och `sover` (klart för idag).
 - **Apelsinen** har åtta klyftor, en för varje del av provet. Varje del som tränas fyller en klyfta (`fillOrange`). Fyra dagars pass gör den hel.
 
 ## Den första minuten
 
 1. Hemsidan: löftet (`PROMISE`), en mening om provet och ett ord att svara på direkt.
-2. Två lätta frågor till, utan klocka (`src/game/trial.ts`).
-3. Första vinsten: tre fyllda klyftor. Sedan en enda fråga: "Varför tränar du?"
+2. En mening med lucka och en jämförelse, utan klocka (`src/game/trial.ts`). Jämförelsen börjar med lektionen: apelsiner före tal.
+3. Första vinsten: tre fyllda klyftor. Sedan en enda fråga: "Varför är du här?" Den som svarar "Bara för skoj" möts inte av provet på startsidan. Valet går att ändra där.
 4. Dagens pass: fyra frågor, högst fem minuter i provtakt (`passParts`).
 
 Säg "Dagens pass", aldrig "pussel". Säg "dagar i rad" och "fridag", aldrig "streak" och "streakfrys". Ge ett enda träningsråd, samma överallt (`suggestDelprov`).
@@ -33,7 +34,7 @@ Säg "Dagens pass", aldrig "pussel". Säg "dagar i rad" och "fridag", aldrig "st
 Ägarens beslut 28 december 2026: den publicerade sidan ska kännas gjord för webben.
 
 - Hemsidan, integritetssidan och spelsidan har samma sidhuvud med meny och samma sidfot (`SITE_HEADER` och `FOOTER` i `web/landing.mjs`). De döljs under ett pass och när sidan öppnas från hemskärmen.
-- Från 860 px bredd används hela bredden: startsidan har två kolumner, texter och diagram ligger bredvid frågan, och förklaringen visas i sidan under svaren. Paneler nedifrån, svep och knappar över hela bredden hör till mobilen.
+- Från 860 px bredd används hela bredden: startsidan har två kolumner, texter och diagram ligger bredvid frågan, och förklaringen visas i sidan under svaren. Paneler nedifrån och knappar över hela bredden hör till mobilen.
 - Skriv "Träna" och "Spela dagens pussel", inte "Öppna appen" eller "Spela i webbläsaren". Hemskärmen nämns bara i Frågor och svar.
 - Delarna har egna adresser, till exempel `spela.html#trana-ORD`.
 - Titta alltid på både 390 px och 1280 px bredd när webben ändras.

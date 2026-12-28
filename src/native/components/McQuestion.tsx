@@ -1,45 +1,31 @@
-import React, { useEffect, useRef } from 'react';
-import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
+import React from 'react';
+import { ScrollView, Text, View } from 'react-native';
 import Svg, { Circle, Line, Polyline, Rect, Text as SvgText } from 'react-native-svg';
-import { NOG_OPTIONS, type ChartSpec, type McItem, type PlayerState } from '../../core';
+import { NOG_OPTIONS, type ChartSpec, type McItem } from '../../core';
 import { layoutChart, type Layout } from '../../game/chartLayout';
 import { CHARTS, PASSAGES } from '../../game/content';
-import { DELPROV_INFO, NOG_HELP, NOG_HELP_AUTO_TIMES } from '../../game/copy';
+import { DELPROV_INFO } from '../../game/copy';
+import { MEK_CLUES } from '../../game/lessons';
 import type { Session } from '../../game/useSession';
 import { radius, space, usePalette, type Palette } from '../theme';
 import { LETTERS, Option, optionState } from './Option';
-import { PrimaryButton, useStyles } from './ui';
+import { useStyles } from './ui';
 
 // Flervalsfrågor: LÄS, MEK, ELF, XYZ, NOG och DTK.
 
-export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBottom, help, setHelp }: {
+export function McQuestion({ s, item, onPromptY, onOptionsBottom }: {
   s: Session;
   item: McItem;
-  player: PlayerState;
-  onTipShown: (tip: string) => void;
   /** Var frågan börjar i sidan (för "Till frågan"). */
   onPromptY: (y: number) => void;
   /** Var alternativen slutar i sidan (för att visa dem ovanför feedbackpanelen). */
   onOptionsBottom: (y: number) => void;
-  /** Förklaringen av NOG-alternativen. Klockan står still medan den är öppen. */
-  help: boolean;
-  setHelp: (open: boolean) => void;
 }) {
   const st = useStyles(makeStyles);
   const answered = s.phase === 'feedback';
   const passage = item.passageId ? PASSAGES.get(item.passageId) : undefined;
   const chart = item.chartId ? CHARTS.get(item.chartId) : undefined;
   const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
-
-  // NOG-hjälpen öppnas av sig själv de första gångerna. Klockan står still medan den är öppen.
-  const autoShown = useRef(false);
-  useEffect(() => {
-    if (item.delprov === 'NOG' && !autoShown.current && (player.tipCounts.nog ?? 0) < NOG_HELP_AUTO_TIMES) {
-      autoShown.current = true;
-      setHelp(true);
-      onTipShown('nog');
-    }
-  }, [item.delprov, player.tipCounts.nog, onTipShown, setHelp]);
 
   return (
     <View>
@@ -56,7 +42,7 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
       {chart && <ChartView chart={chart} />}
 
       <View style={{ marginVertical: space(3) }} onLayout={(e) => onPromptY(e.nativeEvent.layout.y)}>
-        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} /> : <Text accessibilityLanguage={passage?.lang} style={st.prompt}>{item.prompt}</Text>}
+        {item.delprov === 'MEK' ? <MekSentence prompt={item.prompt} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} /> : <Text accessibilityLanguage={passage?.lang} style={st.prompt}>{item.prompt}</Text>}
         {item.statements && (
           <View style={{ gap: space(1.5), marginTop: space(2) }}>
             <Text style={st.statement}><Text style={{ fontWeight: '800' }}>(1) </Text>{item.statements[0]}</Text>
@@ -64,12 +50,7 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
           </View>
         )}
         {item.delprov === 'NOG' && (
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: space(2), marginTop: space(2.5) }}>
-            <Text style={st.nogHelp}>Tillräcklig information för lösningen erhålls</Text>
-            <Pressable onPress={() => setHelp(true)} accessibilityRole="button" hitSlop={8}>
-              <Text style={st.link}>Hur funkar det?</Text>
-            </Pressable>
-          </View>
+          <Text style={st.nogHelp}>Tillräcklig information för lösningen erhålls</Text>
         )}
       </View>
 
@@ -78,36 +59,12 @@ export function McQuestion({ s, item, player, onTipShown, onPromptY, onOptionsBo
           <Option key={i} letter={LETTERS[i]} text={opt} state={optionState(i, item.answer, s.lastChoice, answered)} onPress={() => s.answer(i)} lang={passage?.lang} />
         ))}
       </View>
-
-      <NogHelp visible={help} onClose={() => setHelp(false)} />
     </View>
   );
 }
 
-function NogHelp({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const st = useStyles(makeStyles);
-  return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={st.backdrop}>
-        <ScrollView style={st.modal} contentContainerStyle={{ gap: space(2.5), padding: space(5) }}>
-          <Text style={st.modalTitle} accessibilityRole="header">{NOG_HELP.title}</Text>
-          <Text style={st.modalText}>{NOG_HELP.intro}</Text>
-          <View style={st.example}>
-            {NOG_HELP.example.map((l) => <Text key={l} style={st.modalText}>{l}</Text>)}
-          </View>
-          <Text style={st.modalText}>{NOG_HELP.solution}</Text>
-          <View style={{ gap: 4 }}>
-            {NOG_HELP.options.map((o) => <Text key={o} style={st.modalText}>{o}</Text>)}
-          </View>
-          <PrimaryButton label={NOG_HELP.button} onPress={onClose} />
-        </ScrollView>
-      </View>
-    </Modal>
-  );
-}
-
-/** Mening med luckor. Efter svaret fylls luckorna med rätt ord. */
-function MekSentence({ prompt, fill }: { prompt: string; fill: string | null }) {
+/** Mening med luckor. Efter svaret fylls luckorna med rätt ord, och ledtråden lyser upp om den är känd. */
+function MekSentence({ prompt, fill, clue }: { prompt: string; fill: string | null; clue?: string }) {
   const st = useStyles(makeStyles);
   const parts = prompt.split('___');
   const words = fill ? fill.split(' – ') : [];
@@ -115,7 +72,7 @@ function MekSentence({ prompt, fill }: { prompt: string; fill: string | null }) 
     <Text style={st.prompt}>
       {parts.map((part, i) => (
         <Text key={i}>
-          {part}
+          {clue && part.includes(clue) ? <>{part.slice(0, part.indexOf(clue))}<Text style={st.clue}>{clue}</Text>{part.slice(part.indexOf(clue) + clue.length)}</> : part}
           {i < parts.length - 1 && (
             <Text style={fill ? st.blankFilled : st.blank}>{fill ? ` ${words[i]} ` : ' ________ '}</Text>
           )}
@@ -184,15 +141,10 @@ const makeStyles = (p: Palette) => ({
   passageText: { fontSize: 16, lineHeight: 25, color: p.ink, marginBottom: space(3) },
   prompt: { fontSize: 17, lineHeight: 25, color: p.ink },
   statement: { fontSize: 16, color: p.ink, backgroundColor: p.surface, borderWidth: 1, borderColor: p.line, borderRadius: 12, padding: space(2.5) },
-  nogHelp: { fontSize: 14, color: p.muted },
-  link: { fontSize: 14, color: p.accentText, fontWeight: '700' as const, textDecorationLine: 'underline' as const },
+  nogHelp: { fontSize: 14, color: p.muted, marginTop: space(2.5) },
+  clue: { backgroundColor: p.accentSoft, fontWeight: '700' as const },
   blank: { color: p.accentText, textDecorationLine: 'underline' as const },
   blankFilled: { color: p.goodText, fontWeight: '800' as const, textDecorationLine: 'underline' as const },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center' as const, padding: space(5) },
-  modal: { flexGrow: 0, backgroundColor: p.surface, borderRadius: radius.lg, maxHeight: '90%' as const },
-  modalTitle: { fontSize: 20, fontWeight: '800' as const, color: p.ink },
-  modalText: { fontSize: 15, lineHeight: 22, color: p.ink },
-  example: { backgroundColor: p.accentSoft, borderRadius: radius.sm, padding: space(3), gap: 2 },
   chart: { backgroundColor: p.surface, borderRadius: radius.md, borderWidth: 1, borderColor: p.line, padding: space(3) },
   chartTitle: { fontSize: 15, fontWeight: '800' as const, color: p.ink },
   chartUnit: { fontSize: 13, color: p.muted, marginBottom: space(2) },

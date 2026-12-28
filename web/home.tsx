@@ -14,12 +14,19 @@ import {
   suggestDelprov,
   VERBAL,
   type Delprov,
+  type Goal,
   type PlayerState,
 } from '../src/core';
 import { cardById, type StrategyCard } from '../src/game/strategy';
 import {
   ARCHIVE_INTRO,
   ARCHIVE_TITLE,
+  FUN_TITLE,
+  goalText,
+  homeBubble,
+  homeIntro,
+  isFirstDay,
+  partsIntro,
   CLOCK,
   countdownText,
   dayLabel,
@@ -39,12 +46,12 @@ import { mascot, mascotHead } from '../src/game/art';
 import { dailyStarted, passItems } from '../src/game/dailyFlow';
 import { examText } from '../src/game/exam';
 import { OrangeStatus, ShareButton } from './result';
-import { Meter, Pic, Squares, useNow } from './ui';
+import { Guide, Meter, Pic, Squares, useNow } from './ui';
 
 /** På webbplatsen står namnet i sidhuvudet, så sidan får en egen rubrik. */
 const onSite = () => document.documentElement.classList.contains('site');
 
-export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed }: {
+export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgress, onDismissNotice, onTimed, onGoal }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
@@ -53,6 +60,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
   onArchive: (dayKey: string) => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
+  onGoal: (goal: Goal) => void;
 }) {
   const now = useNow(30000);
   const dayKey = puzzleDay(now);
@@ -66,11 +74,16 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
   const isNew = !player.trialDone;
   const suggested = suggestDelprov(player);
   const site = onSite();
+  // Första dagen finns bara en sak att trycka på. Klockan och valen kommer när man har kommit i gång.
+  const firstDay = isFirstDay(player);
+  const bubble = today ? null : homeBubble(player, started !== null, items.length);
+  const goal = goalText(player.goal);
+  const title = isNew ? PROMISE : today ? 'Klart för idag!' : player.goal === 'fun' ? FUN_TITLE : 'Dags att träna';
 
   return (
     <main className="screen home" id="dagens">
-      <h1 className="brand">{site ? (isNew ? PROMISE : today ? 'Klart för idag!' : 'Dags att träna') : <><Pic picture={mascotHead()} width={52} /> Klyftig</>}</h1>
-      <p className="sub" data-testid="sub">{examText(player.goal, localDay(now)) ?? (isNew && site ? WHAT_IS_IT : `${PROMISE}.`)}</p>
+      <h1 className="brand">{site ? (title) : <><Pic picture={mascotHead()} width={52} /> Klyftig</>}</h1>
+      <p className="sub" data-testid="sub">{examText(player.goal, localDay(now)) ?? (isNew && site ? WHAT_IS_IT : homeIntro(player.goal))}</p>
 
       {player.freezeNotice && player.freezeNotice.length > 0 && (
         <div className="notice" role="status" data-testid="freeze-notice">
@@ -78,6 +91,8 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
           <button className="ghost" onClick={onDismissNotice}>OK</button>
         </div>
       )}
+
+      {bubble && <Guide mood="pekar" hop>{bubble}</Guide>}
 
       {isNew && (
         <section className="trial" data-testid="trial-card">
@@ -91,7 +106,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
       )}
 
       <div className="home-grid">
-      <section className={today ? 'daily done' : isNew ? 'daily quiet' : 'daily'} data-testid="daily-card">
+      <section className={today ? 'daily done' : isNew ? 'daily quiet' : firstDay ? 'daily look' : 'daily'} data-testid="daily-card">
         <div className="daily-head">
           <h2 className="daily-title">Dagens pass <span className="daily-number">#{puzzleNumber(dayKey)}</span></h2>
           {days > 0 && <span className="streak" data-testid="streak">{days} {days === 1 ? 'dag' : 'dagar'} i rad</span>}
@@ -121,20 +136,23 @@ export function Home({ player, onDaily, onTrial, onPractice, onArchive, onProgre
       <div className="home-info">
         <section className="orange-card">
           <OrangeStatus player={player} width={112} />
-          {!isNew && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
+          {!isNew && !firstDay && <button className="progress-open" onClick={onProgress} data-testid="open-progress">{PROGRESS_OPEN}</button>}
           {extras && <p className="extras" data-testid="extras">{player.xp} XP · fridagar kvar den här månaden: <span data-testid="freezes">{freezes}</span></p>}
         </section>
-        {!isNew && (
+        {!isNew && !firstDay && (
           <button className="clock-switch" role="switch" aria-checked={player.timed} onClick={() => onTimed(!player.timed)} data-testid="clock-switch">
             <span><b>{CLOCK.title}</b><small>{player.timed ? CLOCK.on : CLOCK.off}</small></span>
             <span className="knob" aria-hidden="true" />
           </button>
         )}
+        {!isNew && !firstDay && (
+          <p className="goal-row"><span>{goal.text}</span><button className="link" onClick={() => onGoal(goal.next)} data-testid="switch-goal">{goal.button}</button></p>
+        )}
       </div>
 
       <div className="home-train" id="trana">
       <h2 className="section-title">Träna en del i taget</h2>
-      <p className="section-intro">Högskoleprovet har åtta delar: fyra med ord och text, fyra med siffror.</p>
+      <p className="section-intro">{firstDay && 'Resten väntar tills du vill. '}{partsIntro(player.goal)}</p>
       <DelprovGroup title="Ord och text" list={VERBAL} player={player} suggested={suggested} onPractice={onPractice} />
       <DelprovGroup title="Siffror och logik" list={KVANT} player={player} suggested={suggested} onPractice={onPractice} />
       </div>
@@ -189,7 +207,7 @@ function Archive({ player, dayKey, onArchive }: { player: PlayerState; dayKey: s
               {played ? (
                 <span className="archive-done"><Squares grid={played.grid} size={14} /><span className="muted">{played.correct}/{played.total}</span></span>
               ) : (
-                <button className="archive-play" onClick={() => onArchive(d)} data-testid={`archive-play-${d}`}>Spela</button>
+                <span className="archive-done"><span className="archive-length">{passItems(d).length} frågor</span><button className="archive-play" onClick={() => onArchive(d)} data-testid={`archive-play-${d}`}>Spela</button></span>
               )}
             </li>
           );
@@ -217,7 +235,7 @@ function DelprovGroup({ title, list, player, suggested, onPractice }: {
             <button key={d} className={d === suggested ? 'game suggested' : 'game'} onClick={() => onPractice(d)} data-testid={`practice-${d}`}>
               {d === suggested && <span className="badge">Föreslås i dag</span>}
               <span className="game-name">{info.title}</span>
-              <span className="game-how">{d === 'KVA' && onSite() ? 'Vilket är störst, I eller II?' : info.how}</span>
+              <span className="game-how">{info.how}</span>
               {player.answered[d] === 0 ? (
                 <span className="game-level muted">Inte tränat än</span>
               ) : (

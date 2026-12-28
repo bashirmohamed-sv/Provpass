@@ -1,7 +1,7 @@
 // Klyftan (figuren) och apelsinen. Ritade som former, så att hemsidan, spelet och appen visar exakt samma bild.
 // Regler för när figuren får synas: docs/DESIGN.md.
 
-export type Mood = 'glad' | 'fundersam' | 'oj' | 'sover';
+export type Mood = 'glad' | 'fundersam' | 'oj' | 'sover' | 'pekar';
 /** En form. Färgen 'ink' byts mot textfärgen, så att armar och ben syns även i mörkt läge. */
 export interface Shape { d: string; fill?: string; stroke?: string; width?: number }
 export interface Picture { width: number; height: number; transform: string; shapes: Shape[]; label: string }
@@ -15,7 +15,7 @@ const EMPTY = '#F0DDBD';
 
 const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 
-const EYES: Record<Mood, Shape[]> = {
+const EYES: Record<Exclude<Mood, 'pekar'>, Shape[]> = {
   glad: [
     { d: circle(-24, 6, 15), fill: '#FFFFFF' }, { d: circle(20, 6, 15), fill: '#FFFFFF' },
     { d: circle(-20, 7, 7.5), fill: FACE }, { d: circle(24, 7, 7.5), fill: FACE },
@@ -33,7 +33,7 @@ const EYES: Record<Mood, Shape[]> = {
   sover: [{ d: 'M-37 6q13 11 26 0M7 6q13 11 26 0', stroke: FACE, width: 5 }],
 };
 
-const MOUTH: Record<Mood, Shape[]> = {
+const MOUTH: Record<Exclude<Mood, 'pekar'>, Shape[]> = {
   glad: [{ d: 'M-20 30q18 24 38 0z', fill: FACE }, { d: 'M-10 39q8 7 18 0q-9 -5 -18 0', fill: '#E5533D' }],
   fundersam: [{ d: 'M-10 36q10 -6 20 1', stroke: FACE, width: 5 }],
   oj: [{ d: circle(-2, 39, 8.5), fill: FACE }],
@@ -52,22 +52,32 @@ const BODY: Shape[] = [
   { d: 'M14 -90q30 -20 48 2q-26 18 -48 -2z', fill: LEAF },
 ];
 
-/** Klyftan. Bilden är 280 × 240 enheter. */
+/** Klyftan. Bilden är 290 × 246 enheter. */
 export function mascot(mood: Mood = 'glad'): Picture {
-  const arm = mood === 'glad' || mood === 'oj' ? 'M104 6q34 -4 38 -50' : 'M100 22q30 10 22 40';
+  // 'pekar': samma glada ansikte, men högra armen pekar nedåt mot det man ska göra.
+  const arm = mood === 'pekar' ? 'M102 22q42 18 34 74M136 96l-13 -13M136 96l11 -15' : mood === 'glad' || mood === 'oj' ? 'M104 6q34 -4 38 -50' : 'M100 22q30 10 22 40';
+  const face = mood === 'pekar' ? 'glad' : mood;
   return {
     width: 290,
-    height: 240,
+    height: 246,
     transform: 'translate(134 122) rotate(-8)',
     label: 'Klyftan, en apelsinklyfta med ansikte',
     shapes: [
       { d: 'M-34 78v34h-16M30 78v34h16', stroke: 'ink', width: 8 },
       { d: `M-88 14q-28 12 -24 42${arm}`, stroke: 'ink', width: 8 },
       ...BODY,
-      ...EYES[mood],
-      ...MOUTH[mood],
+      ...EYES[face],
+      ...MOUTH[face],
     ],
   };
+}
+
+/** En liten hel apelsin och en stängd låda, till lektionen i Jämför storlekar. */
+export function fruit(): Picture {
+  return { width: 40, height: 40, transform: '', label: '', shapes: [{ d: circle(20, 20, 18), fill: RIND }, { d: circle(14, 13, 4), fill: FLESH }] };
+}
+export function box(): Picture {
+  return { width: 80, height: 68, transform: '', label: 'En stängd låda', shapes: [{ d: 'M6 20h68v44H6z', fill: '#C98B4A' }, { d: 'M2 6h76v16H2z', fill: '#A86E33' }, { d: 'M34 6h12v28H34z', fill: '#FFE3B8' }] };
 }
 
 /** Bara kroppen och ansiktet, utan armar och ben: loggan bredvid namnet och flikikonen. */

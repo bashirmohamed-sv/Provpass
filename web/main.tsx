@@ -3,7 +3,7 @@
 // Filer: home.tsx (startsida), play.tsx (spel), result.tsx (resultat), chart.tsx, ui.tsx.
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { countTip, KVANT, localDay, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
+import { countTip, KVANT, parseState, puzzleDay, puzzleNumber, refreshForDay, showExtras, VERBAL, type AnswerRecord, type Delprov, type PlayerState } from '../src/core';
 import { itemsFor } from '../src/game/content';
 import { sessionTitle, TRIAL } from '../src/game/copy';
 import { applyProgress, finishPass, passItems, startDaily } from '../src/game/dailyFlow';
@@ -231,7 +231,7 @@ function App() {
   const tipShown = useCallback((tip: string) => setPlayer((p) => countTip(p, tip)), [setPlayer]);
 
   if (screen.name === 'home') {
-    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onArchive={archive} onProgress={() => setScreen({ name: 'progress' })} onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'progress') return <Progress player={player} onBack={home} />;
   if (screen.name === 'trial-result') {
@@ -240,7 +240,6 @@ function App() {
         correct={screen.records.filter((r) => r.correct).length}
         total={screen.records.length}
         player={player}
-        today={localDay(Date.now())}
         onGoal={(goal) => setPlayer((p) => ({ ...p, goal }))}
         onDaily={daily}
         onHome={home}

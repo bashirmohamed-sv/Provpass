@@ -2,8 +2,8 @@
 import React, { useState } from 'react';
 import { dailyStreak, DELPROV, masteryProgress, shareText, showExtras, suggestDelprov, type DailyResult, type Delprov, type Goal, type PlayerState } from '../src/core';
 import { orange } from '../src/game/art';
-import { goalOptions } from '../src/game/exam';
-import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, orangeText, passBubble, resultHeadline, TRIAL, trialHeadline } from '../src/game/copy';
+import { GOAL_OPTIONS } from '../src/game/exam';
+import { ARCHIVE_NOTE, dayLabel, DELPROV_INFO, nextPuzzleText, orangeText, passBubble, resultHeadline, SHARE_LABEL, TRIAL, trialHeadline } from '../src/game/copy';
 import type { StrategyCard } from '../src/game/strategy';
 import type { SessionResult } from '../src/game/useSession';
 import { Guide, Meter, Pic, Squares, SquaresLegend, useNow } from './ui';
@@ -32,7 +32,7 @@ export function ShareButton({ result, onDark = false }: { result: DailyResult; o
   return (
     <>
       <button className={onDark ? 'share on-dark' : 'share'} onClick={share} data-testid="share">
-        {state === 'copied' ? 'Kopierat! Klistra in i en chatt' : 'Utmana någon med samma pass'}
+        {state === 'copied' ? 'Kopierat! Klistra in i en chatt' : SHARE_LABEL}
       </button>
       {state === 'manual' && (
         <textarea className="share-text" readOnly value={text} rows={3} onFocus={(e) => e.currentTarget.select()} autoFocus data-testid="share-text" />
@@ -79,11 +79,10 @@ export function DailyResultScreen({ result, onHome, onPractice }: { result: Sess
 }
 
 /** Efter "prova på": första vinsten, sedan en enda fråga om varför man tränar. */
-export function TrialResult({ correct, total, player, today, onGoal, onDaily, onHome }: {
+export function TrialResult({ correct, total, player, onGoal, onDaily, onHome }: {
   correct: number;
   total: number;
   player: PlayerState;
-  today: string;
   onGoal: (g: Goal) => void;
   onDaily: () => void;
   onHome: () => void;
@@ -97,14 +96,14 @@ export function TrialResult({ correct, total, player, today, onGoal, onDaily, on
       </div>
       {player.goal === null ? (
         <>
-          <Guide mood="fundersam">{TRIAL.why}</Guide>
+          <Guide mood="glad" hop>{TRIAL.why}</Guide>
           <div className="goals" role="group" aria-label={TRIAL.why}>
-            {goalOptions(today).map((o) => <button key={o.goal} className="option idle" onClick={() => onGoal(o.goal)} data-testid={`goal-${o.goal}`}>{o.label}</button>)}
+            {GOAL_OPTIONS.map((o) => <button key={o.goal} className="option idle" onClick={() => onGoal(o.goal)} data-testid={`goal-${o.goal}`}>{o.label}</button>)}
           </div>
         </>
       ) : (
         <>
-          <Guide>{TRIAL.ready}</Guide>
+          <Guide mood="pekar" hop>{TRIAL.ready}</Guide>
           <button className="primary" onClick={onDaily} data-testid="trial-daily" autoFocus>{TRIAL.start}</button>
           <button className="ghost wide" onClick={onHome}>Till startsidan</button>
         </>

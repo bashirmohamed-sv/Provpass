@@ -128,7 +128,7 @@ Speltestet (`npm run e2e`) tar butiksbilderna i rätt storlek och lägger dem i 
 | --- | --- |
 | 1 `start` | Startsidan med dagens pass |
 | 2 `ordfraga` | En ordfråga med klockan |
-| 3 `jamfor-storlekar` | Jämför storlekar med svepkortet |
+| 3 `jamfor-storlekar` | Jämför storlekar |
 | 4 `ratt-svar` | Rätt svar med förklaring |
 | 5 `diagram` | En fråga i Diagram och tabeller |
 | 6 `resultat` | Resultatet av dagens pass |

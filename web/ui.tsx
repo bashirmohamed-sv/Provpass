@@ -50,14 +50,38 @@ export function Pic({ picture, width, className }: { picture: Picture; width: nu
   );
 }
 
-/** Klyftan med en pratbubbla. En replik per skärm, aldrig medan man läser en fråga. */
-export function Guide({ mood = 'glad', children, width = 104 }: { mood?: Mood; children: React.ReactNode; width?: number }) {
+/** Klyftan med en pratbubbla. En replik per skärm. Vid frågor syns den bara första gången något är nytt. */
+export function Guide({ mood = 'glad', children, width = 104, hop = false }: { mood?: Mood; children: React.ReactNode; width?: number; /** Litet skutt när repliken byts. */ hop?: boolean }) {
   return (
-    <div className="guide" data-testid="guide">
+    <div className={hop ? 'guide hop' : 'guide'} data-testid="guide">
       <Pic picture={{ ...mascot(mood), label: '' }} width={width} />
-      <p className="bubble">{children}</p>
+      <p className="bubble" aria-live="polite">{children}</p>
     </div>
   );
+}
+
+/** Bred skärm (samma gräns som i styles.css): text och fråga bredvid varandra, och svaret förklaras i sidan. */
+export const isWide = () => window.matchMedia('(min-width: 860px)').matches;
+
+/** Efter svaret: scrolla så att alternativen (med "Ditt svar" och "Rätt svar") syns ovanför panelen. */
+export function revealAboveSheet(): () => void {
+  const id = requestAnimationFrame(() => {
+    const sheet = document.querySelector('.sheet') as HTMLElement | null;
+    const marked = document.querySelector('.option.right, .option.yours-right, .option.yours-wrong, .plate.right, .sentence.right, .bar.right') as HTMLElement | null;
+    const opts = (document.querySelector('.options') ?? document.querySelector('.plates, .sentences, .lesson-bars')) as HTMLElement | null;
+    if (!sheet || !opts) return;
+    if (isWide()) {
+      sheet.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      return;
+    }
+    const room = window.innerHeight - sheet.offsetHeight - 12;
+    const all = opts.getBoundingClientRect();
+    // Får alla alternativ plats visas alla, annars i första hand de markerade.
+    const target = all.height <= room ? all : (marked ?? opts).getBoundingClientRect();
+    const delta = target.bottom - room;
+    if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
+  });
+  return () => cancelAnimationFrame(id);
 }
 
 const CELL_LABEL: Record<GridCell, string> = { G: 'rätt', Y: 'rätt men långsamt', X: 'fel' };

@@ -15,15 +15,11 @@ export function nextExam(today: string): Exam | null {
   return EXAMS.find((e) => e.date >= today) ?? null;
 }
 
-/** Svaren på "Varför tränar du?". */
-export function goalOptions(today: string): Array<{ goal: Goal; label: string }> {
-  const exam = nextExam(today);
-  return [
-    { goal: 'next', label: exam ? `Högskoleprovet ${short(exam.date)}` : 'Nästa högskoleprov' },
-    { goal: 'later', label: 'Ett senare högskoleprov' },
-    { goal: 'fun', label: 'Bara för skoj' },
-  ];
-}
+/** Svaren på "Varför är du här?". 'later' finns kvar för den som valde det tidigare. */
+export const GOAL_OPTIONS: ReadonlyArray<{ goal: Goal; label: string }> = [
+  { goal: 'next', label: 'Jag ska skriva högskoleprovet' },
+  { goal: 'fun', label: 'Bara för skoj' },
+];
 
 /** Nedräkningen på startsidan. Visas bara för den som siktar på nästa prov. */
 export function examText(goal: Goal | null, today: string): string | null {
