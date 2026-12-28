@@ -63,6 +63,9 @@ export function Guide({ mood = 'glad', children, width = 104, hop = false }: { m
 /** Bred skärm (samma gräns som i styles.css): text och fråga bredvid varandra, och svaret förklaras i sidan. */
 export const isWide = () => window.matchMedia('(min-width: 860px)').matches;
 
+/** Liggande telefon: förklaringen ligger till höger om svaren (samma gräns som i styles.css). */
+const isSideways = () => window.matchMedia('(max-width: 859px) and (max-height: 500px) and (orientation: landscape)').matches;
+
 /** Efter svaret: scrolla så att alternativen (med "Ditt svar" och "Rätt svar") syns ovanför panelen. */
 export function revealAboveSheet(): () => void {
   const id = requestAnimationFrame(() => {
@@ -74,10 +77,11 @@ export function revealAboveSheet(): () => void {
       sheet.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }
-    const room = window.innerHeight - sheet.offsetHeight - 12;
+    const room = window.innerHeight - (isSideways() ? 0 : sheet.offsetHeight) - 12;
     const all = opts.getBoundingClientRect();
     // Får alla alternativ plats visas alla, annars i första hand de markerade.
-    const target = all.height <= room ? all : (marked ?? opts).getBoundingClientRect();
+    const right = document.querySelector('.option.right, .option.yours-right') as HTMLElement | null;
+    const target = all.height <= room ? all : ((isSideways() ? right : marked) ?? marked ?? opts).getBoundingClientRect();
     const delta = target.bottom - room;
     if (delta > 0) window.scrollBy({ top: delta, behavior: 'smooth' });
   });

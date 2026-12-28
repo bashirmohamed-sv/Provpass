@@ -15,7 +15,7 @@ import {
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, forExam, FUN_TITLE, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
+import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, forExam, FUN_TITLE, homeBubble, homeIntro, isFirstDay, MINIPROV, miniprovLeft, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
 import { mascot, mascotHead } from '../../game/art';
 import { dailyStarted, passItems } from '../../game/dailyFlow';
 import { examText } from '../../game/exam';
@@ -77,6 +77,13 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
 
       {bubble && <View style={{ marginBottom: space(4) }}><Guide mood="pekar" text={bubble} /></View>}
 
+      {isNew && player.miniprov && (
+        <Pressable onPress={onMiniprov} style={({ pressed }) => [st.orangeCard, { marginBottom: space(4), borderColor: p.accent, borderWidth: 2.5 }, pressed && { opacity: 0.85 }]} accessibilityRole="button">
+          <Text style={st.clockTitle}>{MINIPROV.title}</Text>
+          <Text style={{ fontSize: 15, color: p.muted }}>{miniprovLeft(player.miniprov.deadline, now)}</Text>
+          <Text style={st.progressOpenText}>{MINIPROV.resume}</Text>
+        </Pressable>
+      )}
       {isNew && (
         <View style={st.trial}>
           <Pic picture={mascot('glad')} width={112} decorative />

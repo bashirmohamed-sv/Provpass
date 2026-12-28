@@ -22,6 +22,7 @@ import {
   FUN_LEAD,
   FUN_TITLE,
   MINIPROV,
+  miniprovLeft,
   miniprovLength,
   missesText,
   homeBubble,
@@ -104,6 +105,11 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
 
       {bubble && <Guide mood="pekar" hop>{bubble}</Guide>}
 
+      {isNew && player.miniprov && (
+        <button className="free-card main open-exam" onClick={onMiniprov} data-testid="open-miniprov">
+          <b>{MINIPROV.title}</b><span>{miniprovLeft(player.miniprov.deadline, now)}</span><em>{MINIPROV.resume}</em>
+        </button>
+      )}
       {isNew && (
         <section className="trial" data-testid="trial-card">
           <Pic picture={{ ...mascot('glad'), label: '' }} width={150} className="trial-pic" />
@@ -226,7 +232,7 @@ export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov 
         {!only && (
           <button className="free-card" onClick={onMiniprov} data-testid="open-miniprov">
             <b>{MINIPROV.title}</b>
-            <span>{open ? `Du har ett påbörjat prov. ${Math.max(0, Math.ceil((open.deadline - now) / 60000))} minuter kvar.` : `${miniprovLength(MINIPROV_COUNT, MINIPROV_MINUTES)}. Facit när du har lämnat in.${best ? ` Bäst hittills: ${best.correct} av ${best.total}.` : ''}`}</span>
+            <span>{open ? miniprovLeft(open.deadline, now) : `${miniprovLength(MINIPROV_COUNT, MINIPROV_MINUTES)}. Facit när du har lämnat in.${best ? ` Bäst hittills: ${best.correct} av ${best.total}.` : ''}`}</span>
             <em>{open ? MINIPROV.resume : MINIPROV.button}</em>
           </button>
         )}

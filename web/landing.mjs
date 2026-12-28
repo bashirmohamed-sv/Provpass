@@ -69,7 +69,8 @@ export const SITE_CSS = `
 .site-foot p{margin:0;max-width:42em}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .site-foot a{color:var(--accent-text);font-weight:700;display:inline-block;padding:4px 0}
-@media(max-width:560px){.site-nav{gap:0 18px}.site-nav .wide{display:none}}
+@media(max-width:560px){.site-head .wrap{gap:0 8px}.site-nav{gap:0 14px}.site-nav .wide{display:none}.site-nav a{font-size:.9375rem}.site-brand{font-size:1.125rem;gap:8px}}
+@media(max-width:384px){.site-brand{font-size:0;gap:0}}
 `;
 
 export const SITE_HEADER = `<header class="site-head"><div class="wrap">
@@ -77,7 +78,7 @@ export const SITE_HEADER = `<header class="site-head"><div class="wrap">
   <nav class="site-nav" aria-label="Huvudmeny">
     <a href="spela.html#dagens">Dagens pass</a>
     <a href="spela.html#trana">Träna</a>
-    <a class="wide" href="spela.html#miniprov">Miniprov</a>
+    <a href="spela.html#miniprov">Miniprov</a>
     <a class="wide" href="hogskoleprovet">Högskoleprovet</a>
   </nav>
 </div></header>`;

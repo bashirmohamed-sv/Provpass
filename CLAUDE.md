@@ -40,6 +40,8 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 - **Använd aldrig uppgifter eller texter från riktiga högskoleprov** eller annat upphovsrättsskyddat material. Skriv egna.
 - Varje uppgift ska ha exakt ett rätt svar. Matematik och logik ska kontrolleras av kod i generatorn, inte bara skrivas för hand.
 - Textuppgifter (ORD, MEK, LÄS, ELF) skrivs i `scripts/*-source.ts`. Läs igenom varje distraktor: kan den försvaras som rätt svar? Byt i så fall.
+- **Rätt svar får inte gå att gissa på längden.** I ORD ska rätt svar vara längst ungefär lika ofta som slumpen (testas). Blanda enkla ord och fraser bland de felaktiga svaren. Kortas ett rätt svar läggs den fulla betydelsen i `FULL_MEANING` i `scripts/ord-source.ts`.
+- **Förklaringen ska lära ut något**, inte bara upprepa svaret: en exempelmening, ett ursprung, en fälla eller en uträkning.
 - Data i diagram är påhittad och märks "Fiktiva data".
 - **Nytt innehåll får aldrig ändra gamla dagspussel.** Ge nya uppgifter, texter och diagram `since` = dagen efter i dag (YYYY-MM-DD), och lägg dem sist i källfilen så att gamla id:n inte flyttas. `npm run content` stoppar om ett gammalt pussel ändras.
 

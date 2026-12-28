@@ -6,15 +6,45 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 **PAUS sedan 28 december 2026.** Resten av planen byggs tillsammans med ägaren i chatten, i ordningen nedan. Bygg ingenting av punkterna förrän den här raden är borttagen. Nattagenten: kör `npm run check`, rätta bara om något är rött, ändra inget annat och avsluta med en mening om att utvecklingen är pausad.
 
-Nya ordningen: Klyftan som guide (klart), sedan konton och databas, HP-sidan och påminnelser, därefter utmaningar. **Konton, databas, kostnader och allt som skickar uppgifter från spelarens enhet kräver ägarens godkännande** och en ny integritetssida först. Utmaningarna nedan skrevs innan konton fanns i planen: när de byggs ska servern kontrollera svaren, men gästspel utan konto ska fortsätta fungera.
+Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "Första spelresan: analys och förslag", fliken Byggplan. Regeln är: **bättre frågor före fler funktioner.** Allt som kostar pengar, skapar konton eller skickar uppgifter från spelarens enhet kräver ägarens godkännande och en ny integritetssida först.
 
-- **Utmana en vän (steg 3, del 1).** Ny sida "Utmaningar" i webben och appen, nåbar från menyn och från resultatet av dagens pass. Spelaren svarar på fem ord, skriver sitt förnamn och får en länk. Länken innehåller allt (ordens id, antal rätt och namnet), så ingen server behövs: `spela.html#utmaning=…`. Vännen får samma fem ord, utan klocka, och ser utmanarens resultat först efteråt, med Klyftan i läget `oj`. Vännen kan skicka tillbaka sitt resultat med en ny länk. Namnet i länken är text från en främling: högst 20 tecken, bara bokstäver, mellanslag och bindestreck, och det får aldrig tolkas som kod. En trasig länk visar startsidan. Efteråt: "Du missade två ord. Vill du lära dig dem på en minut?" Orden väljs med svårighet 2–4 och utan att röra dagens pass. Speltest: skapa, öppna i ny webbläsare, spela, svara tillbaka, trasig länk.
-- **Klyftigast i familjen (steg 3, del 2).** Två till sex spelare på en telefon. Skriv namnen, sedan fem ord var med samma svårighet men olika ord. Mellan varven: "Ge telefonen till Ali", så att ingen ser svaren. Sist en prispall. Vid lika delas platsen. Räknas inte i nivåer, apelsin eller dagar i rad. Namnen sparas bara på enheten.
-- **Prispallen som bild (steg 3, del 3).** Prispallen och utmaningens resultat går att dela som en bild (1080 × 1350 px) med Klyftan, namnen, "Vem är klyftigast hemma hos er?" och adressen. Ritas i webbläsaren, laddas aldrig upp.
-- **Föräldrar mot barn: orden (steg 5, del 1).** Skriv 50 ord som unga använder nu och 50 som mest äldre känner till, i en egen källfil, med fyra fel alternativ och en förklaring. Inga svordomar, inget nedsättande, inget sexuellt och inget om droger. Orden får inte användas i dagens pass eller i träningen. Visa dem **inte** i spelet: ägaren ska läsa igenom dem först. Lägg en rad under "Frågor till ägaren" om var de finns.
+### Steg 1: innan anmälan öppnar den 7 januari
 
-### Senare: appbutikerna (steg 6, vänta på ägaren)
+- **Ordförklaringar som lär ut.** 434 av 556 upprepar bara svaret. Ge varje ord en exempelmening, ett ursprung eller en fälla i kommentarsfältet i `scripts/ord-source.ts`, ungefär 100 ord per körning med de lättaste först. Lägg ett test som räknar hur många som återstår och aldrig får öka.
+- **Uträkning i Räcker informationen?** Förklaringarna säger svaret men inte hur man ser det. Låt mallarna i `scripts/gen-nog.ts` skriva ut räkningen, till exempel "100 − 66 = 34 kr".
+- **Enklare startsida.** Ett stort nästa steg (planens steg, dagens pass eller fortsätt öva). Missar, miniprov och de åtta delarna ligger under "Mer träning". Färre mått samtidigt: dagsmålet och nivån syns, resten finns i Din utveckling. Webb och app.
+- **Klyftan reagerar på svaret.** En kort rörelse och ett ansikte vid rätt och fel, aldrig skuld. Av vid "minska rörelse".
+- **Småfel på spelsidan.** Egen fliktitel och rubrik per skärm, beskrivning för sökmotorer, reserverad plats så att sidan inte hoppar när den laddas (0,21 i dag, mål under 0,1), och träning som finns kvar efter omladdning.
 
+### Steg 2: januari, det som gör Klyftig till en riktig tjänst (väntar på ägarens beslut)
+
+- **Flytt från GitHub Pages till Cloudflare**, med en testsida före skarpt läge och larm när sidan ligger nere.
+- **Konton och databas.** Mejlkod och Google, gästspel fungerar som förut, framstegen följer med in i kontot. Ta bort konto och hämta uppgifter med ett tryck. Åldersgräns 13 år.
+- **Anonym räkning** av besök, start, avslutade pass och återkomst.
+- **Påminnelser via mejl**, med svar från hej@klyftig.app.
+
+### Steg 3: februari, provets nivå
+
+- **Svårare frågor.** Mål: minst 25 % med svårighet 4–5 i varje del (i dag 2 av 108 i LÄS, 3 av 108 i ELF och 1 av 198 i MEK).
+- **Längre texter.** LÄS och ELF med 400–1 200 ord, som på provet. MEK med tre luckor och längre meningar.
+- **Figurer** i Matteproblem och Jämför storlekar, ritade av kod.
+- **DTK med flera diagram** som ska vägas ihop i samma fråga.
+- **Provpass i full längd:** 40 frågor på 55 minuter, ett verbalt och ett kvantitativt.
+- **Uppmätt svårighet:** när räkningen finns, justera svårigheten efter hur många som svarar rätt.
+
+### Steg 4: mars, sprid
+
+- **Utmana en vän.** Ny sida "Utmaningar" i webben och appen, nåbar från menyn och från resultatet av dagens pass. Spelaren svarar på fem ord, skriver sitt förnamn och får en länk. Länken innehåller allt (ordens id, antal rätt och namnet), så ingen server behövs: `spela.html#utmaning=…`. Vännen får samma fem ord, utan klocka, och ser utmanarens resultat först efteråt, med Klyftan i läget `oj`. Vännen kan skicka tillbaka sitt resultat med en ny länk. Namnet i länken är text från en främling: högst 20 tecken, bara bokstäver, mellanslag och bindestreck, och det får aldrig tolkas som kod. En trasig länk visar startsidan. Efteråt: "Du missade två ord. Vill du lära dig dem på en minut?" Orden väljs med svårighet 2–4 och utan att röra dagens pass. Speltest: skapa, öppna i ny webbläsare, spela, svara tillbaka, trasig länk.
+
+### Steg 5: efter provet den 10 april
+
+- **Klyftigast i familjen.** Två till sex spelare på en telefon. Skriv namnen, sedan fem ord var med samma svårighet men olika ord. Mellan varven: "Ge telefonen till Ali", så att ingen ser svaren. Sist en prispall. Vid lika delas platsen. Räknas inte i nivåer, apelsin eller dagar i rad. Namnen sparas bara på enheten.
+- **Prispallen som bild.** Prispallen och utmaningens resultat går att dela som en bild (1080 × 1350 px) med Klyftan, namnen, "Vem är klyftigast hemma hos er?" och adressen. Ritas i webbläsaren, laddas aldrig upp.
+- **Föräldrar mot barn: orden.** Skriv 50 ord som unga använder nu och 50 som mest äldre känner till, i en egen källfil, med fyra fel alternativ och en förklaring. Inga svordomar, inget nedsättande, inget sexuellt och inget om droger. Orden får inte användas i dagens pass eller i träningen. Visa dem **inte** i spelet: ägaren ska läsa igenom dem först. Lägg en rad under "Frågor till ägaren" om var de finns.
+
+### Därefter: appbutikerna (väntar på ägaren)
+
+- **Prova appen på en riktig iPhone och Android** innan något annat görs här. Uppdatera paketen med kända säkerhetsbrister (`npm audit`).
 - **Bred bild för Google Play.** 1024 × 500 px. Rita den i kod med Klyftan ur `src/game/art.ts`, namnet och löftet, utan små texter. Spara i `assets/` och testa storleken i `game.test.ts`.
 - **Notiser från telefonen** och samma utmaningar i appen som på webben.
 
@@ -34,6 +64,7 @@ Nya ordningen: Klyftan som guide (klart), sedan konton och databas, HP-sidan och
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Rättat efter granskningen (28 december 2026): ordsvarens längd (test i `game.test.ts`), fem NOG-frågor, påbörjat miniprov på startsidan och i mobilmenyn, förklaringen bredvid svaren på liggande telefon.
 - Nytt mörkt läge i plommonlila för webb och app (28 december 2026), se "Mörkt läge" i `docs/DESIGN.md`.
 - Två ingångar (28 december 2026): förstasidan för alla och `hogskoleprovet.html` för provet, planen (`src/game/plan.ts`, `web/plan.tsx`, `src/native/screens/PlanScreen.tsx`) och rundturen. `player.goal` styrs nu av planen.
 - Öva så länge du vill (28 december 2026): blandade frågor utan slut, missar, miniprov på tid och genomgång efter varje pass, i webb och app. Tidigare pass är borttaget (`archive` i gamla sparningar ignoreras).

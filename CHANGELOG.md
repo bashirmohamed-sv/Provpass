@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 28 december 2026 – Rättat efter granskningen
+
+- **Ordfrågorna går inte längre att gissa på längden.** Rätt svar var längst i 59 % av orden, nu i 13 %. Den fulla betydelsen står i förklaringen.
+- **Fem frågor om jackor på rea** är förtydligade: det är två likadana jackor.
+- **Ett påbörjat miniprov** syns alltid på startsidan, även för den som är helt ny. Miniprov finns nu också i menyn på mobilen.
+- **Liggande telefon:** förklaringen ligger bredvid svaren, så att det rätta svaret syns.
+- **Testa:** träna Ordförståelse och försök gissa på längden. Vrid sedan telefonen och svara på en fråga.
+
 ## 28 december 2026 – Finare mörkt läge
 
 - Det mörka läget är omgjort: djupt plommonlila i stället för brunt, lysande orange knappar och mjukare kort. Det ljusa läget är som förut.

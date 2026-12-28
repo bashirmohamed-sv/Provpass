@@ -4,8 +4,8 @@
     "delprov": "ORD",
     "word": "flegmatisk",
     "options": [
-      "trög och oberörd",
-      "hetlevrad",
+      "oberörd",
+      "hetlevrad och häftig",
       "sjuklig",
       "glömsk",
       "listig"
@@ -42,7 +42,7 @@
     "options": [
       "reflekterande",
       "tveksam",
-      "omtänksam",
+      "omtänksam mot andra",
       "långsam",
       "pratsam"
     ],
@@ -94,9 +94,9 @@
     "delprov": "ORD",
     "word": "prekär",
     "options": [
-      "osäker och svår",
+      "osäker",
       "noggrann",
-      "förhastad",
+      "förhastad och slarvig",
       "föregående",
       "ovanlig"
     ],
@@ -112,8 +112,8 @@
     "delprov": "ORD",
     "word": "eufemism",
     "options": [
-      "förskönande omskrivning",
-      "överdrift",
+      "omskrivning",
+      "kraftig överdrift för effekt",
       "lyckokänsla",
       "motsägelse",
       "upprepning"
@@ -151,7 +151,7 @@
       "kortfattad",
       "slarvig",
       "sorgsen",
-      "rättslig",
+      "rättsligt giltig",
       "vänlig"
     ],
     "answer": 0,
@@ -167,10 +167,10 @@
     "word": "idog",
     "options": [
       "flitig",
-      "modig",
+      "modig i strid",
       "glad",
       "stolt",
-      "enkel"
+      "enkel att förstå"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -184,9 +184,9 @@
     "delprov": "ORD",
     "word": "pragmatisk",
     "options": [
-      "praktiskt inriktad",
+      "praktisk",
       "principfast",
-      "tillbakadragen",
+      "tillbakadragen och blyg",
       "högtidlig",
       "självgod"
     ],
@@ -202,10 +202,10 @@
     "delprov": "ORD",
     "word": "sporadisk",
     "options": [
-      "enstaka och oregelbunden",
+      "enstaka",
       "sportslig",
       "sprudlande",
-      "sparsmakad",
+      "sparsmakad och återhållsam",
       "samtidig"
     ],
     "answer": 0,
@@ -220,11 +220,11 @@
     "delprov": "ORD",
     "word": "vedertagen",
     "options": [
-      "allmänt accepterad",
+      "accepterad",
       "omstridd",
-      "föråldrad",
+      "föråldrad och bortglömd",
       "nyskapad",
-      "motvillig"
+      "motvillig till en början"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -277,8 +277,8 @@
       "avsäga sig tronen",
       "avskaffa",
       "abonnera",
-      "ansöka",
-      "avleda"
+      "ansöka om en ny tjänst",
+      "avleda någons tankar"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -313,7 +313,7 @@
       "demonstrativ",
       "tvivelaktig",
       "motvillig",
-      "beskedlig",
+      "beskedlig och snäll",
       "utförlig"
     ],
     "answer": 0,
@@ -368,7 +368,7 @@
       "genial",
       "medfödd",
       "festlig",
-      "ömsesidig"
+      "ömsesidigt beroende"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -400,10 +400,10 @@
     "delprov": "ORD",
     "word": "mondän",
     "options": [
-      "elegant och världslig",
+      "världslig",
       "vardaglig",
       "månatlig",
-      "präktig",
+      "präktig och lite tråkig",
       "bortglömd"
     ],
     "answer": 0,
@@ -419,10 +419,10 @@
     "word": "apati",
     "options": [
       "likgiltighet",
-      "medkänsla",
+      "medkänsla med andra",
       "motvilja",
       "ängslan",
-      "förtjusning"
+      "förtjusning i musik"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -457,7 +457,7 @@
       "böjd för",
       "rörlig",
       "ovillig",
-      "kunnig",
+      "kunnig inom",
       "trött på"
     ],
     "answer": 0,
@@ -472,7 +472,7 @@
     "delprov": "ORD",
     "word": "skrupulös",
     "options": [
-      "noggrann och samvetsgrann",
+      "samvetsgrann",
       "skrupelfri",
       "skrovlig",
       "misstänksam",
@@ -511,8 +511,8 @@
       "som aldrig misslyckas",
       "oförfalskad",
       "oförtjänt",
-      "oförutsägbar",
-      "ofarlig"
+      "som inte går att förutsäga",
+      "ofarlig för små barn"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -545,9 +545,9 @@
     "word": "lättsinnig",
     "options": [
       "obetänksam",
-      "lättrörd",
+      "lättrörd till tårar",
       "smidig",
-      "lättsövd",
+      "som sover lätt",
       "blyg"
     ],
     "answer": 0,
@@ -582,7 +582,7 @@
     "options": [
       "omfattande",
       "intensiv",
-      "dyrbar",
+      "dyrbar och sällsynt",
       "flyktig",
       "utvändig"
     ],
@@ -602,7 +602,7 @@
       "tillfällig",
       "synlig",
       "välkänd",
-      "avgörande"
+      "helt avgörande"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -616,7 +616,7 @@
     "delprov": "ORD",
     "word": "sparsmakad",
     "options": [
-      "återhållsam och stilren",
+      "återhållsam",
       "snål",
       "smaklös",
       "svårsmält",
@@ -653,7 +653,7 @@
     "word": "ivrare",
     "options": [
       "förespråkare",
-      "motståndare",
+      "envis motståndare",
       "iakttagare",
       "uppfinnare",
       "åskådare"
@@ -672,9 +672,9 @@
     "options": [
       "person som ständigt klagar",
       "ordningsman",
-      "frågvis person",
+      "person som ställer många frågor",
       "lustigkurre",
-      "slösare"
+      "slösare som ofta lånar pengar"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -690,8 +690,8 @@
     "options": [
       "orubbligt övertygad",
       "läkande",
-      "tveksam",
-      "nyfiken",
+      "tveksam inför nya förslag",
+      "nyfiken på andras åsikter",
       "fundersam"
     ],
     "answer": 0,
@@ -708,8 +708,8 @@
     "options": [
       "orealistisk",
       "uråldrig",
-      "utesluten",
-      "lantlig",
+      "utesluten ur gruppen",
+      "lantlig och lugn",
       "tydlig"
     ],
     "answer": 0,
@@ -727,7 +727,7 @@
       "ofullständig",
       "bräcklig",
       "doftrik",
-      "kortvarig",
+      "kortvarig och flyktig",
       "överdriven"
     ],
     "answer": 0,
@@ -763,7 +763,7 @@
       "obekymrad",
       "ovetande",
       "nervös",
-      "skicklig",
+      "mycket skicklig",
       "tafatt"
     ],
     "answer": 0,
@@ -797,9 +797,9 @@
     "word": "kohesion",
     "options": [
       "sammanhållning",
-      "uppdelning",
+      "uppdelning i mindre delar",
       "tvång",
-      "sammanfattning",
+      "kort sammanfattning",
       "kännedom"
     ],
     "answer": 0,
@@ -815,9 +815,9 @@
     "word": "deficit",
     "options": [
       "underskott",
-      "överskott",
+      "överskott av varor",
       "avgift",
-      "utfall",
+      "slutligt utfall",
       "kvitto"
     ],
     "answer": 0,
@@ -832,7 +832,7 @@
     "delprov": "ORD",
     "word": "epistel",
     "options": [
-      "långt brev",
+      "brev",
       "berättelse",
       "apostel",
       "inskription",
@@ -904,9 +904,9 @@
     "delprov": "ORD",
     "word": "harang",
     "options": [
-      "lång utläggning",
+      "utläggning",
       "uppvisning",
-      "gräl",
+      "högljutt gräl mellan två",
       "sammanträde",
       "kryddblandning"
     ],
@@ -922,11 +922,11 @@
     "delprov": "ORD",
     "word": "kompendium",
     "options": [
-      "sammanfattande lärobok",
+      "lärobok",
       "kompanjon",
       "kompensation",
       "komplimang",
-      "kontrakt"
+      "skriftligt kontrakt mellan två parter"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -944,7 +944,7 @@
       "uppskov",
       "förvirring",
       "förmedling",
-      "förväntan"
+      "förväntan på något"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -1012,10 +1012,10 @@
     "delprov": "ORD",
     "word": "frenetisk",
     "options": [
-      "vild och ivrig",
+      "vild",
       "frisk",
       "fruktansvärd",
-      "fridfull",
+      "fridfull och stilla",
       "främmande"
     ],
     "answer": 0,
@@ -1066,10 +1066,10 @@
     "delprov": "ORD",
     "word": "indolent",
     "options": [
-      "lat och slö",
+      "lat",
       "oförskämd",
       "ivrig",
-      "oskyldig",
+      "oskyldigt anklagad",
       "tafatt"
     ],
     "answer": 0,
@@ -1102,10 +1102,10 @@
     "delprov": "ORD",
     "word": "karg",
     "options": [
-      "mager och ofruktbar",
+      "ofruktbar",
       "stolt",
-      "lummig",
-      "högljudd",
+      "lummig och grönskande",
+      "högljudd och stökig",
       "vild"
     ],
     "answer": 0,
@@ -1123,7 +1123,7 @@
       "trappas upp",
       "avta",
       "fly",
-      "förklara",
+      "förklara noggrant",
       "förvandla"
     ],
     "answer": 0,
@@ -1140,7 +1140,7 @@
     "options": [
       "överseende",
       "likgiltig",
-      "inbillsk",
+      "inbillsk och mallig",
       "upprörd",
       "utförlig"
     ],
@@ -1156,7 +1156,7 @@
     "delprov": "ORD",
     "word": "inadekvat",
     "options": [
-      "otillräcklig eller olämplig",
+      "otillräcklig",
       "ointressant",
       "oavsiktlig",
       "ofrivillig",
@@ -1266,8 +1266,8 @@
     "options": [
       "klangfull",
       "sömnig",
-      "sorglig",
-      "solig",
+      "sorglig att lyssna på",
+      "solig och varm",
       "mjuk"
     ],
     "answer": 0,
@@ -1282,10 +1282,10 @@
     "delprov": "ORD",
     "word": "pompös",
     "options": [
-      "överdrivet högtidlig",
+      "högtidlig",
       "blomstrande",
       "spontan",
-      "ödmjuk",
+      "ödmjuk och tillbakadragen",
       "pratsam"
     ],
     "answer": 0,
@@ -1301,9 +1301,9 @@
     "word": "eklektisk",
     "options": [
       "sammansatt av olika källor",
-      "elektrisk",
+      "elektrisk och batteridriven",
       "elegant",
-      "energisk",
+      "energisk och full av nya idéer",
       "enstaka"
     ],
     "answer": 0,
@@ -1336,11 +1336,11 @@
     "delprov": "ORD",
     "word": "sävlig",
     "options": [
-      "långsam och trög",
-      "säker",
+      "långsam",
+      "säker på sin sak",
       "söt",
       "skör",
-      "skicklig"
+      "skicklig med händerna"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -1354,9 +1354,9 @@
     "delprov": "ORD",
     "word": "förfäkta",
     "options": [
-      "hävda och försvara",
+      "försvara",
       "förneka",
-      "förfalska",
+      "förfalska en handling",
       "förvånas",
       "förvirra"
     ],
@@ -1372,9 +1372,9 @@
     "delprov": "ORD",
     "word": "tvehågsen",
     "options": [
-      "tveksam och kluven",
+      "kluven",
       "tvåspråkig",
-      "tvärsäker",
+      "tvärsäker på sin sak",
       "tvärvigg",
       "tvättäkta"
     ],
@@ -1408,10 +1408,10 @@
     "delprov": "ORD",
     "word": "vederhäftig",
     "options": [
-      "pålitlig och saklig",
+      "pålitlig",
       "vederstygglig",
       "motsträvig",
-      "välbärgad",
+      "välbärgad och inflytelserik",
       "vältalig"
     ],
     "answer": 0,
@@ -1430,7 +1430,7 @@
       "motvilja",
       "ånger",
       "längtan",
-      "beröm"
+      "beröm inför andra"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -1446,7 +1446,7 @@
     "options": [
       "gynnande av släktingar",
       "närsynthet",
-      "nyhetsbevakning",
+      "ständig bevakning av nyheter",
       "självförakt",
       "tillbedjan"
     ],
@@ -1462,11 +1462,11 @@
     "delprov": "ORD",
     "word": "rigid",
     "options": [
-      "stel och oböjlig",
+      "oböjlig",
       "rikhaltig",
       "rörlig",
       "rimlig",
-      "riskfylld"
+      "riskfylld och farlig"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -1517,8 +1517,8 @@
     "word": "tautologi",
     "options": [
       "onödig upprepning med andra ord",
-      "motsägelse",
-      "tankeexperiment",
+      "motsägelse mellan två påståenden",
+      "experiment som bara görs i tanken",
       "tvetydighet",
       "hypotes"
     ],
@@ -1535,9 +1535,9 @@
     "word": "inkognito",
     "options": [
       "under antaget namn",
-      "i stor hast",
+      "i stor hast och brådska",
       "ovetande",
-      "bortrest",
+      "bortrest på obestämd tid",
       "i förväg"
     ],
     "answer": 0,
@@ -1570,9 +1570,9 @@
     "delprov": "ORD",
     "word": "lapidarisk",
     "options": [
-      "kort och kärnfull",
+      "kärnfull",
       "stenhård",
-      "lättsinnig",
+      "lättsinnig och slarvig",
       "lappad",
       "lugn"
     ],
@@ -1588,8 +1588,8 @@
     "delprov": "ORD",
     "word": "maliciös",
     "options": [
-      "elak och skadeglad",
-      "storslagen",
+      "skadeglad",
+      "storslagen och praktfull",
       "sjuklig",
       "ovårdad",
       "malplacerad"
@@ -1607,10 +1607,10 @@
     "word": "bisarr",
     "options": [
       "besynnerlig",
-      "tvåfaldig",
+      "tvåfaldig världsmästare",
       "bitter",
       "bister",
-      "bekymrad"
+      "bekymrad över något"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -1642,7 +1642,7 @@
     "delprov": "ORD",
     "word": "empiri",
     "options": [
-      "erfarenhet och iakttagelse",
+      "erfarenhet",
       "kejsardöme",
       "teori",
       "inlevelse",
@@ -1660,9 +1660,9 @@
     "delprov": "ORD",
     "word": "idiosynkrasi",
     "options": [
-      "personlig egenhet",
+      "egenhet",
       "dumhet",
-      "samtidighet",
+      "samtidighet i tid och rum",
       "sjukdomsbild",
       "självständighet"
     ],
@@ -1678,7 +1678,7 @@
     "delprov": "ORD",
     "word": "suverän",
     "options": [
-      "överlägsen och självständig",
+      "överlägsen",
       "servil",
       "sympatisk",
       "sällsynt",
@@ -1696,9 +1696,9 @@
     "delprov": "ORD",
     "word": "tafatt",
     "options": [
-      "klumpig och osäker",
+      "klumpig",
       "tagen",
-      "tankfull",
+      "tankfull och eftertänksam",
       "trotsig",
       "tålig"
     ],
@@ -1714,9 +1714,9 @@
     "delprov": "ORD",
     "word": "subtil",
     "options": [
-      "fin och svårfångad",
+      "svårfångad",
       "underordnad",
-      "plötslig",
+      "plötslig och oväntad",
       "grov",
       "stillsam"
     ],
@@ -1736,7 +1736,7 @@
       "dygdig",
       "virvlande",
       "mångsidig",
-      "värdefull"
+      "värdefull och dyr"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -1752,7 +1752,7 @@
     "options": [
       "eftertryck",
       "inlevelse",
-      "utsläpp",
+      "utsläpp av gas",
       "utbildning",
       "mildhet"
     ],
@@ -1770,7 +1770,7 @@
     "options": [
       "lättsåld",
       "läkande",
-      "nyfiken",
+      "nyfiken på allt",
       "kort",
       "ordinär"
     ],
@@ -1786,10 +1786,10 @@
     "delprov": "ORD",
     "word": "diffus",
     "options": [
-      "oklar och obestämd",
+      "oklar",
       "olik",
       "svårsmält",
-      "ilsken",
+      "ilsken och högljudd",
       "ihålig"
     ],
     "answer": 0,
@@ -1825,7 +1825,7 @@
       "berättigad",
       "beordrad",
       "befriad",
-      "betrodd",
+      "betrodd av många",
       "bekymrad"
     ],
     "answer": 0,
@@ -1842,8 +1842,8 @@
     "options": [
       "eget initiativ",
       "bevakning",
-      "välvilja",
-      "tillåtelse",
+      "välvilja mot andra",
+      "tillåtelse från chefen",
       "rörelse"
     ],
     "answer": 0,
@@ -1862,7 +1862,7 @@
       "befria",
       "leverera",
       "överdriva",
-      "utse"
+      "utse en ledare"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -1876,9 +1876,9 @@
     "delprov": "ORD",
     "word": "entusiast",
     "options": [
-      "hängiven anhängare",
+      "anhängare",
       "nybörjare",
-      "tvivlare",
+      "tvivlare som ifrågasätter allt",
       "ensamvarg",
       "inbrottstjuv"
     ],
@@ -1896,8 +1896,8 @@
     "options": [
       "blomstrande",
       "flytande",
-      "fladdrande",
-      "flörtig",
+      "fladdrande i vinden",
+      "flörtig och charmig",
       "fruktlös"
     ],
     "answer": 0,
@@ -1931,10 +1931,10 @@
     "word": "gestikulera",
     "options": [
       "göra gester",
-      "gäspa",
+      "gäspa av trötthet",
       "gissa",
       "ge efter",
-      "gratulera"
+      "gratulera någon"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -2058,7 +2058,7 @@
     "options": [
       "breddgrad",
       "längdgrad",
-      "höjd",
+      "höjd över havet",
       "värme",
       "slapphet"
     ],
@@ -2094,7 +2094,7 @@
     "options": [
       "styre efter förtjänst",
       "folkstyre",
-      "penningvälde",
+      "styre av de rikaste i landet",
       "kvinnostyre",
       "prästvälde"
     ],
@@ -2112,7 +2112,7 @@
     "options": [
       "oräkneligt antal",
       "myrstack",
-      "drömbild",
+      "drömbild eller synvilla",
       "mysterium",
       "liten mängd"
     ],
@@ -2146,7 +2146,7 @@
     "delprov": "ORD",
     "word": "paradigm",
     "options": [
-      "grundläggande tankemönster",
+      "tankemönster",
       "paradis",
       "paradox",
       "motsats",
@@ -2164,10 +2164,10 @@
     "delprov": "ORD",
     "word": "patos",
     "options": [
-      "känslomässig glöd",
+      "glöd",
       "sjukdom",
       "stig",
-      "fadersgestalt",
+      "fadersgestalt i en familj",
       "ironi"
     ],
     "answer": 0,
@@ -2200,8 +2200,8 @@
     "delprov": "ORD",
     "word": "polemik",
     "options": [
-      "skarp debatt",
-      "maktutövning",
+      "debatt",
+      "olaglig maktutövning",
       "mångfald",
       "fasthet",
       "beundran"
@@ -2257,8 +2257,8 @@
       "återställa",
       "rekrytera",
       "bebygga",
-      "avskeda",
-      "förebygga"
+      "avskeda från jobbet",
+      "förebygga olyckor i hemmet"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -2291,9 +2291,9 @@
     "word": "retorisk",
     "options": [
       "som rör vältalighet",
-      "tillbakablickande",
+      "som blickar tillbaka i tiden",
       "retfull",
-      "återhållsam",
+      "återhållsam med pengar",
       "rättslig"
     ],
     "answer": 0,
@@ -2308,7 +2308,7 @@
     "delprov": "ORD",
     "word": "sarkasm",
     "options": [
-      "bitande hån",
+      "hån",
       "självömkan",
       "förtjusning",
       "kroppslighet",
@@ -2344,10 +2344,10 @@
     "delprov": "ORD",
     "word": "solidarisk",
     "options": [
-      "lojal och samhörig",
+      "lojal",
       "stabil",
       "ensam",
-      "solig",
+      "solig och varm i sinnet",
       "skuldfri"
     ],
     "answer": 0,
@@ -2362,9 +2362,9 @@
     "delprov": "ORD",
     "word": "stringent",
     "options": [
-      "stramt logisk",
+      "logisk",
       "ostrukturerad",
-      "vacklande",
+      "vacklande och osäker",
       "skrämmande",
       "stinkande"
     ],
@@ -2382,8 +2382,8 @@
     "options": [
       "oberörd inför motgångar",
       "stursk",
-      "styrd",
-      "slarvig",
+      "styrd av sina starka känslor",
+      "slarvig med viktiga papper",
       "storvuxen"
     ],
     "answer": 0,
@@ -2434,11 +2434,11 @@
     "delprov": "ORD",
     "word": "trivial",
     "options": [
-      "alldaglig och obetydlig",
+      "alldaglig",
       "tredelad",
       "trevlig",
       "tröttsam",
-      "svårlöst"
+      "svårlöst även för experter"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -2488,11 +2488,11 @@
     "delprov": "ORD",
     "word": "vurm",
     "options": [
-      "svärmisk förkärlek",
+      "förkärlek",
       "mask",
       "värme",
       "vrede",
-      "förakt"
+      "förakt för andra människor"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -2510,7 +2510,7 @@
       "höjdskräck",
       "ljuskänslighet",
       "gästfrihet",
-      "spindelskräck"
+      "skräck för spindlar och insekter"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -2542,8 +2542,8 @@
     "delprov": "ORD",
     "word": "ömsint",
     "options": [
-      "kärleksfull och varsam",
-      "ömtålig",
+      "kärleksfull",
+      "ömtålig och lätt att skada",
       "ömsesidig",
       "självisk",
       "ängslig"
@@ -2561,10 +2561,10 @@
     "word": "abstinens",
     "options": [
       "avhållsamhet",
-      "frånvaro",
+      "frånvaro från arbetet",
       "abstraktion",
       "missbruk",
-      "överflöd"
+      "överflöd av mat"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -2615,9 +2615,9 @@
     "word": "apokryfisk",
     "options": [
       "av tvivelaktig äkthet",
-      "profetisk",
+      "profetisk om framtida händelser",
       "dödlig",
-      "avlägsen",
+      "avlägsen och svår att nå",
       "helig"
     ],
     "answer": 0,
@@ -2634,8 +2634,8 @@
     "options": [
       "ålderdomlig",
       "välvd",
-      "härskande",
-      "ängslig",
+      "härskande med våld",
+      "ängslig inför natten",
       "upphöjd"
     ],
     "answer": 0,
@@ -2653,7 +2653,7 @@
       "införliva",
       "simulera",
       "avsätta",
-      "avslöja",
+      "avslöja en bluff",
       "betvivla"
     ],
     "answer": 0,
@@ -2670,7 +2670,7 @@
     "options": [
       "arbetsrum för konstnär",
       "vinkällare",
-      "festsal",
+      "festsal för stora bjudningar",
       "sjukstuga",
       "sångkör"
     ],
@@ -2722,8 +2722,8 @@
     "delprov": "ORD",
     "word": "depraverad",
     "options": [
-      "moraliskt fördärvad",
-      "berövad",
+      "fördärvad",
+      "berövad sina tillgångar",
       "deprimerad",
       "avskild",
       "upphetsad"
@@ -2868,9 +2868,9 @@
     "options": [
       "medelpunkt",
       "ytterkant",
-      "slutpunkt",
+      "slutpunkt för en resa",
       "vändpunkt",
-      "mellanrum"
+      "tomt mellanrum"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -2885,8 +2885,8 @@
     "word": "erratisk",
     "options": [
       "oberäknelig",
-      "felaktig",
-      "erotisk",
+      "felaktig i alla delar",
+      "erotiskt laddad",
       "irriterad",
       "envis"
     ],
@@ -2902,10 +2902,10 @@
     "delprov": "ORD",
     "word": "euforisk",
     "options": [
-      "extatiskt lycklig",
+      "lycklig",
       "europeisk",
       "förvirrad",
-      "eftertänksam",
+      "eftertänksam och tyst",
       "uppgiven"
     ],
     "answer": 0,
@@ -2938,9 +2938,9 @@
     "delprov": "ORD",
     "word": "excentrisk",
     "options": [
-      "egendomlig och originell",
+      "egendomlig",
       "utåtriktad",
-      "självupptagen",
+      "självupptagen och mycket fåfäng",
       "utmärkt",
       "extrem"
     ],
@@ -2993,9 +2993,9 @@
     "word": "farsartad",
     "options": [
       "löjeväckande",
-      "fasansfull",
+      "fasansfull och grym",
       "faderlig",
-      "fartfylld",
+      "fartfylld och spännande",
       "fadd"
     ],
     "answer": 0,
@@ -3031,7 +3031,7 @@
       "som rör länsväsendet",
       "fientlig",
       "fjädrande",
-      "ofruktbar",
+      "ofruktbar och uttorkad",
       "folklig"
     ],
     "answer": 0,
@@ -3047,7 +3047,7 @@
     "word": "fiktiv",
     "options": [
       "påhittad",
-      "faktisk",
+      "faktisk och sann",
       "firad",
       "fixerad",
       "flitig"
@@ -3082,9 +3082,9 @@
     "delprov": "ORD",
     "word": "flagrant",
     "options": [
-      "uppenbar och skamlös",
+      "skamlös",
       "doftande",
-      "fladdrande",
+      "fladdrande i den starka vinden",
       "försiktig",
       "förlåtlig"
     ],
@@ -3100,11 +3100,11 @@
     "delprov": "ORD",
     "word": "fluktuera",
     "options": [
-      "svänga och variera",
+      "variera",
       "fly",
       "flamma",
       "frysa",
-      "fullborda"
+      "fullborda ett långt arbete"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -3137,8 +3137,8 @@
     "word": "frekvens",
     "options": [
       "hur ofta något sker",
-      "ljudstyrka",
-      "farhåga",
+      "ljudstyrka i ett litet rum",
+      "farhåga inför framtiden",
       "fristående",
       "främmande"
     ],
@@ -3154,10 +3154,10 @@
     "delprov": "ORD",
     "word": "galant",
     "options": [
-      "artig och uppmärksam",
+      "artig",
       "galen",
       "gnällig",
-      "gemen",
+      "gemen mot sina medmänniskor",
       "girig"
     ],
     "answer": 0,
@@ -3211,8 +3211,8 @@
       "storslagen",
       "gräslig",
       "grov",
-      "gripande",
-      "gråtfärdig"
+      "gripande för publiken",
+      "nära till gråt"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -3352,10 +3352,10 @@
     "delprov": "ORD",
     "word": "impulsiv",
     "options": [
-      "oöverlagd och spontan",
+      "spontan",
       "imponerande",
       "försiktig",
-      "ihärdig",
+      "ihärdig och uthållig i arbetet",
       "impopulär"
     ],
     "answer": 0,
@@ -3370,10 +3370,10 @@
     "delprov": "ORD",
     "word": "inert",
     "options": [
-      "overksam och trög",
+      "trög",
       "inre",
       "invändig",
-      "uthållig",
+      "uthållig under lång tid",
       "inåtvänd"
     ],
     "answer": 0,
@@ -3388,9 +3388,9 @@
     "delprov": "ORD",
     "word": "infam",
     "options": [
-      "nedrig och skändlig",
+      "skändlig",
       "berömd",
-      "barnslig",
+      "barnslig och omogen för åldern",
       "oändlig",
       "okunnig"
     ],
@@ -3445,7 +3445,7 @@
       "en grupps särskilda språk",
       "drickskärl",
       "pratsamhet",
-      "hemlängtan",
+      "hemlängtan under en lång resa",
       "prisnedsättning"
     ],
     "answer": 0,
@@ -3480,9 +3480,9 @@
     "options": [
       "normgivande",
       "militär",
-      "högljudd",
+      "högljudd och bråkig",
       "avvikande",
-      "förbjuden"
+      "förbjuden i lag"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -3518,7 +3518,7 @@
       "klen person",
       "kleptoman",
       "kännetecken",
-      "minnessten"
+      "minnessten över en död"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -3535,7 +3535,7 @@
       "sammanbrott",
       "samarbete",
       "sammanträde",
-      "insamling",
+      "insamling av pengar",
       "uppsving"
     ],
     "answer": 0,
@@ -3550,11 +3550,11 @@
     "delprov": "ORD",
     "word": "kompetent",
     "options": [
-      "kunnig och duglig",
+      "duglig",
       "konkurrerande",
       "kompakt",
       "komplett",
-      "kompatibel"
+      "kompatibel med annan utrustning"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -3572,7 +3572,7 @@
       "bekräftelse",
       "förvirring",
       "förtroende",
-      "förhandling"
+      "förhandling i lugn och ro"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -3622,10 +3622,10 @@
     "delprov": "ORD",
     "word": "korrumperad",
     "options": [
-      "mutad och fördärvad",
+      "mutad",
       "rättad",
       "sammanblandad",
-      "korrekt",
+      "korrekt in i minsta detalj",
       "sprucken"
     ],
     "answer": 0,
@@ -3642,9 +3642,9 @@
     "options": [
       "världsmedborgare",
       "skönhetsexpert",
-      "lokalpatriot",
+      "patriot som älskar sin hembygd",
       "stjärntydare",
-      "sjöfarare"
+      "sjöfarare med lång erfarenhet"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -3695,9 +3695,9 @@
     "delprov": "ORD",
     "word": "befängd",
     "options": [
-      "orimlig och tokig",
+      "orimlig",
       "befriad",
-      "befäst",
+      "befäst med murar och vallar",
       "bekymrad",
       "beskedlig"
     ],
@@ -3773,8 +3773,8 @@
     "options": [
       "som tror sig veta bäst",
       "förnuftig",
-      "förnäm",
-      "förvirrad",
+      "förnäm och rik sedan födseln",
+      "förvirrad och disträ hela tiden",
       "tystlåten"
     ],
     "answer": 0,
@@ -3790,7 +3790,7 @@
     "delprov": "ORD",
     "word": "förtegen",
     "options": [
-      "tystlåten och hemlighetsfull",
+      "hemlighetsfull",
       "förtjust",
       "framfusig",
       "förtvivlad",
@@ -3847,7 +3847,7 @@
     "delprov": "ORD",
     "word": "omständlig",
     "options": [
-      "långrandig och invecklad",
+      "långrandig",
       "okomplicerad",
       "omedelbar",
       "ombytlig",
@@ -3866,9 +3866,9 @@
     "delprov": "ORD",
     "word": "påtaglig",
     "options": [
-      "tydlig och märkbar",
+      "märkbar",
       "påträngande",
-      "tillfällig",
+      "tillfällig och snart över",
       "osynlig",
       "påkostad"
     ],
@@ -3904,7 +3904,7 @@
     "delprov": "ORD",
     "word": "slentrian",
     "options": [
-      "tanklös rutin",
+      "rutin",
       "slösaktighet",
       "slingrig väg",
       "slumpmässighet",
@@ -3944,8 +3944,8 @@
     "options": [
       "bekymmerslös",
       "sorgsen",
-      "glömsk",
-      "hänsynslös",
+      "glömsk av gammal vana",
+      "hänsynslös mot andra",
       "ängslig"
     ],
     "answer": 0,
@@ -3961,10 +3961,10 @@
     "delprov": "ORD",
     "word": "tillmötesgående",
     "options": [
-      "välvilligt hjälpsam",
+      "hjälpsam",
       "tillgjord",
       "tillfällig",
-      "tillbakadragen",
+      "tillbakadragen och folkskygg",
       "motvillig"
     ],
     "answer": 0,
@@ -4018,10 +4018,10 @@
     "delprov": "ORD",
     "word": "vresig",
     "options": [
-      "sur och tvär",
+      "tvär",
       "vrickad",
       "listig",
-      "vaksam",
+      "vaksam och misstänksam",
       "vänlig"
     ],
     "answer": 0,
@@ -4056,10 +4056,10 @@
     "delprov": "ORD",
     "word": "aningslös",
     "options": [
-      "ovetande och naiv",
+      "ovetande",
       "andfådd",
       "ängslig",
-      "slarvig",
+      "slarvig med sina saker",
       "nyfiken"
     ],
     "answer": 0,
@@ -4077,7 +4077,7 @@
     "options": [
       "oundviklig",
       "oåtkomlig",
-      "oförlåtlig",
+      "omöjlig att förlåta",
       "ofarlig",
       "onödig"
     ],
@@ -4115,8 +4115,8 @@
     "options": [
       "uppfinningsrik",
       "sinnlig",
-      "förmögen",
-      "lättretlig",
+      "förmögen genom arv",
+      "lättretlig och arg",
       "sorgsen"
     ],
     "answer": 0,
@@ -4173,7 +4173,7 @@
       "detaljerad",
       "utförd",
       "kortfattad",
-      "utåtriktad",
+      "utåtriktad och glad",
       "ovanlig"
     ],
     "answer": 0,
@@ -4189,7 +4189,7 @@
     "delprov": "ORD",
     "word": "vidlyftig",
     "options": [
-      "utsvävande och omfattande",
+      "utsvävande",
       "fördomsfri",
       "luftig",
       "lyftande",
@@ -4246,11 +4246,11 @@
     "delprov": "ORD",
     "word": "abrupt",
     "options": [
-      "tvär och plötslig",
+      "plötslig",
       "absurd",
       "avrundad",
       "avsiktlig",
-      "utdragen"
+      "utdragen under lång tid"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -4306,8 +4306,8 @@
       "känsla av främlingskap",
       "samhörighet",
       "förtjusning",
-      "upproriskhet",
-      "anpassning"
+      "upproriskhet mot sina föräldrar",
+      "anpassning till en ny grupp"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -4324,9 +4324,9 @@
     "options": [
       "strävan att nå långt",
       "utryckningsfordon",
-      "tvekan",
+      "tvekan inför ett viktigt beslut",
       "ilska",
-      "tillfredsställelse"
+      "tillfredsställelse över det man har"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -4345,7 +4345,7 @@
       "kärlekslös",
       "högmoralisk",
       "förälskad",
-      "okunnig"
+      "okunnig om det mesta i världen"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -4379,9 +4379,9 @@
     "delprov": "ORD",
     "word": "austär",
     "options": [
-      "sträng och enkel",
+      "sträng",
       "australisk",
-      "överdådig",
+      "överdådig och dyrbar",
       "osäker",
       "utsökt"
     ],
@@ -4417,9 +4417,9 @@
     "delprov": "ORD",
     "word": "banal",
     "options": [
-      "platt och utsliten",
+      "utsliten",
       "farlig",
-      "banbrytande",
+      "banbrytande och modern",
       "kortfattad",
       "oklar"
     ],
@@ -4478,7 +4478,7 @@
       "anfallsinriktad",
       "definitiv",
       "defekt",
-      "nedstämd"
+      "nedstämd och orkeslös"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -4494,9 +4494,9 @@
     "word": "degradera",
     "options": [
       "flytta ned i rang",
-      "befordra",
+      "befordra till en högre post",
       "gradera",
-      "dekorera",
+      "dekorera med blommor",
       "förbjuda"
     ],
     "answer": 0,
@@ -4514,8 +4514,8 @@
     "options": [
       "officiellt förneka",
       "bli glömsk",
-      "bekräfta",
-      "demonstrera",
+      "bekräfta inför publik",
+      "demonstrera på gatorna",
       "utse"
     ],
     "answer": 0,
@@ -4531,9 +4531,9 @@
     "delprov": "ORD",
     "word": "distingerad",
     "options": [
-      "förnäm och värdig",
+      "förnäm",
       "tydlig",
-      "förvirrad",
+      "förvirrad och vilsen",
       "uppdelad",
       "enkel"
     ],
@@ -4551,10 +4551,10 @@
     "word": "ekvivalent",
     "options": [
       "likvärdig",
-      "likgiltig",
+      "helt likgiltig",
       "jämvikt",
       "ojämn",
-      "tvetydig"
+      "tvetydig i sak"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -4592,7 +4592,7 @@
       "energi",
       "likgiltighet",
       "självkänsla",
-      "misstro"
+      "misstro mot främlingar"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -4607,11 +4607,11 @@
     "delprov": "ORD",
     "word": "enfaldig",
     "options": [
-      "dum och naiv",
+      "naiv",
       "ensam",
       "mångfaldig",
       "envis",
-      "enhällig"
+      "enhällig i beslutet"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -4628,7 +4628,7 @@
     "options": [
       "avsked från en tjänst",
       "utnämning",
-      "ledighet",
+      "ledighet under en hel sommar",
       "ursäkt",
       "ensamhet"
     ],
@@ -4645,11 +4645,11 @@
     "delprov": "ORD",
     "word": "enträgen",
     "options": [
-      "envist påstridig",
+      "påstridig",
       "entonig",
       "enhällig",
       "motvillig",
-      "avvaktande"
+      "avvaktande och försiktig"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -4665,10 +4665,10 @@
     "word": "exorbitant",
     "options": [
       "orimligt hög",
-      "exotisk",
+      "exotisk och färgstark",
       "försumbar",
       "ordinär",
-      "explosiv"
+      "explosiv och farlig"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -4684,10 +4684,10 @@
     "word": "explicit",
     "options": [
       "uttrycklig",
-      "outtalad",
+      "outtalad men självklar",
       "explosiv",
       "utländsk",
-      "ungefärlig"
+      "bara ungefärlig"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -4705,8 +4705,8 @@
       "underförstådd",
       "uttrycklig",
       "inblandad",
-      "invecklad",
-      "ofullständig"
+      "invecklad och svår",
+      "ofullständig i början"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -4721,10 +4721,10 @@
     "delprov": "ORD",
     "word": "fanatisk",
     "options": [
-      "blint hängiven",
+      "hängiven",
       "fantastisk",
       "likgiltig",
-      "tveksam",
+      "tveksam till det mesta",
       "fattig"
     ],
     "answer": 0,
@@ -4741,7 +4741,7 @@
     "word": "flexibel",
     "options": [
       "anpassningsbar",
-      "oböjlig",
+      "oböjlig och envis",
       "flyktig",
       "flitig",
       "flagrant"
@@ -4759,9 +4759,9 @@
     "delprov": "ORD",
     "word": "formell",
     "options": [
-      "strikt korrekt och stel",
+      "korrekt",
       "formbar",
-      "avslappnad",
+      "avslappnad och lättsam till sättet",
       "formlös",
       "flummig"
     ],
@@ -4778,8 +4778,8 @@
     "delprov": "ORD",
     "word": "frivol",
     "options": [
-      "lättsinnig och ytlig",
-      "frivillig",
+      "lättsinnig",
+      "frivillig och oavlönad",
       "fruktbar",
       "from",
       "fridfull"
@@ -4816,9 +4816,9 @@
     "delprov": "ORD",
     "word": "förtrolig",
     "options": [
-      "intim och personlig",
+      "personlig",
       "förtroendevald",
-      "förtjust",
+      "förtjust över en present",
       "förtretad",
       "förlorad"
     ],
@@ -4854,10 +4854,10 @@
     "delprov": "ORD",
     "word": "hermetisk",
     "options": [
-      "helt lufttät",
+      "lufttät",
       "helig",
       "öppen",
-      "magnetisk",
+      "magnetiskt laddad",
       "fuktig"
     ],
     "answer": 0,
@@ -4933,7 +4933,7 @@
       "oåterkallelig",
       "omvänd",
       "irriterande",
-      "återkommande",
+      "återkommande varje år",
       "ojämn"
     ],
     "answer": 0,
@@ -4949,8 +4949,8 @@
     "delprov": "ORD",
     "word": "kapabel",
     "options": [
-      "duglig och förmögen",
-      "hjälplös",
+      "duglig",
+      "hjälplös utan andras stöd",
       "ovillig",
       "kapitalstark",
       "kantig"
@@ -4968,10 +4968,10 @@
     "delprov": "ORD",
     "word": "kaotisk",
     "options": [
-      "fullständigt oordnad",
+      "oordnad",
       "kantig",
       "lugn",
-      "kristallklar",
+      "kristallklar och genomskinlig",
       "kollektiv"
     ],
     "answer": 0,
@@ -5101,9 +5101,9 @@
     "delprov": "ORD",
     "word": "kurios",
     "options": [
-      "egendomlig och lustig",
+      "egendomlig",
       "nyfiken",
-      "botande",
+      "botande mot vissa sjukdomar",
       "karg",
       "kunnig"
     ],
@@ -5120,11 +5120,11 @@
     "delprov": "ORD",
     "word": "legitim",
     "options": [
-      "berättigad och laglig",
+      "laglig",
       "legendarisk",
       "olaglig",
       "lättsam",
-      "lekfull"
+      "lekfull och full av upptåg"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -5161,7 +5161,7 @@
       "praktfull",
       "magnetisk",
       "mager",
-      "förstorad",
+      "starkt förstorad",
       "medioker"
     ],
     "answer": 0,
@@ -5179,9 +5179,9 @@
     "options": [
       "medelmåttig",
       "medicinsk",
-      "framstående",
+      "framstående och känd",
       "medgörlig",
-      "minimal"
+      "minimal i förhållande till andra"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -5215,10 +5215,10 @@
     "delprov": "ORD",
     "word": "metodisk",
     "options": [
-      "planmässig och ordnad",
+      "planmässig",
       "medicinsk",
       "melodisk",
-      "slumpmässig",
+      "slumpmässig från dag till dag",
       "metaforisk"
     ],
     "answer": 0,
@@ -5272,9 +5272,9 @@
     "delprov": "ORD",
     "word": "morbid",
     "options": [
-      "sjukligt dyster",
+      "dyster",
       "mogen",
-      "morgonpigg",
+      "morgonpigg och glad",
       "förbittrad",
       "mild"
     ],
@@ -5310,7 +5310,7 @@
     "delprov": "ORD",
     "word": "nyckfull",
     "options": [
-      "ombytlig och oberäknelig",
+      "oberäknelig",
       "nyfiken",
       "nyttig",
       "nykter",
@@ -5350,8 +5350,8 @@
     "options": [
       "olycksbådande",
       "ofarlig",
-      "omtyckt",
-      "gigantisk",
+      "omtyckt av alla",
+      "gigantisk i jämförelse",
       "oskyldig"
     ],
     "answer": 0,
@@ -5405,10 +5405,10 @@
     "delprov": "ORD",
     "word": "paradox",
     "options": [
-      "skenbar motsägelse",
+      "motsägelse",
       "paradis",
       "självklarhet",
-      "förklaring",
+      "förklaring i flera steg",
       "högtidsdag"
     ],
     "answer": 0,
@@ -5427,8 +5427,8 @@
       "som inte agerar själv",
       "passande",
       "aktiv",
-      "passionerad",
-      "pålitlig"
+      "passionerad i allt den gör",
+      "pålitlig även i svåra lägen"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -5500,11 +5500,11 @@
     "delprov": "ORD",
     "word": "prominent",
     "options": [
-      "framträdande och välkänd",
+      "framträdande",
       "promenerande",
       "obetydlig",
       "profetisk",
-      "provisorisk"
+      "provisorisk och snabbt ihopsatt"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -5557,9 +5557,9 @@
     "delprov": "ORD",
     "word": "sentimental",
     "options": [
-      "överdrivet känslosam",
+      "känslosam",
       "saklig",
-      "sentida",
+      "sentida och ganska modern",
       "centrerad",
       "sansad"
     ],
@@ -5576,11 +5576,11 @@
     "delprov": "ORD",
     "word": "sofistikerad",
     "options": [
-      "förfinad och avancerad",
+      "avancerad",
       "enkel",
       "sorgsen",
       "soffliggande",
-      "sorglös"
+      "sorglös och utan bekymmer"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -5597,7 +5597,7 @@
     "options": [
       "grundad på antaganden",
       "spektakulär",
-      "säker",
+      "säker och noga undersökt",
       "speglande",
       "spännande"
     ],
@@ -5633,9 +5633,9 @@
     "delprov": "ORD",
     "word": "sympatisk",
     "options": [
-      "trevlig och tilltalande",
+      "trevlig",
       "symbolisk",
-      "motbjudande",
+      "motbjudande för de flesta",
       "symmetrisk",
       "sjuklig"
     ],
@@ -5652,7 +5652,7 @@
     "delprov": "ORD",
     "word": "taktfull",
     "options": [
-      "hänsynsfull och finkänslig",
+      "finkänslig",
       "i jämn takt",
       "taktisk",
       "framfusig",
@@ -5672,7 +5672,7 @@
     "word": "tolerant",
     "options": [
       "fördragsam",
-      "trångsynt",
+      "trångsynt och dömande",
       "tolkande",
       "tonande",
       "tröttsam"
@@ -5691,9 +5691,9 @@
     "word": "trivsam",
     "options": [
       "hemtrevlig",
-      "trist",
+      "trist och enformig",
       "trivial",
-      "trängd",
+      "trängd i ett hörn",
       "trilsk"
     ],
     "answer": 0,
@@ -5710,10 +5710,10 @@
     "word": "vanvett",
     "options": [
       "galenskap",
-      "vanmakt",
+      "vanmakt inför döden",
       "vetskap",
       "vana",
-      "vankelmod"
+      "vankelmod och tvekan"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -5748,10 +5748,10 @@
     "word": "vidsynt",
     "options": [
       "fördomsfri",
-      "närsynt",
+      "närsynt på ena ögat",
       "vidrig",
       "vild",
-      "vaksam"
+      "vaksam mot faror"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -5770,7 +5770,7 @@
       "högfärdig",
       "ömtålig",
       "ödslig",
-      "ödesdiger"
+      "ödesdiger för många"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -5785,8 +5785,8 @@
     "delprov": "ORD",
     "word": "överdådig",
     "options": [
-      "slösande praktfull",
-      "anspråkslös",
+      "praktfull",
+      "anspråkslös och enkel",
       "överraskande",
       "övergiven",
       "överlagd"
@@ -5804,9 +5804,9 @@
     "delprov": "ORD",
     "word": "absurd",
     "options": [
-      "orimlig och meningslös",
+      "orimlig",
       "abstrakt",
-      "förnuftig",
+      "förnuftig och väl genomtänkt",
       "avlägsen",
       "fullständig"
     ],
@@ -5825,7 +5825,7 @@
     "options": [
       "ökning av hastigheten",
       "inbromsning",
-      "godkännande",
+      "godkännande av ett förslag",
       "tillträde",
       "bokföring"
     ],
@@ -5846,7 +5846,7 @@
       "ackompanjera",
       "sprida ut",
       "anpassa",
-      "beräkna"
+      "beräkna på nytt"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -5862,9 +5862,9 @@
     "word": "adoptera",
     "options": [
       "ta upp som sitt eget",
-      "anpassa",
+      "anpassa efter andras behov",
       "beundra",
-      "förkasta",
+      "förkasta efter lång tvekan",
       "adressera"
     ],
     "answer": 0,
@@ -5880,7 +5880,7 @@
     "delprov": "ORD",
     "word": "aggressiv",
     "options": [
-      "angripande och fientlig",
+      "fientlig",
       "aktiv",
       "fridsam",
       "ängslig",
@@ -5899,8 +5899,8 @@
     "delprov": "ORD",
     "word": "akut",
     "options": [
-      "plötslig och brådskande",
-      "långvarig",
+      "brådskande",
+      "långvarig men ganska lindrig",
       "skarpsinnig",
       "noggrann",
       "akustisk"
@@ -5960,7 +5960,7 @@
       "akut sjuk",
       "stillasittande",
       "ambitiös",
-      "avvaktande"
+      "avvaktande och tyst"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -6015,8 +6015,8 @@
     "options": [
       "högdragen",
       "ödmjuk",
-      "aromatisk",
-      "arg",
+      "aromatiskt doftande",
+      "arg på hela världen",
       "ängslig"
     ],
     "answer": 0,
@@ -6034,9 +6034,9 @@
     "options": [
       "uttala tydligt",
       "mumla",
-      "tillverka",
+      "tillverka för hand",
       "ordna",
-      "anklaga"
+      "anklaga utan bevis"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6051,8 +6051,8 @@
     "delprov": "ORD",
     "word": "asketisk",
     "options": [
-      "försakande och enkel",
-      "överdådig",
+      "försakande",
+      "överdådig i mat och dryck",
       "estetisk",
       "ängslig",
       "askgrå"
@@ -6093,7 +6093,7 @@
       "avvakta",
       "värdera",
       "framkalla",
-      "avsluta"
+      "avsluta i förtid"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6129,7 +6129,7 @@
     "options": [
       "förtjusande",
       "motbjudande",
-      "chockerande",
+      "chockerande ful",
       "slarvig",
       "blyg"
     ],
@@ -6147,7 +6147,7 @@
     "word": "debut",
     "options": [
       "första framträdande",
-      "sista föreställning",
+      "sista föreställning för säsongen",
       "skuld",
       "debatt",
       "motgång"
@@ -6188,7 +6188,7 @@
       "hoppfull",
       "avskild",
       "separat",
-      "bortskämd"
+      "bortskämd som barn"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6204,10 +6204,10 @@
     "word": "diagnos",
     "options": [
       "fastställande av sjukdom",
-      "behandling",
+      "behandling av en svår sjukdom",
       "tvärsnitt",
       "diagram",
-      "utskrivning"
+      "utskrivning från ett sjukhus"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6222,9 +6222,9 @@
     "delprov": "ORD",
     "word": "diplomatisk",
     "options": [
-      "taktfull och smidig",
+      "smidig",
       "utbildad",
-      "klumpig",
+      "klumpig och lätt att såra",
       "rättfram",
       "dramatisk"
     ],
@@ -6241,7 +6241,7 @@
     "delprov": "ORD",
     "word": "disciplin",
     "options": [
-      "ordning och självbehärskning",
+      "ordning",
       "oordning",
       "lärjunge",
       "diskussion",
@@ -6261,8 +6261,8 @@
     "word": "diskvalificera",
     "options": [
       "utesluta från tävling",
-      "godkänna",
-      "kvalificera sig",
+      "godkänna efter en kontroll",
+      "kvalificera sig till finalen",
       "diskutera",
       "utnämna"
     ],
@@ -6279,7 +6279,7 @@
     "delprov": "ORD",
     "word": "dynamisk",
     "options": [
-      "kraftfull och föränderlig",
+      "kraftfull",
       "stillastående",
       "dimmig",
       "dyster",
@@ -6300,9 +6300,9 @@
     "options": [
       "avlägsna helt",
       "tillföra",
-      "belysa",
+      "belysa från alla håll",
       "välja ut",
-      "förklara"
+      "förklara i detalj"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6393,11 +6393,11 @@
     "delprov": "ORD",
     "word": "etablera",
     "options": [
-      "grunda och upprätta",
+      "grunda",
       "avveckla",
       "förvåna",
       "etikettera",
-      "utvärdera"
+      "utvärdera efter en tid"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6470,7 +6470,7 @@
     "word": "extrovert",
     "options": [
       "utåtriktad",
-      "inåtvänd",
+      "inåtvänd och blyg",
       "extrem",
       "utländsk",
       "överdriven"
@@ -6488,11 +6488,11 @@
     "delprov": "ORD",
     "word": "fascinera",
     "options": [
-      "fängsla och tjusa",
+      "fängsla",
       "tråka ut",
       "förfära",
       "fasa",
-      "fastställa"
+      "fastställa en gång för alla"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6511,7 +6511,7 @@
       "succé",
       "fest",
       "flaska",
-      "avsked"
+      "avsked från jobbet"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6526,7 +6526,7 @@
     "delprov": "ORD",
     "word": "finess",
     "options": [
-      "förfining och skicklighet",
+      "förfining",
       "slut",
       "grovhet",
       "finansiering",
@@ -6545,7 +6545,7 @@
     "delprov": "ORD",
     "word": "fobi",
     "options": [
-      "sjuklig rädsla",
+      "rädsla",
       "stark förkärlek",
       "förkylning",
       "svaghet",
@@ -6583,9 +6583,9 @@
     "delprov": "ORD",
     "word": "frustrerad",
     "options": [
-      "uppgiven och irriterad",
+      "irriterad",
       "förvånad",
-      "nöjd",
+      "nöjd med det mesta i livet",
       "frusen",
       "fruktsam"
     ],
@@ -6603,8 +6603,8 @@
     "word": "förakt",
     "options": [
       "ringaktning",
-      "beundran",
-      "fruktan",
+      "beundran på avstånd",
+      "fruktan för mörkret",
       "förtvivlan",
       "förbud"
     ],
@@ -6643,8 +6643,8 @@
       "som inte varar",
       "evig",
       "förgiftad",
-      "framkomlig",
-      "förlåtande"
+      "framkomlig även på vintern",
+      "förlåtande mot alla"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6659,7 +6659,7 @@
     "delprov": "ORD",
     "word": "förhastad",
     "options": [
-      "alltför snabb och obetänksam",
+      "obetänksam",
       "försenad",
       "genomtänkt",
       "förhatlig",
@@ -6679,10 +6679,10 @@
     "word": "försonlig",
     "options": [
       "benägen att förlåta",
-      "långsint",
+      "långsint och hämndlysten",
       "förbluffad",
       "försiktig",
-      "förtjust"
+      "förtjust i sötsaker"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6697,11 +6697,11 @@
     "delprov": "ORD",
     "word": "gemytlig",
     "options": [
-      "trivsam och godmodig",
+      "godmodig",
       "gemensam",
       "surmulen",
       "genomtänkt",
-      "gammalmodig"
+      "gammalmodig i klädseln"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -6717,7 +6717,7 @@
     "word": "glorifiera",
     "options": [
       "förhärliga",
-      "förringa",
+      "förringa värdet av",
       "förklara",
       "gnälla",
       "glömma"
@@ -6735,7 +6735,7 @@
     "delprov": "ORD",
     "word": "grotesk",
     "options": [
-      "förvrängd och motbjudande",
+      "förvrängd",
       "storslagen",
       "grottlik",
       "tacksam",
@@ -6756,7 +6756,7 @@
     "options": [
       "hjältemodig",
       "feg",
-      "hetsig",
+      "hetsig i debatter",
       "herrelös",
       "hednisk"
     ],
@@ -6795,7 +6795,7 @@
       "skenhelighet",
       "uppriktighet",
       "hysteri",
-      "hälsning",
+      "hälsning på avstånd",
       "hån"
     ],
     "answer": 0,
@@ -6813,9 +6813,9 @@
     "options": [
       "inbillning",
       "insikt",
-      "antydan",
+      "antydan om något mer",
       "belysning",
-      "besvikelse"
+      "besvikelse i kärlek"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6833,8 +6833,8 @@
       "göra starkt intryck",
       "påtvinga",
       "importera",
-      "ifrågasätta",
-      "förolämpa"
+      "ifrågasätta en gammal sanning",
+      "förolämpa inför andra"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -6849,11 +6849,11 @@
     "delprov": "ORD",
     "word": "inflation",
     "options": [
-      "allmän prisstegring",
+      "prisstegring",
       "prisfall",
       "infektion",
       "räntesänkning",
-      "arbetslöshet"
+      "arbetslöshet bland unga"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6868,11 +6868,11 @@
     "delprov": "ORD",
     "word": "inspektera",
     "options": [
-      "granska och kontrollera",
+      "granska",
       "inspirera",
       "förstöra",
       "förbjuda",
-      "installera"
+      "installera ny utrustning på plats"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -6889,8 +6889,8 @@
     "options": [
       "okränkbarhet",
       "intelligens",
-      "fientlighet",
-      "integration",
+      "fientlighet mot andra",
+      "integration i samhället",
       "ängslighet"
     ],
     "answer": 0,
@@ -6906,8 +6906,8 @@
     "delprov": "ORD",
     "word": "intensiv",
     "options": [
-      "stark och koncentrerad",
-      "avsiktlig",
+      "stark",
+      "avsiktlig men illa planerad",
       "svag",
       "intresserad",
       "invecklad"
@@ -6944,9 +6944,9 @@
     "delprov": "ORD",
     "word": "konkret",
     "options": [
-      "påtaglig och verklig",
+      "verklig",
       "abstrakt",
-      "betongliknande",
+      "byggd av sten och betong",
       "konkurrerande",
       "komplicerad"
     ],
@@ -7020,10 +7020,10 @@
     "delprov": "ORD",
     "word": "letargisk",
     "options": [
-      "slö och håglös",
+      "håglös",
       "livlig",
       "dödlig",
-      "lärorik",
+      "lärorik för många",
       "lagstiftande"
     ],
     "answer": 0,
@@ -7058,8 +7058,8 @@
     "delprov": "ORD",
     "word": "minutiös",
     "options": [
-      "ytterst noggrann",
-      "kortvarig",
+      "noggrann",
+      "kortvarig och flyktig",
       "mycket liten",
       "slarvig",
       "minnesgod"
@@ -7081,7 +7081,7 @@
       "nalkas",
       "förneka",
       "betona",
-      "skvallra"
+      "skvallra om"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -7096,9 +7096,9 @@
     "delprov": "ORD",
     "word": "obskyr",
     "options": [
-      "dunkel och okänd",
+      "okänd",
       "oanständig",
-      "välkänd",
+      "välkänd och omtyckt",
       "observant",
       "obekväm"
     ],
@@ -7118,7 +7118,7 @@
       "bästa möjliga",
       "optimistisk",
       "valfri",
-      "genomsnittlig",
+      "genomsnittlig för alla",
       "synlig"
     ],
     "answer": 0,
@@ -7172,9 +7172,9 @@
     "delprov": "ORD",
     "word": "provocera",
     "options": [
-      "utmana och reta",
+      "reta",
       "förse",
-      "blidka",
+      "blidka med presenter",
       "profetera",
       "producera"
     ],
@@ -7191,9 +7191,9 @@
     "delprov": "ORD",
     "word": "rekreation",
     "options": [
-      "vila och avkoppling",
+      "avkoppling",
       "nyskapelse",
-      "rekrytering",
+      "rekrytering av ny personal",
       "reklam",
       "arbete"
     ],
@@ -7232,7 +7232,7 @@
       "förstöra med avsikt",
       "sammanfoga",
       "smaksätta",
-      "sanera",
+      "smaksätta med olika kryddor",
       "stödja"
     ],
     "answer": 0,
@@ -7267,11 +7267,11 @@
     "delprov": "ORD",
     "word": "turbulent",
     "options": [
-      "stormig och orolig",
+      "orolig",
       "lugn",
       "turistisk",
       "tursam",
-      "tvärsäker"
+      "tvärsäker på sin sak"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -7305,8 +7305,8 @@
     "delprov": "ORD",
     "word": "översvallande",
     "options": [
-      "överdrivet hjärtlig",
-      "översvämmad",
+      "hjärtlig",
+      "översvämmad av vatten",
       "återhållsam",
       "överlägsen",
       "översiktlig"
@@ -7345,9 +7345,9 @@
     "options": [
       "bekräftande",
       "förnekande",
-      "känslosam",
+      "känslosam och ömtålig",
       "anknuten",
-      "tvekande"
+      "tvekande inför valet"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -7400,8 +7400,8 @@
     "delprov": "ORD",
     "word": "anemisk",
     "options": [
-      "blodfattig och kraftlös",
-      "livfull",
+      "blodfattig",
+      "livfull och full av energi",
       "fientlig",
       "vindstilla",
       "bedövad"
@@ -7478,7 +7478,7 @@
     "options": [
       "godtycklig",
       "välgrundad",
-      "medlande",
+      "medlande i en konflikt",
       "arbetsam",
       "tvingande"
     ],
@@ -7496,9 +7496,9 @@
     "word": "autonom",
     "options": [
       "självstyrande",
-      "beroende",
+      "beroende av andra",
       "automatisk",
-      "anonym",
+      "anonym på internet",
       "tillfällig"
     ],
     "answer": 0,
@@ -7515,10 +7515,10 @@
     "word": "bigott",
     "options": [
       "skenfromt religiös",
-      "fördomsfri",
+      "fördomsfri i umgänget med andra",
       "tvåspråkig",
       "högväxt",
-      "storsint"
+      "storsint mot sina fiender"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -7552,11 +7552,11 @@
     "delprov": "ORD",
     "word": "burlesk",
     "options": [
-      "grovt komisk",
+      "komisk",
       "högtidlig",
       "byråkratisk",
       "muskulös",
-      "lantlig"
+      "lantlig och enkel"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -7613,7 +7613,7 @@
       "tillbakagång",
       "sammanfattning",
       "övergrepp",
-      "fördjupning"
+      "fördjupning i ett svårt ämne"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -7630,7 +7630,7 @@
     "options": [
       "särbehandla orättvist",
       "avslöja",
-      "diskutera",
+      "diskutera inför en grupp",
       "behandla lika",
       "straffa"
     ],
@@ -7668,9 +7668,9 @@
     "options": [
       "självupptagen",
       "osjälvisk",
-      "excentrisk",
+      "excentrisk i sin klädsel",
       "centralstyrd",
-      "framgångsrik"
+      "framgångsrik tidigt"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -7686,9 +7686,9 @@
     "word": "efemär",
     "options": [
       "kortlivad",
-      "beständig",
+      "beständig över tid",
       "kvinnlig",
-      "episk",
+      "episk och storslagen",
       "ängslig"
     ],
     "answer": 0,
@@ -7708,7 +7708,7 @@
       "verklighetssinne",
       "tävlingslust",
       "eftergivenhet",
-      "självtillit"
+      "självtillit och mod"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -7723,10 +7723,10 @@
     "delprov": "ORD",
     "word": "extravagant",
     "options": [
-      "slösaktig och överdådig",
+      "överdådig",
       "sparsam",
       "extra stor",
-      "främmande",
+      "främmande och svår att förstå",
       "sjuklig"
     ],
     "answer": 0,
@@ -7761,7 +7761,7 @@
     "delprov": "ORD",
     "word": "formidabel",
     "options": [
-      "imponerande och kraftfull",
+      "imponerande",
       "formlös",
       "formell",
       "ynklig",
@@ -7799,8 +7799,8 @@
     "delprov": "ORD",
     "word": "förljugen",
     "options": [
-      "falsk och osann",
-      "uppriktig",
+      "osann",
+      "uppriktig och ärlig",
       "förlorad",
       "förlåten",
       "förlängd"
@@ -7837,9 +7837,9 @@
     "delprov": "ORD",
     "word": "gedigen",
     "options": [
-      "solid och grundlig",
+      "grundlig",
       "ytlig",
-      "gammaldags",
+      "gammaldags och dammig",
       "givmild",
       "genomskinlig"
     ],
@@ -7856,8 +7856,8 @@
     "delprov": "ORD",
     "word": "glättig",
     "options": [
-      "ytligt munter",
-      "allvarsam",
+      "munter",
+      "allvarsam och tyst",
       "glupsk",
       "grälsjuk",
       "gnidig"
@@ -7877,9 +7877,9 @@
     "options": [
       "fridfull tillvaro",
       "avgud",
-      "sysslolöshet",
+      "sysslolöshet under semestern",
       "oroligt läge",
-      "modetrend"
+      "modetrend bland ungdomar"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -7913,9 +7913,9 @@
     "delprov": "ORD",
     "word": "inkonsekvent",
     "options": [
-      "ologisk och ombytlig",
+      "ologisk",
       "följdriktig",
-      "betydelselös",
+      "betydelselös i längden",
       "oavsiktlig",
       "obekväm"
     ],
@@ -7954,7 +7954,7 @@
       "ofördragsam",
       "tålmodig",
       "oberörd",
-      "okunnig",
+      "okunnig om det mesta",
       "ofrivillig"
     ],
     "answer": 0,
@@ -8009,7 +8009,7 @@
     "word": "kapriciös",
     "options": [
       "nyckfull",
-      "stadig",
+      "stadig och lugn",
       "kapabel",
       "rymlig",
       "gripande"
@@ -8030,7 +8030,7 @@
       "höjdpunkt",
       "väderlek",
       "nedgång",
-      "inledning",
+      "långsam inledning",
       "stege"
     ],
     "answer": 0,
@@ -8047,10 +8047,10 @@
     "word": "koalition",
     "options": [
       "förbund mellan partier",
-      "kollision",
+      "kollision mellan två fordon",
       "opposition",
       "kolonisering",
-      "splittring"
+      "splittring inom ett parti"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -8179,9 +8179,9 @@
     "delprov": "ORD",
     "word": "makaber",
     "options": [
-      "kuslig och dödsbetonad",
+      "kuslig",
       "mager",
-      "skämtsam",
+      "skämtsam på ett vänligt sätt",
       "magnifik",
       "mäktig"
     ],
@@ -8200,8 +8200,8 @@
     "options": [
       "bildligt uttryck",
       "mätinstrument",
-      "överdrift",
-      "upprepning",
+      "överdrift för skämts skull",
+      "upprepning av ett ord",
       "omvandling"
     ],
     "answer": 0,
@@ -8256,10 +8256,10 @@
     "word": "neutral",
     "options": [
       "opartisk",
-      "nervös",
+      "nervös inför prov",
       "negativ",
       "partisk",
-      "ny"
+      "ny på jobbet"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -8278,7 +8278,7 @@
       "nyhet",
       "olägenhet",
       "motsats",
-      "nysning"
+      "plötslig nysning"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -8297,7 +8297,7 @@
       "saklig",
       "underordnad",
       "ämnesvis",
-      "avsiktlig"
+      "avsiktlig och planerad"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -8316,7 +8316,7 @@
       "tillmötesgående",
       "oförmögen",
       "omedveten",
-      "oåtkomlig"
+      "oåtkomlig bakom höga murar"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8372,7 +8372,7 @@
       "argumentera för",
       "behaga",
       "plantera",
-      "motsätta sig",
+      "motsätta sig förslaget",
       "plåstra om"
     ],
     "answer": 0,
@@ -8391,8 +8391,8 @@
       "mångfald av synsätt",
       "enhetskultur",
       "majoritetsstyre",
-      "plundring",
-      "sparsamhet"
+      "plundring av ett helt samhälle",
+      "sparsamhet med pengar"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -8426,7 +8426,7 @@
     "delprov": "ORD",
     "word": "pretentiös",
     "options": [
-      "anspråksfull och tillgjord",
+      "tillgjord",
       "anspråkslös",
       "förutseende",
       "fördomsfull",
@@ -8446,9 +8446,9 @@
     "word": "prioritera",
     "options": [
       "sätta i första hand",
-      "förbjuda",
+      "förbjuda med omedelbar verkan",
       "privatisera",
-      "skjuta upp",
+      "skjuta upp till en annan dag",
       "förklara"
     ],
     "answer": 0,
@@ -8484,9 +8484,9 @@
     "word": "radikal",
     "options": [
       "genomgripande",
-      "ytlig",
+      "ytlig och tillfällig",
       "strålande",
-      "rationell",
+      "rationell och kylig",
       "radiell"
     ],
     "answer": 0,
@@ -8506,7 +8506,7 @@
       "ransonerad",
       "känslostyrd",
       "nationell",
-      "rytmisk"
+      "rytmisk och taktfast"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -8563,7 +8563,7 @@
       "glömma",
       "reparera",
       "uppfinna",
-      "reagera"
+      "reagera snabbt"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -8673,7 +8673,7 @@
     "delprov": "ORD",
     "word": "rudimentär",
     "options": [
-      "outvecklad och grundläggande",
+      "outvecklad",
       "oförskämd",
       "utförlig",
       "rosa",
@@ -8694,7 +8694,7 @@
     "options": [
       "kritisk drift med något",
       "mättnad",
-      "lovsång",
+      "lovsång till en gud eller kung",
       "sorgespel",
       "trollkonst"
     ],
@@ -8714,8 +8714,8 @@
       "betydelsefull",
       "undertecknad",
       "obetydlig",
-      "smärtsam",
-      "synlig"
+      "smärtsam att minnas",
+      "synlig på långt håll"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8751,9 +8751,9 @@
     "options": [
       "skamstämpel",
       "trappsteg",
-      "stimulans",
+      "stimulans för hjärnan",
       "stöd",
-      "vägvisare"
+      "vägvisare i naturen"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8825,10 +8825,10 @@
     "delprov": "ORD",
     "word": "volatil",
     "options": [
-      "flyktig och instabil",
+      "instabil",
       "frivillig",
       "stabil",
-      "våldsam",
+      "våldsam och svår att stoppa",
       "voluminös"
     ],
     "answer": 0,
@@ -8865,9 +8865,9 @@
     "options": [
       "sträva efter",
       "avstå från",
-      "förutsäga",
+      "förutsäga resultatet",
       "avvisa",
-      "beundra"
+      "beundra på avstånd"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -8885,7 +8885,7 @@
       "ovänligt inställd",
       "avlägsen",
       "tillmötesgående",
-      "avundsjuk",
+      "avundsjuk på grannen",
       "trött"
     ],
     "answer": 0,
@@ -8901,10 +8901,10 @@
     "delprov": "ORD",
     "word": "bevekande",
     "options": [
-      "enträget vädjande",
+      "vädjande",
       "befallande",
       "övertygad",
-      "likgiltig",
+      "likgiltig för andras öden",
       "bevakande"
     ],
     "answer": 0,
@@ -8960,7 +8960,7 @@
     "options": [
       "folkuppviglare",
       "folkvald",
-      "lärare",
+      "lärare på landsbygden",
       "domare",
       "fredsmäklare"
     ],
@@ -8981,7 +8981,7 @@
       "uppbyggande",
       "slarvig",
       "detaljerad",
-      "distanserad"
+      "distanserad och kylig"
     ],
     "answer": 0,
     "difficulty": 1,
@@ -9000,7 +9000,7 @@
       "apparat",
       "avskrift",
       "avtal",
-      "skämt"
+      "dåligt skämt"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -9015,7 +9015,7 @@
     "delprov": "ORD",
     "word": "dilettant",
     "options": [
-      "ytlig amatör",
+      "amatör",
       "fackman",
       "konstkritiker",
       "diktator",
@@ -9056,7 +9056,7 @@
       "som gäller skönhet",
       "som gäller rätt och fel",
       "bedövande",
-      "sparsam",
+      "sparsam med orden",
       "bevarande"
     ],
     "answer": 0,
@@ -9113,7 +9113,7 @@
       "grupp inom ett parti",
       "förbund mellan partier",
       "frakt",
-      "motpart",
+      "motpart i en rättegång",
       "benbrott"
     ],
     "answer": 0,
@@ -9149,10 +9149,10 @@
     "word": "förlikning",
     "options": [
       "uppgörelse i godo",
-      "jämförelse",
+      "jämförelse mellan priser",
       "förlust",
       "förlovning",
-      "förolämpning"
+      "förolämpning mot en vän"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -9167,10 +9167,10 @@
     "delprov": "ORD",
     "word": "förstulen",
     "options": [
-      "hemlig och försiktig",
+      "hemlig",
       "stulen",
       "öppen",
-      "förstörd",
+      "förstörd av fukt och mögel",
       "förvirrad"
     ],
     "answer": 0,
@@ -9224,11 +9224,11 @@
     "delprov": "ORD",
     "word": "gratifikation",
     "options": [
-      "extra belöning",
+      "belöning",
       "tacksamhet",
       "avgift",
       "gratulation",
-      "fri entré"
+      "fri entré till museer"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -9244,7 +9244,7 @@
     "word": "humanitär",
     "options": [
       "människovänlig",
-      "humoristisk",
+      "humoristisk och rolig",
       "militär",
       "självisk",
       "vetenskaplig"
@@ -9283,7 +9283,7 @@
     "options": [
       "icke-materiell",
       "oviktig",
-      "omogen",
+      "omogen för sin ålder",
       "oändlig",
       "oumbärlig"
     ],
@@ -9300,10 +9300,10 @@
     "delprov": "ORD",
     "word": "indignerad",
     "options": [
-      "upprörd och kränkt",
+      "upprörd",
       "likgiltig",
       "infödd",
-      "omedveten",
+      "omedveten om problemet",
       "förtjust"
     ],
     "answer": 0,
@@ -9340,9 +9340,9 @@
     "options": [
       "envist hävda",
       "antyda",
-      "avstå",
+      "avstå från att rösta",
       "inleda",
-      "förvänta"
+      "förvänta sig mer"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -9357,11 +9357,11 @@
     "delprov": "ORD",
     "word": "intermezzo",
     "options": [
-      "kort mellanspel",
+      "mellanspel",
       "avslutning",
       "fest",
       "krig",
-      "sammankomst"
+      "sammankomst med vänner"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -9376,8 +9376,8 @@
     "delprov": "ORD",
     "word": "jubileum",
     "options": [
-      "högtidlig årsdag",
-      "glädjerop",
+      "årsdag",
+      "högljutt glädjerop",
       "pensionering",
       "bröllop",
       "begravning"
@@ -9417,8 +9417,8 @@
       "grundläggande misstag",
       "förlåtligt misstag",
       "hjärtfel",
-      "räknefel",
-      "sent upptäckt fel"
+      "räknefel i en lång tabell",
+      "fel som upptäcks för sent"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -9472,8 +9472,8 @@
     "word": "konformism",
     "options": [
       "strävan att likna andra",
-      "självständighet",
-      "bekväm livsstil",
+      "självständighet i tanke och handling",
+      "bekväm livsstil utan ansvar",
       "bekräftelse",
       "formlöshet"
     ],
@@ -9513,7 +9513,7 @@
       "kollaps",
       "början",
       "kolhydrat",
-      "slutsats"
+      "logisk slutsats"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -9528,9 +9528,9 @@
     "delprov": "ORD",
     "word": "markant",
     "options": [
-      "tydlig och påfallande",
+      "påfallande",
       "marginell",
-      "marknadsmässig",
+      "anpassad efter marknaden",
       "svag",
       "modig"
     ],
@@ -9547,7 +9547,7 @@
     "delprov": "ORD",
     "word": "meditativ",
     "options": [
-      "eftersinnande och stilla",
+      "eftersinnande",
       "medicinsk",
       "medlande",
       "hetsig",
@@ -9588,7 +9588,7 @@
       "människohatare",
       "människovän",
       "antropolog",
-      "missdådare",
+      "missdådare på flykt",
       "trollkarl"
     ],
     "answer": 0,
@@ -9645,7 +9645,7 @@
       "oklanderlig",
       "tvivelaktig",
       "orörlig",
-      "obegriplig",
+      "svår att begripa",
       "oförskämd"
     ],
     "answer": 0,
@@ -9683,7 +9683,7 @@
       "busighet",
       "ovilja",
       "olycka",
-      "ont öga",
+      "gammal förbannelse",
       "ogräs"
     ],
     "answer": 0,
@@ -9700,10 +9700,10 @@
     "word": "opportun",
     "options": [
       "lämplig för tillfället",
-      "olämplig",
+      "olämplig för yngre barn",
       "motsträvig",
       "öppen",
-      "opålitlig"
+      "opålitlig i svåra lägen"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -9718,10 +9718,10 @@
     "delprov": "ORD",
     "word": "perfid",
     "options": [
-      "lömsk och trolös",
+      "lömsk",
       "perfekt",
       "tråkig",
-      "genomtänkt",
+      "genomtänkt och smart",
       "öppen"
     ],
     "answer": 0,
@@ -9775,10 +9775,10 @@
     "delprov": "ORD",
     "word": "prejudikat",
     "options": [
-      "vägledande rättsfall",
+      "rättsfall",
       "fördom",
       "förhör",
-      "lagförslag",
+      "förslag till en ny lag",
       "straff"
     ],
     "answer": 0,
@@ -9796,8 +9796,8 @@
     "options": [
       "som handlar i förväg",
       "reaktiv",
-      "professionell",
-      "aggressiv",
+      "professionell i sitt yrke",
+      "aggressiv mot sina kolleger",
       "passiv"
     ],
     "answer": 0,
@@ -9814,8 +9814,8 @@
     "word": "proportionerlig",
     "options": [
       "i rimligt förhållande",
-      "överdriven",
-      "förutsägbar",
+      "överdriven av rädsla",
+      "möjlig att förutse i god tid",
       "propsande",
       "proper"
     ],
@@ -9832,10 +9832,10 @@
     "delprov": "ORD",
     "word": "pryd",
     "options": [
-      "överdrivet sedesam",
+      "sedesam",
       "stolt",
       "frispråkig",
-      "pigg",
+      "pigg och full av energi",
       "fräck"
     ],
     "answer": 0,
@@ -9889,11 +9889,11 @@
     "delprov": "ORD",
     "word": "raljera",
     "options": [
-      "skämta och gyckla",
+      "skämta",
       "rapportera",
       "samla",
       "gnälla",
-      "protestera"
+      "protestera mot ett beslut"
     ],
     "answer": 0,
     "difficulty": 4,
@@ -9946,7 +9946,7 @@
     "delprov": "ORD",
     "word": "rigorös",
     "options": [
-      "mycket sträng och noggrann",
+      "noggrann",
       "slarvig",
       "rörlig",
       "rik",
@@ -9965,11 +9965,11 @@
     "delprov": "ORD",
     "word": "saktmodig",
     "options": [
-      "tålig och mild",
+      "tålig",
       "långsam",
       "hetsig",
       "modig",
-      "sorgsen"
+      "sorgsen och ensam"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -9984,9 +9984,9 @@
     "delprov": "ORD",
     "word": "sardonisk",
     "options": [
-      "hånfull och bitter",
+      "hånfull",
       "sömnig",
-      "sorgsen",
+      "sorgsen och uppgiven",
       "sardinsk",
       "vänlig"
     ],
@@ -10007,7 +10007,7 @@
       "läran om språkljud",
       "läran om ordböjning",
       "läran om stavning",
-      "läran om ords ursprung"
+      "läran om ords historiska ursprung"
     ],
     "answer": 0,
     "difficulty": 3,
@@ -10062,7 +10062,7 @@
     "options": [
       "ensamlevande",
       "solig",
-      "sammanhållen",
+      "sammanhållen grupp",
       "solid",
       "gemensam"
     ],
@@ -10215,7 +10215,7 @@
       "ersättning",
       "motstånd",
       "hämnd",
-      "lagbrott",
+      "allvarligt lagbrott",
       "förbud"
     ],
     "answer": 0,
@@ -10231,8 +10231,8 @@
     "delprov": "ORD",
     "word": "vånda",
     "options": [
-      "plåga och ångest",
-      "vana",
+      "ångest",
+      "vana sedan barndomen",
       "glädje",
       "vind",
       "vägran"
@@ -10269,11 +10269,11 @@
     "delprov": "ORD",
     "word": "åtrå",
     "options": [
-      "stark längtan",
+      "längtan",
       "avsky",
       "förlust",
       "omtanke",
-      "sorg"
+      "sorg efter en vän"
     ],
     "answer": 0,
     "difficulty": 2,
@@ -10290,9 +10290,9 @@
     "options": [
       "som får svåra följder",
       "lycklig",
-      "övergiven",
+      "övergiven av alla sina vänner",
       "obetydlig",
-      "förutbestämd"
+      "bestämd långt i förväg"
     ],
     "answer": 0,
     "difficulty": 2,

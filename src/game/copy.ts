@@ -70,6 +70,12 @@ export const MINIPROV = {
   again: 'Gör ett nytt miniprov',
 };
 
+/** Ett påbörjat miniprov: klockan går även när man inte är på sidan, så tiden måste synas. */
+export function miniprovLeft(deadline: number, now: number): string {
+  const minutes = Math.max(0, Math.ceil((deadline - now) / 60000));
+  return minutes === 0 ? 'Tiden är slut. Se hur det gick.' : `Du har ett påbörjat prov. ${minutes} ${minutes === 1 ? 'minut' : 'minuter'} kvar.`;
+}
+
 export function miniprovLength(count: number, minutes: number): string {
   return `${count} frågor · ${minutes} minuter`;
 }

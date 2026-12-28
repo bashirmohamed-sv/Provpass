@@ -243,6 +243,21 @@ test('ordfrågor: 80 nya ord från 2026-12-27 ligger sist, med unika ord och fem
   }
 });
 
+test('ordfrågor: rätt svar går inte att gissa på längden', () => {
+  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { options: string[]; answer: number }[];
+  // Hur ofta det längsta, näst längsta ... alternativet är rätt. Slumpen ger 20 % på varje plats.
+  const share = [0, 0, 0, 0, 0];
+  for (const o of ord) {
+    const own = o.options[o.answer].length;
+    const others = o.options.filter((_, i) => i !== o.answer).map((x) => x.length);
+    const longer = others.filter((n) => n > own).length;
+    const same = others.filter((n) => n === own).length;
+    for (let k = 0; k <= same; k++) share[longer + k] += 1 / (same + 1) / ord.length;
+  }
+  assert.ok(share[0] <= 0.25, `rätt svar är längst i ${Math.round(share[0] * 100)} %`);
+  share.forEach((x, i) => assert.ok(x <= 0.36, `rätt svar är nummer ${i + 1} i längd i ${Math.round(x * 100)} %`));
+});
+
 test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
   const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(las.length >= 72, `bara ${las.length}`);

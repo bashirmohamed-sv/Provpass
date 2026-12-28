@@ -12527,7 +12527,7 @@
     "delprov": "NOG",
     "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
     "statements": [
-      "Två jackor kostade tillsammans 1900 kr före rean.",
+      "Två likadana jackor kostade tillsammans 1900 kr före rean.",
       "På rean kostar jackan 475 kr, vilket är 50 procent mindre än före rean."
     ],
     "options": [
@@ -12623,7 +12623,7 @@
     "delprov": "NOG",
     "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
     "statements": [
-      "Två jackor kostade tillsammans 3000 kr före rean.",
+      "Två likadana jackor kostade tillsammans 3000 kr före rean.",
       "På rean kostar jackan 1200 kr."
     ],
     "options": [
@@ -12911,7 +12911,7 @@
     "delprov": "NOG",
     "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
     "statements": [
-      "Två jackor kostade tillsammans 2500 kr före rean.",
+      "Två likadana jackor kostade tillsammans 2500 kr före rean.",
       "Rabatten är minst 25 procent."
     ],
     "options": [
@@ -13080,7 +13080,7 @@
     "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
     "statements": [
       "Om jackan hade blivit 10 procent dyrare än före rean hade den kostat 1375 kr.",
-      "Två jackor kostade tillsammans 2500 kr före rean."
+      "Två likadana jackor kostade tillsammans 2500 kr före rean."
     ],
     "options": [
       "i (1) men ej i (2)",
@@ -13224,7 +13224,7 @@
     "prompt": "En jacka säljs på rea. Vad kostade jackan före rean?",
     "statements": [
       "Rabatten är 40 procent.",
-      "Två jackor kostade tillsammans 2500 kr före rean."
+      "Två likadana jackor kostade tillsammans 2500 kr före rean."
     ],
     "options": [
       "i (1) men ej i (2)",

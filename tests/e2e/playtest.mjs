@@ -721,6 +721,38 @@ const server = createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const siteUrl = `http://127.0.0.1:${server.address().port}/`;
+// ---- 5c. Ny besökare med påbörjat miniprov, och liggande telefon ----
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+  const p = await ctx.newPage();
+  await p.goto(siteUrl + 'spela.html');
+  await p.locator('.site-nav').getByText('Miniprov').click();
+  await p.getByTestId('miniprov-start').click();
+  await p.getByTestId('opt-0').click();
+  await p.reload();
+  await p.getByTestId('trial-card').waitFor();
+  check((await p.getByTestId('open-miniprov').innerText()).includes('minuter kvar'), 'ett påbörjat miniprov ska synas även för en ny besökare');
+  await p.screenshot({ path: join(shots, '75-miniprov-paborjat.png') });
+  await p.getByTestId('open-miniprov').click();
+  await p.getByTestId('miniprov').waitFor();
+  await p.setViewportSize({ width: 844, height: 390 });
+  await p.goto(siteUrl + 'integritet.html');
+  await p.goto(siteUrl + 'spela.html#trana-ORD');
+  await p.getByTestId('lesson-skip').or(p.getByTestId('opt-0')).first().waitFor();
+  if (await p.getByTestId('lesson-skip').count()) await p.getByTestId('lesson-skip').click();
+  await p.getByTestId('opt-0').click();
+  await p.waitForTimeout(700);
+  const box = await p.evaluate(() => {
+    const r = document.querySelector('.option.right, .option.yours-right').getBoundingClientRect();
+    const sheet = document.querySelector('.sheet').getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, right: r.right, sheet: sheet.left };
+  });
+  check(box.top >= 0 && box.bottom <= 390 && box.right <= box.sheet, `liggande telefon: rätt svar ska synas bredvid förklaringen ${JSON.stringify(box)}`);
+  await p.screenshot({ path: join(shots, '76-liggande.png') });
+  await ctx.close();
+  console.log('Påbörjat miniprov och liggande telefon OK');
+}
+
 const pwaContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 const pwa = await pwaContext.newPage();
 const pwaErrors = [];

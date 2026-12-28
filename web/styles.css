@@ -138,6 +138,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 50vh; overflow-y: auto; background: var(--surface); border-top: 4px solid var(--good-fill); border-radius: 22px 22px 0 0; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,.15); z-index: 6; animation: sheet-in .18s ease-out; }
 .sheet.bad { border-top-color: var(--bad); }
 .sheet > * { max-width: 400px; margin-left: auto; margin-right: auto; }
+.sheet .primary { display: block; }
 .sheet p { margin: 6px auto 0; font-size: 0.9375rem; line-height: 1.5; }
 .verdict { display: flex; align-items: center; gap: 8px; font-size: 1.1875rem; }
 .sheet.good .verdict { color: var(--good-text); }
@@ -191,6 +192,7 @@ dialog.modal-backdrop { position: fixed; inset: 0; width: 100%; height: 100%; ma
 .free-cards { display: grid; gap: 10px; }
 .free-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; background: var(--surface); color: var(--ink); border: 1.5px solid var(--card-line); border-radius: 18px; padding: 16px; width: 100%; }
 .free-card.main { border: 2.5px solid var(--accent); }
+.open-exam { margin-bottom: 16px; }
 .free-card b { font-size: 1.0625rem; font-weight: 800; }
 .free-card span { font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
 .free-card em { font-style: normal; font-weight: 700; font-size: 0.9375rem; color: var(--accent-text); margin-top: 6px; }
@@ -371,6 +373,14 @@ button.plate { border-color: var(--border); }
 .report { display: block; width: fit-content; margin-top: 6px !important; color: var(--accent-text); font-size: 0.875rem; padding: 6px 0; min-height: 32px; }
 .home > .guide { margin-bottom: 14px; }
 @media (prefers-reduced-motion: reduce) { .look, .guide.hop svg { animation: none; } .look { box-shadow: 0 0 0 3px var(--accent); } }
+
+/* Liggande telefon: förklaringen ligger bredvid svaren, annars täcker den det rätta svaret. Samma gräns som isSideways() i ui.tsx. */
+@media (max-width: 859px) and (max-height: 500px) and (orientation: landscape) {
+  .screen:has(.sheet) { max-width: none; margin: 0 44vw 0 0; padding-bottom: 32px; }
+  .lesson.with-sheet { padding-bottom: 0; }
+  .sheet { left: auto; top: 0; width: 44vw; max-height: none; border-top: 0; border-left: 4px solid var(--good-fill); border-radius: 22px 0 0 22px; box-shadow: -8px 0 24px rgba(0,0,0,.12); animation: none; }
+  .sheet.bad { border-left-color: var(--bad); }
+}
 
 /* Bara på smal eller bred skärm */
 .wide-only, .key-hint { display: none; }

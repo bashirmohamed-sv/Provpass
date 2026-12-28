@@ -2,7 +2,7 @@
 import React, { useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { PlayerState } from '../../core';
-import { FREE, MINIPROV, miniprovLength, missesText } from '../../game/copy';
+import { FREE, MINIPROV, miniprovLeft, miniprovLength, missesText } from '../../game/copy';
 import { bestMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES } from '../../game/miniprov';
 import { missedItems } from '../../game/practice';
 import { radius, space, type Palette } from '../theme';
@@ -35,7 +35,7 @@ export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov 
       {!only && card(
         MINIPROV.title,
         open
-          ? `Du har ett påbörjat prov. ${Math.max(0, Math.ceil((open.deadline - now) / 60000))} minuter kvar.`
+          ? miniprovLeft(open.deadline, now)
           : `${miniprovLength(MINIPROV_COUNT, MINIPROV_MINUTES)}. Facit när du har lämnat in.${best ? ` Bäst hittills: ${best.correct} av ${best.total}.` : ''}`,
         open ? MINIPROV.resume : MINIPROV.button,
         onMiniprov,

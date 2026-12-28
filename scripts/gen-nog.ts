@@ -188,7 +188,7 @@ const EXTRA_SCENARIOS: Scenario[] = [
         { kind: 'sale', text: `På rean kostar jackan ${fmt(sale)} kr.`, holds: (v) => v.p * (100 - v.r) === sale * 100 },
         { kind: 'r', text: `Rabatten är ${t.r} procent.`, holds: (v) => v.r === t.r },
         { kind: 'off', text: `Den som köper jackan på rean sparar ${fmt(off)} kr.`, holds: (v) => v.p * v.r === off * 100 },
-        { kind: 'two', text: `Två jackor kostade tillsammans ${fmt(2 * t.p)} kr före rean.`, holds: (v) => 2 * v.p === 2 * t.p },
+        { kind: 'two', text: `Två likadana jackor kostade tillsammans ${fmt(2 * t.p)} kr före rean.`, holds: (v) => 2 * v.p === 2 * t.p },
         { kind: 'raise', text: `Om jackan hade blivit 10 procent dyrare än före rean hade den kostat ${fmt(1.1 * t.p)} kr.`, holds: (v) => v.p * 110 === t.p * 110, hard: true },
         { kind: 'saleR', uses: ['sale', 'r'], text: `På rean kostar jackan ${fmt(sale)} kr, vilket är ${t.r} procent mindre än före rean.`, holds: (v) => v.r === t.r && v.p * (100 - v.r) === sale * 100 },
         // Samma sort som 'r' så att de två upplysningarna om rabatten aldrig paras ihop.
