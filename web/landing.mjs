@@ -108,7 +108,7 @@ section.band{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0
 .faq h3{margin-bottom:6px}
 .faq p{color:var(--muted);max-width:36em}
 .end{text-align:center}.end p{margin:0 auto 20px;max-width:32em}
-.doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}
+.doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}.doc a{color:var(--accent-text);font-weight:700}
 @media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:48px;padding-bottom:72px}.lead{font-size:1.25rem}.steps{grid-template-columns:repeat(3,1fr);gap:40px}.faq{grid-template-columns:1fr 1fr;gap:36px 56px}}
 `;
 
