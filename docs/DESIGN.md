@@ -15,7 +15,7 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 
 - **Klyftan** är figuren: en apelsinklyfta med ansikte. Den ritas i `src/game/art.ts` och ser likadan ut på hemsidan, i spelet, i appen och i ikonen.
 - **En replik per skärm, högst tolv ord,** som säger vad nästa steg är eller reagerar på resultatet. Aldrig skuld.
-- **Den visar vägen** (ägarens beslut 28 december 2026). Första gången något är nytt pekar Klyftan och förklarar: på hemsidan, ovanför den första frågan av varje sort, på startsidan de första dagarna och vid resultat. När man har gjort det en gång håller den sig borta från frågorna.
+- **Den visar vägen** (ägarens beslut 28 december 2026). Första gången något är nytt pekar Klyftan och förklarar: på hemsidan, ovanför den första frågan av varje sort, på startsidan de första dagarna och vid resultat. När man har gjort det en gång håller den sig borta från frågorna. Efter svaret reagerar den kort (skutt vid rätt, fundersam vid fel), aldrig ledsen eller besviken, och stilla vid "minska rörelse".
 - **Lektionerna** ligger i `src/game/lessons.ts` och delas av webb och app. Ett till fyra steg, en sak i taget, från det enkla (apelsiner) till det riktiga. Fel svar ger en ledtråd och ett nytt försök. Lektionen visas av sig själv innan den första frågan av en ny sort, går alltid att hoppa över och finns sedan bakom "Hur gör man?". Frågan räknas inte som sedd och klockan går inte under lektionen (`lesson` i `useSession`).
 - **Lägen:** `pekar` (gör det här), `glad`, `fundersam` (ledtråd vid fel), `oj` (hel apelsin, utmaning) och `sover` (används inte just nu).
 - **Apelsinen** har åtta klyftor, en för varje del av provet. Varje del som tränas fyller en klyfta (`fillOrange`). Fyra dagars pass gör den hel.
@@ -34,7 +34,7 @@ Från designgranskningen 29 november 2026, omarbetad 28 december 2026 när Provp
 
 1. Tre val: mål, provdatum och tid per dag (`src/game/plan.ts`). Varje val måste ändra något i planen, annars ska det bort. Lägg inte till ett fjärde.
 2. Planen visar **en** sak att börja med: rundturen "Lär känna provet", ett miniprov eller tre provfrågor.
-3. Planen ligger sedan överst på startsidan: börja här, dagens mål i frågor och miniprov en gång i veckan. Ett missat mål nämns aldrig.
+3. På startsidan syns bara dagens mål i frågor (`PlanStrip`). Planens första steg och veckans miniprov kommer som startsidans stora steg när det är dags. Ett missat mål nämns aldrig.
 
 Den som inte har valt provet ska inte se nedräkning eller provspråk på startsidan (`forExam` i `copy.ts`). Provets förkortningar (ORD, LÄS ...) visas bara på provets sida.
 
@@ -42,7 +42,8 @@ Den som inte har valt provet ska inte se nedräkning eller provspråk på starts
 
 Ägarens beslut 28 december 2026: dagens pass är en början, inte ett slut. Den som har mer tid ska kunna sitta kvar.
 
-- Efter dagens pass är "Fortsätt öva" den tydligaste knappen, i resultatet, på startsidan och på hemsidan.
+- Startsidan har ett enda stort steg med ett skäl (`nextStep` i `src/game/next.ts`), även efter dagens pass. Allt annat är rader under "Mer träning". Lägg inte till fler färgade kort eller mått där: de hör hemma i Din utveckling.
+- I resultatet är "Fortsätt öva" den tydligaste knappen.
 - **Blandade frågor** har inget slut. Spelaren avslutar själv och får då ett resultat (`mixBatch` och `endless` i `useSession`).
 - **Öva på dina missar** visas bara när det finns missar. Ett rätt svar tar bort frågan ur listan.
 - **Miniprov på tid:** 16 frågor på 22 minuter, inget facit under provet, och klockan går även om man lämnar sidan. Alla får lika svåra frågor, så att resultaten går att jämföra. Räkna aldrig om det till ett resultat på högskoleprovet.

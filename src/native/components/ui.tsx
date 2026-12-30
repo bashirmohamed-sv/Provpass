@@ -114,6 +114,25 @@ export function DrawCheck({ size = 22, color }: { size?: number; color: string }
   );
 }
 
+/** Klyftan reagerar på svaret: ett skutt vid rätt, en fundersam lutning vid fel. Står still om rörelse är avstängd. */
+export function Reaction({ correct, width = 74 }: { correct: boolean; width?: number }) {
+  const reduce = useReduceMotion();
+  const t = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (reduce) return;
+    t.setValue(0);
+    Animated.timing(t, { toValue: 1, duration: 600, easing: Easing.inOut(Easing.quad), useNativeDriver: true }).start();
+  }, [reduce, correct, t]);
+  const range = [0, 0.4, 0.75, 1];
+  const translateY = t.interpolate({ inputRange: range, outputRange: correct ? [0, -14, 0, 0] : [0, 0, 0, 0] });
+  const rotate = t.interpolate({ inputRange: range, outputRange: correct ? ['0deg', '-7deg', '3deg', '0deg'] : ['0deg', '-9deg', '5deg', '0deg'] });
+  return (
+    <Animated.View style={{ transform: [{ translateY }, { rotate }] }}>
+      <Pic picture={mascot(correct ? 'glad' : 'fundersam')} width={width} decorative />
+    </Animated.View>
+  );
+}
+
 const CELL_LABEL: Record<GridCell, string> = { G: 'rätt', Y: 'rätt men långsamt', X: 'fel' };
 
 /** Resultatruta med tre former: fylld med bock, kontur med klocka, kontur med kryss. */

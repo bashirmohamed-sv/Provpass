@@ -29,7 +29,9 @@ export function sessionTitle(kind: SessionKind): string {
 // ---------- Öva så länge du vill ----------
 
 export const FREE = {
-  title: 'Öva så länge du vill',
+  title: 'Mer träning',
+  /** Rubriken för en ny besökare, som inte har börjat träna än. */
+  other: 'Eller börja här',
   intro: 'Det finns alltid fler frågor. Sluta när du själv vill.',
   after: 'Vill du fortsätta?',
   mix: { title: 'Blandade frågor', text: 'Lite av allt, på din nivå. Avsluta när du är nöjd.', button: 'Öva blandat' },
@@ -149,6 +151,11 @@ export function freezeNoticeText(days: string[], left: number): string {
 }
 
 /** Text på startsidan när dagens pass är pausat. */
+/** Ordfrågor går vidare av sig själva efter rätt svar, men först när man har hunnit läsa förklaringen. */
+export function autoNextMs(explanation: string): number {
+  return Math.max(2500, 1000 + explanation.length * 45);
+}
+
 export function pausedText(answered: number, total: number): string {
   return `Pausat: ${answered} av ${total} besvarade. Du kan fortsätta fram till kl. 06.`;
 }

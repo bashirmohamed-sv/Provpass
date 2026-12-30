@@ -11135,7 +11135,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. (2) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. Tillsammans räcker de: svaret blir −9.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. (2) ensamt räcker inte: svaret kan till exempel vara −10 eller −9. Tillsammans räcker de: x = −24 − (−15) = −9. Svaret blir −9.",
     "tags": [
       "nog",
       "tal"
@@ -11181,7 +11181,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 13 kr. (2) ensamt räcker inte: svaret kan till exempel vara 12 kr eller 13 kr.",
+    "explanation": "(1) ensamt räcker: 100 − 87 = 13. Svaret blir 13 kr. (2) ensamt räcker inte: svaret kan till exempel vara 12 kr eller 13 kr.",
     "tags": [
       "nog",
       "fika"
@@ -11250,7 +11250,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. (2) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. Tillsammans räcker de: svaret blir 37 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. (2) ensamt räcker inte: svaret kan till exempel vara 36 kr eller 37 kr. Tillsammans räcker de: Byt bullen mot en kaffe till. Då kostar tre kaffe 116 − 5 = 111 kr, och 111/3 = 37. Svaret blir 37 kr.",
     "tags": [
       "nog",
       "fika"
@@ -11273,7 +11273,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 14 elever. (2) ensamt räcker inte: svaret kan till exempel vara 12 elever eller 14 elever.",
+    "explanation": "(1) ensamt räcker: 12 + 2 = 14. Svaret blir 14 elever. (2) ensamt räcker inte: svaret kan till exempel vara 12 elever eller 14 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11296,7 +11296,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 17 kr. (2) ensamt räcker inte: svaret kan till exempel vara 16 kr eller 17 kr.",
+    "explanation": "(1) ensamt räcker: 51/3 = 17. Svaret blir 17 kr. (2) ensamt räcker inte: svaret kan till exempel vara 16 kr eller 17 kr.",
     "tags": [
       "nog",
       "fika"
@@ -11319,7 +11319,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 elever eller 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever. Tillsammans räcker de: svaret blir 23 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 elever eller 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever. Tillsammans räcker de: Antalet flickor är 12 − 1 = 11, och 12 + 11 = 23. Svaret blir 23 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11342,7 +11342,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 31 elever. (2) ensamt räcker: svaret blir 31 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 31 elever. (2) ensamt räcker: 29 + 2 = 31. Svaret blir 31 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11388,7 +11388,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. (2) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. Tillsammans räcker de: svaret blir −14.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. (2) ensamt räcker inte: svaret kan till exempel vara −15 eller −14. Tillsammans räcker de: x = −18 + 4 = −14. Svaret blir −14.",
     "tags": [
       "nog",
       "tal"
@@ -11411,7 +11411,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever.",
+    "explanation": "(1) ensamt räcker: 26 − 3 = 23. Svaret blir 23 elever. (2) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 23 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11434,7 +11434,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år.",
+    "explanation": "(1) ensamt räcker: 64 − 5 = 59. Svaret blir 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11457,7 +11457,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 elever eller 25 elever. (2) ensamt räcker inte: svaret kan till exempel vara 24 elever eller 25 elever. Tillsammans räcker de: svaret blir 25 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 elever eller 25 elever. (2) ensamt räcker inte: svaret kan till exempel vara 24 elever eller 25 elever. Tillsammans räcker de: Antalet pojkar är 11 + 3 = 14, och 11 + 14 = 25. Svaret blir 25 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11480,7 +11480,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
+    "explanation": "(1) ensamt räcker: 48 − 5 = 43. Svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11503,7 +11503,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år. (2) ensamt räcker: svaret blir 63 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år. (2) ensamt räcker: 68 − 5 = 63. Svaret blir 63 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11526,7 +11526,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. (2) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. Tillsammans räcker de: svaret blir 20 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. (2) ensamt räcker inte: svaret kan till exempel vara 19 år eller 20 år. Tillsammans räcker de: 89 − 69 = 20. Svaret blir 20 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11549,7 +11549,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir −18. (2) ensamt räcker inte: svaret kan till exempel vara −19 eller −18.",
+    "explanation": "(1) ensamt räcker: 3x = −60 + 6 = −54, och −54/3 = −18. Svaret blir −18. (2) ensamt räcker inte: svaret kan till exempel vara −19 eller −18.",
     "tags": [
       "nog",
       "tal"
@@ -11572,7 +11572,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 154 cm². (2) ensamt räcker inte: svaret kan till exempel vara 141,75 cm² eller 154 cm².",
+    "explanation": "(1) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 50/2 = 25. Den längre sidan är 25 − 11 = 14, och arean 11 · 14 = 154. Svaret blir 154 cm². (2) ensamt räcker inte: svaret kan till exempel vara 141,75 cm² eller 154 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -11595,7 +11595,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. (2) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. Tillsammans räcker de: svaret blir 66 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. (2) ensamt räcker inte: svaret kan till exempel vara 65 år eller 66 år. Tillsammans räcker de: Vore Bo lika gammal som Anna skulle de tillsammans vara 141 − 9 = 132 år, och 132/2 = 66. Svaret blir 66 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11618,7 +11618,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
+    "explanation": "(1) ensamt räcker: 48 − 5 = 43. Svaret blir 43 år. (2) ensamt räcker inte: svaret kan till exempel vara 42 år eller 43 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11641,7 +11641,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 57 år eller 59 år. Tillsammans räcker de: svaret blir 59 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 58 år eller 59 år. (2) ensamt räcker inte: svaret kan till exempel vara 57 år eller 59 år. Tillsammans räcker de: Om 23 år är Bo 18 + 23 = 41 år och Anna 2 · 41 = 82 år. Räkna tillbaka: 82 − 23 = 59. Svaret blir 59 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11664,7 +11664,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 55 år eller 56 år. (2) ensamt räcker: svaret blir 56 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 55 år eller 56 år. (2) ensamt räcker: 61 − 5 = 56. Svaret blir 56 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11687,7 +11687,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 232,5 cm² eller 240 cm². (2) ensamt räcker inte: svaret kan till exempel vara 232 cm² eller 240 cm². Tillsammans räcker de: svaret blir 240 cm².",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 232,5 cm² eller 240 cm². (2) ensamt räcker inte: svaret kan till exempel vara 232 cm² eller 240 cm². Tillsammans räcker de: 15 · 16 = 240. Svaret blir 240 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -11710,7 +11710,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller 15. (2) ensamt räcker: svaret blir 15.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −15 eller 15. (2) ensamt räcker: 2x = 35 − 5 = 30, och 30/2 = 15. Svaret blir 15.",
     "tags": [
       "nog",
       "tal"
@@ -11756,7 +11756,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 63 år. (2) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år.",
+    "explanation": "(1) ensamt räcker: 60 + 3 = 63. Svaret blir 63 år. (2) ensamt räcker inte: svaret kan till exempel vara 62 år eller 63 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11779,7 +11779,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. (2) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. Tillsammans räcker de: svaret blir 32 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. (2) ensamt räcker inte: svaret kan till exempel vara 31 elever eller 32 elever. Tillsammans räcker de: 15 + 17 = 32. Svaret blir 32 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11802,7 +11802,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 34 kr. (2) ensamt räcker: svaret blir 34 kr.",
+    "explanation": "(1) ensamt räcker: 100 − 66 = 34. Svaret blir 34 kr. (2) ensamt räcker: 102/3 = 34. Svaret blir 34 kr.",
     "tags": [
       "nog",
       "fika"
@@ -11825,7 +11825,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 236,25 cm² eller 253 cm². (2) ensamt räcker: svaret blir 253 cm².",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 236,25 cm² eller 253 cm². (2) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 68/2 = 34. Den längre sidan är 34 − 11 = 23, och arean 11 · 23 = 253. Svaret blir 253 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -11848,7 +11848,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 32 elever. (2) ensamt räcker: svaret blir 32 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 30 elever eller 32 elever. (2) ensamt räcker: 35 − 3 = 32. Svaret blir 32 elever.",
     "tags": [
       "nog",
       "klass"
@@ -11871,7 +11871,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 97,5 cm² eller 104 cm². (2) ensamt räcker inte: svaret kan till exempel vara 104 cm² eller 106,25 cm². Tillsammans räcker de: svaret blir 104 cm².",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 97,5 cm² eller 104 cm². (2) ensamt räcker inte: svaret kan till exempel vara 104 cm² eller 106,25 cm². Tillsammans räcker de: En lång och en kort sida är tillsammans halva omkretsen, 42/2 = 21. Den kortare sidan är 21 − 13 = 8, och arean 13 · 8 = 104. Svaret blir 104 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -11894,7 +11894,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. (2) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. Tillsammans räcker de: svaret blir −8.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. (2) ensamt räcker inte: svaret kan till exempel vara −9 eller −8. Tillsammans räcker de: x = −26 − (−18) = −8. Svaret blir −8.",
     "tags": [
       "nog",
       "tal"
@@ -11917,7 +11917,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 11. (2) ensamt räcker inte: svaret kan till exempel vara 10 eller 11.",
+    "explanation": "(1) ensamt räcker: 3x = 27 + 6 = 33, och 33/3 = 11. Svaret blir 11. (2) ensamt räcker inte: svaret kan till exempel vara 10 eller 11.",
     "tags": [
       "nog",
       "tal"
@@ -11940,7 +11940,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 år eller 39 år. (2) ensamt räcker: svaret blir 39 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 år eller 39 år. (2) ensamt räcker: 44 − 5 = 39. Svaret blir 39 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -11963,7 +11963,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 cm² eller 72 cm². (2) ensamt räcker: svaret blir 72 cm².",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 cm² eller 72 cm². (2) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 36/2 = 18. Den längre sidan är 18 − 6 = 12, och arean 6 · 12 = 72. Svaret blir 72 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -11986,7 +11986,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 26 elever. (2) ensamt räcker: svaret blir 26 elever.",
+    "explanation": "(1) ensamt räcker: 24 + 2 = 26. Svaret blir 26 elever. (2) ensamt räcker: 29 − 3 = 26. Svaret blir 26 elever.",
     "tags": [
       "nog",
       "klass"
@@ -12032,7 +12032,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 år eller 24 år. (2) ensamt räcker: svaret blir 24 år.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 år eller 24 år. (2) ensamt räcker: 21 + 3 = 24. Svaret blir 24 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -12055,7 +12055,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 22 elever. (2) ensamt räcker: svaret blir 22 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 21 elever eller 22 elever. (2) ensamt räcker: 25 − 3 = 22. Svaret blir 22 elever.",
     "tags": [
       "nog",
       "klass"
@@ -12078,7 +12078,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 32 cm². (2) ensamt räcker inte: svaret kan till exempel vara 28 cm² eller 32 cm².",
+    "explanation": "(1) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 24/2 = 12. Den längre sidan är 12 − 4 = 8, och arean 4 · 8 = 32. Svaret blir 32 cm². (2) ensamt räcker inte: svaret kan till exempel vara 28 cm² eller 32 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12124,7 +12124,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 13 elever eller 14 elever. (2) ensamt räcker: svaret blir 14 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 13 elever eller 14 elever. (2) ensamt räcker: 12 + 2 = 14. Svaret blir 14 elever.",
     "tags": [
       "nog",
       "klass"
@@ -12170,7 +12170,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 66 cm². (2) ensamt räcker: svaret blir 66 cm².",
+    "explanation": "(1) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 34/2 = 17. Den längre sidan är 17 − 6 = 11, och arean 6 · 11 = 66. Svaret blir 66 cm². (2) ensamt räcker: 6 · 11 = 66. Svaret blir 66 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12216,7 +12216,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 23 elever. (2) ensamt räcker: svaret blir 23 elever.",
+    "explanation": "(1) ensamt räcker: 26 − 3 = 23. Svaret blir 23 elever. (2) ensamt räcker: 21 + 2 = 23. Svaret blir 23 elever.",
     "tags": [
       "nog",
       "klass"
@@ -12239,7 +12239,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 elever eller 21 elever. (2) ensamt räcker: svaret blir 21 elever.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 elever eller 21 elever. (2) ensamt räcker: 24 − 3 = 21. Svaret blir 21 elever.",
     "tags": [
       "nog",
       "klass"
@@ -12308,7 +12308,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 138 cm². (2) ensamt räcker: svaret blir 138 cm².",
+    "explanation": "(1) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 58/2 = 29. Den längre sidan är 29 − 6 = 23, och arean 6 · 23 = 138. Svaret blir 138 cm². (2) ensamt räcker: 6 · 23 = 138. Svaret blir 138 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12331,7 +12331,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 375 cm². (2) ensamt räcker: svaret blir 375 cm².",
+    "explanation": "(1) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 80/2 = 40. Den längre sidan är 40 − 15 = 25, och arean 15 · 25 = 375. Svaret blir 375 cm². (2) ensamt räcker: 15 · 25 = 375. Svaret blir 375 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12354,7 +12354,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 306 cm². (2) ensamt räcker: svaret blir 306 cm².",
+    "explanation": "(1) ensamt räcker: 17 · 18 = 306. Svaret blir 306 cm². (2) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 70/2 = 35. Den längre sidan är 35 − 17 = 18, och arean 17 · 18 = 306. Svaret blir 306 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12400,7 +12400,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir −1. (2) ensamt räcker: svaret blir −1.",
+    "explanation": "(1) ensamt räcker: 3x = −9 + 6 = −3, och −3/3 = −1. Svaret blir −1. (2) ensamt räcker: 2x = 3 − 5 = −2, och −2/2 = −1. Svaret blir −1.",
     "tags": [
       "nog",
       "tal"
@@ -12423,7 +12423,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 10. (2) ensamt räcker: svaret blir 10.",
+    "explanation": "(1) ensamt räcker: 2x = 25 − 5 = 20, och 20/2 = 10. Svaret blir 10. (2) ensamt räcker: 3x = 24 + 6 = 30, och 30/3 = 10. Svaret blir 10.",
     "tags": [
       "nog",
       "tal"
@@ -12446,7 +12446,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 30 år. (2) ensamt räcker: svaret blir 30 år.",
+    "explanation": "(1) ensamt räcker: 27 + 3 = 30. Svaret blir 30 år. (2) ensamt räcker: 35 − 5 = 30. Svaret blir 30 år.",
     "tags": [
       "nog",
       "åldrar"
@@ -12469,7 +12469,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 65 cm². (2) ensamt räcker: svaret blir 65 cm².",
+    "explanation": "(1) ensamt räcker: 5 · 13 = 65. Svaret blir 65 cm². (2) ensamt räcker: En lång och en kort sida är tillsammans halva omkretsen, 36/2 = 18. Den längre sidan är 18 − 5 = 13, och arean 5 · 13 = 65. Svaret blir 65 cm².",
     "tags": [
       "nog",
       "rektangel"
@@ -12492,7 +12492,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 45 kr. (2) ensamt räcker: svaret blir 45 kr.",
+    "explanation": "(1) ensamt räcker: 135/3 = 45. Svaret blir 45 kr. (2) ensamt räcker: 100 − 55 = 45. Svaret blir 45 kr.",
     "tags": [
       "nog",
       "fika"
@@ -12539,7 +12539,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "explanation": "(1) ensamt räcker: 1900/2 = 950. Svaret blir 950 kr. (2) ensamt räcker: Reapriset är 50 procent av priset före rean, och 475/0,5 = 950. Svaret blir 950 kr.",
     "tags": [
       "nog",
       "rea"
@@ -12563,7 +12563,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 77°. (2) ensamt räcker: svaret blir 77°.",
+    "explanation": "(1) ensamt räcker: 66 + 37 = 103, och 180 − 103 = 77. Svaret blir 77°. (2) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 103 = 77. Svaret blir 77°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12587,7 +12587,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 20 barn. (2) ensamt räcker inte: svaret kan till exempel vara 19 barn eller 20 barn.",
+    "explanation": "(1) ensamt räcker: 26 − 6 = 20. Svaret blir 20 barn. (2) ensamt räcker inte: svaret kan till exempel vara 19 barn eller 20 barn.",
     "tags": [
       "nog",
       "andel"
@@ -12611,7 +12611,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 85°. (2) ensamt räcker inte: svaret kan till exempel vara 84° eller 85°.",
+    "explanation": "(1) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 95 = 85. Svaret blir 85°. (2) ensamt räcker inte: svaret kan till exempel vara 84° eller 85°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12635,7 +12635,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1500 kr eller 1600 kr.",
+    "explanation": "(1) ensamt räcker: 3000/2 = 1500. Svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1500 kr eller 1600 kr.",
     "tags": [
       "nog",
       "rea"
@@ -12659,7 +12659,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 47° eller 49°. (2) ensamt räcker: svaret blir 49°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 47° eller 49°. (2) ensamt räcker: 89 + 42 = 131, och 180 − 131 = 49. Svaret blir 49°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12683,7 +12683,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 27 poäng eller 28 poäng. (2) ensamt räcker: svaret blir 28 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 27 poäng eller 28 poäng. (2) ensamt räcker: Medelvärdet gånger två ger summan, 22 · 2 = 44. Sedan är 44 − 16 = 28. Svaret blir 28 poäng.",
     "tags": [
       "nog",
       "medelvärde"
@@ -12707,7 +12707,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 40°. (2) ensamt räcker: svaret blir 40°.",
+    "explanation": "(1) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 140 = 40. Svaret blir 40°. (2) ensamt räcker: 88 + 52 = 140, och 180 − 140 = 40. Svaret blir 40°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12731,7 +12731,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 poäng eller 40 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 39 poäng eller 40 poäng. Tillsammans räcker de: svaret blir 40 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 38 poäng eller 40 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 39 poäng eller 40 poäng. Tillsammans räcker de: 2 · 20 = 40. Svaret blir 40 poäng.",
     "tags": [
       "nog",
       "medelvärde"
@@ -12755,7 +12755,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. Tillsammans räcker de: svaret blir 20 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. Tillsammans räcker de: 53 − 33 = 20. Svaret blir 20 poäng.",
     "tags": [
       "nog",
       "medelvärde"
@@ -12779,7 +12779,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. Tillsammans räcker de: svaret blir 23 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng. Tillsammans räcker de: 39 − 16 = 23. Svaret blir 23 poäng.",
     "tags": [
       "nog",
       "medelvärde"
@@ -12803,7 +12803,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. Tillsammans räcker de: svaret blir 16 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 15 poäng eller 16 poäng. Tillsammans räcker de: Proven ligger lika långt från medelvärdet, 6/2 = 3 poäng åt var sitt håll. Det andra provet: 19 − 3 = 16. Svaret blir 16 poäng.",
     "tags": [
       "nog",
       "medelvärde"
@@ -12827,7 +12827,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 1400 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1400 kr.",
+    "explanation": "(1) ensamt räcker: Reapriset är 50 procent av priset före rean, och 700/0,5 = 1400. Svaret blir 1400 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1400 kr.",
     "tags": [
       "nog",
       "rea"
@@ -12851,7 +12851,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 35° eller 36°. (2) ensamt räcker inte: svaret kan till exempel vara 34° eller 36°. Tillsammans räcker de: svaret blir 36°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 35° eller 36°. (2) ensamt räcker inte: svaret kan till exempel vara 34° eller 36°. Tillsammans räcker de: Jämför alla vinklar med A. Tre vinklar lika stora som A blir 180 − 36 = 144°, så A är 144/3 = 48°. Vinkeln C är 48 − 12 = 36°. Svaret blir 36°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12875,7 +12875,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 barn eller 69 barn. (2) ensamt räcker inte: svaret kan till exempel vara 68 barn eller 69 barn. Tillsammans räcker de: svaret blir 69 barn.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 66 barn eller 69 barn. (2) ensamt räcker inte: svaret kan till exempel vara 68 barn eller 69 barn. Tillsammans räcker de: 0,6 · 115 = 69. Svaret blir 69 barn.",
     "tags": [
       "nog",
       "andel"
@@ -12899,7 +12899,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 26 barn. (2) ensamt räcker: svaret blir 26 barn.",
+    "explanation": "(1) ensamt räcker: 65 − 39 = 26. Svaret blir 26 barn. (2) ensamt räcker: 32 − 6 = 26. Svaret blir 26 barn.",
     "tags": [
       "nog",
       "andel"
@@ -12923,7 +12923,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 1250 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr.",
+    "explanation": "(1) ensamt räcker: 2500/2 = 1250. Svaret blir 1250 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr.",
     "tags": [
       "nog",
       "rea"
@@ -12947,7 +12947,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 77°. (2) ensamt räcker: svaret blir 77°.",
+    "explanation": "(1) ensamt räcker: 64 + 39 = 103, och 180 − 103 = 77. Svaret blir 77°. (2) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 103 = 77. Svaret blir 77°.",
     "tags": [
       "nog",
       "vinklar"
@@ -12971,7 +12971,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. (2) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. Tillsammans räcker de: svaret blir 17 barn.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. (2) ensamt räcker inte: svaret kan till exempel vara 16 barn eller 17 barn. Tillsammans räcker de: 68 − 51 = 17. Svaret blir 17 barn.",
     "tags": [
       "nog",
       "andel"
@@ -12995,7 +12995,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 63° eller 65°. (2) ensamt räcker inte: svaret kan till exempel vara 64° eller 65°. Tillsammans räcker de: svaret blir 65°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 63° eller 65°. (2) ensamt räcker inte: svaret kan till exempel vara 64° eller 65°. Tillsammans räcker de: Jämför alla vinklar med A. Tre vinklar lika stora som A blir 180 − 57 = 123°, så A är 123/3 = 41°. Vinkeln C är 41 + 24 = 65°. Svaret blir 65°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13043,7 +13043,7 @@
     ],
     "answer": 0,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1500 kr.",
+    "explanation": "(1) ensamt räcker: Det högre priset är 110 procent av priset före rean, och 1650/1,1 = 1500. Svaret blir 1500 kr. (2) ensamt räcker inte: svaret kan till exempel vara 1250 kr eller 1500 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13067,7 +13067,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1000 kr eller 1100 kr. (2) ensamt räcker: svaret blir 1100 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1000 kr eller 1100 kr. (2) ensamt räcker: Reapriset är 90 procent av priset före rean, och 990/0,9 = 1100. Svaret blir 1100 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13091,7 +13091,7 @@
     ],
     "answer": 3,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker: svaret blir 1250 kr. (2) ensamt räcker: svaret blir 1250 kr.",
+    "explanation": "(1) ensamt räcker: Det högre priset är 110 procent av priset före rean, och 1375/1,1 = 1250. Svaret blir 1250 kr. (2) ensamt räcker: 2500/2 = 1250. Svaret blir 1250 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13115,7 +13115,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 50°. (2) ensamt räcker inte: svaret kan till exempel vara 49° eller 50°.",
+    "explanation": "(1) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 130 = 50. Svaret blir 50°. (2) ensamt räcker inte: svaret kan till exempel vara 49° eller 50°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13139,7 +13139,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 80° eller 81°. (2) ensamt räcker: svaret blir 81°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 80° eller 81°. (2) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 99 = 81. Svaret blir 81°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13163,7 +13163,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 57 barn. (2) ensamt räcker inte: svaret kan till exempel vara 56 barn eller 57 barn.",
+    "explanation": "(1) ensamt räcker: 63 − 6 = 57. Svaret blir 57 barn. (2) ensamt räcker inte: svaret kan till exempel vara 56 barn eller 57 barn.",
     "tags": [
       "nog",
       "andel"
@@ -13187,7 +13187,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 40° eller 41°. (2) ensamt räcker: svaret blir 41°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 40° eller 41°. (2) ensamt räcker: Vinkeln C och yttervinkeln är tillsammans 180°, och 180 − 139 = 41. Svaret blir 41°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13211,7 +13211,7 @@
     ],
     "answer": 3,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "explanation": "(1) ensamt räcker: Det högre priset är 110 procent av priset före rean, och 1045/1,1 = 950. Svaret blir 950 kr. (2) ensamt räcker: Reapriset är 50 procent av priset före rean, och 475/0,5 = 950. Svaret blir 950 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13235,7 +13235,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr. (2) ensamt räcker: svaret blir 1250 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1249 kr eller 1250 kr. (2) ensamt räcker: 2500/2 = 1250. Svaret blir 1250 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13283,7 +13283,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 74°. (2) ensamt räcker: svaret blir 74°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 74°. (2) ensamt räcker: Vinkeln C och yttervinkeln är tillsammans 180°, och 180 − 106 = 74. Svaret blir 74°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13307,7 +13307,7 @@
     ],
     "answer": 3,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker: svaret blir 950 kr. (2) ensamt räcker: svaret blir 950 kr.",
+    "explanation": "(1) ensamt räcker: Reapriset är 60 procent av priset före rean, och 570/0,6 = 950. Svaret blir 950 kr. (2) ensamt räcker: Det högre priset är 110 procent av priset före rean, och 1045/1,1 = 950. Svaret blir 950 kr.",
     "tags": [
       "nog",
       "rea"
@@ -13379,7 +13379,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 73°. (2) ensamt räcker: svaret blir 73°.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 72° eller 73°. (2) ensamt räcker: Vinklarna i en triangel är tillsammans 180°, och 180 − 107 = 73. Svaret blir 73°.",
     "tags": [
       "nog",
       "vinklar"
@@ -13475,7 +13475,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 375 kr eller 390 kr. (2) ensamt räcker inte: svaret kan till exempel vara 385 kr eller 390 kr. Tillsammans räcker de: svaret blir 390 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 375 kr eller 390 kr. (2) ensamt räcker inte: svaret kan till exempel vara 385 kr eller 390 kr. Tillsammans räcker de: Antalet femkronor är 29 − 9 = 20, och 5 · 20 + 10 · 29 = 390. Svaret blir 390 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -13499,7 +13499,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 636 kr eller 640 kr. (2) ensamt räcker: svaret blir 640 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 636 kr eller 640 kr. (2) ensamt räcker: 560 + 80 = 640. Svaret blir 640 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13523,7 +13523,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 134 biljetter eller 135 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 132 biljetter eller 135 biljetter. Tillsammans räcker de: svaret blir 135 biljetter.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 134 biljetter eller 135 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 132 biljetter eller 135 biljetter. Tillsammans räcker de: Barnbiljetterna gav 60 · 116 = 6960 kr och vuxenbiljetterna 6960 − 4680 = 2280 kr. Det är 2280/120 = 19 vuxenbiljetter, och 116 + 19 = 135. Svaret blir 135 biljetter.",
     "tags": [
       "nog",
       "biljetter"
@@ -13547,7 +13547,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 135 kr eller 150 kr. (2) ensamt räcker inte: svaret kan till exempel vara 145 kr eller 150 kr. Tillsammans räcker de: svaret blir 150 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 135 kr eller 150 kr. (2) ensamt räcker inte: svaret kan till exempel vara 145 kr eller 150 kr. Tillsammans räcker de: Lägg undan de 15 extra: 25 − 15 = 10. Hälften av dem är tiokronor, 10/2 = 5, och antalet femkronor är 5 + 15 = 20. Värdet är 5 · 20 + 10 · 5 = 150. Svaret blir 150 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -13571,7 +13571,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 439 kr eller 440 kr. (2) ensamt räcker: svaret blir 440 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 439 kr eller 440 kr. (2) ensamt räcker: 2 · 220 = 440. Svaret blir 440 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13595,7 +13595,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 kulor eller 24 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 24 kulor. Tillsammans räcker de: svaret blir 24 kulor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 22 kulor eller 24 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 24 kulor. Tillsammans räcker de: Den ena färgen är 3/4 av kulorna och den andra 1/4. Skillnaden, 12 kulor, är alltså 2/4. 1/4 är 12/2 = 6 kulor, och 4 · 6 = 24. Svaret blir 24 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -13619,7 +13619,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 21 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 21 kulor. Tillsammans räcker de: svaret blir 21 kulor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 20 kulor eller 21 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 21 kulor. Tillsammans räcker de: Antalet blå är 18 − 15 = 3, och 18 + 3 = 21. Svaret blir 21 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -13643,7 +13643,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 700 kr. (2) ensamt räcker inte: svaret kan till exempel vara 690 kr eller 700 kr.",
+    "explanation": "(1) ensamt räcker: 2 · 350 = 700. Svaret blir 700 kr. (2) ensamt räcker inte: svaret kan till exempel vara 690 kr eller 700 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13667,7 +13667,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 kulor eller 20 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 20 kulor. Tillsammans räcker de: svaret blir 20 kulor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 15 kulor eller 20 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 19 kulor eller 20 kulor. Tillsammans räcker de: De blå är 3/5 av kulorna. 1/5 är 12/3 = 4 kulor, och 5 · 4 = 20. Svaret blir 20 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -13715,7 +13715,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 155 kr eller 160 kr. (2) ensamt räcker inte: svaret kan till exempel vara 150 kr eller 160 kr. Tillsammans räcker de: svaret blir 160 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 155 kr eller 160 kr. (2) ensamt räcker inte: svaret kan till exempel vara 150 kr eller 160 kr. Tillsammans räcker de: Antalet tiokronor är 18 − 4 = 14, och 5 · 4 + 10 · 14 = 160. Svaret blir 160 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -13739,7 +13739,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 759 kr eller 760 kr. (2) ensamt räcker: svaret blir 760 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 759 kr eller 760 kr. (2) ensamt räcker: 680 + 80 = 760. Svaret blir 760 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13763,7 +13763,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 404 kr eller 410 kr. (2) ensamt räcker: svaret blir 410 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 404 kr eller 410 kr. (2) ensamt räcker: 2 · 205 = 410. Svaret blir 410 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13787,7 +13787,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 230 kr eller 240 kr. (2) ensamt räcker inte: svaret kan till exempel vara 235 kr eller 240 kr. Tillsammans räcker de: svaret blir 240 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 230 kr eller 240 kr. (2) ensamt räcker inte: svaret kan till exempel vara 235 kr eller 240 kr. Tillsammans räcker de: 5 · 20 + 10 · 14 = 240. Svaret blir 240 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -13811,7 +13811,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 534 kr eller 540 kr. (2) ensamt räcker: svaret blir 540 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 534 kr eller 540 kr. (2) ensamt räcker: 2 · 270 = 540. Svaret blir 540 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13835,7 +13835,7 @@
     ],
     "answer": 1,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 92 biljetter eller 95 biljetter. (2) ensamt räcker: svaret blir 95 biljetter.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 92 biljetter eller 95 biljetter. (2) ensamt räcker: 9500/100 = 95. Svaret blir 95 biljetter.",
     "tags": [
       "nog",
       "biljetter"
@@ -13883,7 +13883,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 80 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 78 biljetter eller 80 biljetter.",
+    "explanation": "(1) ensamt räcker: 8000/100 = 80. Svaret blir 80 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 78 biljetter eller 80 biljetter.",
     "tags": [
       "nog",
       "biljetter"
@@ -13907,7 +13907,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 539 kr eller 540 kr. (2) ensamt räcker: svaret blir 540 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 539 kr eller 540 kr. (2) ensamt räcker: 460 + 80 = 540. Svaret blir 540 kr.",
     "tags": [
       "nog",
       "spara"
@@ -13955,7 +13955,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 180 kr eller 185 kr. (2) ensamt räcker: svaret blir 185 kr.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 180 kr eller 185 kr. (2) ensamt räcker: 205 − 20 = 185. Svaret blir 185 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -13979,7 +13979,7 @@
     ],
     "answer": 0,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 32 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 24 kulor eller 32 kulor.",
+    "explanation": "(1) ensamt räcker: 37 − 5 = 32. Svaret blir 32 kulor. (2) ensamt räcker inte: svaret kan till exempel vara 24 kulor eller 32 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -14003,7 +14003,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 325 kr. (2) ensamt räcker inte: svaret kan till exempel vara 320 kr eller 325 kr.",
+    "explanation": "(1) ensamt räcker: 345 − 20 = 325. Svaret blir 325 kr. (2) ensamt räcker inte: svaret kan till exempel vara 320 kr eller 325 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -14027,7 +14027,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 350 kr. (2) ensamt räcker: svaret blir 350 kr.",
+    "explanation": "(1) ensamt räcker: 335 + 15 = 350. Svaret blir 350 kr. (2) ensamt räcker: 370 − 20 = 350. Svaret blir 350 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -14051,7 +14051,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 430 kr. (2) ensamt räcker: svaret blir 430 kr.",
+    "explanation": "(1) ensamt räcker: 450 − 20 = 430. Svaret blir 430 kr. (2) ensamt räcker: 415 + 15 = 430. Svaret blir 430 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -14075,7 +14075,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 650 kr. (2) ensamt räcker: svaret blir 650 kr.",
+    "explanation": "(1) ensamt räcker: 2 · 325 = 650. Svaret blir 650 kr. (2) ensamt räcker: 570 + 80 = 650. Svaret blir 650 kr.",
     "tags": [
       "nog",
       "spara"
@@ -14099,7 +14099,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 137 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 136 biljetter eller 137 biljetter.",
+    "explanation": "(1) ensamt räcker: 13 700/100 = 137. Svaret blir 137 biljetter. (2) ensamt räcker inte: svaret kan till exempel vara 136 biljetter eller 137 biljetter.",
     "tags": [
       "nog",
       "biljetter"
@@ -14171,7 +14171,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 225 kr. (2) ensamt räcker inte: svaret kan till exempel vara 215 kr eller 225 kr.",
+    "explanation": "(1) ensamt räcker: 245 − 20 = 225. Svaret blir 225 kr. (2) ensamt räcker inte: svaret kan till exempel vara 215 kr eller 225 kr.",
     "tags": [
       "nog",
       "mynt"
@@ -14195,7 +14195,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 660 kr. (2) ensamt räcker inte: svaret kan till exempel vara 659 kr eller 660 kr.",
+    "explanation": "(1) ensamt räcker: 2 · 330 = 660. Svaret blir 660 kr. (2) ensamt räcker inte: svaret kan till exempel vara 659 kr eller 660 kr.",
     "tags": [
       "nog",
       "spara"
@@ -14219,7 +14219,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 940 kr. (2) ensamt räcker inte: svaret kan till exempel vara 934 kr eller 940 kr.",
+    "explanation": "(1) ensamt räcker: 860 + 80 = 940. Svaret blir 940 kr. (2) ensamt räcker inte: svaret kan till exempel vara 934 kr eller 940 kr.",
     "tags": [
       "nog",
       "spara"
@@ -14315,7 +14315,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 148 biljetter. (2) ensamt räcker: svaret blir 148 biljetter.",
+    "explanation": "(1) ensamt räcker: 14 800/100 = 148. Svaret blir 148 biljetter. (2) ensamt räcker: 156 − 8 = 148. Svaret blir 148 biljetter.",
     "tags": [
       "nog",
       "biljetter"
@@ -14339,7 +14339,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 260 kr. (2) ensamt räcker: svaret blir 260 kr.",
+    "explanation": "(1) ensamt räcker: 2 · 130 = 260. Svaret blir 260 kr. (2) ensamt räcker: 180 + 80 = 260. Svaret blir 260 kr.",
     "tags": [
       "nog",
       "spara"
@@ -14363,7 +14363,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 35 kulor. (2) ensamt räcker: svaret blir 35 kulor.",
+    "explanation": "(1) ensamt räcker: 40 − 5 = 35. Svaret blir 35 kulor. (2) ensamt räcker: 33 + 2 = 35. Svaret blir 35 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -14387,7 +14387,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 870 kr. (2) ensamt räcker: svaret blir 870 kr.",
+    "explanation": "(1) ensamt räcker: 790 + 80 = 870. Svaret blir 870 kr. (2) ensamt räcker: 2 · 435 = 870. Svaret blir 870 kr.",
     "tags": [
       "nog",
       "spara"
@@ -14411,7 +14411,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 20 kulor. (2) ensamt räcker: svaret blir 20 kulor.",
+    "explanation": "(1) ensamt räcker: 25 − 5 = 20. Svaret blir 20 kulor. (2) ensamt räcker: 18 + 2 = 20. Svaret blir 20 kulor.",
     "tags": [
       "nog",
       "kulor"
@@ -14435,7 +14435,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. Tillsammans räcker de: svaret blir 95 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 94 sidor eller 95 sidor. Tillsammans räcker de: Hittills har hon läst 131 − 15 = 116 sidor, och 116 − 21 = 95. Svaret blir 95 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -14483,7 +14483,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 2 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 10 min eller 2 h 15 min.",
+    "explanation": "(1) ensamt räcker: Resan tillbaka går från kl. 10.35 till kl. 12.50. Svaret blir 2 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 10 min eller 2 h 15 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14507,7 +14507,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 2 h 5 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min.",
+    "explanation": "(1) ensamt räcker: Resan tillbaka går från kl. 14.15 till kl. 16.20. Svaret blir 2 h 5 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14531,7 +14531,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. Tillsammans räcker de: svaret blir 47 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor. Tillsammans räcker de: Lika många lästa som olästa sidor hade blivit 152 − 58 = 94, och 94/2 = 47. Svaret blir 47 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -14579,7 +14579,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: svaret blir 92 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: På två dagar läser hon 2 · 10 = 20 sidor, och 72 + 20 = 92. Svaret blir 92 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -14603,7 +14603,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 poäng eller 26 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 25 poäng eller 26 poäng. Tillsammans räcker de: svaret blir 26 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 23 poäng eller 26 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 25 poäng eller 26 poäng. Tillsammans räcker de: 3 · 8 + 2 = 26. Svaret blir 26 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -14627,7 +14627,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min. (2) ensamt räcker: svaret blir 1 h 45 min.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min. (2) ensamt räcker: Resan tillbaka går från kl. 15.05 till kl. 16.50. Svaret blir 1 h 45 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14651,7 +14651,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 46 eller 47. Tillsammans räcker de: svaret blir 47.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 46 eller 47. Tillsammans räcker de: Entalssiffran är 4 + 3 = 7. Svaret blir 47.",
     "tags": [
       "nog",
       "siffror"
@@ -14675,7 +14675,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 1 h 45 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min.",
+    "explanation": "(1) ensamt räcker: Resan tillbaka går från kl. 09.20 till kl. 11.05. Svaret blir 1 h 45 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 40 min eller 1 h 45 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14699,7 +14699,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 68 eller 79. (2) ensamt räcker inte: svaret kan till exempel vara 69 eller 79. Tillsammans räcker de: svaret blir 79.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 68 eller 79. (2) ensamt räcker inte: svaret kan till exempel vara 69 eller 79. Tillsammans räcker de: Tiotalssiffran är 9 − 2 = 7. Svaret blir 79.",
     "tags": [
       "nog",
       "siffror"
@@ -14723,7 +14723,7 @@
     ],
     "answer": 2,
     "difficulty": 4,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 37 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. Tillsammans räcker de: svaret blir 47.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 37 eller 47. (2) ensamt räcker inte: svaret kan till exempel vara 36 eller 47. Tillsammans räcker de: När siffrorna byter plats ändras talet med 9 gånger skillnaden mellan dem, så skillnaden är 27/9 = 3. Tiotalssiffran är 7 − 3 = 4. Svaret blir 47.",
     "tags": [
       "nog",
       "siffror"
@@ -14771,7 +14771,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. Tillsammans räcker de: svaret blir −10 °C.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C. Tillsammans räcker de: 13 − 23 = −10. Svaret blir −10 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -14795,7 +14795,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min. (2) ensamt räcker: svaret blir 2 h 5 min.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 2 h eller 2 h 5 min. (2) ensamt räcker: Resan tillbaka går från kl. 12.25 till kl. 14.30. Svaret blir 2 h 5 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14843,7 +14843,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng.",
+    "explanation": "(1) ensamt räcker: 3 · 6 + 5 = 23. Svaret blir 23 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 22 poäng eller 23 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -14867,7 +14867,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C.",
+    "explanation": "(1) ensamt räcker: −7 − 3 = −10. Svaret blir −10 °C. (2) ensamt räcker inte: svaret kan till exempel vara −11 °C eller −10 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -14891,7 +14891,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 5 min eller 1 h 10 min. (2) ensamt räcker: svaret blir 1 h 10 min.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 1 h 5 min eller 1 h 10 min. (2) ensamt räcker: Dra av 30 minuter från bussens tid. Svaret blir 1 h 10 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14915,7 +14915,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 14 poäng eller 16 poäng. (2) ensamt räcker: svaret blir 16 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 14 poäng eller 16 poäng. (2) ensamt räcker: 3 · 5 + 1 = 16. Svaret blir 16 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -14939,7 +14939,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 77 eller 78. (2) ensamt räcker inte: svaret kan till exempel vara 68 eller 78. Tillsammans räcker de: svaret blir 78.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 77 eller 78. (2) ensamt räcker inte: svaret kan till exempel vara 68 eller 78. Tillsammans räcker de: 10 · 7 + 8 = 78. Svaret blir 78.",
     "tags": [
       "nog",
       "siffror"
@@ -14963,7 +14963,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 1 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 10 min eller 1 h 15 min.",
+    "explanation": "(1) ensamt räcker: Resan tillbaka går från kl. 12.45 till kl. 14.00. Svaret blir 1 h 15 min. (2) ensamt räcker inte: svaret kan till exempel vara 1 h 10 min eller 1 h 15 min.",
     "tags": [
       "nog",
       "tåg"
@@ -14987,7 +14987,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 63 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 62 sidor eller 63 sidor.",
+    "explanation": "(1) ensamt räcker: På två dagar läser hon 2 · 10 = 20 sidor, och 43 + 20 = 63. Svaret blir 63 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 62 sidor eller 63 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15011,7 +15011,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor.",
+    "explanation": "(1) ensamt räcker: 135 − 88 = 47. Svaret blir 47 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 46 sidor eller 47 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15059,7 +15059,7 @@
     ],
     "answer": 0,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker: svaret blir 2 h 10 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 5 min eller 2 h 10 min.",
+    "explanation": "(1) ensamt räcker: Dra av 30 minuter från bussens tid. Svaret blir 2 h 10 min. (2) ensamt räcker inte: svaret kan till exempel vara 2 h 5 min eller 2 h 10 min.",
     "tags": [
       "nog",
       "tåg"
@@ -15083,7 +15083,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 108 sidor eller 109 sidor. (2) ensamt räcker: svaret blir 109 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 108 sidor eller 109 sidor. (2) ensamt räcker: På två dagar läser hon 2 · 10 = 20 sidor, och 89 + 20 = 109. Svaret blir 109 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15107,7 +15107,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 8 poäng eller 11 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 10 poäng eller 11 poäng. Tillsammans räcker de: svaret blir 11 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 8 poäng eller 11 poäng. (2) ensamt räcker inte: svaret kan till exempel vara 10 poäng eller 11 poäng. Tillsammans räcker de: 3 · 2 + 5 = 11. Svaret blir 11 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -15155,7 +15155,7 @@
     ],
     "answer": 2,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. Tillsammans räcker de: svaret blir 42 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. (2) ensamt räcker inte: svaret kan till exempel vara 41 sidor eller 42 sidor. Tillsammans räcker de: Hittills har hon läst 96 − 15 = 81 sidor, och 123 − 81 = 42. Svaret blir 42 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15203,7 +15203,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 118 sidor. (2) ensamt räcker: svaret blir 118 sidor.",
+    "explanation": "(1) ensamt räcker: 164 − 46 = 118. Svaret blir 118 sidor. (2) ensamt räcker: På två dagar läser hon 2 · 10 = 20 sidor, och 98 + 20 = 118. Svaret blir 118 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15227,7 +15227,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: svaret blir 92 sidor.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 91 sidor eller 92 sidor. (2) ensamt räcker: På två dagar läser hon 2 · 10 = 20 sidor, och 72 + 20 = 92. Svaret blir 92 sidor.",
     "tags": [
       "nog",
       "bok"
@@ -15275,7 +15275,7 @@
     ],
     "answer": 0,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir −9 °C. (2) ensamt räcker inte: svaret kan till exempel vara −10 °C eller −9 °C.",
+    "explanation": "(1) ensamt räcker: −6 − 3 = −9. Svaret blir −9 °C. (2) ensamt räcker inte: svaret kan till exempel vara −10 °C eller −9 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -15347,7 +15347,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker: svaret blir 20 poäng.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 19 poäng eller 20 poäng. (2) ensamt räcker: En vinst i stället för en förlust ger 3 poäng mer, och 23 − 3 = 20. Svaret blir 20 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -15371,7 +15371,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 45 min eller 50 min. (2) ensamt räcker: svaret blir 50 min.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara 45 min eller 50 min. (2) ensamt räcker: Resan tillbaka går från kl. 07.20 till kl. 08.10. Svaret blir 50 min.",
     "tags": [
       "nog",
       "tåg"
@@ -15395,7 +15395,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 25 poäng. (2) ensamt räcker: svaret blir 25 poäng.",
+    "explanation": "(1) ensamt räcker: Laget har spelat oavgjort 12 − 8 − 3 = 1 gång, och 3 · 8 + 1 = 25. Svaret blir 25 poäng. (2) ensamt räcker: En vinst i stället för en förlust ger 3 poäng mer, och 28 − 3 = 25. Svaret blir 25 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -15419,7 +15419,7 @@
     ],
     "answer": 1,
     "difficulty": 2,
-    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −3 °C eller −2 °C. (2) ensamt räcker: svaret blir −2 °C.",
+    "explanation": "(1) ensamt räcker inte: svaret kan till exempel vara −3 °C eller −2 °C. (2) ensamt räcker: 1 − 3 = −2. Svaret blir −2 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -15443,7 +15443,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 13 poäng. (2) ensamt räcker: svaret blir 13 poäng.",
+    "explanation": "(1) ensamt räcker: 3 · 4 + 1 = 13. Svaret blir 13 poäng. (2) ensamt räcker: En vinst i stället för en förlust ger 3 poäng mer, och 16 − 3 = 13. Svaret blir 13 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -15467,7 +15467,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir −14 °C. (2) ensamt räcker: svaret blir −14 °C.",
+    "explanation": "(1) ensamt räcker: −11 − 3 = −14. Svaret blir −14 °C. (2) ensamt räcker: −12 − 2 = −14. Svaret blir −14 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -15491,7 +15491,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 1 h 55 min. (2) ensamt räcker: svaret blir 1 h 55 min.",
+    "explanation": "(1) ensamt räcker: Resan tillbaka går från kl. 12.35 till kl. 14.30. Svaret blir 1 h 55 min. (2) ensamt räcker: Dra av 30 minuter från bussens tid. Svaret blir 1 h 55 min.",
     "tags": [
       "nog",
       "tåg"
@@ -15515,7 +15515,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir −3 °C. (2) ensamt räcker: svaret blir −3 °C.",
+    "explanation": "(1) ensamt räcker: −1 − 2 = −3. Svaret blir −3 °C. (2) ensamt räcker: 0 − 3 = −3. Svaret blir −3 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -15539,7 +15539,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 2 h 55 min. (2) ensamt räcker: svaret blir 2 h 55 min.",
+    "explanation": "(1) ensamt räcker: Dra av 30 minuter från bussens tid. Svaret blir 2 h 55 min. (2) ensamt räcker: Resan tillbaka går från kl. 10.15 till kl. 13.10. Svaret blir 2 h 55 min.",
     "tags": [
       "nog",
       "tåg"
@@ -15563,7 +15563,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir −10 °C. (2) ensamt räcker: svaret blir −10 °C.",
+    "explanation": "(1) ensamt räcker: −7 − 3 = −10. Svaret blir −10 °C. (2) ensamt räcker: −8 − 2 = −10. Svaret blir −10 °C.",
     "tags": [
       "nog",
       "temperatur"
@@ -15587,7 +15587,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 17 poäng. (2) ensamt räcker: svaret blir 17 poäng.",
+    "explanation": "(1) ensamt räcker: Laget har spelat oavgjort 12 − 4 − 3 = 5 gånger, och 3 · 4 + 5 = 17. Svaret blir 17 poäng. (2) ensamt räcker: En vinst i stället för en förlust ger 3 poäng mer, och 20 − 3 = 17. Svaret blir 17 poäng.",
     "tags": [
       "nog",
       "fotboll"
@@ -15611,7 +15611,7 @@
     ],
     "answer": 3,
     "difficulty": 3,
-    "explanation": "(1) ensamt räcker: svaret blir 18 poäng. (2) ensamt räcker: svaret blir 18 poäng.",
+    "explanation": "(1) ensamt räcker: 3 · 4 + 6 = 18. Svaret blir 18 poäng. (2) ensamt räcker: En vinst i stället för en förlust ger 3 poäng mer, och 21 − 3 = 18. Svaret blir 18 poäng.",
     "tags": [
       "nog",
       "fotboll"

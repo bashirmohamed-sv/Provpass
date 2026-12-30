@@ -8,14 +8,6 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "Första spelresan: analys och förslag", fliken Byggplan. Regeln är: **bättre frågor före fler funktioner.** Allt som kostar pengar, skapar konton eller skickar uppgifter från spelarens enhet kräver ägarens godkännande och en ny integritetssida först.
 
-### Steg 1: innan anmälan öppnar den 7 januari
-
-- **Ordförklaringar som lär ut.** 434 av 556 upprepar bara svaret. Ge varje ord en exempelmening, ett ursprung eller en fälla i kommentarsfältet i `scripts/ord-source.ts`, ungefär 100 ord per körning med de lättaste först. Lägg ett test som räknar hur många som återstår och aldrig får öka.
-- **Uträkning i Räcker informationen?** Förklaringarna säger svaret men inte hur man ser det. Låt mallarna i `scripts/gen-nog.ts` skriva ut räkningen, till exempel "100 − 66 = 34 kr".
-- **Enklare startsida.** Ett stort nästa steg (planens steg, dagens pass eller fortsätt öva). Missar, miniprov och de åtta delarna ligger under "Mer träning". Färre mått samtidigt: dagsmålet och nivån syns, resten finns i Din utveckling. Webb och app.
-- **Klyftan reagerar på svaret.** En kort rörelse och ett ansikte vid rätt och fel, aldrig skuld. Av vid "minska rörelse".
-- **Småfel på spelsidan.** Egen fliktitel och rubrik per skärm, beskrivning för sökmotorer, reserverad plats så att sidan inte hoppar när den laddas (0,21 i dag, mål under 0,1), och träning som finns kvar efter omladdning.
-
 ### Steg 2: januari, det som gör Klyftig till en riktig tjänst (väntar på ägarens beslut)
 
 - **Flytt från GitHub Pages till Cloudflare**, med en testsida före skarpt läge och larm när sidan ligger nere.
@@ -29,6 +21,9 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Längre texter.** LÄS och ELF med 400–1 200 ord, som på provet. MEK med tre luckor och längre meningar.
 - **Figurer** i Matteproblem och Jämför storlekar, ritade av kod.
 - **DTK med flera diagram** som ska vägas ihop i samma fråga.
+- **Metodrad efter svaret:** "Till nästa gång", ett knep som går att använda på nästa fråga av samma sort. Börja med Matteproblem och Jämför storlekar.
+- **Granskningssida för frågor**, så att någon med högt resultat kan godkänna eller underkänna dem en i taget.
+- **Gör ett gammalt prov:** ett svarshäfte i Klyftig till provhäftet på studera.nu, med officiellt facit och normerad poäng.
 - **Provpass i full längd:** 40 frågor på 55 minuter, ett verbalt och ett kvantitativt.
 - **Uppmätt svårighet:** när räkningen finns, justera svårigheten efter hur många som svarar rätt.
 
@@ -50,6 +45,8 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ## Frågor till ägaren
 
+- **Riktiga gamla provfrågor.** Studera.nu skriver att provfrågor utan upphovsskyddat material får användas fritt, även kommersiellt. Det gäller inte texter och meningar som provets källförteckning räknar upp (LÄS, ELF, MEK och delar av DTK). Ska Klyftig använda riktiga frågor i ORD, XYZ, KVA och NOG? Det ändrar regeln i `CLAUDE.md`. Gör inget förrän ägaren har svarat, och låt gärna en jurist titta.
+
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
@@ -64,6 +61,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Steg 1 efter granskningen (31 december 2026): ordförklaringar (`scripts/ord-notes.ts`, bygget stoppar ord som saknar kommentar), uträkningar i NOG (`scripts/nog-how.ts`, räknas om i `game.test.ts`), startsidan med ett nästa steg (`src/game/next.ts`), Klyftans reaktion, rubrik och fliktitel per skärm, layouthopp under 0,1 (testas) och träning som överlever omladdning (`web/resume.ts`, bara webben).
 - Rättat efter granskningen (28 december 2026): ordsvarens längd (test i `game.test.ts`), fem NOG-frågor, påbörjat miniprov på startsidan och i mobilmenyn, förklaringen bredvid svaren på liggande telefon.
 - Nytt mörkt läge i plommonlila för webb och app (28 december 2026), se "Mörkt läge" i `docs/DESIGN.md`.
 - Två ingångar (28 december 2026): förstasidan för alla och `hogskoleprovet.html` för provet, planen (`src/game/plan.ts`, `web/plan.tsx`, `src/native/screens/PlanScreen.tsx`) och rundturen. `player.goal` styrs nu av planen.

@@ -85,37 +85,22 @@ export function PlanReadyScreen({ plan, today, onAction, onChange, onHome }: { p
   );
 }
 
-/** Planen överst på startsidan: vad som är klart i dag och vad som är nästa steg. */
-export function PlanCard({ player, plan, passLength, onAction, onChange }: { player: PlayerState; plan: Plan; passLength: number; onAction: (a: PlanAction) => void; onChange: () => void }) {
+/** Planen överst på startsidan: bara dagens mål. Vad man ska göra nu står i det stora steget under (src/game/next.ts). */
+export function PlanStrip({ player, plan, passLength, onChange }: { player: PlayerState; plan: Plan; passLength: number; onChange: () => void }) {
   const p = usePalette();
   const st = useStyles(makeStyles);
   const now = useNow(30000);
-  const rows = planRows(player, plan, now, passLength);
-  const next = rows.find((r) => !r.done);
+  const goal = planRows(player, plan, now, passLength).find((r) => r.key === 'today')!;
   return (
     <View style={st.card}>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Text style={st.question} accessibilityRole="header">{PLAN.title}</Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: space(2) }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2), flexShrink: 1 }}>
+          {goal.done && <Icon name="check" size={18} color={p.goodText} />}
+          <Text style={[st.muted, { color: p.ink, flexShrink: 1 }]}><Text style={{ fontWeight: '700' }}>{goal.title}:</Text> {goal.text}</Text>
+        </View>
         <Pressable onPress={onChange} accessibilityRole="button" hitSlop={10}><Text style={st.link}>{PLAN.change}</Text></Pressable>
       </View>
-      {rows.map((r, i) => (
-        <View key={r.key} style={[st.row, i > 0 && { borderTopWidth: 1, borderTopColor: p.line }]}>
-          <View style={[st.mark, r.done && { backgroundColor: p.goodFill, borderColor: p.goodFill }, r === next && { borderColor: p.accent }]} accessible accessibilityLabel={r.done ? 'Klart' : 'Inte klart'}>
-            {r.done && <Icon name="check" size={14} color={p.onAccent} />}
-          </View>
-          <View style={{ flex: 1, gap: 3 }}>
-            <Text style={st.bold}>{r.key === 'start' ? `${PLAN.startHere}: ${r.title.toLowerCase()}` : r.title}</Text>
-            <Text style={st.muted}>{r.text}</Text>
-            {r.progress !== undefined && !r.done && <Meter value={r.progress} />}
-            {/* Dagens pass har redan en egen stor knapp under planen. */}
-            {!r.done && r.action !== 'daily' && (
-              <Pressable onPress={() => onAction(r.action)} style={({ pressed }) => [st.rowButton, r === next ? { backgroundColor: p.accent, borderColor: p.accent } : null, pressed && { opacity: 0.85 }]} accessibilityRole="button">
-                <Text style={[st.rowButtonText, r === next && { color: p.onAccent }]}>{r.button}</Text>
-              </Pressable>
-            )}
-          </View>
-        </View>
-      ))}
+      <Meter value={goal.progress ?? 0} />
     </View>
   );
 }
@@ -181,11 +166,7 @@ const makeStyles = (p: Palette) => ({
   startButton: { marginTop: space(2), backgroundColor: p.playButton, borderRadius: radius.md, paddingVertical: space(4), alignItems: 'center' as const, minHeight: 52 },
   startButtonText: { color: p.onPlayButton, fontWeight: '800' as const, fontSize: 17 },
   list: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.line, borderRadius: radius.lg, padding: space(4) },
-  card: { backgroundColor: p.surface, borderWidth: 1.5, borderColor: p.cardLine, borderRadius: radius.lg, paddingHorizontal: space(4), paddingTop: space(3.5), paddingBottom: space(1.5), marginBottom: space(4) },
-  row: { flexDirection: 'row' as const, gap: space(2.5), paddingVertical: space(3) },
-  mark: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: p.border, alignItems: 'center' as const, justifyContent: 'center' as const },
-  rowButton: { alignSelf: 'flex-start' as const, marginTop: space(2), borderWidth: 1.5, borderColor: p.accentText, borderRadius: 14, paddingVertical: space(2.5), paddingHorizontal: space(4.5), minHeight: 44, justifyContent: 'center' as const },
-  rowButtonText: { fontSize: 15, fontWeight: '700' as const, color: p.accentText },
+  card: { backgroundColor: p.surface, borderWidth: 1, borderColor: p.line, borderRadius: radius.md, padding: space(3.5), gap: space(2.5), marginBottom: space(4) },
   ask: { flexDirection: 'row' as const, flexWrap: 'wrap' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, gap: space(2), borderWidth: 1.5, borderStyle: 'dashed' as const, borderColor: p.border, borderRadius: radius.md, padding: space(3), marginTop: space(3) },
   top: { flexDirection: 'row' as const, justifyContent: 'space-between' as const, alignItems: 'center' as const, paddingHorizontal: space(3), paddingTop: space(2) },
 });

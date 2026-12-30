@@ -1,6 +1,7 @@
 import type { Difficulty, McItem } from '../src/core/types';
 import { NOG_OPTIONS } from '../src/core/types';
 import { createRng, fmt, gcd, shuffle, type Rng } from './gen-helpers';
+import { howBoth, howOne } from './nog-how';
 
 // NOG – kvantitativa resonemang. Facit räknas fram genom att alla möjliga
 // värden på variablerna gås igenom: ett påstående "räcker" om det bara finns
@@ -637,14 +638,15 @@ function examples(sc: Scenario, pred: (v: Vars) => boolean, near: number): strin
   return `${sc.answerText(two[0])} eller ${sc.answerText(two[1] ?? two[0])}`;
 }
 
-function explain(sc: Scenario, s1: Statement, s2: Statement, answer: number, truthAnswer: number): string {
-  const r = (pred: (v: Vars) => boolean) => new Set(sc.domain.filter(pred).map(sc.answerOf)).size === 1;
-  const p1 = r(s1.holds) ? `(1) ensamt räcker: svaret blir ${sc.answerText(truthAnswer)}.` : `(1) ensamt räcker inte: svaret kan till exempel vara ${examples(sc, s1.holds, truthAnswer)}.`;
-  const p2 = r(s2.holds) ? `(2) ensamt räcker: svaret blir ${sc.answerText(truthAnswer)}.` : `(2) ensamt räcker inte: svaret kan till exempel vara ${examples(sc, s2.holds, truthAnswer)}.`;
+function explain(sc: Scenario, s1: Statement, s2: Statement, answer: number, truth: Vars): string {
+  const x = sc.answerOf(truth);
+  const enough = (pred: (v: Vars) => boolean) => new Set(sc.domain.filter(pred).map(sc.answerOf)).size === 1;
+  const line = (n: number, s: Statement) =>
+    enough(s.holds) ? `(${n}) ensamt räcker: ${howOne(sc.name, s, truth)}. Svaret blir ${sc.answerText(x)}.` : `(${n}) ensamt räcker inte: svaret kan till exempel vara ${examples(sc, s.holds, x)}.`;
   let tail = '';
-  if (answer === 2) tail = ` Tillsammans räcker de: svaret blir ${sc.answerText(truthAnswer)}.`;
-  if (answer === 4) tail = ` Inte ens tillsammans räcker de: svaret kan vara ${examples(sc, (v) => s1.holds(v) && s2.holds(v), truthAnswer)}.`;
-  return `${p1} ${p2}${tail}`;
+  if (answer === 2) tail = ` Tillsammans räcker de: ${howBoth(sc.name, s1, s2, truth)}. Svaret blir ${sc.answerText(x)}.`;
+  if (answer === 4) tail = ` Inte ens tillsammans räcker de: svaret kan vara ${examples(sc, (v) => s1.holds(v) && s2.holds(v), x)}.`;
+  return `${line(1, s1)} ${line(2, s2)}${tail}`;
 }
 
 type NogDraft = Omit<McItem, 'id' | 'delprov'> & { check: () => boolean };
@@ -716,7 +718,7 @@ function generateFrom(scenarios: Scenario[], seed: number, target: number, maxPe
       options: [...NOG_OPTIONS],
       answer,
       difficulty,
-      explanation: explain(sc, s1, s2, answer, sc.answerOf(truth)),
+      explanation: explain(sc, s1, s2, answer, truth),
       tags: ['nog', sc.name],
       // Kontroll: påståendena är sanna för det dolda scenariot och facit räknas om.
       check: () => s1.holds(truth) && s2.holds(truth) && decide(sc, s1, s2) === answer,

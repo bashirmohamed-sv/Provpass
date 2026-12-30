@@ -71,6 +71,7 @@ export function Miniprov({ progress, items, onAnswer, onHandIn, onLeave }: {
   const time = clockText(Math.max(1, left)).time;
   return (
     <main className={hasSource(item) ? 'screen play split' : 'screen play'} data-testid="miniprov">
+      <h1 className="sr-only">{MINIPROV.title}</h1>
       <div className="topbar">
         <button className="ghost" onClick={() => setAsking('leave')} data-testid="miniprov-leave">{MINIPROV.leave}</button>
         <span className={left < 120000 ? 'clock warn' : 'clock'} role="timer" aria-label={`${Math.max(0, Math.ceil(left / 60000))} minuter kvar`} data-testid="miniprov-clock">

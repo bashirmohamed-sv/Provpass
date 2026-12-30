@@ -11,6 +11,7 @@ import { generateNog, generateNogExtra, generateNogExtra2, generateNogExtra3 } f
 import { generateXyz, generateXyzExtra, generateXyzExtra2 } from './gen-xyz';
 import { decide, generateDrafts, generateDraftsExtra, generateDraftsExtra2 } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
+import { ORD_NOTES } from './ord-notes';
 import { FULL_MEANING, ORD_ROWS } from './ord-source';
 import { PASSAGES } from './reading-source';
 
@@ -30,9 +31,13 @@ ORD_ROWS.forEach((row, i) => {
   seenWords.add(word);
   if (new Set(options.map((o) => o.toLowerCase())).size !== 5) fail(`${id} (${word}): alternativen är inte unika`);
   if (options.some((o) => o.toLowerCase() === word.toLowerCase())) fail(`${id} (${word}): ett alternativ är samma som ordet`);
-  const explanation = `${word[0].toUpperCase()}${word.slice(1)} betyder ${FULL_MEANING[word] ?? correct}.${note ? ' ' + note : ''}`;
+  const lesson = note || ORD_NOTES[word];
+  if (!lesson) fail(`${id} (${word}): förklaringen upprepar bara svaret. Lägg en exempelmening eller ett ursprung i ord-notes.ts`);
+  const explanation = `${word[0].toUpperCase()}${word.slice(1)} betyder ${FULL_MEANING[word] ?? correct}. ${lesson}`;
   ord.push({ id, delprov: 'ORD', word, options, answer: 0, difficulty, explanation, tags: ['ord'], ...(since ? { since } : {}) });
 });
+
+for (const word of Object.keys(ORD_NOTES)) if (!seenWords.has(word)) fail(`ord-notes.ts: "${word}" finns inte bland ordfrågorna`);
 
 // ---------- KVA ----------
 const kva: KvaItem[] = [];

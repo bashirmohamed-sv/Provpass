@@ -908,7 +908,7 @@ test('planen i dag: börja här, dagens mål i frågor och miniprov en gång i v
   p = finishMiniprov(answerMiniprov(answerMiniprov(p, a.id, 0), b.id, 0), NOW)!.player;
   assert.deepEqual(rows().map((x) => [x.key, x.done]), [['today', false], ['week', true]]);
   assert.equal(answeredToday(p, NOW), 2);
-  assert.match(rows()[0].text, /^2 av 15 frågor\. Börja med dagens pass/);
+  assert.match(rows()[0].text, /^2 av 15 frågor\./);
   assert.equal(planRows(p, p.plan!, NOW + 8 * 864e5)[1].done, false, 'nästa vecka är det dags igen');
   assert.equal(answeredToday(p, NOW + 864e5), 0, 'målet börjar om nästa dag');
   // Dagens pass och 15 frågor: målet är klart.
@@ -936,4 +936,73 @@ test('miniprovet pekar ut den svagaste delen, men bara om något gick fel', () =
   assert.equal(weakestPart({ ...base, parts: all }, parseState(null)), null);
   assert.equal(weakestPart({ ...base, parts: { ...all, NOG: 0, ORD: 1 } }, parseState(null)), 'NOG');
   assert.equal(trainText('NOG'), 'Träna "Räcker informationen?"');
+});
+
+// ---------- Startsidans nästa steg, och förklaringar som lär ut ----------
+import { moreRows, nextStep } from './next';
+import { startMiniprov as beginExam } from './miniprov';
+import { autoNextMs } from './copy';
+
+test('startsidan: ett enda nästa steg, med ett skäl', () => {
+  const NOW = new Date('2027-01-12T10:00:00').getTime();
+  const day = '2027-01-12';
+  const fresh = parseState(null);
+  assert.equal(nextStep(fresh, NOW).key, 'trial', 'en ny besökare provar tre frågor');
+  assert.deepEqual(moreRows(fresh, nextStep(fresh, NOW), NOW), []);
+  const known = { ...fresh, trialDone: true, playedDays: ['2027-01-10', '2027-01-11'] };
+  assert.equal(nextStep(known, NOW).key, 'daily');
+  assert.equal(nextStep(beginExam(known, NOW), NOW).action, 'miniprov', 'ett påbörjat miniprov går först, för klockan går');
+  assert.equal(nextStep(applyPlan(known, { goal: 'ny', when: 'next', minutes: 5 }), NOW).action, 'tour', 'planens första steg går före dagens pass');
+
+  const result = { correct: 3, total: 4, grid: 'GGXG', score: 0 } as unknown as (typeof fresh.daily)[string];
+  const played = { ...known, daily: { [day]: result } };
+  const answered = Object.fromEntries(DELPROV.map((d) => [d, 9])) as typeof fresh.answered;
+  const untried = nextStep({ ...played, answered: { ...answered, DTK: 0 } }, NOW);
+  assert.equal(untried.action, 'DTK');
+  assert.match(untried.text, /inte provat/);
+  const weak = { ...played, answered, rating: { ...played.rating, MEK: 850 } };
+  assert.equal(nextStep(weak, NOW).action, 'MEK');
+  assert.match(nextStep(weak, NOW).text, /lägst nivå/);
+  // Har man redan tränat den delen i dag är det dags för något annat.
+  const mek = ALL_ITEMS.filter((i) => i.delprov === 'MEK').slice(0, 4);
+  assert.equal(nextStep({ ...weak, lastSeen: Object.fromEntries(mek.map((i) => [i.id, NOW - 1000])) }, NOW).key, 'mix');
+  const reviews = Object.fromEntries(mek.map((i) => [i.id, { itemId: i.id, stage: 0, dueAt: NOW }])) as unknown as typeof fresh.reviews;
+  const missed = nextStep({ ...weak, reviews }, NOW);
+  assert.equal(missed.key, 'misses');
+  assert.match(missed.text, /4 frågor/);
+  // Det stora steget upprepas inte som rad, och miniprovet finns alltid någonstans.
+  for (const p of [known, weak, { ...weak, reviews }, beginExam(weak, NOW), applyPlan(known, { goal: 'hoj', when: 'next', minutes: 15 })]) {
+    const step = nextStep(p, NOW);
+    const keys = moreRows(p, step, NOW).map((r) => r.key as string);
+    assert.ok(!keys.includes(step.action), `${step.key} visas två gånger`);
+    assert.ok(step.action === 'miniprov' || keys.includes('miniprov'));
+    assert.ok(step.title && step.button && (step.text || step.key === 'daily'));
+  }
+});
+
+test('ordfrågor: varje förklaring lär ut något, inte bara svaret', () => {
+  const words = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { word: string; explanation: string }[];
+  for (const w of words) {
+    const lesson = w.explanation.replace(/^[^.]*\.\s*/, '');
+    assert.ok(lesson.length >= 20, `${w.word}: "${w.explanation}"`);
+    assert.ok(/[.!?"”]$/.test(lesson), `${w.word}: meningen saknar punkt`);
+  }
+  assert.equal(new Set(words.map((w) => w.explanation)).size, words.length);
+  assert.ok(autoNextMs('x'.repeat(120)) > 6000, 'man ska hinna läsa innan nästa fråga kommer');
+});
+
+test('Räcker informationen?: uträkningen i förklaringen stämmer', () => {
+  const num = (t: string) => Number(t.replace(/\s/g, '').replace('−', '-').replace(',', '.'));
+  const N = String.raw`\(?−?\d+(?: \d{3})*(?:,\d+)?\)?`;
+  const chain = new RegExp(`(${N}(?: ?[+−·/] ?${N})+) = (−?\\d+(?: \\d{3})*(?:,\\d+)?)`, 'g');
+  let sums = 0;
+  for (const q of ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; explanation: string }[]) {
+    if (q.answer !== 4) assert.match(q.explanation, /räcker( de)?: .*Svaret blir/, q.id);
+    for (const [all, left, right] of q.explanation.matchAll(chain)) {
+      const js = left.replace(/(\d) (?=\d{3})/g, '$1').replace(/,/g, '.').replace(/·/g, '*').replace(/−/g, '-');
+      assert.ok(Math.abs(Function(`return ${js}`)() - num(right)) < 1e-9, `${q.id}: ${all}`);
+      sums++;
+    }
+  }
+  assert.ok(sums > 150, `bara ${sums} uträkningar`);
 });

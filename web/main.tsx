@@ -18,6 +18,7 @@ import { Home } from './home';
 import { Miniprov, MiniprovIntro, MiniprovResultScreen } from './miniprov';
 import { Play } from './play';
 import { Progress } from './progress';
+import { clearPass, loadPass, savePass } from './resume';
 import { PlanReady, PlanSetup, Tour } from './plan';
 import { DailyResultScreen, FreeResult, PracticeResult, TrialResult } from './result';
 import { useNow } from './ui';
@@ -60,6 +61,8 @@ type PlayScreen = {
   player?: PlayerState;
   /** "Prova på": tre lätta frågor utan klocka. */
   trial?: boolean;
+  /** Fröet från passet som återupptas. */
+  seed?: number;
   key: number;
 };
 /** Länkarna från hemsidan (web/landing.mjs), utan å, ä och ö i adressen. */
@@ -67,13 +70,32 @@ const PART_LINKS: Record<string, Delprov> = Object.fromEntries([...VERBAL, ...KV
 
 type Screen = { name: 'home' } | { name: 'progress' } | PlayScreen | { name: 'trial-result'; records: AnswerRecord[] } | { name: 'result'; result: SessionResult } | { name: 'plan-setup'; goal?: Plan['goal'] } | { name: 'plan-ready' } | { name: 'tour' } | { name: 'miniprov-intro' } | { name: 'miniprov' } | { name: 'miniprov-result'; outcome: MiniprovOutcome; previousBest: number | null; timeUp: boolean };
 
+const TITLES: Partial<Record<Screen['name'], string>> = { progress: 'Din utveckling', result: 'Resultat', 'trial-result': 'Resultat', 'plan-setup': 'Gör en plan', 'plan-ready': 'Din plan', tour: 'Lär känna provet', 'miniprov-intro': 'Miniprov', miniprov: 'Miniprov', 'miniprov-result': 'Resultat på miniprovet' };
+const passTitle = (s: PlayScreen) => (s.trial ? TRIAL.title : s.dayKey ? `Dagens pass #${puzzleNumber(s.dayKey)}` : sessionTitle(s.source.kind));
+function pageTitle(s: Screen): string {
+  const name = s.name === 'play' ? passTitle(s) : TITLES[s.name];
+  return name ? `${name} – Klyftig` : 'Klyftig – spela och träna';
+}
+
 function App() {
   const [player, setPlayerState] = useState<PlayerState>(() => {
     const p = refreshForDay(loadPlayer(), puzzleDay(Date.now()));
     savePlayer(p);
     return p;
   });
-  const [screen, setScreen] = useState<Screen>({ name: 'home' });
+  const [screen, setScreen] = useState<Screen>(() => {
+    // Bara när samma sida laddas om. Den som kommer via en länk ska hamna där länken säger.
+    const [entry] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const open = entry?.type === 'navigate' ? null : loadPass();
+    if (!open) return { name: 'home' };
+    const more = open.kind === 'MIX' ? (p: PlayerState, used: readonly string[]) => mixBatch(p, Date.now(), used) : undefined;
+    return { name: 'play', source: { kind: open.kind, fixed: open.items, more }, initialRecords: open.records, seed: open.seed, key: Date.now() };
+  });
+  // Fliken och skärmläsaren ska säga var man är. Passet som sparas för omladdning gäller bara medan man spelar.
+  useEffect(() => {
+    document.title = pageTitle(screen);
+    if (screen.name !== 'play') clearPass();
+  }, [screen]);
 
   // Allt som ändrar spelaren sparas direkt. Referensen har alltid det senaste tillståndet.
   const current = useRef(player);
@@ -334,7 +356,9 @@ function App() {
         quitLabel={isTrial ? TRIAL.skip : undefined}
         timed={player.timed && !isTrial}
         extras={showExtras(player)}
-        title={isTrial ? TRIAL.title : isDaily ? `Dagens pass #${puzzleNumber(dayKey!)}` : sessionTitle(screen.source.kind)}
+        title={passTitle(screen)}
+        seed={screen.seed}
+        onSave={isDaily || isTrial ? undefined : (pass) => savePass(screen.source.kind, pass)}
         onFinish={(o) => {
           if (!isTrial) return finish(o, dayKey);
           setPlayer((p) => finishTrial(p, o.records));

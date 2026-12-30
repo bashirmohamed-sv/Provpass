@@ -34,7 +34,8 @@ export type Choice = number | KvaAnswer;
 export type SessionSource =
   | { kind: Delprov; pool: readonly Item[] }
   | {
-      kind: 'DAILY' | 'MIX' | 'MISSES';
+      /** En del med färdigvalda frågor är ett pass som återupptas. */
+      kind: SessionKind;
       fixed: readonly Item[];
       /** Fler frågor när de första tar slut: passet har inget slut, utan spelaren avslutar själv. */
       more?: (player: PlayerState, used: readonly string[]) => Item[];
@@ -232,6 +233,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   for (let i = records.length - 1; i >= 0 && records[i].correct; i--) combo++;
 
   return {
+    seed,
     items,
     item,
     index,

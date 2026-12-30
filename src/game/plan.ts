@@ -138,7 +138,7 @@ export function planRows(player: PlayerState, plan: Plan, now: number, passLengt
   rows.push({
     key: 'today',
     title: 'Dagens mål',
-    text: done ? `${count} frågor i dag. Målet är klart, fortsätt om du vill.` : `${Math.min(count, target)} av ${target} frågor${played ? '' : '. Börja med dagens pass'}.`,
+    text: done ? `${count} frågor i dag. Målet är klart, fortsätt om du vill.` : `${Math.min(count, target)} av ${target} frågor.`,
     button: 'Öva blandat',
     action: played ? 'mix' : 'daily',
     done,

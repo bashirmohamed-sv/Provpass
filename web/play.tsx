@@ -13,17 +13,15 @@ import {
   type OrdItem,
   type PlayerState,
 } from '../src/core';
-import { ANSWER_LABELS, clockText, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../src/game/copy';
+import { ANSWER_LABELS, autoNextMs, clockText, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../src/game/copy';
+import { mascot } from '../src/game/art';
 import { LESSON_TEXT, lessonTip, MEK_CLUES } from '../src/game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../src/game/useSession';
 import { langOf, Prompt, Quantities, Source } from './item';
 import { Lesson } from './lesson';
-import { Cell, Guide, Icon, isWide, revealAboveSheet, vibrate } from './ui';
+import { Cell, Guide, Icon, isWide, Pic, revealAboveSheet, vibrate } from './ui';
 
-/** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
-const ORD_AUTO_NEXT_MS = 2500;
-
-export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, quitLabel, timed, extras, onTipShown, backPresses = 0 }: {
+export function Play({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, quitLabel, timed, extras, onTipShown, backPresses = 0, seed, onSave }: {
   source: SessionSource;
   player: PlayerState;
   title: string;
@@ -34,6 +32,9 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   quitLabel?: string;
   /** Klocka i provtakt. Av tills spelaren slår på den. */
   timed: boolean;
+  /** Frö och svar sparas för fliken, så att träningen finns kvar om sidan laddas om (web/resume.ts). */
+  seed?: number;
+  onSave?: (pass: { ids: string[]; records: AnswerRecord[]; seed: number }) => void;
   /** Visa kombo (först när spelaren har kommit i gång). */
   extras: boolean;
   /** Dagens pass: fråga innan spelaren lämnar, eftersom en påbörjad fråga räknas som fel. */
@@ -42,7 +43,10 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
   /** Ökar när spelaren trycker på webbläsarens bakåtknapp under dagens pass. */
   backPresses?: number;
 }) {
-  const s = useSession({ source, player, onFinish, initialRecords, onProgress, timed });
+  const s = useSession({ source, player, onFinish, initialRecords, onProgress, timed, seed });
+  useEffect(() => {
+    onSave?.({ ids: s.items.map((i) => i.id), records: s.records, seed: s.seed });
+  }, [s.items, s.records]);
   const answered = s.phase === 'feedback';
   const [asking, setAsking] = useState(false);
   const [help, setHelp] = useState(false);
@@ -86,7 +90,7 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
 
   useEffect(() => {
     if (answered && !s.paused && s.lastCorrect && s.item?.delprov === 'ORD') {
-      const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
+      const t = setTimeout(s.next, autoNextMs(s.item.explanation));
       return () => clearTimeout(t);
     }
   }, [answered, s.paused, s.lastCorrect, s.next, s.item]);
@@ -123,7 +127,7 @@ export function Play({ source, player, title, onFinish, onQuit, initialRecords, 
     <main className={`screen play${answered ? ' with-sheet' : ''}${split ? ' split' : ''}`}>
       <div className="topbar">
         <button className="ghost" onClick={quit} data-testid="quit">{quitLabel ?? (confirmQuit ? 'Pausa' : 'Avsluta')}</button>
-        <span className="topbar-title">{title}</span>
+        <h1 className="topbar-title">{title}</h1>
         {lesson ? <button className="ghost" onClick={closeLesson} data-testid="lesson-skip">{LESSON_TEXT.skip}</button> : timed ? <Clock remainingMs={s.remainingMs} paceMs={s.paceMs} stopped={answered} /> : <span className="no-clock" />}
       </div>
       <span className="sr-only" role="status">{timed && !answered && !lesson && s.remainingMs <= 0 ? OVERTIME_NOTICE : ''}</span>
@@ -337,10 +341,14 @@ function FeedbackSheet({ s }: { s: Session }) {
   const isLast = !s.endless && s.index + 1 >= s.total;
   return (
     <section className={s.lastCorrect ? 'sheet good' : 'sheet bad'} data-testid="feedback" aria-live="polite">
-      <b className="verdict">
-        <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} className={s.lastCorrect ? 'draw' : undefined} />
-        {verdictText(!!s.lastCorrect, s.lastSlow)}
-      </b>
+      <div className="verdict-row">
+        <b className="verdict">
+          <Icon name={s.lastCorrect ? 'check' : 'cross'} size={22} className={s.lastCorrect ? 'draw' : undefined} />
+          {verdictText(!!s.lastCorrect, s.lastSlow)}
+        </b>
+        {/* Klyftan jublar eller funderar med dig. Aldrig ledsen eller besviken. */}
+        <Pic picture={{ ...mascot(s.lastCorrect ? 'glad' : 'fundersam'), label: '' }} width={74} className={s.lastCorrect ? 'react good' : 'react bad'} />
+      </div>
       {item.delprov === 'KVA' && <p className="answer-line">Rätt svar: {KVA_OPTIONS[item.answer]}.</p>}
       <p>{item.explanation}</p>
       <button className="primary" onClick={s.next} data-testid="next" autoFocus>{isLast ? 'Se resultatet' : 'Nästa'}</button>

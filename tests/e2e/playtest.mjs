@@ -54,6 +54,8 @@ async function a11y(where) {
       const r = el.getBoundingClientRect();
       if (r.width < 24 || r.height < 24) out.push(`för litet mål (${Math.round(r.width)}×${Math.round(r.height)}): "${label.slice(0, 30)}"`);
     }
+    const h1 = [...document.querySelectorAll('h1')].filter(visible).length;
+    if (h1 !== 1) out.push(`sidan ska ha en huvudrubrik, har ${h1}`);
     for (const el of document.querySelectorAll('svg[role=img]')) if (!nameOf(el)) out.push('bild utan beskrivning');
     if (document.documentElement.scrollWidth > window.innerWidth + 1) out.push(`sidan är bredare än skärmen (${document.documentElement.scrollWidth} > ${window.innerWidth})`);
     return out;
@@ -214,7 +216,7 @@ check((await page.getByTestId('make-plan').count()) === 1, 'provet ska nämnas p
 await page.getByText('Till startsidan').click();
 check((await page.getByTestId('trial-card').count()) === 0, 'prova på ska bara visas en gång');
 check((await page.getByTestId('sub').innerText()) === 'Fyra kluriga frågor om dagen.', 'den som inte har valt provet ska inte mötas av det');
-check((await page.getByTestId('extras').count()) === 0, 'XP ska inte visas de första dagarna');
+check((await page.locator('.home .step').count()) === 1 && (await page.locator('.home .step .daily-play').count()) === 1, 'startsidan ska ha ett enda stort steg');
 // Första dagen: en replik och en sak att trycka på. Resten kommer senare.
 check((await page.getByTestId('guide').innerText()).startsWith('Här börjar du varje dag.'), 'Klyftan ska visa var man börjar');
 check((await page.getByTestId('clock-switch').count()) === 0 && (await page.getByTestId('open-progress').count()) === 0, 'klockan och utvecklingen ska vänta första dagen');
@@ -336,7 +338,10 @@ check((await page.getByTestId('strategy-card').innerText()).includes('Dela upp o
 await page.getByTestId('strategy-card').scrollIntoViewIfNeeded();
 await shot('12-strategikort');
 await page.getByText('Till startsidan').click();
-check((await page.locator('.strategy-item').count()) === 1, 'startsidan ska visa det upplåsta kortet');
+await page.getByTestId('open-progress').click();
+check((await page.locator('.strategy-item').count()) === 1, 'Din utveckling ska visa det upplåsta kortet');
+check((await page.getByTestId('extras').innerText()).includes('XP'), 'XP ska synas i Din utveckling');
+await page.getByText('Till startsidan').click();
 
 // ---- 2. Dagens HP dag 1: ett fel, delning, låst efter spel ----
 const day1 = await playDaily(3, '20-dagens');
@@ -401,10 +406,12 @@ await page.clock.setSystemTime(new Date('2026-12-02T08:00:00'));
 await page.reload();
 check((await page.getByTestId('streak').innerText()).startsWith('2 dagar'), 'streakfrysen ska rädda streaken');
 check((await page.getByTestId('freeze-notice').innerText()).includes('1 december'), 'besked om streakfrys saknas');
-check((await page.getByTestId('freezes').innerText()).endsWith('1'), 'en frys ska finnas kvar i december');
 await shot('24-streakfrys');
 await page.getByTestId('freeze-notice').getByText('OK').click();
 check((await page.getByTestId('freeze-notice').count()) === 0, 'beskedet ska försvinna');
+await page.getByTestId('open-progress').click();
+check((await page.getByTestId('freezes').innerText()).endsWith('1'), 'en frys ska finnas kvar i december');
+await page.getByText('Till startsidan').click();
 await page.clock.setSystemTime(new Date('2026-12-06T08:00:00'));
 await page.reload();
 check((await page.getByTestId('streak').count()) === 0, 'fyra missade dagar ska bryta streaken, och noll dagar visas inte');
@@ -426,6 +433,11 @@ await page.getByTestId('start-mix').click();
   }
   check((await page.getByTestId('so-far').innerText()) === '12 rätt av 14', 'blandade frågor ska visa hur det har gått');
   check((await page.locator('.dots').count()) === 0, 'ett pass utan slut ska inte visa hur många frågor som är kvar');
+  // Laddas sidan om mitt i träningen ska passet finnas kvar.
+  check((await page.title()) === 'Blandade frågor – Klyftig', 'fliken ska säga vad man gör: ' + (await page.title()));
+  await page.reload();
+  check((await page.getByTestId('progress-label').innerText()).startsWith('Fråga 15'), 'träningen ska fortsätta där man var efter omladdning: ' + (await page.getByTestId('progress-label').innerText()));
+  check((await page.getByTestId('so-far').innerText()) === '12 rätt av 14', 'svaren ska finnas kvar efter omladdning');
   await page.getByTestId('quit').click();
 }
 await page.getByTestId('result').waitFor();
@@ -455,6 +467,8 @@ await page.getByTestId('result-misses').click();
   await page.getByText('Till startsidan').click();
   check((await page.getByTestId('start-misses').count()) === 0, 'rätta missar ska försvinna från startsidan');
 }
+await page.reload();
+check((await page.getByTestId('daily-card').count()) === 1, 'ett avslutat pass ska inte komma tillbaka efter omladdning');
 check((await page.getByTestId('streak').count()) === 0, 'fri träning ska inte räknas som dagens pass');
 check((await page.getByTestId('daily-play').count()) === 1, 'dagens pass ska fortfarande gå att spela');
 
@@ -485,7 +499,7 @@ await shot('27b-miniprov');
 await answerExam(6, false);
 check((await page.getByTestId('feedback').count()) === 0, 'miniprovet får inte visa facit under provet');
 await page.reload();
-check((await page.getByTestId('open-miniprov').innerText()).includes('påbörjat prov'), 'ett påbörjat miniprov ska finnas kvar efter omladdning');
+check((await page.getByTestId('next-step').innerText()).includes('påbörjat prov'), 'ett påbörjat miniprov ska finnas kvar efter omladdning');
 await page.getByTestId('open-miniprov').click();
 check((await page.locator('.exam-nav .done').count()) === 3, 'svaren i miniprovet ska finnas kvar');
 await page.goBack();
@@ -694,8 +708,8 @@ check((await page.getByTestId('result-streak').innerText()) === '4', 'fyra dagar
 await page.getByText('Till startsidan').click();
 await shot('35-klart-for-idag', true);
 // Dagens pass är gjort: spelet skickar inte iväg någon, utan erbjuder mer.
-check((await page.getByTestId('free').innerText()).includes('Vill du fortsätta?'), 'efter dagens pass ska man kunna fortsätta öva');
-await page.getByTestId('keep-going').click();
+check((await page.getByTestId('next-step').count()) === 1 && (await page.getByTestId('step-text').innerText()).length > 15, 'efter dagens pass ska startsidan föreslå ett nästa steg och säga varför');
+await page.getByTestId('start-mix').click();
 await answerCurrent(true);
 await page.getByTestId('quit').click();
 await page.getByTestId('result').waitFor();
@@ -731,7 +745,7 @@ const siteUrl = `http://127.0.0.1:${server.address().port}/`;
   await p.getByTestId('opt-0').click();
   await p.reload();
   await p.getByTestId('trial-card').waitFor();
-  check((await p.getByTestId('open-miniprov').innerText()).includes('minuter kvar'), 'ett påbörjat miniprov ska synas även för en ny besökare');
+  check((await p.getByTestId('next-step').innerText()).includes('minuter kvar'), 'ett påbörjat miniprov ska synas även för en ny besökare');
   await p.screenshot({ path: join(shots, '75-miniprov-paborjat.png') });
   await p.getByTestId('open-miniprov').click();
   await p.getByTestId('miniprov').waitFor();
@@ -848,7 +862,22 @@ await siteFits('miniprovet på dator');
 await pwa.goBack();
 await pwa.getByTestId('daily-card').waitFor();
 await siteFits('spelsidan på dator');
-check((await pwa.locator('.home-grid').boundingBox()).width > 900, 'startsidan ska använda bredden på dator');
+check((await pwa.locator('.home-top').boundingBox()).width > 900, 'startsidan ska använda bredden på dator');
+check((await pwa.locator('meta[name=description]').getAttribute('content')).length > 60, 'spelsidan ska ha en beskrivning för sökmotorer');
+{
+  // Sidan får inte hoppa medan den laddas (CLS under 0,1).
+  const p = await pwa.context().newPage();
+  await p.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: 'layout-shift', buffered: true });
+  });
+  await p.goto(siteUrl + 'spela.html');
+  await p.getByTestId('daily-card').waitFor();
+  await p.waitForTimeout(500);
+  const cls = await p.evaluate(() => window.__cls);
+  check(cls < 0.1, 'spelsidan hoppar när den laddas: ' + cls);
+  await p.close();
+}
 await pwa.screenshot({ path: join(shots, '55-start-dator.png'), fullPage: true });
 await pwa.goto(siteUrl);
 await pwa.locator('.parts a', { hasText: 'Korta texter' }).click();
@@ -941,6 +970,7 @@ console.log('Hemskärm och utan nät OK');
   await p.goto('about:blank');
   await p.goto('https://bashirmohamed-sv.github.io/Provpass/spela.html#trana');
   await p.waitForURL('https://klyftig.app/spela.html#trana');
+  await p.getByTestId('open-progress').click();
   await p.getByTestId('extras').waitFor();
   check((await p.getByTestId('extras').innerText()).includes('321 XP'), 'framstegen ska följa med till klyftig.app');
   // En länk från någon annan får inte skriva in framsteg.

@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 31 december 2026 – Förklaringar som lär ut och en enklare startsida
+
+- **Varje ord har en förklaring som lär ut något:** en exempelmening, ordets ursprung eller en vanlig fälla. Förut upprepade 434 av 556 förklaringar bara svaret. Svarar man rätt hinner man läsa klart innan nästa ord kommer.
+- **Räcker informationen?** visar nu uträkningen, till exempel "100 − 66 = 34".
+- **Startsidan föreslår en sak i taget** och säger varför: "Träna läsförståelse. Av de åtta delarna är det den du har lägst nivå i just nu." Resten ligger som korta rader under "Mer träning".
+- **Planen tar mindre plats.** Överst syns bara dagens mål. XP, fridagar och strategikort har flyttat till "Se din utveckling".
+- **Klyftan reagerar på svaret:** ett litet skutt när det blir rätt och en fundersam min när det blir fel. Har du valt mindre rörelse i telefonen står den still.
+- **Träningen finns kvar om sidan laddas om.** Fliken i webbläsaren visar också vad du gör.
+- **Testa:** öppna klyftig.app/spela.html och titta i fem sekunder. Är det tydligt vad du ska göra? Träna sedan Ordförståelse och svara fel på två ord. Lärde du dig något av förklaringen?
+
 ## 28 december 2026 – Rättat efter granskningen
 
 - **Ordfrågorna går inte längre att gissa på längden.** Rätt svar var längst i 59 % av orden, nu i 13 %. Den fulla betydelsen står i förklaringen.

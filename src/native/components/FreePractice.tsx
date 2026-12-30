@@ -1,4 +1,4 @@
-// Öva utöver dagens pass: blandat utan slut, missade frågor och miniprov. Samma som FreePractice i web/home.tsx.
+// Efter dagens pass (resultatskärmen): blandat utan slut, missade frågor och miniprov. Samma som FreePractice i web/home.tsx.
 import React, { useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { PlayerState } from '../../core';
@@ -11,7 +11,7 @@ import { useStyles } from './ui';
 
 export interface FreeActions { onMix: () => void; onMisses: () => void; onMiniprov: () => void }
 
-export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov }: { player: PlayerState; title: string; /** Första dagen visas bara de blandade frågorna. */ only?: 'mix' } & FreeActions) {
+export function FreePractice({ player, title, onMix, onMisses, onMiniprov }: { player: PlayerState; title: string; } & FreeActions) {
   const st = useStyles(makeStyles);
   const now = useNow(15000);
   const misses = useMemo(() => missedItems(player).length, [player.reviews]);
@@ -31,8 +31,8 @@ export function FreePractice({ player, title, only, onMix, onMisses, onMiniprov 
         <Text style={st.text}>{FREE.intro}</Text>
       </View>
       {card(FREE.mix.title, FREE.mix.text, FREE.mix.button, onMix, true)}
-      {!only && misses > 0 && card(FREE.misses.title, missesText(misses), FREE.misses.button, onMisses)}
-      {!only && card(
+      {misses > 0 && card(FREE.misses.title, missesText(misses), FREE.misses.button, onMisses)}
+      {card(
         MINIPROV.title,
         open
           ? miniprovLeft(open.deadline, now)

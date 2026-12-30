@@ -1,22 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, BackHandler, Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
-import { DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../../game/copy';
+import { autoNextMs, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../../game/copy';
 import { LESSON_TEXT, lessonTip } from '../../game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { Lesson } from '../components/Lesson';
 import { McQuestion } from '../components/McQuestion';
 import { Quantities } from '../components/Quantities';
 import { LETTERS, Option, optionState } from '../components/Option';
-import { Clock, DrawCheck, GhostButton, Guide, Icon, PrimaryButton, ProgressDots, useStyles } from '../components/ui';
+import { Clock, DrawCheck, GhostButton, Guide, Icon, PrimaryButton, ProgressDots, Reaction, useStyles } from '../components/ui';
 import { feedback } from '../feedback';
 import { radius, space, usePalette, type Palette } from '../theme';
 
 // Ett pass: träning i ett delprov eller dagens pass (blandat).
 // Samma upplägg som webben: klocka, punkter för förloppet och en panel längst ned efter svaret.
-
-/** Tid innan ordfrågor går vidare av sig själva efter rätt svar. Övriga frågor väntar på "Nästa". */
-const ORD_AUTO_NEXT_MS = 2500;
 
 export function PlayScreen({ source, player, title, onFinish, onQuit, initialRecords, onProgress, confirmQuit, quitLabel, timed, extras, onTipShown }: {
   source: SessionSource;
@@ -74,7 +71,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
 
   useEffect(() => {
     if (answered && !s.paused && s.lastCorrect && s.item?.delprov === 'ORD') {
-      const t = setTimeout(s.next, ORD_AUTO_NEXT_MS);
+      const t = setTimeout(s.next, autoNextMs(s.item.explanation));
       return () => clearTimeout(t);
     }
   }, [answered, s.paused, s.lastCorrect, s.next, s.item]);
@@ -196,7 +193,9 @@ function FeedbackSheet({ s }: { s: Session }) {
     <View style={[st.sheet, { borderTopColor: color }]} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: space(2) }}>
         {s.lastCorrect ? <DrawCheck size={22} color={color} /> : <Icon name="cross" size={22} color={color} />}
-        <Text style={[st.verdict, { color }]}>{verdictText(!!s.lastCorrect, s.lastSlow)}</Text>
+        <Text style={[st.verdict, { color, flex: 1 }]}>{verdictText(!!s.lastCorrect, s.lastSlow)}</Text>
+        {/* Aldrig ledsen eller besviken: Klyftan funderar med dig. */}
+        <Reaction correct={!!s.lastCorrect} />
       </View>
       {item.delprov === 'KVA' && <Text style={st.answerLine}>Rätt svar: {KVA_OPTIONS[item.answer]}.</Text>}
       <ScrollView style={{ maxHeight: 150 }}>

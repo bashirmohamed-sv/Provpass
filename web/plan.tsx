@@ -77,28 +77,18 @@ export function PlanReady({ plan, today, onAction, onChange, onHome }: { plan: P
   );
 }
 
-/** Planen överst på startsidan: vad som är klart i dag och vad som är nästa steg. */
-export function PlanCard({ player, plan, passLength, onAction, onChange }: { player: PlayerState; plan: Plan; passLength: number; onAction: (a: PlanAction) => void; onChange: () => void }) {
+/** Planen överst på startsidan: bara dagens mål. Vad man ska göra nu står i det stora steget under (src/game/next.ts). */
+export function PlanStrip({ player, plan, passLength, onChange }: { player: PlayerState; plan: Plan; passLength: number; onChange: () => void }) {
   const now = useNow(30000);
-  const rows = planRows(player, plan, now, passLength);
-  const next = rows.find((r) => !r.done);
+  const goal = planRows(player, plan, now, passLength).find((r) => r.key === 'today')!;
   return (
-    <section className="plan-card" data-testid="plan-card">
-      <div className="plan-head"><h2>{PLAN.title}</h2><button className="link" onClick={onChange} data-testid="plan-change">{PLAN.change}</button></div>
-      <ul>
-        {rows.map((r) => (
-          <li key={r.key} className={r.done ? 'done' : r === next ? 'next' : undefined} data-testid={`plan-row-${r.key}`}>
-            <span className="plan-mark" role="img" aria-label={r.done ? 'Klart' : 'Inte klart'}>{r.done && <Icon name="check" size={16} />}</span>
-            <span className="plan-text">
-              <b>{r.key === 'start' ? `${PLAN.startHere}: ${r.title.toLowerCase()}` : r.title}</b>
-              <small>{r.text}</small>
-              {r.progress !== undefined && !r.done && <Meter value={r.progress} label={`${r.title}: ${r.text}`} />}
-            </span>
-            {/* Dagens pass har redan en egen stor knapp under planen. */}
-            {!r.done && r.action !== 'daily' && <button className={r === next ? 'primary' : 'share'} onClick={() => onAction(r.action)} data-testid={`plan-do-${r.key}`}>{r.button}</button>}
-          </li>
-        ))}
-      </ul>
+    <section className="plan-card" data-testid="plan-card" aria-label={PLAN.title}>
+      <p className="plan-goal" data-testid="plan-row-today">
+        {goal.done && <Icon name="check" size={18} />}
+        <span><b>{goal.title}:</b> {goal.text}</span>
+      </p>
+      <button className="link" onClick={onChange} data-testid="plan-change">{PLAN.change}</button>
+      <Meter value={goal.progress ?? 0} label={`${goal.title}: ${goal.text}`} />
     </section>
   );
 }
@@ -132,7 +122,7 @@ export function Tour({ player, onSeen, played, onDaily, onQuit }: { player: Play
     <main className="screen play" data-testid="tour">
       <div className="topbar">
         <button className="ghost" onClick={onQuit} data-testid="quit">Avsluta</button>
-        <span className="topbar-title">{TOUR.part(offset + index + 1, 8)}</span>
+        <h1 className="topbar-title">{TOUR.part(offset + index + 1, 8)}</h1>
         <button className="ghost" onClick={next} data-testid="tour-skip">{TOUR.skip}</button>
       </div>
       <div className="plan-steps" aria-hidden="true">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i <= offset + index ? 'on' : undefined} />)}</div>

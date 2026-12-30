@@ -36,7 +36,7 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}<title>${pwa ? 'Klyftig – spela och träna' : 'Klyftig'}</title>
+${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}${pwa ? '<meta name="description" content="Träna till högskoleprovet eller bara för skoj. Fyra nya frågor varje dag om ord, texter, siffror och logik, med en förklaring efter varje svar. Gratis och utan konto.">\n' : ''}<title>${pwa ? 'Klyftig – spela och träna' : 'Klyftig'}</title>
 <style>${pwa ? SITE_CSS : ''}${css}</style>
 </head>
 <body>
