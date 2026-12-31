@@ -45,3 +45,20 @@ test('flytten: bara den gamla adressen får läsa svaret', async () => {
   assert.deepEqual(await r.json(), { klyftig: true });
   assert.equal(r.headers.get('access-control-allow-origin'), OLD_ORIGIN);
 });
+
+test('filerna hos Cloudflare: förstasidan, adresser utan .html och oförändrade filer', async () => {
+  const files = { '/index.html': 'start', '/hogskoleprovet.html': 'provet', '/spela.html': 'spel' };
+  const ASSETS = { fetch: async (r) => {
+    const f = files[new URL(r.url).pathname];
+    if (!f) return new Response('', { status: 404 });
+    if (r.headers.get('if-none-match') === '"1"') return new Response(null, { status: 304, headers: { etag: '"1"' } });
+    return new Response(f, { headers: { 'content-type': 'text/html', etag: '"1"' } });
+  } };
+  const get = (path, init) => worker.fetch(new Request(`https://${HOME}${path}`, init), { ASSETS }, {}, async () => { throw new Error('ska inte hämtas'); });
+  assert.equal(await (await get('/')).text(), 'start');
+  assert.equal(await (await get('/hogskoleprovet?utm_source=x')).text(), 'provet');
+  assert.equal(await (await get('/spela.html')).text(), 'spel');
+  assert.equal((await get('/spela.html')).headers.get('x-frame-options'), 'DENY');
+  assert.equal((await get('/spela.html', { headers: { 'if-none-match': '"1"' } })).status, 304);
+  assert.equal((await get('/finns-inte')).status, 404);
+});

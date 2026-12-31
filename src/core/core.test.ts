@@ -10,6 +10,7 @@ import {
   initialState,
   itemRating,
   masteryLevel,
+  mergePlayers,
   onCorrect,
   onWrong,
   parseState,
@@ -19,9 +20,11 @@ import {
   stars,
   streak,
   summarize,
+  syncBase,
   type AnswerRecord,
   type KvaItem,
   type OrdItem,
+  type PlayerState,
 } from './index';
 
 const NOW = new Date('2026-12-01T12:00:00').getTime();
@@ -716,4 +719,66 @@ test('äldre sparningar: den som har spelat slipper prova på och behåller kloc
   assert.equal(fresh.timed, false);
   assert.equal(parseState(JSON.stringify({ ...old, timed: false })).timed, false, 'den som stänger av klockan får ha den avstängd');
   assert.equal(showExtras(fresh), false);
+});
+
+// ---------- Slå ihop framsteg från två enheter (merge.ts) ----------
+
+/** En spelare som har svarat på några frågor. */
+function played(start: PlayerState, answers: Array<[string, boolean, number]>): PlayerState {
+  let p = start;
+  for (const [id, correct, at] of answers) p = applyAnswer(p, ord(id), { ...rec(id, correct), at });
+  const records = answers.map(([id, correct]) => rec(id, correct));
+  return finishSession(p, summarize('ORD', records), answers[answers.length - 1][2]);
+}
+
+test('sammanslagning: en gäst som loggar in på ett konto med framsteg förlorar inget', () => {
+  const account = played(initialState(), [['a', true, NOW - 5 * DAY_MS], ['b', false, NOW - 5 * DAY_MS], ['c', true, NOW - 5 * DAY_MS]]);
+  const guest = played(initialState(), [['b', true, NOW], ['d', false, NOW]]);
+  const m = mergePlayers(guest, account, null);
+  assert.equal(m.xp, account.xp + guest.xp);
+  assert.deepEqual(Object.keys(m.lastSeen).sort(), ['a', 'b', 'c', 'd']);
+  assert.equal(m.answered.ORD, 3);
+  assert.equal(m.rating.ORD, account.rating.ORD, 'nivån kommer från den sida som har svarat på mest');
+  assert.equal(m.playedDays.length, 2);
+  assert.deepEqual(Object.keys(m.reviews), ['d'], 'gästen klarade b senast, så b ska inte repeteras. d missades nyss');
+  assert.ok(m.trialDone);
+});
+
+test('sammanslagning: samma framsteg två gånger räknas en gång', () => {
+  const p = played(initialState(), [['a', true, NOW], ['b', false, NOW]]);
+  assert.deepEqual(mergePlayers(p, p, syncBase(p)), p);
+  // Två enheter som spelar var för sig från samma sparning.
+  const phone = played(p, [['c', true, NOW + 1000]]);
+  const computer = played(p, [['d', true, NOW + 2000]]);
+  const m = mergePlayers(phone, computer, syncBase(p));
+  assert.equal(m.xp, p.xp + (phone.xp - p.xp) + (computer.xp - p.xp));
+  // Sparas resultatet och slås ihop en gång till ändras inget.
+  assert.deepEqual(mergePlayers(m, m, syncBase(m)), m);
+  assert.deepEqual(parseState(JSON.stringify(m)), m, 'går att spara och läsa in');
+});
+
+test('sammanslagning: planen kommer från den sida som ändrade den', () => {
+  const a = { ...initialState(), plan: { goal: 'ny', when: 'next', minutes: 5 } as const };
+  const b = { ...initialState(), plan: { goal: 'hoj', when: 'next', minutes: 30 } as const, timed: true };
+  assert.deepEqual(mergePlayers(a, b, syncBase(a)).plan, b.plan, 'bara kontot har ändrats');
+  assert.equal(mergePlayers(a, b, syncBase(a)).timed, true);
+  assert.deepEqual(mergePlayers(a, b, syncBase(b)).plan, a.plan, 'enheten har ändrat planen');
+  assert.deepEqual(mergePlayers(initialState(), b, null).plan, b.plan, 'en ny enhet tar kontots plan');
+  assert.deepEqual(mergePlayers(a, b, null).plan, a.plan, 'den som nyss gjorde en plan behåller den');
+});
+
+test('sammanslagning: dagens pass, apelsinen och miniprovet', () => {
+  const result = { number: 1, correct: 3, total: 4, grid: 'GGGX' } as unknown as PlayerState['daily'][string];
+  const progress = { dayKey: '2026-12-01', records: [rec('a', true)], openItemId: null };
+  const done = { ...initialState(), daily: { '2026-12-01': result } };
+  const half = { ...initialState(), dailyProgress: progress };
+  assert.equal(mergePlayers(half, done, null).dailyProgress, null, 'redan klart på den andra enheten');
+  assert.deepEqual(mergePlayers(initialState(), half, null).dailyProgress, progress);
+  const orangeA = { ...initialState(), orange: { parts: ['ORD', 'LÄS', 'MEK', 'ELF'] as PlayerState['orange']['parts'], whole: 2 } };
+  const orangeB = { ...initialState(), orange: { parts: ['XYZ', 'KVA', 'NOG', 'DTK'] as PlayerState['orange']['parts'], whole: 1 } };
+  assert.deepEqual([mergePlayers(orangeA, orangeB, null).orange.whole, mergePlayers(orangeA, orangeB, null).orange.parts.length], [4, 8], '2 + 1 och den som blev hel av båda');
+  const exam = { ids: ['a'], choices: {}, deadline: NOW + 22 * 60000, seed: 1 };
+  const handedIn = { ...initialState(), miniprovs: [{ at: NOW + 60000, correct: 1, total: 16, answered: 2, parts: {} }] };
+  assert.equal(mergePlayers(handedIn, { ...initialState(), miniprov: exam }, null).miniprov, null, 'ett inlämnat prov börjar inte om');
+  assert.deepEqual(mergePlayers(initialState(), { ...initialState(), miniprov: exam }, null).miniprov, exam);
 });

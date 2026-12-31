@@ -838,9 +838,9 @@ check((await pwa.getByTestId('welcome-back').innerText()).includes('Dagens pass 
 await pwa.screenshot({ path: join(shots, '53b-hemsida-klart.png') });
 check((await fetch(siteUrl + 'dela.png')).ok, 'delningsbilden ska finnas');
 // Integritetssidan finns, ryms på skärmen och nås från hemsidan.
-await pwa.getByRole('link', { name: 'Integritet' }).click();
+await pwa.getByRole('link', { name: 'Integritet och kakor' }).click();
 await pwa.waitForURL(/integritet\.html$/);
-check((await pwa.locator('h1').innerText()) === 'Integritet', 'integritetssidan ska öppnas');
+check((await pwa.locator('h1').innerText()) === 'Integritet och kakor', 'integritetssidan ska öppnas');
 check((await pwa.locator('a[href="mailto:hej@klyftig.app"]').count()) === 1, 'integritetssidan ska ha en kontaktadress');
 await siteFits('integritet');
 await pwa.screenshot({ path: join(shots, '54-integritet.png'), fullPage: true });
@@ -978,6 +978,7 @@ console.log('Hemskärm och utan nät OK');
   let ready = false;
   const serve = (base) => (route) => {
     const path = new URL(route.request().url()).pathname.slice(base.length) || 'index.html';
+    if (path.startsWith('api/')) return route.fulfill({ status: 204 });
     if (path === 'flytt.json') return ready ? route.fulfill({ json: { klyftig: true }, headers: { 'access-control-allow-origin': 'https://bashirmohamed-sv.github.io' } }) : route.abort();
     return route.fulfill({ body: readFileSync(join(siteDir, path)), contentType: TYPES[path.slice(path.lastIndexOf('.'))] });
   };

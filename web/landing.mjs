@@ -1,6 +1,8 @@
 // Webbplatsens två ingångar. Förstasidan (index.html): ett ord att svara på direkt, för den som är nyfiken.
 // Provets sida (hogskoleprovet.html): tre val och en plan, för den som kommer via reklam eller sökning. Båda leder till samma spel (spela.html).
 // Ren HTML utan React, så att den syns direkt och kan läsas av sökmotorer. Regler: docs/DESIGN.md.
+import { ACCOUNTS } from './flags.mjs';
+import { CONSENT_CSS, SITE_SCRIPT } from './measure.mjs';
 import { BG_DARK, BG_LIGHT, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER } from './pwa.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -25,7 +27,9 @@ const EXAM_NAMES = { ORD: 'ORD', LAS: 'LÄS', MEK: 'MEK', ELF: 'ELF', XYZ: 'XYZ'
 
 /** Svaren ska stämma med hur Klyftig fungerar i dag. Ändras något: ändra här också. */
 const ANSWERS = {
-  konto: ['Behöver jag skapa ett konto?', 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
+  konto: ['Behöver jag skapa ett konto?', ACCOUNTS
+    ? 'Nej, du kan börja direkt. Vill du fortsätta på en annan mobil eller dator kan du logga in med Google eller mejl. Då sparas det du har gjort. Det är gratis.'
+    : 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
   kostar: ['Kostar det något?', 'Nej, Klyftig är gratis.'],
   mobil: ['Fungerar det på mobilen?', 'Ja, sidan fungerar på mobil, surfplatta och dator. Du kan också lägga till den på hemskärmen. Har du öppnat den en gång fungerar frågorna även utan nät.'],
 };
@@ -64,13 +68,16 @@ export const SITE_CSS = `
 .site-nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .site-nav a{color:var(--ink);font-weight:650;font-size:1rem;text-decoration:none;display:flex;align-items:center;min-height:44px}
 .site-nav a:hover{color:var(--accent-text);text-decoration:underline;text-underline-offset:5px}
+.site-konto{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--accent-text);font-weight:700;text-decoration:none}
+.site-konto svg{width:24px;height:24px;flex:none}.site-konto.on path,.site-konto.on circle{fill:currentColor}
+.site-konto:hover{text-decoration:underline;text-underline-offset:5px}
 .site-foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.875rem;line-height:1.5}
 .site-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px}
 .site-foot p{margin:0;max-width:42em}
 .site-foot nav{display:flex;flex-wrap:wrap;gap:0 20px}
 .site-foot a{color:var(--accent-text);font-weight:700;display:inline-block;padding:4px 0}
-@media(max-width:560px){.site-head .wrap{gap:0 8px}.site-nav{gap:0 14px}.site-nav .wide{display:none}.site-nav a{font-size:.9375rem}.site-brand{font-size:1.125rem;gap:8px}}
-@media(max-width:384px){.site-brand{font-size:0;gap:0}}
+@media(max-width:560px){.site-head .wrap{gap:0 8px}.site-konto{min-width:32px;justify-content:center}.site-konto span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.site-nav{gap:0 14px}.site-nav .wide{display:none}.site-nav a{font-size:.9375rem}.site-brand{font-size:1.125rem;gap:8px}}
+@media(max-width:384px){.site-brand{font-size:0;gap:0}}${ACCOUNTS ? '\n@media(max-width:414px){.site-head .wrap{padding:0 14px}.site-nav{gap:0 11px}.site-nav a{font-size:.875rem}}' : ''}
 `;
 
 export const SITE_HEADER = `<header class="site-head"><div class="wrap">
@@ -80,10 +87,11 @@ export const SITE_HEADER = `<header class="site-head"><div class="wrap">
     <a href="spela.html#trana">Träna</a>
     <a href="spela.html#miniprov">Miniprov</a>
     <a class="wide" href="hogskoleprovet">Högskoleprovet</a>
-  </nav>
+  </nav>${ACCOUNTS ? `
+  <a class="site-konto" href="spela.html#konto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.7-6 7.5-6s6.9 2 7.5 6z" stroke-linejoin="round"/></svg><span>Logga in</span></a>` : ''}
 </div></header>`;
 
-const CSS = `${SITE_CSS}
+const CSS = `${SITE_CSS}${CONSENT_CSS}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
@@ -132,7 +140,7 @@ section.band{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0
 .pick{display:grid;gap:10px}.pick h2{font-size:1.375rem;margin:0}.pick a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.pick a:hover{border-color:var(--accent);background:var(--accent-soft)}.pick a span{color:var(--muted);font-size:.9375rem}.pick .skip{display:inline-block;border:0;background:none;padding:8px 0;color:var(--accent-text);font-weight:700;text-decoration:underline}
 .date{margin-top:14px;font-weight:700}.parts em{font-style:normal;font-weight:700;font-size:.8125rem;color:var(--accent-text)}
 .end{text-align:center}.end p{margin:0 auto 20px;max-width:32em}
-.doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}.doc a{color:var(--accent-text);font-weight:700}
+.doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}.doc a{color:var(--accent-text);font-weight:700}.kakval{font:inherit;font-weight:700;color:var(--accent-text);background:var(--surface);border:1.5px solid var(--accent-text);border-radius:14px;min-height:48px;padding:10px 18px;cursor:pointer}
 @media(min-width:760px){.hp{grid-template-columns:1fr auto}.hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:48px;padding-bottom:72px}.lead{font-size:1.25rem}.steps{grid-template-columns:repeat(3,1fr);gap:40px}.faq{grid-template-columns:1fr 1fr;gap:36px 56px}}
 `;
 
@@ -224,7 +232,7 @@ export const shareMeta = () => `<meta property="og:image" content="${URL}dela.pn
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Klyftan, en apelsinklyfta, och texten Hur klyftig är du?">
 <meta name="twitter:card" content="summary_large_image">`;
-export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="hogskoleprovet">Högskoleprovet</a><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
+export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu.${ACCOUNTS ? '' : ' Dina framsteg sparas bara i den webbläsare du använder.'}</p><nav aria-label="Sidfot"><a href="hogskoleprovet">Högskoleprovet</a><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet och kakor</a></nav></div></footer>`;
 
 /** Sidans huvud. Samma på förstasidan och provets sida. */
 const head = ({ light, dark, title, about, url }) => `<!DOCTYPE html>
@@ -284,7 +292,7 @@ export function landingPage({ light, dark, count, ord, buildDate, art, trial, co
   const data = JSON.stringify([words, trialKey]).replace(/</g, '\\u003c').slice(1, -1);
   const script = `(${client})(${data},${trial.dayIndex})`;
   const { pic } = drawings(art);
-  return `${head({ light, dark, title: 'Klyftig – hur klyftig är du?', about: `${copy.FUN_LEAD} Gratis och utan konto.`, url: URL })}
+  return `${head({ light, dark, title: 'Klyftig – hur klyftig är du?', about: `${copy.FUN_LEAD} Gratis, och du behöver inget konto.`, url: URL })}
 <body>
 ${SITE_HEADER}
 <main>
@@ -329,6 +337,7 @@ ${SITE_HEADER}
 </main>
 ${FOOTER}
 <script>${script}</script>
+<script>${SITE_SCRIPT}</script>
 <script>${PWA_REGISTER}</script>
 </body>
 </html>
@@ -398,21 +407,22 @@ ${SITE_HEADER}
 </main>
 ${FOOTER}
 ${exam ? `<script>(${examClient})(${JSON.stringify(exam)})</script>` : ''}
+<script>${SITE_SCRIPT}</script>
 <script>${PWA_REGISTER}</script>
 </body>
 </html>
 `;
 }
 
-/** Integritetssidan (dist/site/integritet.html). Ska stämma med hur spelet faktiskt fungerar. */
+/** Integritetssidan (dist/site/integritet.html). Ska stämma med hur spelet och servern faktiskt fungerar (server/account.mjs och server/measure.mjs). */
 export function privacyPage({ light, dark }) {
   return `<!DOCTYPE html>
 <html lang="sv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Integritet – Klyftig</title>
-<meta name="description" content="Så hanterar Klyftig dina uppgifter: inget konto, ingen spårning, allt sparas bara på din enhet.">
+<title>Integritet och kakor – Klyftig</title>
+<meta name="description" content="Så hanterar Klyftig dina uppgifter: vad som sparas, vad vi räknar och hur du ändrar dig.">
 <link rel="canonical" href="${URL}integritet.html">
 <script>${MOVE_SCRIPT}</script>
 ${PWA_HEAD}
@@ -421,27 +431,49 @@ ${PWA_HEAD}
 <body>
 ${SITE_HEADER}
 <main class="wrap doc">
-  <h1>Integritet</h1>
-  <p>Klyftig ska gå att använda utan att du lämnar ut något om dig själv. Därför samlar vi inte in några uppgifter alls.</p>
-  <h2>Vad sparas?</h2>
+  <h1>Integritet och kakor</h1>
+  <p>Du kan spela Klyftig utan att berätta vem du är. ${ACCOUNTS ? 'Skapar du ett konto sparar vi det som behövs för att du ska kunna fortsätta på en annan enhet. ' : ''}Vi säljer aldrig uppgifter.</p>
+  <h2>Det som sparas på din enhet</h2>
+  <p>Dina svar, din nivå, dina dagar i rad och dina inställningar sparas i webbläsaren, eller i telefonen om du använder appen. ${ACCOUNTS ? 'Så länge du inte har ett konto' : 'Det skickas inte till oss, och vi'} kan ${ACCOUNTS ? 'vi ' : ''}inte se vad du har svarat. Vill du ta bort det rensar du webbplatsdata för klyftig.app i webbläsaren, eller tar bort appen.</p>
+${ACCOUNTS ? `  <h2>Om du skapar ett konto</h2>
   <ul>
-    <li>Dina svar, din nivå, dina dagar i rad och dina inställningar sparas bara på din egen enhet: i webbläsarens lagring på webben och i telefonens lagring i appen.</li>
-    <li>Ingenting av det skickas till oss eller till någon annan. Vi kan inte se vad du har svarat.</li>
-    <li>Det finns inget konto, ingen inloggning och ingen e-postlista.</li>
+    <li><b>Vi sparar</b> din mejladress och dina framsteg: svar, nivåer, speldagar och plan. Loggar du in med Google får vi också ett id-nummer från Google. Namn och bild sparar vi inte.</li>
+    <li><b>Varför:</b> för att du ska kunna fortsätta på en annan enhet. Det är det du ber om när du skapar kontot (avtal).</li>
+    <li><b>Hur länge:</b> tills du tar bort kontot. Det gör du själv under <a href="spela.html#konto">Mitt konto</a>, och då raderas allt direkt. Säkerhetskopior försvinner inom 30 dagar.</li>
+    <li><b>Ålder:</b> du behöver ha fyllt 13 år för att skapa ett konto.</li>
   </ul>
-  <h2>Kakor, spårning och reklam</h2>
-  <p>Klyftig använder inga kakor för spårning, ingen statistiktjänst och ingen reklam.</p>
-  <h2>Webbhotellet</h2>
-  <p>Webbversionen ligger hos GitHub Pages och visas på klyftig.app genom Cloudflare. Som alla webbhotell kan de tillfälligt spara tekniska uppgifter om besök, till exempel IP-adress, för att driva och skydda tjänsten. Det styrs av deras egna integritetspolicyer.</p>
+` : ''}  <h2>Så räknar vi besök</h2>
+  <p>Vi vill veta vad som används och var folk slutar, så att vi kan göra Klyftig bättre. Därför räknar vi vilka sidor och sorters pass som öppnas, vilken sorts enhet och webbläsare som används, från vilket land och vilken länk eller annons besöket kommer.</p>
+  <ul>
+    <li><b>Säger du ja till kakor</b> får din webbläsare ett slumpat nummer i kakan klyftig_id. Då ser vi att samma webbläsare kommer tillbaka. Kakan försvinner efter ett år.</li>
+    <li><b>Säger du nej, eller svarar du inte,</b> sparar vi ingen kaka för detta. Besöket räknas ändå, med ett avtryck av din IP-adress och webbläsare som byts varje dag och inte går att räkna tillbaka. Det gör vi för att vi behöver veta hur sidan används (berättigat intresse). Har du slagit på Global Privacy Control i webbläsaren räknas du inte alls.</li>
+    <li><b>Vi skickar aldrig</b> dina svar, dina resultat, din mejladress eller din IP-adress till statistiktjänsten.</li>
+  </ul>
+  <p><button type="button" class="kakval" data-kakor hidden></button></p>
+  <p>Klyftig har ingen reklam och inga kakor från annonsföretag. Vill vi ändra på det frågar vi dig först.</p>
+  <h2>Kakorna</h2>
+  <ul>
+${ACCOUNTS ? `    <li><b>__Host-klyftig</b> håller dig inloggad i ett år. Behövs för kontot.</li>
+    <li><b>__Host-klyftig_kod</b> hör ihop med koden i mejlet. Försvinner efter tio minuter.</li>
+    <li><b>Googles kakor</b> kan sättas när inloggningen visas, för att knappen Fortsätt med Google ska fungera.</li>
+` : ''}    <li><b>klyftig_id</b> räknar återkommande besök i ett år. Finns bara om du har sagt ja.</li>
+  </ul>
+  <h2>De som hjälper oss</h2>
+  <ul>
+    <li><b>Cloudflare</b> visar sidan${ACCOUNTS ? ', sparar kontona i en databas i EU och skickar mejlen med koder' : ' och räknar besöken'}. <b>GitHub</b> publicerar sidans filer. Som alla webbhotell kan de tillfälligt spara tekniska uppgifter, till exempel IP-adress, för att skydda tjänsten.</li>
+    <li><b>PostHog</b> lagrar statistiken i EU.</li>
+${ACCOUNTS ? '    <li><b>Google</b> används bara om du ser eller använder inloggningen med Google.</li>\n' : ''}  </ul>
+  <p>Företagen är amerikanska. Hanteras uppgifter utanför EU ska det ske med de skydd som EU kräver.</p>
+  <h2>Dina rättigheter</h2>
+  <p>Du kan få veta vad vi har om dig, få det rättat, hämtat eller raderat, och säga nej till räkningen. ${ACCOUNTS ? 'Det mesta gör du själv under Mitt konto. Annars mejlar du oss.' : 'Mejla oss.'} Är du inte nöjd kan du klaga hos Integritetsskyddsmyndigheten, <a href="https://www.imy.se">imy.se</a>.</p>
   <h2>Dela</h2>
   <p>När du trycker på Dela öppnas telefonens eller datorns vanliga delningsmeny. Det du delar skickas av den app du väljer, inte av Klyftig.</p>
-  <h2>Ta bort dina uppgifter</h2>
-  <p>Rensa webbplatsdata för den här sidan i webbläsarens inställningar, eller ta bort appen från telefonen. Då försvinner allt som Klyftig har sparat.</p>
   <h2>Kontakt</h2>
-  <p>Har du frågor eller har du hittat ett fel? Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a>. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
-  <p class="small">Senast ändrad 28 december 2026.</p>
+  <p>Den som driver Klyftig ansvarar för uppgifterna. Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a> om du har frågor eller har hittat ett fel. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
+  <p class="small">Senast ändrad 31 december 2026.</p>
 </main>
 ${FOOTER}
+<script>${SITE_SCRIPT}</script>
 </body>
 </html>
 `;

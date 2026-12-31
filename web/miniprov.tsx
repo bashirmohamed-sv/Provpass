@@ -126,8 +126,10 @@ export function Miniprov({ progress, items, onAnswer, onHandIn, onLeave }: {
   );
 }
 
-export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, onMisses, onPractice, onHome }: {
+export function MiniprovResultScreen({ outcome, saveAsk, previousBest, timeUp, onAgain, onMisses, onPractice, onHome }: {
   outcome: MiniprovOutcome;
+  /** Klyftans fråga om att spara (web/account.tsx). */
+  saveAsk?: React.ReactNode;
   previousBest: number | null;
   timeUp: boolean;
   onAgain: () => void;
@@ -151,6 +153,7 @@ export function MiniprovResultScreen({ outcome, previousBest, timeUp, onAgain, o
           return <li key={d}><span>{DELPROV_INFO[d].title}</span><Meter value={n / per} label={`${DELPROV_INFO[d].title}: ${n} av ${per} rätt`} /><b>{n}/{per}</b></li>;
         })}
       </ul>
+      {saveAsk}
       {onMisses && <button className="primary" onClick={onMisses} data-testid="result-misses">Öva på dina missar</button>}
       {weakest && <button className="share" onClick={() => onPractice(weakest)} data-testid="train-weakest">{trainText(weakest)}</button>}
       <button className={onMisses ? 'share' : 'primary'} onClick={onAgain}>{MINIPROV.again}</button>

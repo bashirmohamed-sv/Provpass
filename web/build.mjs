@@ -2,6 +2,8 @@
 // och den publicerade, installerbara sidan med manifest, ikoner och service worker: dist/site/
 import { build } from 'esbuild';
 import { BG_DARK, BG_LIGHT, ICON_SIZES, iconPng, iconSvg, manifest, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER, serviceWorker } from './pwa.mjs';
+import { ACCOUNTS } from './flags.mjs';
+import { CONSENT_CSS, SITE_SCRIPT } from './measure.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { examPage, FOOTER, landingPage, privacyPage, shareMeta, SITE_CSS, SITE_HEADER } from './landing.mjs';
 import { dirname, join } from 'node:path';
@@ -19,7 +21,7 @@ const result = await build({
   jsx: 'automatic',
   target: ['es2020'],
   loader: { '.json': 'json' },
-  define: { 'process.env.NODE_ENV': '"production"' },
+  define: { 'process.env.NODE_ENV': '"production"', __ACCOUNTS__: String(ACCOUNTS) },
   // Låter bygget hitta react/react-dom även när de ligger utanför projektet.
   nodePaths: (process.env.NODE_PATH ?? '').split(':').filter(Boolean),
   tsconfigRaw: '{}',
@@ -36,19 +38,19 @@ const page = (pwa) => `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${BG_LIGHT}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="${BG_DARK}" media="(prefers-color-scheme: dark)">
-${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}${pwa ? '<meta name="description" content="Träna till högskoleprovet eller bara för skoj. Fyra nya frågor varje dag om ord, texter, siffror och logik, med en förklaring efter varje svar. Gratis och utan konto.">\n' : ''}<title>${pwa ? 'Klyftig – spela och träna' : 'Klyftig'}</title>
-<style>${pwa ? SITE_CSS : ''}${css}</style>
+${pwa ? `<script>${MOVE_SCRIPT}</script>\n${PWA_HEAD}\n<meta property="og:title" content="Hur klyftig är du?">\n<meta property="og:description" content="Fyra kluriga frågor om dagen. Samma för alla.">\n${shareMeta()}\n` : ''}${pwa ? '<meta name="description" content="Träna till högskoleprovet eller bara för skoj. Fyra nya frågor varje dag om ord, texter, siffror och logik, med en förklaring efter varje svar. Gratis, och du behöver inget konto.">\n' : ''}<title>${pwa ? 'Klyftig – spela och träna' : 'Klyftig'}</title>
+<style>${pwa ? SITE_CSS + CONSENT_CSS : ''}${css}</style>
 </head>
 <body>
 ${pwa ? SITE_HEADER : ''}
 <div id="root"></div>
 ${pwa ? FOOTER : ''}
-<script>${js}</script>
+${pwa ? `<script>${SITE_SCRIPT}</script>\n` : ''}<script>${js}</script>
 ${pwa ? `<script>${PWA_REGISTER}</script>\n` : ''}</body>
 </html>
 `;
 
-const dist = join(root, 'dist');
+const dist = process.env.KLYFTIG_UT ? join(root, process.env.KLYFTIG_UT) : join(root, 'dist');
 const site = join(dist, 'site');
 mkdirSync(site, { recursive: true });
 const html = page(false);

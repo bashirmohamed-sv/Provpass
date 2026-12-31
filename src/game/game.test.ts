@@ -1046,3 +1046,30 @@ test('provfrågor: uträkningarna i förklaringarna stämmer', () => {
   }
   assert.ok(sums > 220, `bara ${sums} uträkningar`);
 });
+
+// ---------- Kontot ----------
+import { EXAM_MS } from '../core';
+import { ACCOUNT, ACCOUNT_ERRORS, accountError, cleanCode, LATER_TIP, shouldAskSave, validEmail } from './account';
+
+test('konto: Klyftan frågar några gånger, aldrig den som är inloggad och aldrig för evigt', () => {
+  const p = (days: number, later: number) => ({ ...initialState(), playedDays: Array.from({ length: days }, (_, i) => `d${i}`), tipCounts: { [LATER_TIP]: later } });
+  assert.equal(shouldAskSave(initialState(), false), false, 'inte innan första passet');
+  assert.equal(shouldAskSave(p(1, 0), false), true);
+  assert.equal(shouldAskSave(p(1, 0), true), false);
+  assert.equal(shouldAskSave(p(1, 1), false), false, 'inte igen samma dag');
+  assert.equal(shouldAskSave(p(3, 1), false), true);
+  assert.equal(shouldAskSave(p(7, 2), false), true);
+  assert.equal(shouldAskSave(p(20, 3), false), true);
+  assert.equal(shouldAskSave(p(200, 4), false), false);
+});
+
+test('konto: adresser, koder och felmeddelanden', () => {
+  assert.ok(validEmail(' kim@exempel.se ') && !validEmail('kim@exempel') && !validEmail('kim') && !validEmail('a b@c.se'));
+  assert.equal(cleanCode('482 913 9'), '482913');
+  for (const text of [...Object.values(ACCOUNT_ERRORS), accountError('okänt'), ...Object.values(ACCOUNT).filter((t) => typeof t === 'string')]) assert.doesNotMatch(text as string, /—|server|token|session/i);
+  // Alla fel som servern kan ge i inloggningen har en egen text.
+  const server = readFileSync('server/account.mjs', 'utf8');
+  const codes = [...server.matchAll(/error\('([a-z_]+)'/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(codes)].filter((c) => !ACCOUNT_ERRORS[c]).sort(), ['bad_request', 'google_off', 'login', 'mail_off', 'not_found', 'save', 'server'], 'de här visas som ett allmänt fel');
+  assert.equal(EXAM_MS, MINIPROV_MINUTES * 60000);
+});

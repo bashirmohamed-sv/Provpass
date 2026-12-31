@@ -522,3 +522,40 @@ button.plate { border-color: var(--border); }
   .progress-item { margin-top: 20px; height: calc(100% - 20px); }
   .page-title { font-size: 2.25rem; }
 }
+
+/* ---------- Kontot: frågan efter ett pass, inloggningen och kontosidan ---------- */
+.save-card { background: var(--surface); border: 1.5px solid var(--card-line); border-radius: 20px; padding: 18px 16px 6px; margin: 8px 0; text-align: left; }
+.save-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.save-head svg { flex: none; }
+.save-head h2 { font-size: 1.25rem; font-weight: 850; line-height: 1.2; margin: 0 0 4px; }
+.save-head p { margin: 0; line-height: 1.4; }
+.save-done { margin: 8px 0; padding: 14px 16px; border-radius: 16px; background: var(--good-soft); color: var(--good-text); font-weight: 700; text-align: center; }
+.login { width: 100%; max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+.login .share, .account-more .share { width: 100%; min-height: 48px; margin: 0; }
+/* Googles knapp ritas av Google. Platsen hålls fri, så att inget hoppar när den dyker upp. */
+.google-box { min-height: 44px; display: flex; justify-content: center; color-scheme: light; }
+.login-wait { height: 142px; }
+.login form { display: flex; flex-direction: column; gap: 8px; }
+.login label { font-weight: 700; }
+.login input { font: inherit; font-size: 1.0625rem; color: var(--ink); background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 12px 14px; min-height: 52px; width: 100%; }
+.login input[aria-invalid='true'] { border-color: var(--bad); }
+.login input.code { font-size: 1.75rem; font-weight: 800; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
+.login .primary { margin-top: 0; }
+.login-note { margin: 0; color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+.login-terms { margin: 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; }
+.login-terms a { color: var(--accent-text); font-weight: 650; }
+.login-error { margin: 0; color: var(--bad); font-weight: 700; line-height: 1.4; }
+.login-row { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.login-row .share { width: auto; }
+.account { gap: 16px; }
+.account a.share { display: grid; place-items: center; text-decoration: none; }
+.account-more { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.account .infobox { font-size: 1rem; }
+.account .infobox p { margin: 0; line-height: 1.45; }
+.account-link { align-self: flex-start; padding: 8px 0; min-height: 40px; font-size: 0.9375rem; }
+.site .home .account-link { display: none; }
+@media (min-width: 860px) {
+  .account { max-width: 520px; padding-top: 56px; }
+  .result .save-card { padding: 22px 28px 8px; }
+  .result .login .share { min-width: 0; padding: 12px; }
+}

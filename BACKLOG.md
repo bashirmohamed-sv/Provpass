@@ -8,12 +8,16 @@ Agenten tar den översta punkten under "Nästa". Ägaren kan när som helst läg
 
 Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "Första spelresan: analys och förslag", fliken Byggplan. Regeln är: **bättre frågor före fler funktioner.** Allt som kostar pengar, skapar konton eller skickar uppgifter från spelarens enhet kräver ägarens godkännande och en ny integritetssida först.
 
-### Steg 2: januari, det som gör Klyftig till en riktig tjänst (väntar på ägarens beslut)
+### Steg 2: januari, det som gör Klyftig till en riktig tjänst (pågår)
 
-- **Flytt från GitHub Pages till Cloudflare**, med en testsida före skarpt läge och larm när sidan ligger nere.
-- **Konton och databas.** Mejlkod och Google, gästspel fungerar som förut, framstegen följer med in i kontot. Ta bort konto och hämta uppgifter med ett tryck. Åldersgräns 13 år.
-- **Anonym räkning** av besök, start, avslutade pass och återkomst.
-- **Påminnelser via mejl**, med svar från hej@klyftig.app.
+Ägaren sa ja den 31 december 2026. Servern, kontona och mätningen är byggda och testade. Vad som är påslaget står i `docs/SERVER.md`.
+
+- **Slå på flytten till Cloudflare.** Väntar på att ägaren kopplar GitHub till Cloudflare. Sedan: gren `publicera`, kontrollera, och låt GitHub Pages bara skicka vidare.
+- **Slå på Google-inloggningen.** Väntar på ett klient-id från ägarens Google-konto.
+- **Slå på mejlkoden.** Väntar på betalplanen i Cloudflare (5 dollar i månaden).
+- **Larm när sidan ligger nere.**
+- **Påminnelser via mejl**, med svar från hej@klyftig.app. Bara för den som har konto och har sagt ja.
+- **Konto i appen.** Görs tillsammans med appbutikerna. Apple kräver då även "Logga in med Apple". Den delade koden finns i `src/core/merge.ts` och `src/game/account.ts`.
 
 ### Steg 3: februari, provets nivå
 
@@ -46,6 +50,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ## Frågor till ägaren
 
+- **Namn på integritetssidan.** Lagen kräver att det står vem som ansvarar för uppgifterna när vi sparar konton. Vilket namn eller företag ska stå där?
 - **Jurist om provfrågorna.** Frågorna från gamla prov ligger ute nu. Låt gärna en jurist läsa `docs/PROVFRAGOR.md` innan Klyftig börjar tjäna pengar.
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
@@ -61,6 +66,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Servern för konton och mätning (31 december 2026): `server/`, `web/account.tsx`, `web/sync.ts`, `web/measure.mjs`, `src/core/merge.ts`. Testas av `server/account.test.mjs` och `tests/e2e/account.mjs`.
 - Riktiga provfrågor (31 december 2026): 1 320 frågor från proven 2013–2024 i ORD, XYZ, KVA och NOG, med egna förklaringar och uträkningar (`scripts/hp*.ts`, `scripts/hp-source.json`, `docs/PROVFRAGOR.md`). De har fältet `exam` och `since` 2027-01-01.
 - Steg 1 efter granskningen (31 december 2026): ordförklaringar (`scripts/ord-notes.ts`, bygget stoppar ord som saknar kommentar), uträkningar i NOG (`scripts/nog-how.ts`, räknas om i `game.test.ts`), startsidan med ett nästa steg (`src/game/next.ts`), Klyftans reaktion, rubrik och fliktitel per skärm, layouthopp under 0,1 (testas) och träning som överlever omladdning (`web/resume.ts`, bara webben).
 - Rättat efter granskningen (28 december 2026): ordsvarens längd (test i `game.test.ts`), fem NOG-frågor, påbörjat miniprov på startsidan och i mobilmenyn, förklaringen bredvid svaren på liggande telefon.

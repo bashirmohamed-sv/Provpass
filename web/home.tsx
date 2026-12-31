@@ -40,6 +40,7 @@ import {
   SOURCE_NOTE,
   TRIAL,
 } from '../src/game/copy';
+import { ACCOUNT } from '../src/game/account';
 import { mascot, mascotHead } from '../src/game/art';
 import { dailyStarted, passItems } from '../src/game/dailyFlow';
 import { examText } from '../src/game/exam';
@@ -58,8 +59,10 @@ const onSite = () => document.documentElement.classList.contains('site');
 const STEP_ID: Record<NextStep['key'], string> = { trial: 'trial-start', miniprov: 'open-miniprov', start: 'plan-do-start', daily: 'daily-play', misses: 'start-misses', part: 'next-part', mix: 'start-mix' };
 const ROW_ID = { mix: 'start-mix', misses: 'start-misses', miniprov: 'open-miniprov' } as const;
 
-export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
+export function Home({ player, account, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
   player: PlayerState;
+  /** Finns bara när inloggningen är påslagen. */
+  account?: { loggedIn: boolean; open: () => void };
   onDaily: () => void;
   onTrial: () => void;
   onProgress: () => void;
@@ -169,6 +172,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
       <p className="footer">
         {SOURCE_NOTE}
       </p>
+      {account && <button className="link account-link" onClick={account.open} data-testid="open-account">{account.loggedIn ? ACCOUNT.mine : ACCOUNT.login}</button>}
       <a className="privacy-link" href={PRIVACY_URL} data-testid="privacy-link">{PRIVACY_LINK}</a>
     </main>
   );

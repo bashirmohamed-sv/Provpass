@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 31 december 2026 – Vi börjar räkna besök, och konton är byggda
+
+- **Nu går det att se hur Klyftig används:** hur många som kommer, varifrån, vilka pass de startar och var de slutar. Siffrorna finns i PostHog.
+- **En liten fråga om kakor** visas på startsidan för den som redan har spelat. Ja och nej är lika lätta. En ny besökare får aldrig frågan, och den kommer aldrig mitt i ett pass.
+- **Integritetssidan är omskriven.** Där står vad vi räknar, och där går det att ändra sitt svar om kakor.
+- **Konton är byggda men inte påslagna än:** Google med ett tryck eller en kod i mejlet, framsteg som följer med mellan mobil och dator, och "Vill du spara det här?" efter ett klart pass. Det som saknas är inställningar i Cloudflare och hos Google.
+- **Testa:** spela ett pass och gå till startsidan. Kommer frågan om kakor vid rätt tillfälle, och är texten lätt att förstå?
+
 ## 31 december 2026 – 1 320 frågor från riktiga högskoleprov
 
 - **Riktiga provfrågor från 2013–2024:** 428 ord, 334 matteproblem, 319 Jämför storlekar och 239 Räcker informationen?. Klyftig har nu över 3 100 frågor.

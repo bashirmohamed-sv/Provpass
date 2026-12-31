@@ -10,6 +10,7 @@ import { missedItems } from '../src/game/practice';
 import { FreePractice } from './home';
 import { PlanAsk } from './plan';
 import { Review } from './review';
+import { track } from './track';
 import { Guide, Meter, Pic, Squares, SquaresLegend, useNow } from './ui';
 
 /** Dela med telefonens delningsmeny om den finns, annars kopiera texten. */
@@ -17,6 +18,7 @@ export function ShareButton({ result, onDark = false }: { result: DailyResult; o
   const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const text = shareText(result);
   const share = async () => {
+    track('dela');
     try {
       if (navigator.share) {
         await navigator.share({ text });
@@ -58,7 +60,7 @@ export function OrangeStatus({ player, width = 132 }: { player: PlayerState; wid
 
 type FreeActions = { onMix: () => void; onMisses: () => void; onMiniprov: () => void };
 
-export function DailyResultScreen({ result, onHome, onPractice, ...free }: { result: SessionResult; onHome: () => void; onPractice: (d: Delprov) => void } & FreeActions) {
+export function DailyResultScreen({ result, saveAsk, onHome, onPractice, ...free }: { result: SessionResult; saveAsk?: React.ReactNode; onHome: () => void; onPractice: (d: Delprov) => void } & FreeActions) {
   const now = useNow(30000);
   const p = result.player;
   const d = result.daily!.result;
@@ -75,6 +77,7 @@ export function DailyResultScreen({ result, onHome, onPractice, ...free }: { res
       <Guide mood={fullOrange ? 'oj' : d.correct * 2 >= d.total ? 'glad' : 'fundersam'}>{passBubble(d.correct, d.total)}</Guide>
       <OrangeStatus player={p} />
       <p className="days"><b data-testid="result-streak">{days}</b> {days === 1 ? 'dag i rad' : 'dagar i rad'}</p>
+      {saveAsk}
       <ShareButton result={d} />
       {extras && <NewCards cards={result.newCards} />}
       <FreePractice player={p} title={FREE.after} {...free} />
@@ -113,7 +116,7 @@ export function TrialResult({ correct, total, player, onDaily, onMix, onPlan, on
 }
 
 /** Efter blandade frågor och "Öva på dina missar". */
-export function FreeResult({ result, onAgain, onMisses, onHome }: { result: SessionResult; onAgain: () => void; onMisses: () => void; onHome: () => void }) {
+export function FreeResult({ result, saveAsk, onAgain, onMisses, onHome }: { result: SessionResult; saveAsk?: React.ReactNode; onAgain: () => void; onMisses: () => void; onHome: () => void }) {
   const { summary: s, kind, player } = result;
   const left = missedItems(player).length;
   const misses = kind === 'MISSES';
@@ -124,6 +127,7 @@ export function FreeResult({ result, onAgain, onMisses, onHome }: { result: Sess
       <Guide mood={s.correct * 2 >= s.total ? 'glad' : 'fundersam'}>{freeBubble(kind, s.correct, s.total, left)}</Guide>
       <OrangeStatus player={player} />
       {showExtras(player) && <p className="next-line">+{s.xp} XP</p>}
+      {saveAsk}
       {showExtras(player) && <NewCards cards={result.newCards} />}
       <button className="primary" onClick={misses && left > 0 ? onMisses : onAgain} data-testid="again">{misses && left > 0 ? `Öva på ${left} till` : FREE.more}</button>
       {!misses && left > 0 && <button className="share" onClick={onMisses} data-testid="result-misses">{FREE.misses.title} ({left})</button>}
@@ -133,7 +137,7 @@ export function FreeResult({ result, onAgain, onMisses, onHome }: { result: Sess
   );
 }
 
-export function PracticeResult({ result, onAgain, onHome }: { result: SessionResult; onAgain: () => void; onHome: () => void }) {
+export function PracticeResult({ result, saveAsk, onAgain, onHome }: { result: SessionResult; saveAsk?: React.ReactNode; onAgain: () => void; onHome: () => void }) {
   const { summary: s } = result;
   const d = result.kind as Delprov;
   const before = masteryProgress(result.ratingBefore[d]);
@@ -158,6 +162,7 @@ export function PracticeResult({ result, onAgain, onHome }: { result: SessionRes
         {!s.allWithinPace && s.correct > 0 && <span>Tips: några rätta svar tog längre tid än provtakten.{extras && s.stars === 2 ? ' Snabbhet ger den tredje stjärnan.' : ''}</span>}
       </div>
       <OrangeStatus player={result.player} />
+      {saveAsk}
       {extras && <p className="next-line">+{s.xp} XP</p>}
       {extras && <NewCards cards={result.newCards} />}
       <button className="primary" onClick={onAgain}>{FREE.more}</button>
