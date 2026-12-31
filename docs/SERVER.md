@@ -19,7 +19,7 @@
 | Mätning och frågan om kakor | På | – |
 | Databas | Finns | – |
 | Google-inloggning | Väntar på ägaren | `GOOGLE_CLIENT_ID` i `wrangler.jsonc` (inte hemligt) |
-| Mejlkod | Domänen är klar att skicka från. Väntar på betalplanen | `send_email` i `wrangler.jsonc` |
+| Mejlkod | Domänen är klar att skicka från. Väntar på betalplanen | `send_email` i `wrangler.jsonc`, och `MAIL_CODES` i `web/flags.mjs` så att texterna stämmer |
 | Inloggningen på sidan | Byggd, dold | `ACCOUNTS` i `web/flags.mjs`, när minst ett sätt att logga in fungerar |
 | Filerna hos Cloudflare | Väntar på att ägaren kopplar GitHub till Cloudflare | Se "Flytten från GitHub Pages" |
 

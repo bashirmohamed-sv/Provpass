@@ -56,8 +56,8 @@ const UA = 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, 
 const browser = await chromium.launch();
 const errors = [];
 let googleUser = { sub: '7', email: 'kim@gmail.com' };
-async function device(width = 390, height = 844) {
-  const context = await browser.newContext({ viewport: { width, height }, userAgent: UA, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true });
+async function device(width = 390, height = 844, userAgent = UA) {
+  const context = await browser.newContext({ viewport: { width, height }, userAgent, deviceScaleFactor: 2, serviceWorkers: 'block', acceptDownloads: true });
   await context.route('https://accounts.google.com/**', async (route) => route.fulfill({
     contentType: 'text/javascript',
     // En kopia av det Googles skript gör: ritar en knapp som ger sidan ett intyg.
@@ -216,7 +216,30 @@ for (const [p, w] of [[third, 360], [computer, 1280]]) {
 await third.goto(env.ORIGIN);
 await third.screenshot({ path: join(shots, '99-sidhuvud-360.png') });
 
-// ---------- 7. Inget hemligt har skickats till statistiken ----------
+// ---------- 7. Bara Google, som innan mejlkoderna är påslagna ----------
+const mail = env.EMAIL;
+delete env.EMAIL;
+const fourth = await device();
+await train(fourth, 'KVA');
+await fourth.getByTestId('login-google').getByRole('button').waitFor();
+check(!(await fourth.getByTestId('login-mail').count()) && !(await fourth.getByTestId('login-email').count()), 'mejl ska inte erbjudas när koder inte kan skickas');
+await fourth.getByTestId('save-ask').scrollIntoViewIfNeeded();
+await fourth.screenshot({ path: join(shots, '100-bara-google.png') });
+// Annonsblockerare: Googles skript kommer aldrig fram.
+const blocked = await device();
+await blocked.route('https://accounts.google.com/**', (route) => route.abort());
+await train(blocked, 'KVA');
+await until(async () => !(await blocked.getByTestId('save-ask').count()), 'frågan försvinner när ingen inloggning fungerar');
+await blocked.goto(`${env.ORIGIN}/spela.html#konto`);
+await blocked.getByTestId('login-none').waitFor();
+await blocked.screenshot({ path: join(shots, '101-ingen-inloggning.png') });
+// Webbläsaren inne i Instagram: Google säger nej där, så vi frågar inte.
+const inApp = await device(390, 844, `${UA} Instagram 350.0.0.0`);
+await train(inApp, 'KVA');
+await until(async () => !(await inApp.getByTestId('save-ask').count()), 'ingen fråga inne i Instagram');
+env.EMAIL = mail;
+
+// ---------- 8. Inget hemligt har skickats till statistiken ----------
 const sent = JSON.stringify(measured);
 for (const secret of ['kim@gmail', '127.0.0.1', '::1', 'correct', 'records']) check(!sent.includes(secret), `statistiken innehåller ${secret}`);
 const seen = [...new Set(measured.map((m) => m.event))];

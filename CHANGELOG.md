@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 31 december 2026 – Prototypfabriken står som ansvarig
+
+- **Integritetssidan** säger nu att Prototypfabriken driver Klyftig och ansvarar för uppgifterna.
+- **Inloggningen är förberedd för att starta med bara Google.** Går Googles knapp inte att visa, till exempel inne i Instagram eller med en annonsblockerare, får spelaren ingen fråga. Under Logga in står det hur man gör i stället.
+- Konton är fortfarande inte påslagna. Det som saknas är Googles klient-id.
+- **Testa:** läs klyftig.app/integritet.html längst ner. Stämmer namnet?
+
 ## 31 december 2026 – Vi börjar räkna besök, och konton är byggda
 
 - **Nu går det att se hur Klyftig används:** hur många som kommer, varifrån, vilka pass de startar och var de slutar. Siffrorna finns i PostHog.

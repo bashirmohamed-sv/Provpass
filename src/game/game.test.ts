@@ -1049,7 +1049,7 @@ test('provfrågor: uträkningarna i förklaringarna stämmer', () => {
 
 // ---------- Kontot ----------
 import { EXAM_MS } from '../core';
-import { ACCOUNT, ACCOUNT_ERRORS, accountError, cleanCode, LATER_TIP, shouldAskSave, validEmail } from './account';
+import { ACCOUNT, ACCOUNT_ERRORS, accountError, cleanCode, isInAppBrowser, LATER_TIP, shouldAskSave, validEmail } from './account';
 
 test('konto: Klyftan frågar några gånger, aldrig den som är inloggad och aldrig för evigt', () => {
   const p = (days: number, later: number) => ({ ...initialState(), playedDays: Array.from({ length: days }, (_, i) => `d${i}`), tipCounts: { [LATER_TIP]: later } });
@@ -1072,4 +1072,13 @@ test('konto: adresser, koder och felmeddelanden', () => {
   const codes = [...server.matchAll(/error\('([a-z_]+)'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(codes)].filter((c) => !ACCOUNT_ERRORS[c]).sort(), ['bad_request', 'google_off', 'login', 'mail_off', 'not_found', 'save', 'server'], 'de här visas som ett allmänt fel');
   assert.equal(EXAM_MS, MINIPROV_MINUTES * 60000);
+});
+
+test('webbläsaren inne i andra appar känns igen, men inte vanliga webbläsare', () => {
+  const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
+  assert.ok(isInAppBrowser(`${iphone} Mobile/15E148 Instagram 350.0.0.0`));
+  assert.ok(isInAppBrowser(`${iphone} Mobile/15E148 musical_ly_36.0 BytedanceWebview`));
+  assert.ok(isInAppBrowser('Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36'));
+  assert.ok(!isInAppBrowser(`${iphone} Version/18.2 Mobile/15E148 Safari/604.1`));
+  assert.ok(!isInAppBrowser('Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36'));
 });

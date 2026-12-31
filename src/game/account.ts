@@ -12,6 +12,9 @@ export function shouldAskSave(player: PlayerState, loggedIn: boolean): boolean {
   return day !== undefined && player.playedDays.length >= day;
 }
 
+/** Google släpper inte in någon från webbläsaren som är inbyggd i till exempel Instagram eller TikTok. */
+export const isInAppBrowser = (ua: string): boolean => /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(ua);
+
 export const validEmail = (v: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v.trim());
 /** Bara siffrorna, högst sex. "482 913" och "482913" är samma kod. */
 export const cleanCode = (v: string): string => v.replace(/\D/g, '').slice(0, 6);
@@ -60,8 +63,9 @@ export const ACCOUNT_ERRORS: Record<string, string> = {
   code_expired: 'Koden fungerar inte längre. Skicka en ny.',
   too_many: 'Det har skickats många koder nu. Vänta en timme och försök igen.',
   mail_failed: 'Mejlet gick inte att skicka. Försök igen om en stund.',
-  google: 'Det gick inte att logga in med Google. Försök igen, eller använd mejl.',
+  google: 'Det gick inte att logga in med Google. Försök igen om en stund.',
   use_code: 'Adressen har redan ett konto. Logga in med mejl den här gången.',
+  no_way: 'Det går inte att logga in här. Öppna klyftig.app direkt i Safari eller Chrome. Har du en annonsblockerare kan du behöva stänga av den för Klyftig.',
   offline: 'Det gick inte att nå Klyftig. Kontrollera nätet och försök igen.',
 };
 export const accountError = (code: string): string => ACCOUNT_ERRORS[code] ?? 'Något gick fel. Försök igen om en stund.';

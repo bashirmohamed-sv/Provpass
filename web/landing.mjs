@@ -1,7 +1,7 @@
 // Webbplatsens två ingångar. Förstasidan (index.html): ett ord att svara på direkt, för den som är nyfiken.
 // Provets sida (hogskoleprovet.html): tre val och en plan, för den som kommer via reklam eller sökning. Båda leder till samma spel (spela.html).
 // Ren HTML utan React, så att den syns direkt och kan läsas av sökmotorer. Regler: docs/DESIGN.md.
-import { ACCOUNTS } from './flags.mjs';
+import { ACCOUNTS, MAIL_CODES } from './flags.mjs';
 import { CONSENT_CSS, SITE_SCRIPT } from './measure.mjs';
 import { BG_DARK, BG_LIGHT, MOVE_SCRIPT, PWA_HEAD, PWA_REGISTER } from './pwa.mjs';
 
@@ -28,7 +28,7 @@ const EXAM_NAMES = { ORD: 'ORD', LAS: 'LÄS', MEK: 'MEK', ELF: 'ELF', XYZ: 'XYZ'
 /** Svaren ska stämma med hur Klyftig fungerar i dag. Ändras något: ändra här också. */
 const ANSWERS = {
   konto: ['Behöver jag skapa ett konto?', ACCOUNTS
-    ? 'Nej, du kan börja direkt. Vill du fortsätta på en annan mobil eller dator kan du logga in med Google eller mejl. Då sparas det du har gjort. Det är gratis.'
+    ? `Nej, du kan börja direkt. Vill du fortsätta på en annan mobil eller dator kan du logga in med Google${MAIL_CODES ? ' eller mejl' : ''}. Då sparas det du har gjort. Det är gratis.`
     : 'Nej. Du kan börja direkt. Dina svar och din nivå sparas i den webbläsare du använder, så byter du dator eller webbläsare börjar du om.'],
   kostar: ['Kostar det något?', 'Nej, Klyftig är gratis.'],
   mobil: ['Fungerar det på mobilen?', 'Ja, sidan fungerar på mobil, surfplatta och dator. Du kan också lägga till den på hemskärmen. Har du öppnat den en gång fungerar frågorna även utan nät.'],
@@ -454,13 +454,12 @@ ${ACCOUNTS ? `  <h2>Om du skapar ett konto</h2>
   <h2>Kakorna</h2>
   <ul>
 ${ACCOUNTS ? `    <li><b>__Host-klyftig</b> håller dig inloggad i ett år. Behövs för kontot.</li>
-    <li><b>__Host-klyftig_kod</b> hör ihop med koden i mejlet. Försvinner efter tio minuter.</li>
-    <li><b>Googles kakor</b> kan sättas när inloggningen visas, för att knappen Fortsätt med Google ska fungera.</li>
+${MAIL_CODES ? '    <li><b>__Host-klyftig_kod</b> hör ihop med koden i mejlet. Försvinner efter tio minuter.</li>\n' : ''}    <li><b>Googles kakor</b> kan sättas när inloggningen visas, för att knappen Fortsätt med Google ska fungera.</li>
 ` : ''}    <li><b>klyftig_id</b> räknar återkommande besök i ett år. Finns bara om du har sagt ja.</li>
   </ul>
   <h2>De som hjälper oss</h2>
   <ul>
-    <li><b>Cloudflare</b> visar sidan${ACCOUNTS ? ', sparar kontona i en databas i EU och skickar mejlen med koder' : ' och räknar besöken'}. <b>GitHub</b> publicerar sidans filer. Som alla webbhotell kan de tillfälligt spara tekniska uppgifter, till exempel IP-adress, för att skydda tjänsten.</li>
+    <li><b>Cloudflare</b> visar sidan${ACCOUNTS ? `${MAIL_CODES ? ', räknar besöken,' : ', räknar besöken och'} sparar kontona i en databas i EU${MAIL_CODES ? ' och skickar mejlen med koder' : ''}` : ' och räknar besöken'}. <b>GitHub</b> publicerar sidans filer. Som alla webbhotell kan de tillfälligt spara tekniska uppgifter, till exempel IP-adress, för att skydda tjänsten.</li>
     <li><b>PostHog</b> lagrar statistiken i EU.</li>
 ${ACCOUNTS ? '    <li><b>Google</b> används bara om du ser eller använder inloggningen med Google.</li>\n' : ''}  </ul>
   <p>Företagen är amerikanska. Hanteras uppgifter utanför EU ska det ske med de skydd som EU kräver.</p>
@@ -469,7 +468,7 @@ ${ACCOUNTS ? '    <li><b>Google</b> används bara om du ser eller använder inlo
   <h2>Dela</h2>
   <p>När du trycker på Dela öppnas telefonens eller datorns vanliga delningsmeny. Det du delar skickas av den app du väljer, inte av Klyftig.</p>
   <h2>Kontakt</h2>
-  <p>Den som driver Klyftig ansvarar för uppgifterna. Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a> om du har frågor eller har hittat ett fel. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
+  <p><b>Prototypfabriken</b> driver Klyftig och ansvarar för uppgifterna. Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a> om du har frågor eller har hittat ett fel. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
   <p class="small">Senast ändrad 31 december 2026.</p>
 </main>
 ${FOOTER}

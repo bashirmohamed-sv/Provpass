@@ -1,7 +1,7 @@
 // Frivilligt konto: Klyftans fråga efter ett pass, inloggningen (Google eller kod i mejlet) och kontosidan.
 // Texter och regler: src/game/account.ts. Servern: server/account.mjs.
 import React, { useEffect, useRef, useState } from 'react';
-import { ACCOUNT, accountError, cleanCode, validEmail } from '../src/game/account';
+import { ACCOUNT, accountError, cleanCode, isInAppBrowser, validEmail } from '../src/game/account';
 import { mascot } from '../src/game/art';
 import { api, type ApiError, type Sync, type SyncStatus, type User } from './sync';
 import { track } from './track';
@@ -47,6 +47,9 @@ export function Login({ sync, onDone, onNone, oneTap = false }: { sync: Sync; on
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const googleBox = useRef<HTMLDivElement>(null);
+  // Kan också hända efter en stund: en annonsblockerare kan stoppa Googles knapp när mejlkoden inte är påslagen.
+  const none = !!ways && !ways.google && !ways.mail;
+  useEffect(() => { if (none) onNone?.(); }, [none]);
   const alive = useRef(true);
   useEffect(() => {
     alive.current = true;
@@ -69,7 +72,7 @@ export function Login({ sync, onDone, onNone, oneTap = false }: { sync: Sync; on
       const c = (e as ApiError).code;
       if (!alive.current) return;
       setError(accountError(c));
-      if (c === 'use_code') setStep('mail');
+      if (c === 'use_code' && ways?.mail) setStep('mail');
       if (c === 'code' || c === 'code_expired') setCode('');
     } finally {
       if (alive.current) setBusy(false);
@@ -80,8 +83,7 @@ export function Login({ sync, onDone, onNone, oneTap = false }: { sync: Sync; on
     loadMethods().then((r) => {
       if (!alive.current) return;
       if (r.user) void done(r.user, 'redan');
-      else if (!r.methods.google && !r.methods.mail) onNone?.();
-      else setWays(r.methods);
+      else setWays({ ...r.methods, google: isInAppBrowser(navigator.userAgent) ? null : r.methods.google });
     }, () => { if (alive.current) { if (onNone) onNone(); else setError(accountError('offline')); } });
   }, []);
 
@@ -120,6 +122,7 @@ export function Login({ sync, onDone, onNone, oneTap = false }: { sync: Sync; on
 
   const problem = error && <p className="login-error" role="alert">{error}</p>;
   if (!ways) return problem || <div className="login" aria-busy="true"><div className="login-wait" /></div>;
+  if (none) return <p className="login-error" role="alert" data-testid="login-none">{accountError('no_way')}</p>;
   const mailOnly = !ways.google;
   return (
     <div className="login" data-testid="login">
