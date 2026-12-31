@@ -265,7 +265,8 @@ const faqHtml = (faq) => `<section class="band" id="fragor"><div class="wrap">
       ${faq.map(([q, a]) => `<div><h3>${q}</h3><p>${a}</p></div>`).join('\n      ')}
     </div>
   </div></section>`;
-const rounded = (count) => Math.floor(count / 100) * 100;
+/** Nedåt till hundratal, med hårt mellanslag: 3 100. */
+const rounded = (count) => String(Math.floor(count / 100) * 100).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
 
 /**
  * Förstasidan: för den som surfar direkt eller får en länk av en vän. Ett ord att svara på, och provet nämns på en rad längre ned.
@@ -385,7 +386,7 @@ ${SITE_HEADER}
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Alla åtta delar av provet</h2>
-    <p class="intro">Över ${rounded(count)} frågor, varav över 1 300 från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
+    <p class="intro">Över ${rounded(count)} frågor, varav över 1\u00a0300 från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
     ${partsHtml(EXAM_NAMES)}
   </div></section>
   ${faqHtml(FAQ_EXAM)}
