@@ -13,7 +13,7 @@
     "web-prototype": "node web/build.mjs",
     "icons": "node scripts/gen-app-icons.mjs",
     "e2e": "node tests/e2e/playtest.mjs",
-    "check": "npm test && npm run content && npm run web-prototype && npm run e2e"
+    "check": "npm run content && npm test && npm run web-prototype && npm run e2e"
   },
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",

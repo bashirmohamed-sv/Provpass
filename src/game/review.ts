@@ -24,6 +24,6 @@ export function rightText(item: Item): string {
 /** Frågan på en rad, till listan i genomgången. */
 export function questionText(item: Item): string {
   if (item.delprov === 'ORD') return item.word;
-  if (item.delprov === 'KVA') return `${item.premise ? `${item.premise} ` : ''}I: ${item.quantityI} · II: ${item.quantityII}`;
-  return item.prompt.replaceAll('___', '…');
+  if (item.delprov === 'KVA') return `${item.premise ? `${item.premise.replaceAll('\n', ' ')} ` : ''}I: ${item.quantityI} · II: ${item.quantityII}`;
+  return item.prompt.replaceAll('___', '…').replaceAll('\n', ' ');
 }

@@ -37,7 +37,7 @@ Behöver något ett beslut av ägaren (pengar, konton, juridik, stora ändringar
 
 ## Regler för innehåll
 
-- **Använd aldrig uppgifter eller texter från riktiga högskoleprov** eller annat upphovsrättsskyddat material. Skriv egna.
+- **Riktiga provfrågor får bara användas i ORD, XYZ, KVA och NOG** (ägarens beslut 31 december 2026). Kopiera aldrig texter, meningar eller diagram från MEK, LÄS, ELF eller DTK: de är skyddade. Reglerna och hur man lägger till fler prov står i `docs/PROVFRAGOR.md`. Använd inget annat upphovsrättsskyddat material.
 - Varje uppgift ska ha exakt ett rätt svar. Matematik och logik ska kontrolleras av kod i generatorn, inte bara skrivas för hand.
 - Textuppgifter (ORD, MEK, LÄS, ELF) skrivs i `scripts/*-source.ts`. Läs igenom varje distraktor: kan den försvaras som rätt svar? Byt i så fall.
 - **Rätt svar får inte gå att gissa på längden.** I ORD ska rätt svar vara längst ungefär lika ofta som slumpen (testas). Blanda enkla ord och fraser bland de felaktiga svaren. Kortas ett rätt svar läggs den fulla betydelsen i `FULL_MEANING` i `scripts/ord-source.ts`.

@@ -15,7 +15,7 @@ import {
   type Delprov,
   type PlayerState,
 } from '../../core';
-import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, forExam, FUN_TITLE, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, TRIAL } from '../../game/copy';
+import { CLOCK, countdownText, dailyDifficultyLabel, DELPROV_INFO, FREE, freezeNoticeText, forExam, FUN_TITLE, homeBubble, homeIntro, isFirstDay, partsIntro, passLengthText, pausedText, PRIVACY_LINK, PRIVACY_URL, PROGRESS_OPEN, SOURCE_NOTE, TRIAL } from '../../game/copy';
 import { mascot, mascotHead } from '../../game/art';
 import { dailyStarted, passItems } from '../../game/dailyFlow';
 import { examText } from '../../game/exam';
@@ -182,7 +182,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
       )}
 
       <Text style={st.footer}>
-        Uppgifterna är skrivna för Klyftig. Appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+        {SOURCE_NOTE}
       </Text>
       <Pressable
         onPress={() => { Linking.openURL(PRIVACY_URL).catch(() => {}); }}

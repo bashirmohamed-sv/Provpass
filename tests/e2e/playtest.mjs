@@ -149,7 +149,8 @@ async function answerCurrent(correct, shotName) {
   const opts = (await page.locator('.option').allInnerTexts()).map((t) => t.slice(1).trim());
   const candidates = mc.filter((m) => {
     const shown = (m.delprov === 'MEK' ? m.prompt.split('___')[0] : m.prompt).replace(/\s+/g, ' ').trim();
-    const stmtOk = !m.statements || (promptText.includes(m.statements[0]) && promptText.includes(m.statements[1]));
+    const flat = (t) => t.replace(/\s+/g, ' ');
+    const stmtOk = !m.statements || (promptText.includes(flat(m.statements[0])) && promptText.includes(flat(m.statements[1])));
     const optsOk = m.delprov === 'NOG' || m.options.every((o, i) => o === opts[i]);
     return promptText.includes(shown) && stmtOk && optsOk;
   });
@@ -526,6 +527,28 @@ await page.clock.runFor(23 * 60000);
 await page.getByTestId('miniprov-result').waitFor();
 check((await page.getByTestId('guide').innerText()).startsWith('Tiden är slut'), 'när tiden är slut ska provet lämnas in');
 await page.getByText('Till startsidan').click();
+// Riktiga provfrågor: en av varje sort, med flera rader i frågan. Ursprunget står under förklaringen och i genomgången.
+{
+  const ids = ['hp-15b-4-07', 'hp-18b-4-19', 'hp-16a-5-04', 'hp-14b-5-24'];
+  await page.evaluate((list) => window.sessionStorage.setItem('klyftig.pass.v1', JSON.stringify({ kind: 'MIX', ids: list, records: [], seed: 1, at: Date.now() })), ids);
+  await page.reload();
+  for (const [i, id] of ids.entries()) {
+    const got = await answerCurrent(i !== 1);
+    check(got.id === id, `provfrågan ${id} ska visas, inte ${got.id}`);
+    if (i === 1) check((await page.locator('.premise').innerText()).split('\n').length === 4, 'raderna i en provfråga ska stå under varandra');
+    check(/^Från högskoleprovet (våren|hösten) 20\d\d$/.test(await page.getByTestId('origin').innerText()), 'det ska stå vilket prov frågan kommer från');
+    if (i === 1) { await page.waitForTimeout(250); await shot('27e-provfraga'); }
+    await a11y(`provfråga ${id}`);
+    await advance(i !== 1);
+  }
+  await page.getByTestId('quit').click();
+  await page.getByTestId('result').waitFor();
+  await page.getByTestId('review-row').nth(2).locator('summary').click();
+  check((await page.locator('.review-body .origin').innerText()) === 'Från högskoleprovet våren 2016', 'genomgången ska visa provet');
+  await page.getByTestId('review-row').nth(2).scrollIntoViewIfNeeded();
+  await shot('27f-provfraga-genomgang');
+  await page.getByText('Till startsidan').click();
+}
 console.log('Fri träning, missar och miniprov OK');
 
 // ---- 4c0. Din utveckling: en punkt per spelad dag (29/11, 30/11 och 6/12) ----

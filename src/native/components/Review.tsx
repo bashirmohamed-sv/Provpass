@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, Text, View } from 'react-native';
 import type { AnswerRecord, Item } from '../../core';
-import { DELPROV_INFO, REPORT_LABEL, reportUrl, REVIEW } from '../../game/copy';
+import { DELPROV_INFO, examLabel, REPORT_LABEL, reportUrl, REVIEW } from '../../game/copy';
 import { MEK_CLUES } from '../../game/lessons';
 import { itemById, questionText, rightText } from '../../game/review';
 import { radius, space, usePalette, type Palette } from '../theme';
@@ -54,6 +54,7 @@ function Row({ record, item }: { record: AnswerRecord; item: Item }) {
             <Text style={st.answerText} accessibilityLanguage={lang}>{rightText(item)}</Text>
           </View>
           <Text style={st.answerText}>{item.explanation}</Text>
+          {item.exam && <Text style={st.origin}>{examLabel(item.exam)}</Text>}
           <Pressable onPress={() => { Linking.openURL(reportUrl(item.id)).catch(() => {}); }} accessibilityRole="link" style={{ minHeight: 40, justifyContent: 'center' }}>
             <Text style={st.link}>{REPORT_LABEL}</Text>
           </Pressable>
@@ -74,6 +75,7 @@ const makeStyles = (p: Palette) => ({
   word: { fontSize: 24, fontWeight: '800' as const, color: p.ink },
   answer: { borderLeftWidth: 5, borderRadius: 12, paddingVertical: space(2), paddingHorizontal: space(3) },
   answerLabel: { fontSize: 12, fontWeight: '800' as const },
+  origin: { fontSize: 14, color: p.muted },
   answerText: { fontSize: 15, lineHeight: 22, color: p.ink },
   link: { fontSize: 14, color: p.accentText, fontWeight: '700' as const, textDecorationLine: 'underline' as const },
 });

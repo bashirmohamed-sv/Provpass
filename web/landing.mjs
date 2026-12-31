@@ -33,11 +33,11 @@ const FAQ_FUN = [
   ['Vad är Klyftig?', 'Ett spel med kluriga frågor om ord, texter, siffror och logik. Varje dag kommer fyra nya, samma för alla. Sedan kan du fortsätta så länge du vill.'],
   ['Måste jag vara bra på matte?', 'Nej. Klyftan visar hur varje sorts fråga fungerar, och svårigheten anpassas efter dig.'],
   ANSWERS.konto, ANSWERS.kostar, ANSWERS.mobil,
-  ['Har det med högskoleprovet att göra?', 'Frågorna är av samma sorter som på provet, men alla är skrivna för Klyftig. Ska du skriva provet kan du göra en plan på sidan Högskoleprovet.'],
+  ['Har det med högskoleprovet att göra?', 'Frågorna är av samma sorter som på provet, och en del har varit med på riktiga prov. Ska du skriva provet kan du göra en plan på sidan Högskoleprovet.'],
 ];
 const FAQ_EXAM = [
   ['Vad är högskoleprovet?', 'Ett prov som du kan skriva på våren och på hösten. Ett bra resultat ger dig en extra chans att komma in på universitet och högskola, vid sidan av betygen. Du måste fortfarande vara behörig till utbildningen.'],
-  ['Kommer frågorna från riktiga högskoleprov?', 'Nej, alla frågor är skrivna för Klyftig. Riktiga gamla prov finns gratis på studera.nu, och de är bra att göra i sin helhet inför provdagen.'],
+  ['Kommer frågorna från riktiga högskoleprov?', 'Ja, många av dem. Över 1 300 frågor om ord, matte, jämförelser och Räcker informationen? kommer från proven 2013–2024, med officiellt facit. Förklaringarna är skrivna för Klyftig. Texter, engelska och diagram är skrivna för Klyftig, eftersom provets egna texter är skyddade. Hela gamla prov finns gratis på studera.nu, och de är bra att göra inför provdagen.'],
   ['Går det på tid?', 'I miniprovet, ja. Annars bara om du vill: slår du på klockan ser du hur lång tid du har per fråga på det riktiga provet.'],
   ['Hur ofta behöver jag träna?', 'Hellre lite varje dag än mycket på en gång. Du väljer själv hur mycket planen ska innehålla, och du kan ändra den när du vill.'],
   ANSWERS.konto, ANSWERS.mobil,
@@ -224,7 +224,7 @@ export const shareMeta = () => `<meta property="og:image" content="${URL}dela.pn
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Klyftan, en apelsinklyfta, och texten Hur klyftig är du?">
 <meta name="twitter:card" content="summary_large_image">`;
-export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="hogskoleprovet">Högskoleprovet</a><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
+export const FOOTER = `<footer class="site-foot"><div class="wrap"><p>Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu. Dina framsteg sparas bara i den webbläsare du använder.</p><nav aria-label="Sidfot"><a href="hogskoleprovet">Högskoleprovet</a><a href="./#fragor">Frågor och svar</a><a href="integritet.html">Integritet</a></nav></div></footer>`;
 
 /** Sidans huvud. Samma på förstasidan och provets sida. */
 const head = ({ light, dark, title, about, url }) => `<!DOCTYPE html>
@@ -316,7 +316,7 @@ ${SITE_HEADER}
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Åtta sorters frågor</h2>
-    <p class="intro">Över ${rounded(count)} frågor, alla skrivna för Klyftig. Välj en sort och börja direkt.</p>
+    <p class="intro">Över ${rounded(count)} frågor, många från riktiga högskoleprov. Välj en sort och börja direkt.</p>
     ${partsHtml()}
   </div></section>
   ${faqHtml(FAQ_FUN)}
@@ -385,7 +385,7 @@ ${SITE_HEADER}
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Alla åtta delar av provet</h2>
-    <p class="intro">Över ${rounded(count)} frågor, alla skrivna för Klyftig. Första gången du möter en del visar Klyftan hur man gör.</p>
+    <p class="intro">Över ${rounded(count)} frågor, varav över 1 300 från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
     ${partsHtml(EXAM_NAMES)}
   </div></section>
   ${faqHtml(FAQ_EXAM)}

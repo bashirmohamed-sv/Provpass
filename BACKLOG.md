@@ -24,6 +24,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Metodrad efter svaret:** "Till nästa gång", ett knep som går att använda på nästa fråga av samma sort. Börja med Matteproblem och Jämför storlekar.
 - **Granskningssida för frågor**, så att någon med högt resultat kan godkänna eller underkänna dem en i taget.
 - **Gör ett gammalt prov:** ett svarshäfte i Klyftig till provhäftet på studera.nu, med officiellt facit och normerad poäng.
+- **Prov som saknas:** proven från 2025 och framåt, när de ligger på studera.nu (se `docs/PROVFRAGOR.md`).
 - **Provpass i full längd:** 40 frågor på 55 minuter, ett verbalt och ett kvantitativt.
 - **Uppmätt svårighet:** när räkningen finns, justera svårigheten efter hur många som svarar rätt.
 
@@ -45,8 +46,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ## Frågor till ägaren
 
-- **Riktiga gamla provfrågor.** Studera.nu skriver att provfrågor utan upphovsskyddat material får användas fritt, även kommersiellt. Det gäller inte texter och meningar som provets källförteckning räknar upp (LÄS, ELF, MEK och delar av DTK). Ska Klyftig använda riktiga frågor i ORD, XYZ, KVA och NOG? Det ändrar regeln i `CLAUDE.md`. Gör inget förrän ägaren har svarat, och låt gärna en jurist titta.
-
+- **Jurist om provfrågorna.** Frågorna från gamla prov ligger ute nu. Låt gärna en jurist läsa `docs/PROVFRAGOR.md` innan Klyftig börjar tjäna pengar.
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
@@ -61,6 +61,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Riktiga provfrågor (31 december 2026): 1 320 frågor från proven 2013–2024 i ORD, XYZ, KVA och NOG, med egna förklaringar och uträkningar (`scripts/hp*.ts`, `scripts/hp-source.json`, `docs/PROVFRAGOR.md`). De har fältet `exam` och `since` 2027-01-01.
 - Steg 1 efter granskningen (31 december 2026): ordförklaringar (`scripts/ord-notes.ts`, bygget stoppar ord som saknar kommentar), uträkningar i NOG (`scripts/nog-how.ts`, räknas om i `game.test.ts`), startsidan med ett nästa steg (`src/game/next.ts`), Klyftans reaktion, rubrik och fliktitel per skärm, layouthopp under 0,1 (testas) och träning som överlever omladdning (`web/resume.ts`, bara webben).
 - Rättat efter granskningen (28 december 2026): ordsvarens längd (test i `game.test.ts`), fem NOG-frågor, påbörjat miniprov på startsidan och i mobilmenyn, förklaringen bredvid svaren på liggande telefon.
 - Nytt mörkt läge i plommonlila för webb och app (28 december 2026), se "Mörkt läge" i `docs/DESIGN.md`.

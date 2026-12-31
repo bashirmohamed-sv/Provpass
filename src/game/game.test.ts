@@ -229,7 +229,7 @@ test('ordfrågor: 80 nya ord från 2026-12-19 ligger sist och har rimliga altern
 });
 
 test('ordfrågor: 80 nya ord från 2026-12-27 ligger sist, med unika ord och fem olika alternativ', () => {
-  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD') as { id: string; word: string; options: string[]; answer: number; explanation: string; since?: string }[];
+  const ord = ALL_ITEMS.filter((i) => i.delprov === 'ORD' && !i.exam) as { id: string; word: string; options: string[]; answer: number; explanation: string; since?: string }[];
   assert.ok(ord.length >= 556, `bara ${ord.length}`);
   const fresh = ord.filter((o) => o.since === '2026-12-27');
   assert.equal(fresh.length, 80);
@@ -417,7 +417,7 @@ test('diagram: fjärde omgången (2026-12-22) ligger sist och har de nya fråget
 });
 
 test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har alla fem svar', () => {
-  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; tags: string[]; statements?: string[]; since?: string }[];
+  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG' && !i.exam) as { id: string; answer: number; tags: string[]; statements?: string[]; since?: string }[];
   const fresh = nog.filter((m) => m.since === '2026-12-15');
   assert.equal(fresh.length, 40);
   assert.ok(nog.length >= 140);
@@ -433,7 +433,7 @@ test('Räcker informationen?: tredje omgången (2026-12-15) ligger sist och har 
 });
 
 test('Räcker informationen?: fjärde omgången (2026-12-23) ligger sist, har alla fem svar och fem nya mallar', () => {
-  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; tags: string[]; statements?: string[]; explanation?: string; since?: string }[];
+  const nog = ALL_ITEMS.filter((i) => i.delprov === 'NOG' && !i.exam) as { id: string; answer: number; tags: string[]; statements?: string[]; explanation?: string; since?: string }[];
   const fresh = nog.filter((m) => m.since === '2026-12-23');
   assert.equal(fresh.length, 50);
   assert.ok(nog.length >= 190, `bara ${nog.length}`);
@@ -451,7 +451,7 @@ test('Räcker informationen?: fjärde omgången (2026-12-23) ligger sist, har al
 });
 
 test('Matteproblem: tredje omgången (2026-12-20) ligger sist, har tio nya mallar och sprider rätt svar', () => {
-  const xyz = ALL_ITEMS.filter((i) => i.delprov === 'XYZ') as { id: string; prompt: string; options: string[]; answer: number; tags: string[]; since?: string }[];
+  const xyz = ALL_ITEMS.filter((i) => i.delprov === 'XYZ' && !i.exam) as { id: string; prompt: string; options: string[]; answer: number; tags: string[]; since?: string }[];
   assert.ok(xyz.length >= 190, `bara ${xyz.length}`);
   const fresh = xyz.filter((m) => m.since === '2026-12-20');
   assert.equal(fresh.length, 56);
@@ -470,7 +470,7 @@ test('Matteproblem: tredje omgången (2026-12-20) ligger sist, har tio nya malla
 });
 
 test('Jämför storlekar: tredje omgången (2026-12-21) ligger sist, täcker alla mallar och har alla fyra svar', () => {
-  const kva = ALL_ITEMS.filter((i) => i.delprov === 'KVA') as { id: string; premise: string; quantityI: string; quantityII: string; answer: string; tags: string[]; since?: string }[];
+  const kva = ALL_ITEMS.filter((i) => i.delprov === 'KVA' && !i.exam) as { id: string; premise: string; quantityI: string; quantityII: string; answer: string; tags: string[]; since?: string }[];
   assert.ok(kva.length >= 285, `bara ${kva.length}`);
   const fresh = kva.filter((m) => m.since === '2026-12-21');
   assert.ok(fresh.length >= 75, `bara ${fresh.length} nya`);
@@ -522,7 +522,8 @@ test('stapel- och linjediagram har en beskrivning med värden för skärmläsare
 
 test('inga datorutskrifter i texterna: "1x", "2^5", "är 1 miljoner" eller långa decimaler', () => {
   for (const i of ALL_ITEMS) {
-    const text = JSON.stringify(i);
+    // Själva provfrågan står som på provet, till exempel "4000000 · 0,0000025". Våra egna ord granskas alltid.
+    const text = i.exam ? JSON.stringify([i.explanation, i.tags]) : JSON.stringify(i);
     assert.doesNotMatch(text, /\^|\d,\d{5,}|\d antal |(^|[^\d,])1 (miljoner|gröna|fler )|[−+·] −/, i.id);
   }
 });
@@ -996,7 +997,7 @@ test('Räcker informationen?: uträkningen i förklaringen stämmer', () => {
   const N = String.raw`\(?−?\d+(?: \d{3})*(?:,\d+)?\)?`;
   const chain = new RegExp(`(${N}(?: ?[+−·/] ?${N})+) = (−?\\d+(?: \\d{3})*(?:,\\d+)?)`, 'g');
   let sums = 0;
-  for (const q of ALL_ITEMS.filter((i) => i.delprov === 'NOG') as { id: string; answer: number; explanation: string }[]) {
+  for (const q of ALL_ITEMS.filter((i) => i.delprov === 'NOG' && !i.exam) as { id: string; answer: number; explanation: string }[]) {
     if (q.answer !== 4) assert.match(q.explanation, /räcker( de)?: .*Svaret blir/, q.id);
     for (const [all, left, right] of q.explanation.matchAll(chain)) {
       const js = left.replace(/(\d) (?=\d{3})/g, '$1').replace(/,/g, '.').replace(/·/g, '*').replace(/−/g, '-');
@@ -1005,4 +1006,43 @@ test('Räcker informationen?: uträkningen i förklaringen stämmer', () => {
     }
   }
   assert.ok(sums > 150, `bara ${sums} uträkningar`);
+});
+
+// ---------- Riktiga provfrågor (docs/PROVFRAGOR.md) ----------
+import { examLabel, SOURCE_NOTE } from './copy';
+
+test('provfrågor: bara de fyra tillåtna delarna, med prov, startdatum och egen förklaring', () => {
+  const real = ALL_ITEMS.filter((i) => i.exam);
+  const count = (d: string) => real.filter((i) => i.delprov === d).length;
+  assert.deepEqual([count('ORD'), count('KVA'), count('XYZ'), count('NOG')], [428, 319, 334, 239]);
+  // MEK, LÄS, ELF och DTK innehåller skyddat material och får aldrig kopieras.
+  assert.equal(real.length, 1320, 'provfrågor finns bara i ORD, KVA, XYZ och NOG');
+  for (const i of real) {
+    assert.match(i.exam!, /^(1[3-9]|2[0-4])[ab][12]?$/, i.id);
+    assert.ok(i.id.startsWith(`hp-${i.exam}-`), i.id);
+    assert.ok(i.since! >= '2027-01-01', i.id);
+    assert.ok(i.explanation.length >= 20 && /[.!?"”)]$/.test(i.explanation), `${i.id}: ${i.explanation}`);
+    // Formlerna ska vara omgjorda till vanlig text.
+    assert.doesNotMatch(JSON.stringify(i), /frac\{|[_^]\{|\^/, i.id);
+  }
+  assert.equal(examLabel('13b'), 'Från högskoleprovet hösten 2013');
+  assert.equal(examLabel('21a2'), 'Från högskoleprovet våren 2021');
+  assert.ok(SOURCE_NOTE.includes('inte kopplat till UHR'));
+});
+
+test('provfrågor: uträkningarna i förklaringarna stämmer', () => {
+  const num = (t: string) => Number(t.replace(/\s/g, '').replace('−', '-').replace(',', '.'));
+  const N = String.raw`\(?−?\d+(?: \d{3})*(?:,\d+)?\)?`;
+  // Bara rena sifferuttryck: inget bokstavsled, ingen potens och ingen parentes som börjar tidigare.
+  const chain = new RegExp(`(?<![\\wåäö²³⁴⁵⁶⁷⁸⁹⁰¹,)/·−+(] ?)(${N}(?: ?[+−·/] ?${N})+) = (−?\\d+(?: \\d{3})*(?:,\\d+)?(?:/\\d+)?)(?![\\d²³⁴⁵⁶⁷⁸⁹⁰¹ˣ]|[a-z(]| ?[·/+−] ?[\\w(])`, 'g');
+  let sums = 0;
+  for (const q of ALL_ITEMS.filter((i) => i.exam)) {
+    for (const [all, left, right] of q.explanation.matchAll(chain)) {
+      const js = left.replace(/(\d) (?=\d{3})/g, '$1').replace(/,/g, '.').replace(/·/g, '*').replace(/−/g, '-');
+      const [top, bottom] = right.split('/');
+      assert.ok(Math.abs(Function(`return ${js}`)() - num(top) / (bottom ? num(bottom) : 1)) < 1e-9, `${q.id}: ${all}`);
+      sums++;
+    }
+  }
+  assert.ok(sums > 220, `bara ${sums} uträkningar`);
 });

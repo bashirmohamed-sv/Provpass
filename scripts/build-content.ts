@@ -11,6 +11,7 @@ import { generateNog, generateNogExtra, generateNogExtra2, generateNogExtra3 } f
 import { generateXyz, generateXyzExtra, generateXyzExtra2 } from './gen-xyz';
 import { decide, generateDrafts, generateDraftsExtra, generateDraftsExtra2 } from './kva-templates';
 import { MEK_ROWS } from './mek-source';
+import { hpItems } from './hp';
 import { ORD_NOTES } from './ord-notes';
 import { FULL_MEANING, ORD_ROWS } from './ord-source';
 import { PASSAGES } from './reading-source';
@@ -120,6 +121,23 @@ for (const d of [...generateDtk(), ...generateMapItems(), ...generateDtkExtra(),
   addMc('DTK', item);
 }
 
+// ---------- Riktiga provfrågor, sist i varje del ----------
+const hp = hpItems();
+hp.errors.forEach(fail);
+for (const o of hp.ord) {
+  if (seenWords.has(o.word)) fail(`${o.id}: ordet "${o.word}" finns redan`);
+  seenWords.add(o.word);
+  if (o.options.length !== 5 || new Set(o.options.map((x) => x.toLowerCase())).size !== 5) fail(`${o.id} (${o.word}): alternativen är inte unika`);
+  ord.push(o);
+}
+for (const k of hp.kva) {
+  const key = `${k.premise}|${k.quantityI}|${k.quantityII}`;
+  if (seenKva.has(key)) fail(`${k.id}: jämförelsen finns redan`);
+  seenKva.add(key);
+  kva.push(k);
+}
+mc.push(...hp.mc);
+
 // ---------- Allmänna kontroller för flervalsfrågor ----------
 const passageIds = new Set(passages.map((p) => p.id));
 const chartIds = new Set(charts.map((c) => c.id));
@@ -137,7 +155,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 550, KVA: 285, MEK: 190, LÄS: 106, ELF: 106, XYZ: 190, NOG: 190, DTK: 160 };
+const MIN: Record<Delprov, number> = { ORD: 980, KVA: 600, MEK: 190, LÄS: 106, ELF: 106, XYZ: 520, NOG: 420, DTK: 160 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

@@ -1,7 +1,7 @@
 // Gå igenom dina svar: alla frågor i passet med facit och förklaring.
 import React, { useState } from 'react';
 import type { AnswerRecord, Item } from '../src/core';
-import { DELPROV_INFO, REPORT_LABEL, reportUrl, REVIEW } from '../src/game/copy';
+import { DELPROV_INFO, examLabel, REPORT_LABEL, reportUrl, REVIEW } from '../src/game/copy';
 import { MEK_CLUES } from '../src/game/lessons';
 import { itemById, questionText, rightText } from '../src/game/review';
 import { langOf, Prompt, Quantities, Source } from './item';
@@ -40,6 +40,7 @@ function Row({ record, item }: { record: AnswerRecord; item: Item }) {
             <div className="right"><dt>{record.correct ? 'Ditt svar är rätt' : REVIEW.right}</dt><dd lang={langOf(item)}>{rightText(item)}</dd></div>
           </dl>
           <p>{item.explanation}</p>
+          {item.exam && <p className="origin">{examLabel(item.exam)}</p>}
           <a className="report" href={reportUrl(item.id)}>{REPORT_LABEL}</a>
         </div>
       )}

@@ -37,6 +37,7 @@ import {
   PRIVACY_LINK,
   PRIVACY_URL,
   PROGRESS_OPEN,
+  SOURCE_NOTE,
   TRIAL,
 } from '../src/game/copy';
 import { mascot, mascotHead } from '../src/game/art';
@@ -166,7 +167,7 @@ export function Home({ player, onDaily, onTrial, onPractice, onMix, onMisses, on
         )}
       </section>
       <p className="footer">
-        Uppgifterna är skrivna för Klyftig och appen är inte kopplad till UHR. Gamla prov finns gratis på studera.nu.
+        {SOURCE_NOTE}
       </p>
       <a className="privacy-link" href={PRIVACY_URL} data-testid="privacy-link">{PRIVACY_LINK}</a>
     </main>

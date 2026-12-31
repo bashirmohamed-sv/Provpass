@@ -4155,5 +4155,5109 @@
       "omkrets"
     ],
     "since": "2026-12-21"
+  },
+  {
+    "id": "hp-13b-3-13",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "69 · 116",
+    "quantityII": "68 · 117",
+    "answer": "A",
+    "explanation": "Dela upp i stället för att räkna ut allt. I är 68 · 116 plus 116, och II är 68 · 116 plus 68. Det som läggs till är störst i I."
+  },
+  {
+    "id": "hp-13b-3-14",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x procent av y är lika med z procent av w.",
+    "quantityI": "x · w",
+    "quantityII": "y · z",
+    "answer": "D",
+    "explanation": "Villkoret ger bara x · y = z · w. Är alla talen lika blir I och II lika. Med x = 1, y = 4, z = 2 och w = 2 blir I 2 och II 8."
+  },
+  {
+    "id": "hp-13b-3-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x = −y",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "Är x = 1 så är y = −1, och I är störst. Är x = −1 så är y = 1, och II är störst."
+  },
+  {
+    "id": "hp-13b-3-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(−10)¹¹",
+    "quantityII": "(−11)¹⁰",
+    "answer": "B",
+    "explanation": "Titta på tecknet först. Ett negativt tal upphöjt till ett udda tal är negativt, upphöjt till ett jämnt tal är det positivt."
+  },
+  {
+    "id": "hp-13b-3-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Längsta sidan i en rektangel med omkretsen 36 cm",
+    "quantityII": "Omkretsen av en kvadrat med sidan 3 cm",
+    "answer": "D",
+    "explanation": "II är 4 · 3 = 12 cm. I rektangeln är två olika sidor tillsammans 18 cm, så den längsta kan vara 10 cm men också 15 cm."
+  },
+  {
+    "id": "hp-13b-3-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "Summan av n positiva tal är lika med summan av m positiva tal.",
+    "quantityI": "n",
+    "quantityII": "m",
+    "answer": "D",
+    "explanation": "Antalet säger inget om summan. Ett enda tal, 10, har samma summa som fem tvåor."
+  },
+  {
+    "id": "hp-13b-3-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "a, b, c, d och e är fem på varandra följande heltal sådana att a < b < c < d < e och a = −2d.",
+    "quantityI": "b",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "d är tre steg efter a, så d = a + 3. Då är a = −2(a + 3), vilket ger 3a = −6 och a = −2. Nästa tal, b, är −1."
+  },
+  {
+    "id": "hp-13b-3-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x(1 − x) > 0",
+    "quantityI": "x",
+    "quantityII": "x²",
+    "answer": "A",
+    "explanation": "Produkten är positiv bara när x ligger mellan 0 och 1. Ett sådant tal blir mindre när det multipliceras med sig självt: 0,5 · 0,5 = 0,25."
+  },
+  {
+    "id": "hp-13b-5-13",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "−(7/4)x",
+    "quantityII": "−(3/2)x",
+    "answer": "B",
+    "explanation": "7/4 är 1,75 och 3/2 är 1,5. Med minustecken vänds ordningen: −1,75x är mindre än −1,5x när x är positivt."
+  },
+  {
+    "id": "hp-13b-5-15",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "1/x + x",
+    "quantityII": "2",
+    "answer": "D",
+    "explanation": "Pröva x = 1: 1 + 1 = 2, alltså lika. Pröva x = 2: 0,5 + 2 = 2,5, alltså större. Glöm inte att pröva just 1."
+  },
+  {
+    "id": "hp-13b-5-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "b = a + 1",
+    "quantityI": "ab − 2a²",
+    "quantityII": "a(b − 2a)",
+    "answer": "C",
+    "explanation": "Bryt ut a ur I: ab − 2a² = a(b − 2a). Det är exakt II. Villkoret b = a + 1 behövs inte."
+  },
+  {
+    "id": "hp-13b-5-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "x, y, z, w är fyra på varandra följande heltal så att w > z > y > x.",
+    "quantityI": "Medelvärdet av x och w",
+    "quantityII": "Medelvärdet av y och z",
+    "answer": "C",
+    "explanation": "Talen ligger jämnt fördelade kring mitten. Pröva 1, 2, 3, 4: båda medelvärdena blir 2,5."
+  },
+  {
+    "id": "hp-13b-5-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "Ett cykelhjul rullar längs en rät linje utan att glida och på 3 varv rullar hjulet sträckan 18 meter.",
+    "quantityI": "Hjulets diameter",
+    "quantityII": "2 meter",
+    "answer": "B",
+    "explanation": "På ett varv rullar hjulet 18/3 = 6 meter, och det är omkretsen. Diametern är 6 delat med π, som är större än 3. Alltså under 2 meter."
+  },
+  {
+    "id": "hp-13b-5-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "x(y + z) + x² + yz",
+    "quantityII": "(x + z)(y + x)",
+    "answer": "C",
+    "explanation": "Multiplicera ihop båda. I blir xy + xz + x² + yz. II blir xy + x² + yz + xz. Det är samma termer."
+  },
+  {
+    "id": "hp-13b-5-22",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "13b",
+    "delprov": "KVA",
+    "premise": "I ett koordinatsystem utgör punkterna (−1, a), (2, 2) och (2, 4) hörnen i en rätvinklig triangel.",
+    "quantityI": "a",
+    "quantityII": "2",
+    "answer": "D",
+    "explanation": "Den räta vinkeln kan sitta i (2, 2), och då är a = 2. Den kan också sitta i (2, 4), och då är a = 4."
+  },
+  {
+    "id": "hp-14a-1-13",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "På ett bord finns två bollar, en röd och en vit. Det finns även sex lådor som är placerade i rad.",
+    "quantityI": "Antalet sätt att placera de två bollarna i lådorna så att det alltid finns minst en tom låda mellan bollarna. Den röda bollen ska placeras till vänster om den vita bollen.",
+    "quantityII": "12",
+    "answer": "B",
+    "explanation": "Den röda i låda 1 ger fyra platser för den vita (3–6), i låda 2 tre, i låda 3 två och i låda 4 en. 4 + 3 + 2 + 1 = 10."
+  },
+  {
+    "id": "hp-14a-1-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Avståndet mellan punkten (−4, y) och punkten (22, y)",
+    "quantityII": "Avståndet mellan punkten (3, y) och punkten (−21, y)",
+    "answer": "A",
+    "explanation": "Punkterna har samma y, så bara x räknas. I: 22 + 4 = 26. II: 21 + 3 = 24."
+  },
+  {
+    "id": "hp-14a-1-15",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "Två cirklar med olika stora radier skär varandra i två punkter.",
+    "quantityI": "Radien av den större cirkeln",
+    "quantityII": "Avståndet mellan cirklarnas medelpunkter",
+    "answer": "D",
+    "explanation": "Rita! Med radierna 5 och 1 kan avståndet vara allt mellan 4 och 6. Det kan alltså vara både mindre och större än 5."
+  },
+  {
+    "id": "hp-14a-1-16",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "En åttondel av 2⁶",
+    "quantityII": "8",
+    "answer": "C",
+    "explanation": "2⁶ är 64, och 64/8 = 8."
+  },
+  {
+    "id": "hp-14a-1-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "En mätserie är: 5, 1, 6, 5, 8",
+    "quantityI": "Mätseriens median",
+    "quantityII": "Mätseriens medelvärde",
+    "answer": "C",
+    "explanation": "I storleksordning: 1, 5, 5, 6, 8. Medianen är 5. Summan är 25, och 25/5 = 5."
+  },
+  {
+    "id": "hp-14a-1-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "x > 0 och y > 0",
+    "quantityI": "x² + y²",
+    "quantityII": "(x + y)²",
+    "answer": "B",
+    "explanation": "(x + y)² = x² + 2xy + y². Mellantermen 2xy är positiv här, så II är större."
+  },
+  {
+    "id": "hp-14a-1-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "x = 3y − 3",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "Pröva två värden. y = 1 ger x = 0, och y är störst. y = 3 ger x = 6, och x är störst."
+  },
+  {
+    "id": "hp-14a-1-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "x > 1",
+    "quantityI": "En tredjedel av variabeln x dividerat med fyra",
+    "quantityII": "En fjärdedel av variabeln x dividerat med tre",
+    "answer": "C",
+    "explanation": "Båda blir x/12, eftersom 3 · 4 = 4 · 3."
+  },
+  {
+    "id": "hp-14a-1-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "x och y är negativa tal så att x = 2y.",
+    "quantityI": "5x − y",
+    "quantityII": "2x + 4y",
+    "answer": "B",
+    "explanation": "Byt x mot 2y. I blir 9y och II blir 8y. Eftersom y är negativt är 9y det mindre talet."
+  },
+  {
+    "id": "hp-14a-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "4 < 2x − 2 < 8",
+    "quantityI": "x",
+    "quantityII": "6",
+    "answer": "B",
+    "explanation": "Lägg till 2: 6 < 2x < 10. Dela med 2: 3 < x < 5. Alltså är x alltid mindre än 6."
+  },
+  {
+    "id": "hp-14a-4-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "x > y > 0",
+    "quantityI": "(y − x)/x",
+    "quantityII": "(x − y)/y",
+    "answer": "B",
+    "explanation": "Tecknet avgör. y − x är negativt och x − y är positivt, och båda nämnarna är positiva."
+  },
+  {
+    "id": "hp-14a-4-17",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "y = x²",
+    "quantityI": "y",
+    "quantityII": "−1",
+    "answer": "A",
+    "explanation": "En kvadrat är aldrig negativ. Som minst är y = 0, och det är mer än −1."
+  },
+  {
+    "id": "hp-14a-4-18",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "En vanlig tärning kastas två gånger. Varje kast är ett slumpmässigt försök som har sex möjliga utfall: 1, 2, 3, 4, 5 eller 6.",
+    "quantityI": "Sannolikheten för att summan av de båda kasten blir 10 eller mer",
+    "quantityII": "Sannolikheten för att summan av de båda kasten blir 4 eller mindre",
+    "answer": "C",
+    "explanation": "10 går på tre sätt, 11 på två och 12 på ett: 3 + 2 + 1 = 6. Summan 2, 3 och 4 går på 1 + 2 + 3 = 6 sätt. Tärningen är symmetrisk."
+  },
+  {
+    "id": "hp-14a-4-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "y ≠ −3\ny ≠ 0",
+    "quantityI": "x/(y + 3)",
+    "quantityII": "x/3 + x/y",
+    "answer": "D",
+    "explanation": "Är x = 0 blir båda 0. Är x = 1 och y = 1 blir I 1/4 och II mer än 1. Man får inte dela upp nämnaren i en summa."
+  },
+  {
+    "id": "hp-14a-4-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "A kör 48 km på 1 timme och 20 minuter och B kör 60 km på 50 minuter. Båda kör med konstanta hastigheter.",
+    "quantityI": "Den sträcka A kör på x timmar",
+    "quantityII": "Den sträcka B kör på 0,5x timmar",
+    "answer": "C",
+    "explanation": "A kör 48 km på 80 minuter, alltså 36 km/h. B kör 60 km på 50 minuter, alltså 72 km/h. På halva tiden hinner B lika långt."
+  },
+  {
+    "id": "hp-14a-4-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14a",
+    "delprov": "KVA",
+    "premise": "y − x = z − y = 1",
+    "quantityI": "x + y + z",
+    "quantityII": "3y",
+    "answer": "C",
+    "explanation": "x är ett mindre än y och z är ett större än y. Skillnaderna tar ut varandra, så summan är 3y."
+  },
+  {
+    "id": "hp-14b-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att ta upp en grön boll från en korg som endast innehåller 5 gröna och 4 blå bollar",
+    "quantityII": "Sannolikheten att ta upp en blå boll från en korg som endast innehåller 6 gröna och 5 blå bollar",
+    "answer": "A",
+    "explanation": "I är 5/9 och II är 5/11. Täljarna är lika, och då är bråket med minst nämnare störst."
+  },
+  {
+    "id": "hp-14b-2-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "x > 1",
+    "quantityI": "(xᵃ)ᵇ",
+    "quantityII": "(xᵇ)ᵃ",
+    "answer": "C",
+    "explanation": "En potens upphöjd till ett tal: multiplicera exponenterna. Båda blir x upphöjt till ab."
+  },
+  {
+    "id": "hp-14b-2-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "Staden A har 94 000 invånare och minskar med 1 000 invånare per år. Staden B har 79 000 invånare och ökar med 1 500 invånare per år.",
+    "quantityI": "Antalet år det tar tills staden A har lika många invånare som staden B",
+    "quantityII": "5 år",
+    "answer": "A",
+    "explanation": "Skillnaden är 94 000 − 79 000 = 15 000. Den minskar med 2 500 per år, och 15 000/2 500 = 6 år."
+  },
+  {
+    "id": "hp-14b-2-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "x > 0\ny = x² − 15",
+    "quantityI": "Värdet av x då y = 0",
+    "quantityII": "3,5",
+    "answer": "A",
+    "explanation": "y = 0 ger x² = 15. Jämför kvadraterna: 3,5 · 3,5 = 12,25, som är mindre än 15."
+  },
+  {
+    "id": "hp-14b-2-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "x, y och z är vinklar i en triangel.\nx = y + z",
+    "quantityI": "z",
+    "quantityII": "90°",
+    "answer": "B",
+    "explanation": "x + y + z = 180 och x = y + z ger 2x = 180, så x är 90°. De andra två delar på 90°, så z är mindre än 90°."
+  },
+  {
+    "id": "hp-14b-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "y < z och x < m < y och z < n < w",
+    "quantityI": "m",
+    "quantityII": "n",
+    "answer": "B",
+    "explanation": "m är mindre än y, y är mindre än z, och z är mindre än n. Sätt dem på en tallinje."
+  },
+  {
+    "id": "hp-14b-5-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "355/113",
+    "quantityII": "3,1",
+    "answer": "A",
+    "explanation": "Räkna baklänges: 3,1 · 113 = 350,3. Eftersom 355 är mer är bråket större än 3,1. Det är ett känt närmevärde till π."
+  },
+  {
+    "id": "hp-14b-5-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "x + 5 > 2 och y − 3 < 7",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "Villkoren ger x > −3 och y < 10. Då kan x vara både större och mindre än y."
+  },
+  {
+    "id": "hp-14b-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "A jobbar x timmar per dag och tjänar y kronor per timme. B jobbar 20 % längre tid per dag än A och tjänar 90 % av vad A tjänar per timme.",
+    "quantityI": "A:s förtjänst under 10 arbetsdagar",
+    "quantityII": "B:s förtjänst under 10 arbetsdagar",
+    "answer": "B",
+    "explanation": "B:s förtjänst är 1,2 · 0,9 = 1,08 gånger A:s. En höjning med 20 % och en sänkning med 10 % ger ändå mer."
+  },
+  {
+    "id": "hp-14b-5-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "14b",
+    "delprov": "KVA",
+    "premise": "7² + x − 2 = 1",
+    "quantityI": "x² + x − 2",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "49 + x − 2 = 1 ger x = −46. Kvadraten av −46 är över 2 000, så I är klart större än 0."
+  },
+  {
+    "id": "hp-15a-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,99⁹⁹",
+    "quantityII": "1,1¹¹",
+    "answer": "B",
+    "explanation": "Ett tal under 1 blir mindre när det upphöjs, ett tal över 1 blir större. I är alltså under 1 och II över 1."
+  },
+  {
+    "id": "hp-15a-2-14",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "x = y + z + w\nw = z + y + x",
+    "quantityI": "y",
+    "quantityII": "z",
+    "answer": "D",
+    "explanation": "Lägg ihop ekvationerna: x + w = 2y + 2z + x + w. Då är y + z = 0. Alltså är y = −z, men vi vet inte vilken som är positiv."
+  },
+  {
+    "id": "hp-15a-2-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "x > 1",
+    "quantityI": "(x³)²",
+    "quantityII": "x⁵",
+    "answer": "A",
+    "explanation": "I är x⁶, eftersom exponenterna multipliceras. När x är större än 1 är x⁶ större än x⁵."
+  },
+  {
+    "id": "hp-15a-2-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "En låda innehåller bollar. 30 bollar är röda, 30 bollar är stora och 15 bollar är både röda och stora.",
+    "quantityI": "Antalet stora bollar som inte är röda",
+    "quantityII": "Antalet röda bollar som inte är stora",
+    "answer": "C",
+    "explanation": "Dra bort de 15 som är både och: 30 − 15 = 15 i båda fallen."
+  },
+  {
+    "id": "hp-15a-2-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "13 % av 55",
+    "quantityII": "14 % av 50",
+    "answer": "A",
+    "explanation": "I: 0,13 · 55 = 7,15. II: 0,14 · 50 = 7."
+  },
+  {
+    "id": "hp-15a-4-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "Ett mynt kastas två gånger.",
+    "quantityI": "Sannolikheten att samma sida hamnar uppåt i de två kasten",
+    "quantityII": "Sannolikheten att olika sidor hamnar uppåt i de två kasten",
+    "answer": "C",
+    "explanation": "Fyra lika troliga utfall: krona-krona, krona-klave, klave-krona, klave-klave. Två har samma sida och två har olika."
+  },
+  {
+    "id": "hp-15a-4-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "En grupp består av 90 personer, varav 60 är pojkar. 40 av personerna är vänsterhänta.",
+    "quantityI": "Antal vänsterhänta pojkar i gruppen",
+    "quantityII": "20",
+    "answer": "D",
+    "explanation": "Gruppen har 30 flickor. Är alla vänsterhänta återstår 10 pojkar. Är ingen flicka vänsterhänt är det 40 pojkar."
+  },
+  {
+    "id": "hp-15a-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3² + 4 · 6² − 5²",
+    "quantityII": "3² − 4 · 6² + 5²",
+    "answer": "A",
+    "explanation": "Räkna inte ut allt. I I läggs 144 till och 25 dras bort. I II dras 144 bort. I är positivt och II negativt."
+  },
+  {
+    "id": "hp-15a-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "x − y = y − x",
+    "quantityI": "0",
+    "quantityII": "x",
+    "answer": "D",
+    "explanation": "Villkoret ger 2x = 2y, alltså x = y. Men det säger inget om hur stort x är, så x kan vara under, över eller lika med 0."
+  },
+  {
+    "id": "hp-15a-4-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "h(z) = 3(z + 2)\ng(z) = 2(1 − z)",
+    "quantityI": "h(3) − g(3)",
+    "quantityII": "h(3) + g(3)",
+    "answer": "A",
+    "explanation": "h(3) = 15 och g(3) = −4. I: 15 − (−4) = 19. II: 15 + (−4) = 11. Att dra bort ett negativt tal är att lägga till."
+  },
+  {
+    "id": "hp-15a-4-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "x < y < 0 < z",
+    "quantityI": "x − (y + z)",
+    "quantityII": "x − y + z",
+    "answer": "B",
+    "explanation": "I är x − y − z och II är x − y + z. De skiljer sig bara i z, som är positivt. Då är II störst."
+  },
+  {
+    "id": "hp-15a-4-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15a",
+    "delprov": "KVA",
+    "premise": "Omkretsen av en likbent triangel är 40 cm. Minst en av sidorna i triangeln är 12 cm.",
+    "quantityI": "Triangelns största sidlängd",
+    "quantityII": "15 cm",
+    "answer": "D",
+    "explanation": "Sidorna kan vara 12, 12 och 16. De kan också vara 12, 14 och 14. Den största är alltså 16 eller 14."
+  },
+  {
+    "id": "hp-15b-3-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "x²",
+    "quantityII": "x³",
+    "answer": "A",
+    "explanation": "Ett negativt tal i kvadrat är positivt. Upphöjt till tre är det negativt."
+  },
+  {
+    "id": "hp-15b-3-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "En klass består av 30 elever. Medellängden för eleverna ändras inte om Anna och Bosse lämnar klassen och Christina och Daniel tillkommer.",
+    "quantityI": "Annas längd",
+    "quantityII": "Christinas längd",
+    "answer": "D",
+    "explanation": "Det enda vi vet är att Anna och Bosse tillsammans är lika långa som Christina och Daniel tillsammans."
+  },
+  {
+    "id": "hp-15b-3-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "På planeten Zeta går det 400 dagar på ett år, och invånarna där har delat upp året så att varje månad har 40 dagar och varje vecka har 5 dagar.",
+    "quantityI": "Sannolikheten att en slumpmässigt vald dag ligger i årets första månad",
+    "quantityII": "Sannolikheten att en slumpmässigt vald dag är den första dagen i någon av årets veckor",
+    "answer": "B",
+    "explanation": "I: 40 av 400 dagar är 1/10. II: var femte dag är den första i sin vecka, alltså 1/5."
+  },
+  {
+    "id": "hp-15b-3-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "37/(−13) · (−3/7)",
+    "quantityII": "1 + 4/9",
+    "answer": "B",
+    "explanation": "Minustecknen tar ut varandra: I är 111/91, ungefär 1,2. II är 13/9, ungefär 1,4."
+  },
+  {
+    "id": "hp-15b-3-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den sammanlagda arean av sidoytorna på en kub med volymen 125 cm³",
+    "quantityII": "125 cm²",
+    "answer": "A",
+    "explanation": "Kubens sida är 5 cm, eftersom 5 · 5 · 5 = 125. En sidoyta är 25 cm², och 6 · 25 = 150."
+  },
+  {
+    "id": "hp-15b-3-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "2x − (3 − y) = y",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "2x − 3 + y = y ger x = 1,5. Men y försvinner ur ekvationen och kan vara vad som helst."
+  },
+  {
+    "id": "hp-15b-3-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "35 % av x är lika med 55 % av (x + 10)",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "0,35x = 0,55x + 5,5 ger −0,2x = 5,5. Då måste x vara negativt."
+  },
+  {
+    "id": "hp-15b-5-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4 · 6 − 3 · 5",
+    "quantityII": "3 · (3 · 2 − 5)",
+    "answer": "A",
+    "explanation": "Multiplikation före subtraktion. I: 24 − 15 = 9. II: 3 · (6 − 5) = 3."
+  },
+  {
+    "id": "hp-15b-5-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "7⁻⁸",
+    "quantityII": "7⁻¹⁶",
+    "answer": "A",
+    "explanation": "En negativ exponent betyder ett delat med potensen. I är 1/7⁸ och II är 1/7¹⁶. Större nämnare ger ett mindre tal."
+  },
+  {
+    "id": "hp-15b-5-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Volymen av en cirkulär cylinder där basytans radie är 3 cm och höjden är 4 cm",
+    "quantityII": "Volymen av en cirkulär cylinder där basytans radie är 4 cm och höjden är 3 cm",
+    "answer": "B",
+    "explanation": "Volymen är π · r² · h. I: 9 · 4 = 36 gånger π. II: 16 · 3 = 48 gånger π. Radien räknas två gånger och väger därför tyngst."
+  },
+  {
+    "id": "hp-15b-5-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "x = 3y",
+    "quantityI": "3x − y",
+    "quantityII": "2x + 2y",
+    "answer": "C",
+    "explanation": "Byt x mot 3y. I: 9y − y = 8y. II: 6y + 2y = 8y."
+  },
+  {
+    "id": "hp-15b-5-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "A och B är två mätserier. Medianen av A är lika med medianen av B. Talen i de båda mätserierna är sorterade i storleksordning.\nA: −2, x, 7, 10\nB: 0, y, 8, 12",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "A",
+    "explanation": "Medianen är mitt emellan de två mittersta talen. (x + 7)/2 = (y + 8)/2 ger x = y + 1."
+  },
+  {
+    "id": "hp-15b-5-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "5 − x < 2\ny − 3 > 1",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "Villkoren ger x > 3 och y > 4. Båda kan vara hur stora som helst."
+  },
+  {
+    "id": "hp-15b-5-22",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "15b",
+    "delprov": "KVA",
+    "premise": "Två linjer skär varandra i högst en punkt och tre linjer skär varandra i högst tre punkter.",
+    "quantityI": "Största antalet skärningspunkter för 8 linjer",
+    "quantityII": "24",
+    "answer": "A",
+    "explanation": "Varje linje skär de 7 andra. Det ger 8 · 7 = 56, men då räknas varje punkt två gånger. 56/2 = 28."
+  },
+  {
+    "id": "hp-16a-3-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/3 + 5/6",
+    "quantityII": "4/5 + 4/10",
+    "answer": "B",
+    "explanation": "I: 2/6 + 5/6 = 7/6, ungefär 1,17. II: 0,8 + 0,4 = 1,2."
+  },
+  {
+    "id": "hp-16a-3-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av tre tal är 9. Ett av talen är 2.",
+    "quantityI": "Det största av de tre talen",
+    "quantityII": "16",
+    "answer": "D",
+    "explanation": "Summan är 3 · 9 = 27, så de andra två är tillsammans 25. De kan vara 12 och 13, men också 5 och 20."
+  },
+  {
+    "id": "hp-16a-3-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "x · y = 312\ny < 24",
+    "quantityI": "24",
+    "quantityII": "x",
+    "answer": "D",
+    "explanation": "Är y = 12 blir x = 26. Är y = 20 blir x = 15,6. Båda är tillåtna."
+  },
+  {
+    "id": "hp-16a-3-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en halvcirkel med radien 4 cm",
+    "quantityII": "Arean av en rektangel med sidlängderna 8 cm och 3 cm",
+    "answer": "A",
+    "explanation": "Hela cirkeln är 16π, så halva är 8π. Eftersom π är större än 3 är det mer än 8 · 3 = 24."
+  },
+  {
+    "id": "hp-16a-5-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den största vinkeln i en triangel",
+    "quantityII": "50°",
+    "answer": "A",
+    "explanation": "De tre vinklarna är tillsammans 180°. Den största är därför minst 60°."
+  },
+  {
+    "id": "hp-16a-5-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "3 < x < 5",
+    "quantityI": "x²",
+    "quantityII": "8x",
+    "answer": "B",
+    "explanation": "x² är x · x och II är 8 · x. Eftersom x är mindre än 8 är II störst."
+  },
+  {
+    "id": "hp-16a-5-18",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "f(x) = x − x³\nf(a) = 0",
+    "quantityI": "a",
+    "quantityII": "0",
+    "answer": "D",
+    "explanation": "x − x³ = x(1 − x²) blir noll när x är 0, 1 eller −1. Fällan är att bara se lösningen 0."
+  },
+  {
+    "id": "hp-16a-5-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "−9(x + 1) = −11(x − 1)",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "−9x − 9 = −11x + 11 ger 2x = 20, så x = 10."
+  },
+  {
+    "id": "hp-16a-5-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "Erik och David är syskon. Om 20 år är Eriks ålder fyra gånger Davids nuvarande ålder.",
+    "quantityI": "Davids nuvarande ålder",
+    "quantityII": "4 år",
+    "answer": "A",
+    "explanation": "Erik är äldre än noll år, så om 20 år är han över 20. Då är fyra gånger Davids ålder mer än 20, och David är över 5."
+  },
+  {
+    "id": "hp-16a-5-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "200² − 2 · 200 · 300 + 300²",
+    "quantityII": "101²",
+    "answer": "B",
+    "explanation": "I är kvadreringsregeln baklänges: (200 − 300)² = (−100)², alltså 100². Det är mindre än 101²."
+  },
+  {
+    "id": "hp-16b-3-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "−7(x + 1) = −8x",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "−7x − 7 = −8x ger x = 7."
+  },
+  {
+    "id": "hp-16b-3-16",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av x, y och z är w/3.\nMedelvärdet av y, z och w är x/3.",
+    "quantityI": "y",
+    "quantityII": "z",
+    "answer": "D",
+    "explanation": "Villkoren ger x + y + z = w och y + z + w = x. Lägg ihop dem, så blir y + z = 0. Då är y = −z, men tecknen är okända."
+  },
+  {
+    "id": "hp-16b-3-17",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "9 · 8 − 7 · 4",
+    "quantityII": "(9 · 2 − 7) · 4",
+    "answer": "C",
+    "explanation": "I: 72 − 28 = 44. II: 11 · 4 = 44."
+  },
+  {
+    "id": "hp-16b-3-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "x ≠ 0\nx − y = y − x",
+    "quantityI": "(2x + y)/(3x)",
+    "quantityII": "(2y + x)/(3y)",
+    "answer": "C",
+    "explanation": "x − y = y − x ger x = y. Byt y mot x: båda bråken blir 3x/3x, alltså 1."
+  },
+  {
+    "id": "hp-16b-3-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Längsta sidan på en rektangel med arean 40 cm²",
+    "quantityII": "Längsta sidan på en triangel med arean 20 cm²",
+    "answer": "D",
+    "explanation": "Rektangeln kan vara 5 gånger 8 eller 1 gånger 40. Triangeln kan också vara kort och bred eller lång och smal. Arean säger inget om längsta sidan."
+  },
+  {
+    "id": "hp-16b-5-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "7,56/7",
+    "quantityII": "98,1/90",
+    "answer": "B",
+    "explanation": "I: 7,56/7 = 1,08. II: 98,1/90 = 1,09."
+  },
+  {
+    "id": "hp-16b-5-16",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "f(x) = 3 · 4ˣ",
+    "quantityI": "f(0) − f(−1)",
+    "quantityII": "f(1) − f(0)",
+    "answer": "B",
+    "explanation": "f(0) = 3, f(−1) = 0,75 och f(1) = 12. I: 3 − 0,75 = 2,25. II: 12 − 3 = 9."
+  },
+  {
+    "id": "hp-16b-5-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "x + 1/(x + 1)",
+    "quantityII": "x + 1/x",
+    "answer": "B",
+    "explanation": "x finns i båda. Jämför bara bråken: nämnaren x + 1 är större, så bråket i I är mindre."
+  },
+  {
+    "id": "hp-16b-5-20",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "y > 0\nx² − y = 7y − x²",
+    "quantityI": "x",
+    "quantityII": "2y",
+    "answer": "D",
+    "explanation": "Villkoret ger 2x² = 8y, alltså x² = 4y. Med y = 1 är x antingen 2 eller −2, och 2y är 2."
+  },
+  {
+    "id": "hp-16b-5-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "16b",
+    "delprov": "KVA",
+    "premise": "För n cirklar med radien r och en cirkel med radien R gäller att R = nr.",
+    "quantityI": "Summan av omkretsarna av de n cirklarna med radien r",
+    "quantityII": "Omkretsen för cirkeln med radien R",
+    "answer": "C",
+    "explanation": "n cirklar har omkretsen n · 2πr. Den stora har 2πR, och R = nr. Det är samma sak."
+  },
+  {
+    "id": "hp-17a-1-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "Mia går x kilometer på y/2 timmar.\nPia går 2x kilometer på y timmar.",
+    "quantityI": "Mias medelhastighet",
+    "quantityII": "Pias medelhastighet",
+    "answer": "C",
+    "explanation": "Pia går dubbelt så långt på dubbelt så lång tid. Då är farten densamma."
+  },
+  {
+    "id": "hp-17a-1-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2x² + 4",
+    "quantityII": "(x + 1)² + (x − 1)²",
+    "answer": "A",
+    "explanation": "Utveckla II: x² + 2x + 1 + x² − 2x + 1 = 2x² + 2. I har 4 i stället för 2."
+  },
+  {
+    "id": "hp-17a-1-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "Produkten av två positiva heltal är 10.",
+    "quantityI": "Medelvärdet av de två talen",
+    "quantityII": "10/3",
+    "answer": "A",
+    "explanation": "Talen är 1 och 10 eller 2 och 5. Medelvärdet blir 5,5 eller 3,5. Båda är större än 10/3, ungefär 3,33."
+  },
+  {
+    "id": "hp-17a-1-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "2x − y − 3 = y",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "A",
+    "explanation": "Flytta y: 2x − 2y = 3, så x − y = 1,5. Alltså är x större."
+  },
+  {
+    "id": "hp-17a-1-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2208",
+    "quantityII": "47²",
+    "answer": "B",
+    "explanation": "Räkna 47² som 50² − 2 · 50 · 3 + 3²: 2 500 − 300 + 9 = 2 209."
+  },
+  {
+    "id": "hp-17a-1-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "f(x) = 10x² − 100x",
+    "quantityI": "f(10)",
+    "quantityII": "f(0)",
+    "answer": "C",
+    "explanation": "f(10): 1 000 − 1 000 = 0. f(0) är också 0."
+  },
+  {
+    "id": "hp-17a-1-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Värdet av x då (1 + x)/0,1 = −1",
+    "quantityII": "Värdet av y då (0,1 − 0,2)/(y + 1) = 1",
+    "answer": "C",
+    "explanation": "I: 1 + x = −0,1 ger x = −1,1. II: −0,1 = y + 1 ger y = −1,1."
+  },
+  {
+    "id": "hp-17a-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "10/3",
+    "quantityII": "(3 · 5 · 26)/(13 · 15)",
+    "answer": "A",
+    "explanation": "Förkorta först: 26/13 = 2 och 3 · 5 = 15. II är alltså 2, medan I är mer än 3."
+  },
+  {
+    "id": "hp-17a-4-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "x² = 4",
+    "quantityI": "x⁴",
+    "quantityII": "(x + x)(x + x)",
+    "answer": "C",
+    "explanation": "x är 2 eller −2. I blir 16. II är 2x · 2x = 4x², och 4 · 4 = 16. Tecknet spelar ingen roll."
+  },
+  {
+    "id": "hp-17a-4-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/5 + 1/5",
+    "quantityII": "1/3 + 1/15",
+    "answer": "C",
+    "explanation": "I: 2/5. II: 5/15 + 1/15 = 6/15, och 6/15 = 2/5."
+  },
+  {
+    "id": "hp-17a-4-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "Av 39 pennor i en låda är 2/3 bläckpennor. 19 av pennorna i lådan är trasiga.",
+    "quantityI": "Antalet trasiga bläckpennor",
+    "quantityII": "6",
+    "answer": "D",
+    "explanation": "Det finns 26 bläckpennor och 13 andra. Är alla 13 andra trasiga är 19 − 13 = 6 bläckpennor trasiga. Annars är det fler."
+  },
+  {
+    "id": "hp-17a-4-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "x, y och z är tre på varandra följande heltal sådana att:\nx < y < z\nx · y · z = 0",
+    "quantityI": "z",
+    "quantityII": "1",
+    "answer": "D",
+    "explanation": "Ett av talen måste vara 0. Då kan z vara 0, 1 eller 2."
+  },
+  {
+    "id": "hp-17a-4-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17a",
+    "delprov": "KVA",
+    "premise": "x > y\nxz > yz",
+    "quantityI": "z",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "Olikheten pekar åt samma håll efter multiplikation med z. Det gör den bara om z är positivt."
+  },
+  {
+    "id": "hp-17b-3-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4 · 6 − 5 · 3",
+    "quantityII": "4 · (6 − 5) · 3",
+    "answer": "B",
+    "explanation": "I: 24 − 15 = 9. II: 4 · 1 · 3 = 12."
+  },
+  {
+    "id": "hp-17b-3-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "Eva satsar på fyra fält på ett lyckohjul med 20 fält. Lyckohjulet snurras en gång. Endast ett fält ger vinst och alla fält har lika stor chans att ge vinst.",
+    "quantityI": "Sannolikheten att Eva får vinst",
+    "quantityII": "1/4",
+    "answer": "B",
+    "explanation": "Eva har fyra av tjugo fält: 4/20 = 1/5. Det är mindre än 1/4."
+  },
+  {
+    "id": "hp-17b-3-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "x/3 − y/3 < 372/12",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "Multiplicera med 3: x − y < 93. Skillnaden kan vara både positiv och negativ."
+  },
+  {
+    "id": "hp-17b-3-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "Julia är 5 år äldre än Rut. För 3 år sedan var Julia dubbelt så gammal som Rut.",
+    "quantityI": "Ruts nuvarande ålder",
+    "quantityII": "8 år",
+    "answer": "C",
+    "explanation": "Skillnaden är alltid 5 år. För 3 år sedan var Julia dubbelt så gammal, alltså 10 och Rut 5. I dag är Rut 5 + 3 = 8."
+  },
+  {
+    "id": "hp-17b-3-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "x² = y²",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "x och y kan vara lika, men de kan också vara 3 och −3. Kvadraten döljer tecknet."
+  },
+  {
+    "id": "hp-17b-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "x − y = y − x",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "C",
+    "explanation": "Flytta över: 2x = 2y, alltså x = y."
+  },
+  {
+    "id": "hp-17b-5-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "En tärning kastades tio gånger och visade följande värden: 1, 1, 2, 3, 4, 4, 5, 6, 6, 6",
+    "quantityI": "Medelvärdet",
+    "quantityII": "Medianen",
+    "answer": "B",
+    "explanation": "Summan är 38, och 38/10 = 3,8. De två mittersta talen är 4 och 4, så medianen är 4."
+  },
+  {
+    "id": "hp-17b-5-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "f(x) = kx + m",
+    "quantityI": "f(0)",
+    "quantityII": "f(1)",
+    "answer": "D",
+    "explanation": "f(0) = m och f(1) = k + m. Skillnaden är k, och lutningen kan vara positiv, negativ eller noll."
+  },
+  {
+    "id": "hp-17b-5-17",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/2 + 1/4 + 1/8 + 1/16",
+    "quantityII": "14/15",
+    "answer": "A",
+    "explanation": "I: 8/16 + 4/16 + 2/16 + 1/16 = 15/16. Det fattas 1/16 till 1. I II fattas 1/15, som är mer."
+  },
+  {
+    "id": "hp-17b-5-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "x > 0\ny > 0",
+    "quantityI": "x/y",
+    "quantityII": "x · y",
+    "answer": "D",
+    "explanation": "Pröva y = 1: lika. Pröva y = 2: då är x/2 mindre än 2x."
+  },
+  {
+    "id": "hp-17b-5-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "I en låda finns det 60 enfärgade lappar i färgerna röd, blå och grön. Mer än 1/3 av lapparna är röda och 17 är gröna.",
+    "quantityI": "Antalet blå lappar",
+    "quantityII": "23",
+    "answer": "B",
+    "explanation": "Mer än 20 är röda, alltså minst 21. Blå är som mest 60 − 17 − 21 = 22."
+  },
+  {
+    "id": "hp-17b-5-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "17b",
+    "delprov": "KVA",
+    "premise": "x/y = −1",
+    "quantityI": "x³ + y³",
+    "quantityII": "x² + y²",
+    "answer": "B",
+    "explanation": "x = −y. Då är x³ + y³ = 0, men x² + y² är positivt."
+  },
+  {
+    "id": "hp-18a-1-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "f(x) = −5x + 20",
+    "quantityI": "f(0)/f(−1)",
+    "quantityII": "f(−1)/f(0)",
+    "answer": "B",
+    "explanation": "f(0) = 20 och f(−1) = 25. I: 20/25 = 0,8. II: 25/20 = 1,25."
+  },
+  {
+    "id": "hp-18a-1-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "0 < x < y < 1",
+    "quantityI": "y(1 − x)",
+    "quantityII": "x(1 − y)",
+    "answer": "A",
+    "explanation": "Multiplicera in: I är y − xy och II är x − xy. Samma sak dras bort, och y är större än x."
+  },
+  {
+    "id": "hp-18a-1-17",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "a och b är positiva heltal större än 1 som uppfyller att aᵇ = 16.",
+    "quantityI": "bᵃ",
+    "quantityII": "16",
+    "answer": "C",
+    "explanation": "Det finns två möjligheter: 2⁴ och 4². Byter man plats på talen får man den andra, och båda är 16."
+  },
+  {
+    "id": "hp-18a-1-18",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Resultatet då ett negativt tal subtraheras från noll",
+    "quantityII": "Resultatet då ett positivt tal subtraheras från noll",
+    "answer": "A",
+    "explanation": "Pröva med 3: 0 − (−3) = 3 och 0 − 3 = −3."
+  },
+  {
+    "id": "hp-18a-1-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "y ≠ 0\n2x/(3y) = 4",
+    "quantityI": "x − 6y",
+    "quantityII": "3",
+    "answer": "B",
+    "explanation": "2x = 12y ger x = 6y. Då är x − 6y = 0, som är mindre än 3."
+  },
+  {
+    "id": "hp-18a-1-21",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "m och n är två på varandra följande heltal sådana att även m − 1 och n + 1 är två på varandra följande heltal.",
+    "quantityI": "m",
+    "quantityII": "n",
+    "answer": "A",
+    "explanation": "Är m det mindre talet hamnar m − 1 och n + 1 tre steg isär. Är m det större byter de bara plats: med m = 5 och n = 4 blir det 4 och 5."
+  },
+  {
+    "id": "hp-18a-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "De tre vinklarna i en triangel är u, v och w.",
+    "quantityI": "u + v",
+    "quantityII": "w",
+    "answer": "D",
+    "explanation": "Vinklarna kan vara 60°, 60° och 60°. De kan också vara 20°, 20° och 140°, och då är w störst."
+  },
+  {
+    "id": "hp-18a-4-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "30 < 3x − 6 < 63",
+    "quantityI": "x",
+    "quantityII": "10",
+    "answer": "A",
+    "explanation": "Lägg till 6: 36 < 3x < 69. Dela med 3: 12 < x < 23."
+  },
+  {
+    "id": "hp-18a-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "En affär har 75 % rabatt på byxor och 70 % rabatt på tröjor. Ordinarie pris för de röda byxorna är 299 kr. Ordinarie pris för den gula tröjan är 199 kr.",
+    "quantityI": "Det rabatterade priset för de röda byxorna",
+    "quantityII": "Det rabatterade priset för den gula tröjan",
+    "answer": "A",
+    "explanation": "Överslå: en fjärdedel av 300 är 75. 30 % av 200 är 60."
+  },
+  {
+    "id": "hp-18a-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "x³ < 0",
+    "quantityI": "x⁷",
+    "quantityII": "3x⁴",
+    "answer": "B",
+    "explanation": "x³ < 0 betyder att x är negativt. Då är x⁷ negativt och 3x⁴ positivt."
+  },
+  {
+    "id": "hp-18a-4-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "Samuel har en påse med endast röda, gröna och blå enfärgade kulor. 2/5 av kulorna är röda och 3/10 av kulorna är gröna. Samuel plockar slumpmässigt upp en kula ur påsen.",
+    "quantityI": "Sannolikheten att kulan är blå",
+    "quantityII": "Sannolikheten att kulan är röd",
+    "answer": "B",
+    "explanation": "Räkna i tiondelar: 4/10 röda och 3/10 gröna. Då är 1 − 0,4 − 0,3 = 0,3 blå."
+  },
+  {
+    "id": "hp-18a-4-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5/3 − 3/2",
+    "quantityII": "1/7 + 1/42",
+    "answer": "C",
+    "explanation": "I: 10/6 − 9/6 = 1/6. II: 6/42 + 1/42 = 7/42, och 7/42 = 1/6."
+  },
+  {
+    "id": "hp-18a-4-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18a",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "7x/8",
+    "quantityII": "88 % av x",
+    "answer": "B",
+    "explanation": "7/8 = 0,875, alltså 87,5 %. Det är lite mindre än 88 %."
+  },
+  {
+    "id": "hp-18b-2-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "x > 1",
+    "quantityI": "x⁵",
+    "quantityII": "x⁴",
+    "answer": "A",
+    "explanation": "x⁵ är x⁴ gånger x, och x är större än 1."
+  },
+  {
+    "id": "hp-18b-2-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/28 + 1/14 + 1/7 + 1/4 + 1/2",
+    "quantityII": "55/56",
+    "answer": "A",
+    "explanation": "Skriv allt i 28-delar: 1/28 + 2/28 + 4/28 + 7/28 + 14/28 = 28/28. Det är exakt 1."
+  },
+  {
+    "id": "hp-18b-2-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "x, y, z och w är fyra positiva tal sådana att x < y < z < w. Medianen av x, y och z är 7.\nMedianen av y, z och w är 13.",
+    "quantityI": "Medianen av y och z",
+    "quantityII": "11",
+    "answer": "B",
+    "explanation": "Medianen av tre tal är det mittersta. Då är y = 7 och z = 13, och (7 + 13)/2 = 10."
+  },
+  {
+    "id": "hp-18b-2-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "21 % av 2482",
+    "quantityII": "42 % av 1241",
+    "answer": "C",
+    "explanation": "Procenten är dubbelt så stor men talet hälften så stort. Då blir resultatet detsamma."
+  },
+  {
+    "id": "hp-18b-2-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "För funktionen f gäller att f(x) = 4x + 15 och a > 0.",
+    "quantityI": "f(−a) − f(a)",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "f(−a) = −4a + 15 och f(a) = 4a + 15. Skillnaden är −8a, som är negativ när a är positivt."
+  },
+  {
+    "id": "hp-18b-2-22",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "David är 8 år äldre än Frida. Edvin är 11 år.",
+    "quantityI": "Summan av Edvins ålder och Fridas ålder",
+    "quantityII": "Davids ålder",
+    "answer": "A",
+    "explanation": "David är Fridas ålder plus 8. I är Fridas ålder plus 11."
+  },
+  {
+    "id": "hp-18b-4-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av fem positiva och fem negativa heltal",
+    "quantityII": "0",
+    "answer": "D",
+    "explanation": "Vi vet inte hur stora talen är. Fem hundraor och fem −1 ger ett positivt medelvärde, tvärtom ger ett negativt."
+  },
+  {
+    "id": "hp-18b-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Omkretsen av en cirkel med diametern 1 cm",
+    "quantityII": "Omkretsen av en liksidig triangel med sidan 1 cm",
+    "answer": "A",
+    "explanation": "Cirkelns omkrets är π gånger diametern, ungefär 3,14 cm. Triangelns är 3 cm."
+  },
+  {
+    "id": "hp-18b-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "x och y är två på varandra följande heltal sådana att x < y.",
+    "quantityI": "2x",
+    "quantityII": "Summan av x och y",
+    "answer": "B",
+    "explanation": "y är x + 1. Summan är 2x + 1, alltså ett mer än 2x."
+  },
+  {
+    "id": "hp-18b-4-18",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "x och y är positiva heltal.\n3x/(4y) = 5",
+    "quantityI": "20",
+    "quantityII": "x",
+    "answer": "D",
+    "explanation": "3x = 20y. Eftersom x är ett heltal måste y gå att dela med 3. y = 3 ger x = 20, och y = 6 ger x = 40."
+  },
+  {
+    "id": "hp-18b-4-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "A = (x₁, y₁)\nB = (x₂, y₂)\nx₁ < x₂\nPunkterna A och B ligger på linjen y = −3x + 1/3.",
+    "quantityI": "y₁",
+    "quantityII": "y₂",
+    "answer": "A",
+    "explanation": "Lutningen är −3, så linjen går nedåt. Punkten längst till vänster ligger högst."
+  },
+  {
+    "id": "hp-18b-4-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/3 + 1/24",
+    "quantityII": "1/4 + 1/8",
+    "answer": "C",
+    "explanation": "I: 8/24 + 1/24 = 9/24. II: 2/8 + 1/8 = 3/8. Och 9/24 = 3/8."
+  },
+  {
+    "id": "hp-18b-4-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "18b",
+    "delprov": "KVA",
+    "premise": "Ett badkar rymmer 200 liter.",
+    "quantityI": "Tiden det tar att fylla badkaret till 4/5 om man fyller på med den konstanta hastigheten 15 liter per minut",
+    "quantityII": "Tiden det tar att fylla badkaret till 2/3 om man fyller på med den konstanta hastigheten 10 liter per minut",
+    "answer": "B",
+    "explanation": "I: 160 liter med 15 per minut tar knappt 11 minuter. II: drygt 133 liter med 10 per minut tar drygt 13 minuter."
+  },
+  {
+    "id": "hp-19a-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "Peter använder 50 % av sin månadspeng till att köpa godis. Stefan använder 30 % av sin månadspeng till att köpa godis. Den ena av dem köper godis för 35 kr mer än den andra.",
+    "quantityI": "Summan som Peter köper godis för",
+    "quantityII": "Summan som Stefan köper godis för",
+    "answer": "D",
+    "explanation": "Procenten säger inget om kronorna, för vi vet inte hur stora månadspengarna är. Vem som köper för mest står inte."
+  },
+  {
+    "id": "hp-19a-2-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "a är ett positivt heltal.\nb är ett heltal.",
+    "quantityI": "a",
+    "quantityII": "ab",
+    "answer": "D",
+    "explanation": "b kan vara 1 (lika), 2 (ab störst) eller 0 (a störst)."
+  },
+  {
+    "id": "hp-19a-2-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "f(x) = x² − 2x − 3",
+    "quantityI": "f(0)",
+    "quantityII": "f(2)",
+    "answer": "C",
+    "explanation": "f(0) = −3. f(2): 4 − 4 − 3 = −3."
+  },
+  {
+    "id": "hp-19a-2-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "För en viss parallellogram gäller att vinkeln i ett av hörnen är 57°.",
+    "quantityI": "Vinkeln i ett av de andra hörnen i parallellogrammen",
+    "quantityII": "124°",
+    "answer": "B",
+    "explanation": "I en parallellogram är vinklarna 57° och 180 − 57 = 123 grader. Ingen av dem når 124°."
+  },
+  {
+    "id": "hp-19a-2-17",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "99 · 101",
+    "quantityII": "98 · 102",
+    "answer": "A",
+    "explanation": "Tänk från 100: 99 · 101 = 100² − 1 och 98 · 102 = 100² − 4. Ju närmare varandra talen är, desto större produkt."
+  },
+  {
+    "id": "hp-19a-2-19",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av åtta på varandra följande heltal är 16,5.",
+    "quantityI": "Hälften av det största av de åtta heltalen",
+    "quantityII": "Det minsta av de åtta heltalen",
+    "answer": "B",
+    "explanation": "Medelvärdet ligger mitt i, mellan 16 och 17. Talen är 13 till 20. Hälften av 20 är 10, som är mindre än 13."
+  },
+  {
+    "id": "hp-19a-2-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "a > 0\nb > 0",
+    "quantityI": "(a + b)(a² + b²)",
+    "quantityII": "a³ + ab(a + b) + b³",
+    "answer": "C",
+    "explanation": "Multiplicera ihop I: a³ + ab² + a²b + b³. I II är ab(a + b) = a²b + ab². Samma termer."
+  },
+  {
+    "id": "hp-19a-2-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "s är summan av alla heltal x sådana att 0 < x < 6.\np är produkten av alla primtal y sådana att 2 < y < 7.",
+    "quantityI": "s",
+    "quantityII": "p",
+    "answer": "C",
+    "explanation": "s: 1 + 2 + 3 + 4 + 5 = 15. Primtalen mellan 2 och 7 är 3 och 5: 3 · 5 = 15."
+  },
+  {
+    "id": "hp-19a-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "−6(5 − x) = −30",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "C",
+    "explanation": "Dela med −6: 5 − x = 5. Då är x = 0."
+  },
+  {
+    "id": "hp-19a-5-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Avståndet mellan punkterna (1, 2) och (2, 4)",
+    "quantityII": "Avståndet mellan punkterna (1, 2) och (2, −4)",
+    "answer": "B",
+    "explanation": "x ändras lika mycket. I I ändras y med 2, i II med 6. Då är avståndet i II längst."
+  },
+  {
+    "id": "hp-19a-5-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "Mätserie x: 15, 13, 20\nMätserie y: 30, 15, 11, 13",
+    "quantityI": "Medianen i mätserie x",
+    "quantityII": "Medianen i mätserie y",
+    "answer": "A",
+    "explanation": "Sortera först. x: 13, 15, 20 har medianen 15. y: 11, 13, 15, 30 har medianen (13 + 15)/2 = 14."
+  },
+  {
+    "id": "hp-19a-5-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "x = 4ⁿ, där n är ett positivt heltal.",
+    "quantityI": "Entalssiffran i talet x",
+    "quantityII": "4",
+    "answer": "D",
+    "explanation": "4, 16, 64, 256: slutsiffran är omväxlande 4 och 6."
+  },
+  {
+    "id": "hp-19a-5-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "x > y\ny < 0",
+    "quantityI": "x²",
+    "quantityII": "y²",
+    "answer": "D",
+    "explanation": "x = 3 och y = −1 ger störst I. x = 1 och y = −3 ger störst II."
+  },
+  {
+    "id": "hp-19a-5-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19a",
+    "delprov": "KVA",
+    "premise": "Det tar 30 minuter för 14 likadana pumpar att tillsammans fylla en tank med 7 m³ vatten.",
+    "quantityI": "Den tid det tar för 42 likadana pumpar att tillsammans fylla en tank med 63 m³ vatten",
+    "quantityII": "1,5 timmar",
+    "answer": "C",
+    "explanation": "14 pumpar gör 7 m³ på en halvtimme, alltså 1 m³ i timmen per pump. 42 pumpar gör 42 m³ i timmen, och 63/42 = 1,5."
+  },
+  {
+    "id": "hp-19b-1-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5,7 · 10⁰",
+    "quantityII": "5,7",
+    "answer": "C",
+    "explanation": "Allt upphöjt till noll är 1, så 10⁰ = 1."
+  },
+  {
+    "id": "hp-19b-1-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/2 + 1/3 + 1/4",
+    "quantityII": "1 + 1/13",
+    "answer": "A",
+    "explanation": "I: 6/12 + 4/12 + 3/12 = 13/12, alltså 1 + 1/12. En tolftedel är större än en trettondel."
+  },
+  {
+    "id": "hp-19b-1-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den största vinkeln i en triangel med sidlängderna 3 cm, 4 cm och 5 cm",
+    "quantityII": "Den största vinkeln i en triangel med sidlängderna 5 cm, 5 cm och 5 cm",
+    "answer": "A",
+    "explanation": "Sidorna 3, 4 och 5 ger en rätvinklig triangel, alltså 90°. Lika sidor ger 60°."
+  },
+  {
+    "id": "hp-19b-1-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4(a + 1) − 4(a − 1)",
+    "quantityII": "4(a − 1) + 4(1 − a)",
+    "answer": "A",
+    "explanation": "I: 4a + 4 − 4a + 4 = 8. II: 4a − 4 + 4 − 4a = 0. Bokstaven försvinner."
+  },
+  {
+    "id": "hp-19b-1-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Volymen av en cirkulär kon där basytans radie är 3 cm och höjden är 4 cm",
+    "quantityII": "Volymen av en cirkulär kon där basytans radie är 4 cm och höjden är 3 cm",
+    "answer": "B",
+    "explanation": "Radien räknas i kvadrat, höjden bara en gång. I: 9 · 4 = 36. II: 16 · 3 = 48. Resten av formeln är lika."
+  },
+  {
+    "id": "hp-19b-1-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "x är 75 % av y.",
+    "quantityI": "y/2",
+    "quantityII": "2x/3",
+    "answer": "C",
+    "explanation": "x = (3/4)y. Två tredjedelar av tre fjärdedelar är 2/4, alltså hälften av y."
+  },
+  {
+    "id": "hp-19b-1-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "2 pennor, 1 linjal och 5 sudd kostar lika mycket som 10 sudd. 4 pennor och 2 linjaler kostar lika mycket som 10 sudd.",
+    "quantityI": "Kostnaden för 2 pennor",
+    "quantityII": "Kostnaden för 1 linjal",
+    "answer": "D",
+    "explanation": "Första villkoret: 2 pennor och 1 linjal kostar som 5 sudd. Det andra är bara det första gånger två och ger inget nytt."
+  },
+  {
+    "id": "hp-19b-4-13",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "4/x − 1/2 = 2",
+    "quantityI": "x",
+    "quantityII": "1",
+    "answer": "A",
+    "explanation": "4/x = 2,5 ger x = 4/2,5 = 1,6."
+  },
+  {
+    "id": "hp-19b-4-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "En varas ordinarie pris är 500 kr.\nKupong A ger 100 kr rabatt.\nKupong B ger 20 % rabatt.",
+    "quantityI": "Den totala rabatten om kupong A används först och därefter, på det rabatterade priset, kupong B",
+    "quantityII": "Den totala rabatten om kupong B används först och därefter, på det rabatterade priset, kupong A",
+    "answer": "B",
+    "explanation": "A först: 100 kr plus 20 % av 400 blir 100 + 80 = 180. B först: 100 + 100 = 200. Procenten ger mest på det högre priset."
+  },
+  {
+    "id": "hp-19b-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "x < −1",
+    "quantityI": "1 − x",
+    "quantityII": "x − 1",
+    "answer": "A",
+    "explanation": "Pröva x = −2: I blir 1 + 2 = 3 och II blir −3."
+  },
+  {
+    "id": "hp-19b-4-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "f(x) = −3x + 5",
+    "quantityI": "f(1)/f(−1)",
+    "quantityII": "f(−1)/f(1)",
+    "answer": "B",
+    "explanation": "f(1) = 2 och f(−1) = 8. I: 2/8 = 0,25. II: 8/2 = 4."
+  },
+  {
+    "id": "hp-19b-4-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3³ + 3³ + 3³",
+    "quantityII": "3⁴",
+    "answer": "C",
+    "explanation": "Tre lika termer är tre gånger termen: 3 · 3³ = 3⁴."
+  },
+  {
+    "id": "hp-19b-4-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "Kalle cyklar med hastigheten 22 km/h.\nBosse cyklar med hastigheten 18 km/h.",
+    "quantityI": "Den tid det tar för Kalle att cykla 60 km",
+    "quantityII": "Den tid det tar för Bosse att cykla 54 km",
+    "answer": "B",
+    "explanation": "Kalle: 60/22 är mindre än 3, eftersom 3 · 22 = 66. Bosse: 54/18 = 3."
+  },
+  {
+    "id": "hp-19b-4-21",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Omkretsen av en regelbunden åttahörning med sidlängden x cm",
+    "quantityII": "Omkretsen av en rätvinklig triangel där den längsta sidan är 5x cm",
+    "answer": "B",
+    "explanation": "Åttahörningen är 8x. I triangeln är de två korta sidorna tillsammans längre än den långa, 5x. Omkretsen är alltså över 10x."
+  },
+  {
+    "id": "hp-19b-4-22",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "19b",
+    "delprov": "KVA",
+    "premise": "x, y och z är tre tal sådana att x < y < z.\nMedianen av x och y är 2.\nMedianen av y och z är 9.",
+    "quantityI": "y",
+    "quantityII": "6",
+    "answer": "D",
+    "explanation": "Medianen av två tal är mitt emellan dem: x + y = 4 och y + z = 18. y kan vara allt mellan 2 och 9."
+  },
+  {
+    "id": "hp-20b-3-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3/7 + 5/8",
+    "quantityII": "1",
+    "answer": "A",
+    "explanation": "I: 24/56 + 35/56 = 59/56, alltså lite mer än 1."
+  },
+  {
+    "id": "hp-20b-3-14",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "Tre vanliga sexsidiga tärningar kastas slumpmässigt en gång.",
+    "quantityI": "Sannolikheten att få tre femmor",
+    "quantityII": "Sannolikheten att summan av det tärningarna visar är 15",
+    "answer": "B",
+    "explanation": "Tre femmor är bara ett av många sätt att få summan 15. Även 6, 6, 3 och 6, 5, 4 går."
+  },
+  {
+    "id": "hp-20b-3-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "−7(x + 3) = 21",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "Dela med −7: x + 3 = −3. Då är x = −6."
+  },
+  {
+    "id": "hp-20b-3-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "3 teskedar motsvarar 1 matsked.\n5 kryddmått motsvarar 1 tesked.",
+    "quantityI": "8 kryddmått och 1 matsked",
+    "quantityII": "2 teskedar och 10 kryddmått",
+    "answer": "A",
+    "explanation": "Räkna om till teskedar. I: 1,6 + 3 = 4,6. II: 2 + 2 = 4."
+  },
+  {
+    "id": "hp-20b-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "x, y och z är positiva tal.\nx procent av y är lika med 73.\nx procent av z är lika med 37.",
+    "quantityI": "y",
+    "quantityII": "z",
+    "answer": "A",
+    "explanation": "Det är samma procent i båda fallen. Då hör det större resultatet, 73, till det större talet."
+  },
+  {
+    "id": "hp-20b-5-14",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "T är en triangel.",
+    "quantityI": "Omkretsen av T dividerad med 3",
+    "quantityII": "Medelvärdet av sidlängderna för T",
+    "answer": "C",
+    "explanation": "Medelvärdet av tre sidor är summan delad med 3. Summan av sidorna är omkretsen."
+  },
+  {
+    "id": "hp-20b-5-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "Albin är dubbelt så gammal som Edvin och Levi är tillsammans.",
+    "quantityI": "Albins ålder",
+    "quantityII": "Tre gånger Edvins ålder",
+    "answer": "D",
+    "explanation": "Albin är 2(Edvin + Levi). Är Edvin 10 och Levi 1 blir det 22, mindre än 30. Är Levi 10 blir det 40, mer än 30."
+  },
+  {
+    "id": "hp-20b-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "x > 1\nxʸ⁺¹ = 1",
+    "quantityI": "y",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "Ett tal över 1 blir 1 bara när exponenten är 0. Då är y + 1 = 0 och y = −1."
+  },
+  {
+    "id": "hp-20b-5-18",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "Kvadraterna K₁ och K₂ överlappar varandra så att 25 procent av arean av K₁ täcks av K₂ medan 20 procent av arean av K₂ täcks av K₁.",
+    "quantityI": "Arean av K₁",
+    "quantityII": "Arean av K₂",
+    "answer": "B",
+    "explanation": "Det är samma överlappning: 25 % av K₁ är lika mycket som 20 % av K₂. Den som behöver minst andel är störst."
+  },
+  {
+    "id": "hp-20b-5-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "x ≠ 0\ny ≠ 0\nx + y = 0",
+    "quantityI": "x² + y²",
+    "quantityII": "x² + y² + 2xy",
+    "answer": "A",
+    "explanation": "II är (x + y)², alltså 0. I är summan av två kvadrater som inte är noll, alltså positiv."
+  },
+  {
+    "id": "hp-20b-5-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "Grafen till funktionen f är en rät linje genom origo.\na > 0",
+    "quantityI": "f(a)",
+    "quantityII": "f(−a)",
+    "answer": "D",
+    "explanation": "Linjen går genom origo, men vi vet inte om den lutar uppåt eller nedåt."
+  },
+  {
+    "id": "hp-20b-5-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "20b",
+    "delprov": "KVA",
+    "premise": "En mätserie består av värdena −5, x, y, 3. Seriens medelvärde är −1.",
+    "quantityI": "x + y",
+    "quantityII": "−1",
+    "answer": "B",
+    "explanation": "Summan är 4 · (−1) = −4. De kända talen ger −5 + 3 = −2, så x + y = −2."
+  },
+  {
+    "id": "hp-21a1-3-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "0,97⁹⁷",
+    "quantityII": "1,07⁷",
+    "answer": "B",
+    "explanation": "I är under 1, eftersom 0,97 är under 1. II är över 1."
+  },
+  {
+    "id": "hp-21a1-3-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "I triangeln T är alla vinklar olika stora.",
+    "quantityI": "Den minsta vinkeln i triangeln T",
+    "quantityII": "75°",
+    "answer": "B",
+    "explanation": "Vinklarna är tillsammans 180° och olika stora. Den minsta är därför mindre än 60°."
+  },
+  {
+    "id": "hp-21a1-3-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "Linjen A går genom punkterna (1, 2) och (2, 3). Linjen B är vinkelrät mot linjen A.",
+    "quantityI": "Riktningskoefficienten för linjen A",
+    "quantityII": "Riktningskoefficienten för linjen B",
+    "answer": "A",
+    "explanation": "A går ett steg upp för varje steg åt höger: lutningen är 1. En vinkelrät linje har lutningen −1."
+  },
+  {
+    "id": "hp-21a1-3-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "159 liter",
+    "quantityII": "15 900 cm³",
+    "answer": "A",
+    "explanation": "En liter är 1 000 cm³. 159 liter är alltså 159 000 cm³."
+  },
+  {
+    "id": "hp-21a1-3-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Produkten av ett tresiffrigt positivt heltal och ett tvåsiffrigt positivt heltal",
+    "quantityII": "Ett fyrsiffrigt positivt heltal",
+    "answer": "D",
+    "explanation": "Den minsta produkten är 100 · 10 = 1 000. Produkten kan vara både större och mindre än ett fyrsiffrigt tal."
+  },
+  {
+    "id": "hp-21a1-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "a + 8 = b + 4",
+    "quantityI": "a",
+    "quantityII": "b",
+    "answer": "B",
+    "explanation": "Flytta talen: b = a + 4."
+  },
+  {
+    "id": "hp-21a1-5-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "Charlie har 8 eller 9 lådor med kritor. Varje låda innehåller 5, 6 eller 7 kritor.",
+    "quantityI": "Antalet kritor som Charlie har",
+    "quantityII": "58",
+    "answer": "D",
+    "explanation": "Minst 8 · 5 = 40 och högst 9 · 7 = 63. 58 ligger däremellan."
+  },
+  {
+    "id": "hp-21a1-5-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(4 − 3,14)/3",
+    "quantityII": "1/4",
+    "answer": "A",
+    "explanation": "4 − 3,14 = 0,86. Jämför med 3/4 = 0,75: 0,86 är mer, så en tredjedel av det är mer än 1/4."
+  },
+  {
+    "id": "hp-21a1-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "Oscar går x km på y/3 timmar.\nPeter går 6x km på 2y timmar.",
+    "quantityI": "Oscars medelhastighet",
+    "quantityII": "Peters medelhastighet",
+    "answer": "C",
+    "explanation": "Peter går sex gånger så långt. Hans tid, 2y, är sex gånger y/3. Då är farten densamma."
+  },
+  {
+    "id": "hp-21a1-5-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av de fyra talen 10, 15, 25 och x är 12.",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "Summan är 4 · 12 = 48. De kända talen är 10 + 15 + 25 = 50, så x = −2."
+  },
+  {
+    "id": "hp-21a1-5-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "f(x) = 2x + 1/5\ng(x) = (1/2)x + 5",
+    "quantityI": "x-värdet för den punkt där grafen till f skär x-axeln",
+    "quantityII": "x-värdet för den punkt där grafen till g skär x-axeln",
+    "answer": "A",
+    "explanation": "På x-axeln är y = 0. f: 2x = −0,2 ger x = −0,1. g: 0,5x = −5 ger x = −10."
+  },
+  {
+    "id": "hp-21a1-5-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a1",
+    "delprov": "KVA",
+    "premise": "x och y är positiva tal.\n1/x − 1/y = 1",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "B",
+    "explanation": "1/x är 1 mer än 1/y. Större bråk betyder mindre nämnare, så x är mindre än y."
+  },
+  {
+    "id": "hp-21a2-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "x > −7\ny > 7",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "x kan vara 0 och y 8, men x kan också vara 100. Villkoren jämför inte x och y med varandra."
+  },
+  {
+    "id": "hp-21a2-2-14",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1 m³",
+    "quantityII": "999 dm³",
+    "answer": "A",
+    "explanation": "En kubikmeter är 10 · 10 · 10 = 1 000 kubikdecimeter."
+  },
+  {
+    "id": "hp-21a2-2-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "På en arbetsplats finns det 80 anställda, varav 60 arbetar i verkstaden och 20 arbetar på kontoret. 30 av de anställda cyklar till arbetet.",
+    "quantityI": "Antalet anställda som både arbetar i verkstaden och cyklar till arbetet",
+    "quantityII": "20",
+    "answer": "D",
+    "explanation": "Som minst cyklar alla 20 på kontoret, och då är det 10 från verkstaden. Som mest är det 30."
+  },
+  {
+    "id": "hp-21a2-2-17",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "En fjärdedel av en femtedel av x",
+    "quantityII": "En femtedel av en fjärdedel av x",
+    "answer": "C",
+    "explanation": "Ordningen spelar ingen roll: båda är x/20."
+  },
+  {
+    "id": "hp-21a2-2-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "f(x) = 3 · 2ˣ",
+    "quantityI": "4 · f(2)",
+    "quantityII": "f(4)",
+    "answer": "C",
+    "explanation": "f(2): 3 · 4 = 12, och 4 · 12 = 48. f(4): 3 · 16 = 48."
+  },
+  {
+    "id": "hp-21a2-2-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "x > 0",
+    "quantityI": "1/(x + 1) − 1/x",
+    "quantityII": "1/x − 1/(x + 1)",
+    "answer": "B",
+    "explanation": "II är I med ombytt tecken. 1/x är större än 1/(x + 1), så II är positivt och I negativt."
+  },
+  {
+    "id": "hp-21a2-2-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Sannolikheten att slumpmässigt plocka upp en blå kula ur en påse som endast innehåller enfärgade kulor: 5 blå och 15 vita",
+    "quantityII": "Sannolikheten att slumpmässigt plocka upp en röd kula ur en påse som endast innehåller enfärgade kulor: 4 röda och 14 vita",
+    "answer": "A",
+    "explanation": "I: 5/20 = 1/4. II: 4/18 är lite mindre, för 4/16 hade varit 1/4. Glöm inte att räkna alla kulor i nämnaren."
+  },
+  {
+    "id": "hp-21a2-2-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "x²y³ > 0\nxy < 0",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "B",
+    "explanation": "x² är positivt, så y³ och därmed y är positivt. Produkten xy är negativ, så x är negativt."
+  },
+  {
+    "id": "hp-21a2-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "25 promille av 40 000",
+    "quantityII": "1 600",
+    "answer": "B",
+    "explanation": "En promille av 40 000 är 40. 25 · 40 = 1 000."
+  },
+  {
+    "id": "hp-21a2-5-14",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "En påse innehåller endast enfärgade kulor: röda och blå. Fyra kulor ska slumpmässigt plockas ur påsen, utan återläggning. Oavsett vilka fyra kulor som plockas ur påsen, så är minst en av de plockade kulorna röd.",
+    "quantityI": "Antalet kulor i påsen",
+    "quantityII": "5",
+    "answer": "D",
+    "explanation": "Villkoret betyder att det finns högst tre blå. Antalet röda kan vara vad som helst, så påsen kan ha 4 kulor eller 100."
+  },
+  {
+    "id": "hp-21a2-5-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Två gånger arean av en kvadrat med sidan x",
+    "quantityII": "Tre fjärdedelar av arean av en cirkel med radien x",
+    "answer": "B",
+    "explanation": "I är 2x². II är 0,75π gånger x². Eftersom π är större än 3 är det mer än 2,25x²."
+  },
+  {
+    "id": "hp-21a2-5-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "2y − 4x = 3",
+    "quantityI": "y",
+    "quantityII": "1,5 + 2x",
+    "answer": "C",
+    "explanation": "Lägg till 4x och dela med 2: y = 1,5 + 2x."
+  },
+  {
+    "id": "hp-21a2-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av två tal är 35. Ett av talen är x.",
+    "quantityI": "x",
+    "quantityII": "70 − x",
+    "answer": "D",
+    "explanation": "Summan är 70, så II är det andra talet. Vi vet inte vilket av dem som är störst."
+  },
+  {
+    "id": "hp-21a2-5-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "Vinklarna i en triangel förhåller sig som 1:5:9.",
+    "quantityI": "Triangelns minsta vinkel",
+    "quantityII": "15°",
+    "answer": "B",
+    "explanation": "1 + 5 + 9 = 15 delar. 180/15 = 12, så den minsta vinkeln är 12°."
+  },
+  {
+    "id": "hp-21a2-5-22",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Den positiva lösningen till ekvationen (x − 3)(x + 2) = 0",
+    "quantityII": "Den positiva lösningen till ekvationen (x + 3)(x − 2) = 0",
+    "answer": "A",
+    "explanation": "En produkt är noll när en faktor är noll. I ger x = 3 och II ger x = 2."
+  },
+  {
+    "id": "hp-21b-1-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av de tre talen x, y och z är 12. Summan av y och z är 30.",
+    "quantityI": "x",
+    "quantityII": "9",
+    "answer": "B",
+    "explanation": "Summan är 3 · 12 = 36, så x är 36 − 30 = 6."
+  },
+  {
+    "id": "hp-21b-1-14",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1 + 1/4",
+    "quantityII": "10/8",
+    "answer": "C",
+    "explanation": "10/8 är 5/4, och 1 + 1/4 är också 5/4."
+  },
+  {
+    "id": "hp-21b-1-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "x > 0\ny < 0\nz > 0\nw < 0",
+    "quantityI": "x² + y²",
+    "quantityII": "z² + w²",
+    "answer": "D",
+    "explanation": "Tecknen spelar ingen roll i kvadrater, och storleken på talen vet vi inget om."
+  },
+  {
+    "id": "hp-21b-1-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en rektangel med sidorna 12 cm och 25 cm",
+    "quantityII": "Arean av en rätvinklig triangel med kateterna 8 cm och 64 cm",
+    "answer": "A",
+    "explanation": "I: 12 · 25 = 300. II: 8 · 64/2 = 256."
+  },
+  {
+    "id": "hp-21b-1-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "2(2x + 4) = 2x + 4",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "Bara 0 är lika med sin egen dubbling. Då är 2x + 4 = 0, och x = −2."
+  },
+  {
+    "id": "hp-21b-1-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "f(x) = x² − 2x − 3",
+    "quantityI": "f(3)",
+    "quantityII": "f(−1)",
+    "answer": "C",
+    "explanation": "f(3): 9 − 6 − 3 = 0. f(−1): 1 + 2 − 3 = 0."
+  },
+  {
+    "id": "hp-21b-1-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "70 procent av 105",
+    "quantityII": "73",
+    "answer": "A",
+    "explanation": "70 % av 100 är 70 och 70 % av 5 är 3,5. Tillsammans 73,5."
+  },
+  {
+    "id": "hp-21b-1-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "F(n) definieras som summan av alla positiva heltal mindre än n. G(n) definieras som summan av alla jämna positiva heltal mindre än n.",
+    "quantityI": "F(5)",
+    "quantityII": "G(11)/2",
+    "answer": "B",
+    "explanation": "F(5): 1 + 2 + 3 + 4 = 10. G(11): 2 + 4 + 6 + 8 + 10 = 30, och hälften är 15. Talet n självt räknas inte med."
+  },
+  {
+    "id": "hp-21b-1-21",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Kvoten mellan en cirkels omkrets och dess diameter",
+    "quantityII": "Kvoten mellan en kvadrats omkrets och dess sidlängd",
+    "answer": "B",
+    "explanation": "I är π, ungefär 3,14. II är 4, eftersom kvadraten har fyra sidor."
+  },
+  {
+    "id": "hp-21b-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "En grupp med enbart kvinnor och män består av totalt 100 personer. Var och en av personerna är antingen högerhänt eller vänsterhänt. 75 % av kvinnorna är högerhänta. 12 kvinnor är vänsterhänta.",
+    "quantityI": "Antalet kvinnor i gruppen",
+    "quantityII": "Antalet män i gruppen",
+    "answer": "B",
+    "explanation": "De 12 är 25 % av kvinnorna, så det finns 4 · 12 = 48 kvinnor. Då är 100 − 48 = 52 män."
+  },
+  {
+    "id": "hp-21b-4-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "y > 0\nx/y = 5",
+    "quantityI": "y",
+    "quantityII": "20 procent av x",
+    "answer": "C",
+    "explanation": "x = 5y. 20 procent är en femtedel, och en femtedel av 5y är y."
+  },
+  {
+    "id": "hp-21b-4-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "Linjen L₁ har ekvationen y = 3x − 1\nLinjen L₂ har ekvationen y = 5x + 3",
+    "quantityI": "x-koordinaten för skärningspunkten mellan L₁ och L₂",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "Sätt uttrycken lika: 3x − 1 = 5x + 3 ger −4 = 2x, så x = −2."
+  },
+  {
+    "id": "hp-21b-4-20",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "x och y är två på varandra följande positiva heltal sådana att y² − x² = 9.",
+    "quantityI": "y",
+    "quantityII": "6",
+    "answer": "B",
+    "explanation": "Skillnaden mellan två kvadrater i rad är summan av talen: x + y = 9. Då är de 4 och 5, och y = 5."
+  },
+  {
+    "id": "hp-21b-4-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "I Minnas smyckeskrin finns det halsband, armband och ringar. Armbanden är dubbelt så många som ringarna. Halsbanden är 3 fler än ringarna och 2 färre än armbanden.",
+    "quantityI": "Antalet halsband i Minnas smyckeskrin",
+    "quantityII": "8",
+    "answer": "C",
+    "explanation": "Kalla ringarna r. r + 3 = 2r − 2 ger r = 5. Halsbanden är 5 + 3 = 8."
+  },
+  {
+    "id": "hp-21b-4-22",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "21b",
+    "delprov": "KVA",
+    "premise": "En mätserie består av tio mätvärden. Vart och ett av mätvärdena är ett heltal mellan 1 och 50. Mätseriens median är 25.",
+    "quantityI": "Mätseriens median om det största mätvärdet tas bort",
+    "quantityII": "25",
+    "answer": "D",
+    "explanation": "Medianen av tio tal är mitt emellan det femte och sjätte. Tas det största bort blir medianen det femte talet, som kan vara 25 eller lägre."
+  },
+  {
+    "id": "hp-22a1-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "707/70",
+    "quantityII": "808/80",
+    "answer": "C",
+    "explanation": "Båda är 10,1: 707/70 = 10,1 och 808/80 = 10,1."
+  },
+  {
+    "id": "hp-22a1-5-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Volymen av en cylinder med höjden 5 cm och radien 2 cm",
+    "quantityII": "Volymen av en cylinder med höjden 2 cm och radien 5 cm",
+    "answer": "B",
+    "explanation": "Radien räknas två gånger. I: 2 · 2 · 5 = 20. II: 5 · 5 · 2 = 50. Båda gånger π."
+  },
+  {
+    "id": "hp-22a1-5-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "x/3 − 1/5 = 1/3 + 1/5",
+    "quantityI": "x",
+    "quantityII": "2",
+    "answer": "A",
+    "explanation": "Multiplicera allt med 3: x = 1 + 3/5 + 3/5, alltså 2,2."
+  },
+  {
+    "id": "hp-22a1-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "3 < p < 5",
+    "quantityI": "p³",
+    "quantityII": "42p",
+    "answer": "B",
+    "explanation": "Dela båda med p: jämför p² med 42. Som mest är p² nästan 25."
+  },
+  {
+    "id": "hp-22a1-5-18",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "En påse innehåller endast 9 enfärgade kulor: 5 röda och 4 blå. Albin plockar slumpmässigt två kulor ur påsen. Han plockar dem en och en utan att lägga tillbaka dem.",
+    "quantityI": "Sannolikheten att Albin först plockar en röd kula och sedan en blå kula",
+    "quantityII": "Sannolikheten att Albin först plockar en röd kula och sedan ytterligare en röd kula",
+    "answer": "C",
+    "explanation": "I: 5/9 · 4/8. II: 5/9 · 4/8. Efter den första röda finns fyra röda och fyra blå kvar."
+  },
+  {
+    "id": "hp-22a1-5-20",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a1",
+    "delprov": "KVA",
+    "premise": "Summan av fem på varandra följande heltal är 15.",
+    "quantityI": "Skillnaden mellan det största och det minsta talet",
+    "quantityII": "5",
+    "answer": "B",
+    "explanation": "Mellan det första och det femte talet i en rad är det alltid 4 steg."
+  },
+  {
+    "id": "hp-22a2-1-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4 % av 200",
+    "quantityII": "En fjärdedel av 20",
+    "answer": "A",
+    "explanation": "I: 0,04 · 200 = 8. II: 20/4 = 5."
+  },
+  {
+    "id": "hp-22a2-1-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "f(x) = 10 − 3x",
+    "quantityI": "f(2) − f(5)",
+    "quantityII": "f(0) − f(4)",
+    "answer": "B",
+    "explanation": "Funktionen minskar med 3 för varje steg. Från 2 till 5 är det 3 steg: 9. Från 0 till 4 är det 4 steg: 12."
+  },
+  {
+    "id": "hp-22a2-1-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/5 + 1/10 + 1/15",
+    "quantityII": "1/3",
+    "answer": "A",
+    "explanation": "Skriv i trettiondelar: 6/30 + 3/30 + 2/30 = 11/30. En tredjedel är 10/30."
+  },
+  {
+    "id": "hp-22a2-1-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "x/16 = 3/(12x)",
+    "quantityI": "x",
+    "quantityII": "4",
+    "answer": "B",
+    "explanation": "Korsmultiplicera: 12x² = 48, så x² = 4. Då är x 2 eller −2, och båda är mindre än 4."
+  },
+  {
+    "id": "hp-22a2-1-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "x < 0\ny < 1",
+    "quantityI": "x²",
+    "quantityII": "x²y",
+    "answer": "A",
+    "explanation": "x² är positivt. Multipliceras det med ett tal under 1 blir det mindre."
+  },
+  {
+    "id": "hp-22a2-1-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "En burk innehåller endast enfärgade röda och svarta kulor. Antalet svarta kulor är fem gånger så stort som antalet röda kulor.",
+    "quantityI": "Sannolikheten att en slumpmässigt vald kula ur burken är röd",
+    "quantityII": "1/5",
+    "answer": "B",
+    "explanation": "En röd på fem svarta ger sex kulor. Sannolikheten är 1/6, inte 1/5."
+  },
+  {
+    "id": "hp-22a2-1-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "x och y är heltal sådana att\n16 < x < 25\n16 < y < 25\nx är inte jämnt delbart med vare sig 3 eller 5.\ny är jämnt delbart med 2.",
+    "quantityI": "Antalet olika tal som x kan vara",
+    "quantityII": "Antalet olika tal som y kan vara",
+    "answer": "C",
+    "explanation": "x kan vara 17, 19, 22 och 23. y kan vara 18, 20, 22 och 24. Fyra var."
+  },
+  {
+    "id": "hp-22a2-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "80 000 cm",
+    "quantityII": "8 km",
+    "answer": "B",
+    "explanation": "80 000 cm är 800 m, alltså 0,8 km."
+  },
+  {
+    "id": "hp-22a2-4-14",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/5 − 5/20",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "5/20 är 1/4, som är mer än 1/5. Skillnaden är negativ."
+  },
+  {
+    "id": "hp-22a2-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "En mätserie består av de fem positiva heltalen 4, 2, a, 7 och 3.",
+    "quantityI": "Mätseriens median",
+    "quantityII": "3",
+    "answer": "D",
+    "explanation": "Utan a är talen 2, 3, 4 och 7. Är a litet blir medianen 3, är a stort blir den 4."
+  },
+  {
+    "id": "hp-22a2-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "−7(3 − 2x) = 21",
+    "quantityI": "x",
+    "quantityII": "3",
+    "answer": "C",
+    "explanation": "Dela med −7: 3 − 2x = −3. Då är 2x = 6 och x = 3."
+  },
+  {
+    "id": "hp-22a2-4-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Längden av den tredje sidan i en triangel där summan av de två andra sidorna är 17 cm",
+    "quantityII": "15 cm",
+    "answer": "D",
+    "explanation": "Den tredje sidan måste vara kortare än 17 cm. Den kan vara 16 cm eller 10 cm."
+  },
+  {
+    "id": "hp-22a2-4-18",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "x + 1/2 = y + 3/5",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "A",
+    "explanation": "Till x läggs mindre (0,5) än till y (0,6) för att de ska bli lika. Då är x större."
+  },
+  {
+    "id": "hp-22a2-4-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "x < y",
+    "quantityI": "x + y",
+    "quantityII": "x − y",
+    "answer": "D",
+    "explanation": "Skillnaden mellan I och II är 2y. Vi vet inte om y är positivt eller negativt."
+  },
+  {
+    "id": "hp-22a2-4-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "Fyra cirklar har radierna 5 cm, 10 cm, 15 cm respektive 20 cm.",
+    "quantityI": "Den sammanlagda arean av den största och den minsta cirkeln",
+    "quantityII": "Den sammanlagda arean av de två mellanstora cirklarna",
+    "answer": "A",
+    "explanation": "Räkna radierna i kvadrat. I: 400 + 25 = 425. II: 100 + 225 = 325. Båda gånger π."
+  },
+  {
+    "id": "hp-22a2-4-22",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22a2",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Summan av primtalsfaktorerna i heltalet 21",
+    "quantityII": "Summan av primtalsfaktorerna i heltalet 30",
+    "answer": "C",
+    "explanation": "21 = 3 · 7 och 30 = 2 · 3 · 5. Summorna: 3 + 7 = 10 och 2 + 3 + 5 = 10."
+  },
+  {
+    "id": "hp-22b-1-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "8/10 = x/16",
+    "quantityI": "x",
+    "quantityII": "10",
+    "answer": "A",
+    "explanation": "Multiplicera båda sidor med 16: x = 0,8 · 16, alltså 12,8."
+  },
+  {
+    "id": "hp-22b-1-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "Almas ålder är hälften av Ellas och Lenas sammanlagda ålder.",
+    "quantityI": "Almas ålder",
+    "quantityII": "Ellas ålder",
+    "answer": "D",
+    "explanation": "Alma är medelvärdet av Ella och Lena. Vi vet inte vem av dem som är äldst."
+  },
+  {
+    "id": "hp-22b-1-15",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "30 procent av 40",
+    "quantityII": "40 procent av 30",
+    "answer": "C",
+    "explanation": "Procent går att vända på: 30 % av 40 är lika med 40 % av 30. Båda är 12."
+  },
+  {
+    "id": "hp-22b-1-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av mätserien 1, 3, 7",
+    "quantityII": "Medelvärdet av mätserien 1, 1, 3, 7, 7",
+    "answer": "B",
+    "explanation": "I: 11/3, ungefär 3,67. II: 19/5 = 3,8."
+  },
+  {
+    "id": "hp-22b-1-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "x ≠ 0\nx² = −5x",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "x är inte noll, så dela med x: x = −5."
+  },
+  {
+    "id": "hp-22b-1-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "Arean av en rektangel är 50 cm². Rektangelns bredd är 5 cm.",
+    "quantityI": "Längden av rektangelns diagonal",
+    "quantityII": "11 cm",
+    "answer": "A",
+    "explanation": "Längden är 10 cm. Diagonalen i kvadrat är 25 + 100 = 125, och 11 · 11 = 121."
+  },
+  {
+    "id": "hp-22b-1-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "3²/7²",
+    "quantityII": "7⁻²/3⁻²",
+    "answer": "C",
+    "explanation": "En negativ exponent flyttar talet över bråkstrecket. II blir då 3²/7²."
+  },
+  {
+    "id": "hp-22b-1-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "Linjen L går genom punkten (−10, −1) och har positiv lutning.",
+    "quantityI": "y-koordinaten för den punkt där L skär y-axeln",
+    "quantityII": "0",
+    "answer": "D",
+    "explanation": "En svag lutning gör att linjen ännu är under noll vid y-axeln. En brant lutning gör att den är över."
+  },
+  {
+    "id": "hp-22b-1-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "y ≠ 0\n2x/(3y) = 7",
+    "quantityI": "y",
+    "quantityII": "(2/21)x",
+    "answer": "C",
+    "explanation": "Multiplicera med 3y: 2x = 21y. Dela med 21: y = (2/21)x."
+  },
+  {
+    "id": "hp-22b-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "2(x + 3) = 3(x + 4)",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "B",
+    "explanation": "2x + 6 = 3x + 12 ger x = −6."
+  },
+  {
+    "id": "hp-22b-4-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "Två vanliga sexsidiga tärningar kastas slumpmässigt en gång.",
+    "quantityI": "Sannolikheten att summan av det tärningarna visar är 10",
+    "quantityII": "Sannolikheten att summan av det tärningarna visar är 4",
+    "answer": "C",
+    "explanation": "Summan 10: 4 + 6, 5 + 5, 6 + 4. Summan 4: 1 + 3, 2 + 2, 3 + 1. Tre sätt var."
+  },
+  {
+    "id": "hp-22b-4-15",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5/6 + 5/6",
+    "quantityII": "5/6 · 5/6",
+    "answer": "A",
+    "explanation": "I är mer än 1. Produkten av två tal under 1 är mindre än 1."
+  },
+  {
+    "id": "hp-22b-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en triangel med basen b och höjden h₁",
+    "quantityII": "Arean av en triangel med basen b − 1 och höjden h₂",
+    "answer": "D",
+    "explanation": "Höjderna är okända. Den lite kortare basen säger inget om man inte vet h₁ och h₂."
+  },
+  {
+    "id": "hp-22b-4-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "En fjärdedel av arean av en cirkel med radien 1 cm",
+    "quantityII": "Tre fjärdedelar av arean av en kvadrat med sidan 1 cm",
+    "answer": "A",
+    "explanation": "I är π/4. Eftersom π är större än 3 är det mer än 3/4."
+  },
+  {
+    "id": "hp-22b-4-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "x och y är positiva heltal sådana att xy = 36.",
+    "quantityI": "x + y",
+    "quantityII": "18",
+    "answer": "D",
+    "explanation": "6 · 6 ger summan 12. 2 · 18 ger summan 20."
+  },
+  {
+    "id": "hp-22b-4-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "22b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Antalet minuter som det tar att färdas 40 km med hastigheten 100 km/h",
+    "quantityII": "Antalet minuter som det tar att färdas 40 km med hastigheten 40 m/s",
+    "answer": "A",
+    "explanation": "40 m/s är 40 · 3,6 = 144 km/h, alltså snabbare än 100 km/h. Den snabbare tar kortare tid."
+  },
+  {
+    "id": "hp-23a-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "x³ + y²",
+    "quantityII": "x² + z³",
+    "answer": "D",
+    "explanation": "x³ är negativt och x² positivt, men y och z är helt okända och kan avgöra åt båda håll."
+  },
+  {
+    "id": "hp-23a-2-14",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "De två bilarna A och B kör 50 km vardera. För bil A räcker en liter bensin till att köra 20 km, och för bil B räcker en liter bensin till att köra 25 km.",
+    "quantityI": "Mängden bensin som bil A förbrukar",
+    "quantityII": "Mängden bensin som bil B förbrukar",
+    "answer": "A",
+    "explanation": "A: 50/20 = 2,5 liter. B: 50/25 = 2 liter."
+  },
+  {
+    "id": "hp-23a-2-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/3 + 1/12",
+    "quantityII": "1/4 + 1/6",
+    "answer": "C",
+    "explanation": "I: 4/12 + 1/12 = 5/12. II: 3/12 + 2/12 = 5/12."
+  },
+  {
+    "id": "hp-23a-2-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "1/x + 1/x + 1/x = 15",
+    "quantityI": "x",
+    "quantityII": "1/5",
+    "answer": "C",
+    "explanation": "3/x = 15 ger x = 3/15 = 1/5."
+  },
+  {
+    "id": "hp-23a-2-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "I en parallellogram gäller att en av vinklarna är 11x och en annan av vinklarna är 4x.",
+    "quantityI": "x",
+    "quantityII": "15°",
+    "answer": "B",
+    "explanation": "Två olika vinklar i en parallellogram är tillsammans 180°. 15x = 180 ger x = 12°."
+  },
+  {
+    "id": "hp-23a-2-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "10³/10²",
+    "quantityII": "10⁻²/10⁻³",
+    "answer": "C",
+    "explanation": "Dra av exponenterna: 3 − 2 = 1 och −2 − (−3) = 1. Båda är 10."
+  },
+  {
+    "id": "hp-23a-2-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av de tre talen x, y och z är lika med x.",
+    "quantityI": "2x",
+    "quantityII": "y + z",
+    "answer": "C",
+    "explanation": "x + y + z = 3x, så y + z = 2x."
+  },
+  {
+    "id": "hp-23a-2-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "I triangeln ABC är sidan AB dubbelt så lång som sidan BC.",
+    "quantityI": "Längden av sidan AC",
+    "quantityII": "Längden av sidan AB",
+    "answer": "D",
+    "explanation": "Är BC 1 och AB 2 kan AC vara allt mellan 1 och 3. Det kan vara både mer och mindre än 2."
+  },
+  {
+    "id": "hp-23a-2-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "0 < a < 1",
+    "quantityI": "a⁻¹",
+    "quantityII": "1",
+    "answer": "A",
+    "explanation": "a⁻¹ är 1/a. Ett delat med ett tal under 1 blir mer än 1."
+  },
+  {
+    "id": "hp-23a-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "f(x) = 83 − 9x",
+    "quantityI": "Värdet av x då f(x) är lika med noll",
+    "quantityII": "9,5",
+    "answer": "B",
+    "explanation": "9x = 83. Pröva 9,5: 9 · 9,5 = 85,5, för mycket. Alltså är x mindre."
+  },
+  {
+    "id": "hp-23a-4-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "Hampus har sju mynt. Vart och ett av mynten är antingen en femkrona eller en tiokrona. Hampus vill köpa en leksak som kostar 105 kronor. För att kunna köpa leksaken lånar han mellanskillnaden av sin mamma.",
+    "quantityI": "Beloppet som Hampus lånar av sin mamma",
+    "quantityII": "60 kronor",
+    "answer": "D",
+    "explanation": "Sju femmor är 35 kr och sju tior är 70 kr. Han lånar mellan 35 och 70 kr."
+  },
+  {
+    "id": "hp-23a-4-16",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(3x − 1)/4",
+    "quantityII": "0,75x − 0,25",
+    "answer": "C",
+    "explanation": "Dela varje term med 4: 3/4 = 0,75 och 1/4 = 0,25."
+  },
+  {
+    "id": "hp-23a-4-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "En vanlig sexsidig tärning kastas slumpmässigt fem gånger.",
+    "quantityI": "Medianen av de fem utfallen",
+    "quantityII": "Det näst största värdet av de fem utfallen",
+    "answer": "D",
+    "explanation": "Visar tärningen fem lika är de lika stora. Med 1, 2, 3, 4, 5 är medianen 3 och det näst största 4."
+  },
+  {
+    "id": "hp-23a-4-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "75 % av arean av en cirkel med radien 4 cm",
+    "quantityII": "Arean av en cirkel med radien 3 cm",
+    "answer": "A",
+    "explanation": "I: 0,75 · 16 = 12 gånger π. II: 9 gånger π."
+  },
+  {
+    "id": "hp-23a-4-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "2ˣ⁻¹ = 32",
+    "quantityI": "x",
+    "quantityII": "5 · x⁰",
+    "answer": "A",
+    "explanation": "32 är 2⁵, så x − 1 = 5 och x = 6. II är 5 · 1 = 5."
+  },
+  {
+    "id": "hp-23a-4-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23a",
+    "delprov": "KVA",
+    "premise": "x är 75 procent av 80.\n8 är y procent av 12.",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "B",
+    "explanation": "x är 60. 8 av 12 är två tredjedelar, alltså knappt 67 procent."
+  },
+  {
+    "id": "hp-23b-2-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "x ≠ 0",
+    "quantityI": "(2x)²",
+    "quantityII": "2x²",
+    "answer": "A",
+    "explanation": "(2x)² är 4x². Även tvåan kvadreras när den står i parentesen."
+  },
+  {
+    "id": "hp-23b-2-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "f(x) = x² − 3x + 2",
+    "quantityI": "f(−1)",
+    "quantityII": "f(3)",
+    "answer": "A",
+    "explanation": "f(−1): 1 + 3 + 2 = 6. f(3): 9 − 9 + 2 = 2."
+  },
+  {
+    "id": "hp-23b-2-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5⁵/5³",
+    "quantityII": "5²⁸/5²⁶",
+    "answer": "C",
+    "explanation": "Skillnaden mellan exponenterna är 2 i båda. Båda är 5², alltså 25."
+  },
+  {
+    "id": "hp-23b-2-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en rektangel med sidorna 6x cm respektive 0,5x cm",
+    "quantityII": "Arean av en cirkel med radien x cm",
+    "answer": "B",
+    "explanation": "I: 6 · 0,5 = 3, alltså 3x². II är πx², och π är större än 3."
+  },
+  {
+    "id": "hp-23b-2-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "För 6 år sedan var Elsas ålder en tredjedel av vad den är idag.",
+    "quantityI": "Elsas ålder om 6 år",
+    "quantityII": "18 år",
+    "answer": "B",
+    "explanation": "De 6 åren är två tredjedelar av åldern i dag. Hon är 9 år, och 9 + 6 = 15."
+  },
+  {
+    "id": "hp-23b-2-20",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "x/y = −1",
+    "quantityI": "x + y",
+    "quantityII": "0",
+    "answer": "C",
+    "explanation": "x = −y, så x + y = 0."
+  },
+  {
+    "id": "hp-23b-2-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "Produkten av två positiva heltal är 12.",
+    "quantityI": "Medelvärdet av de två talen",
+    "quantityII": "4",
+    "answer": "D",
+    "explanation": "3 och 4 ger 3,5. 1 och 12 ger 6,5. Pröva alla sätt att dela upp 12."
+  },
+  {
+    "id": "hp-23b-2-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "Triangeln ABC är likbent.",
+    "quantityI": "Summan av vinkeln A och vinkeln B",
+    "quantityII": "90°",
+    "answer": "D",
+    "explanation": "Vinklarna A och B kan vara 40° var, men de kan också vara 70° var. Det står inte heller vilka som är lika."
+  },
+  {
+    "id": "hp-23b-4-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "Två vanliga sexsidiga tärningar kastas slumpmässigt en gång.",
+    "quantityI": "Sannolikheten att få en fyra och en femma",
+    "quantityII": "Sannolikheten att få summan 3",
+    "answer": "C",
+    "explanation": "En fyra och en femma går på två sätt. Summan 3 går också på två: 1 + 2 och 2 + 1."
+  },
+  {
+    "id": "hp-23b-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "5/13 − 4/15",
+    "quantityII": "4/15 − 5/13",
+    "answer": "A",
+    "explanation": "II är I med ombytt tecken. 5/13 är mer än en tredjedel och 4/15 mindre, så I är positivt."
+  },
+  {
+    "id": "hp-23b-4-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "x > 0\ny > 0\nz > 0\nx² + y² = z²",
+    "quantityI": "y",
+    "quantityII": "z",
+    "answer": "B",
+    "explanation": "z² är y² plus något positivt. Tänk på hypotenusan i en rätvinklig triangel: den är alltid längst."
+  },
+  {
+    "id": "hp-23b-4-18",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "Det ordinarie priset på en vara är 20 % lägre i butik A än i butik B.",
+    "quantityI": "Priset på varan i butik A om de sänker priset med 5 %",
+    "quantityII": "Priset på varan i butik B om de sänker priset med 25 %",
+    "answer": "A",
+    "explanation": "Sätt priset i B till 100. A: 80 · 0,95 = 76. B: 100 · 0,75 = 75."
+  },
+  {
+    "id": "hp-23b-4-19",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Arean av en cirkel med radien 5 cm",
+    "quantityII": "75 cm²",
+    "answer": "A",
+    "explanation": "I är 25π. Eftersom π är större än 3 är det mer än 25 · 3 = 75."
+  },
+  {
+    "id": "hp-23b-4-20",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "z > 1\nxy = z",
+    "quantityI": "x",
+    "quantityII": "z/y",
+    "answer": "C",
+    "explanation": "Dela xy = z med y: x = z/y."
+  },
+  {
+    "id": "hp-23b-4-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "Linjen L₁ går genom punkterna (2, 1) och (−3, 7).\nLinjen L₂ är vinkelrät mot L₁.",
+    "quantityI": "Riktningskoefficienten för linjen L₁",
+    "quantityII": "Riktningskoefficienten för linjen L₂",
+    "answer": "B",
+    "explanation": "L₁ går uppåt när man går åt vänster, så lutningen är negativ. En vinkelrät linje har då positiv lutning."
+  },
+  {
+    "id": "hp-23b-4-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "23b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "2 · 10ˣ",
+    "quantityII": "(2 · 10)ˣ",
+    "answer": "D",
+    "explanation": "x = 1 ger 20 i båda. x = 2 ger 200 och 400."
+  },
+  {
+    "id": "hp-24a-2-13",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "x − 5 = y + 5\ny = 0",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "y = 0 ger x − 5 = 5, så x = 10."
+  },
+  {
+    "id": "hp-24a-2-14",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "J är det nionde jämna talet efter 15 och U är det sjunde udda talet efter 18.",
+    "quantityI": "J − U",
+    "quantityII": "0",
+    "answer": "A",
+    "explanation": "De jämna talen är 16, 18, 20 och så vidare: 16 + 8 · 2 = 32. De udda är 19, 21, 23: 19 + 6 · 2 = 31."
+  },
+  {
+    "id": "hp-24a-2-15",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Medelvärdet av 1/10 och 1/5",
+    "quantityII": "1/7",
+    "answer": "A",
+    "explanation": "I: (0,1 + 0,2)/2 = 0,15. II är ungefär 0,143, för 7 · 0,15 = 1,05 är mer än 1."
+  },
+  {
+    "id": "hp-24a-2-18",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "50 procent av ett tal större än 1 000",
+    "quantityII": "75 procent av ett tal mindre än 800",
+    "answer": "D",
+    "explanation": "I är något över 500 och II något under 600. De kan hamna i vilken ordning som helst."
+  },
+  {
+    "id": "hp-24a-2-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "3/2 + x/3 = 1",
+    "quantityI": "x",
+    "quantityII": "−1/6",
+    "answer": "B",
+    "explanation": "x/3 = 1 − 3/2, alltså −1/2. Då är x = −1,5, som är mindre än −1/6."
+  },
+  {
+    "id": "hp-24a-2-20",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "Linjen L₁ går genom punkterna (−1, 3) och (1, 2). Linjen L₂ är vinkelrät mot L₁ och går genom origo.",
+    "quantityI": "Riktningskoefficienten för L₁",
+    "quantityII": "Riktningskoefficienten för L₂",
+    "answer": "B",
+    "explanation": "L₁ går ett steg ned på två steg åt höger, alltså negativ lutning. En vinkelrät linje har positiv lutning."
+  },
+  {
+    "id": "hp-24a-2-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "Den rätvinkliga triangeln T har sidlängderna 3 cm, 4 cm och 5 cm. T har samma omkrets som kvadraten K.",
+    "quantityI": "Arean av T",
+    "quantityII": "Arean av K",
+    "answer": "B",
+    "explanation": "T: 3 · 4/2 = 6. Omkretsen är 12, så kvadratens sida är 3 och arean 3 · 3 = 9. En kvadrat rymmer mest."
+  },
+  {
+    "id": "hp-24a-2-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "(x⁴ + 1)(x³ − x)",
+    "quantityII": "(x⁵ + x)(x² − 1)",
+    "answer": "C",
+    "explanation": "Bryt ut x på båda ställena. Båda blir x(x⁴ + 1)(x² − 1)."
+  },
+  {
+    "id": "hp-24a-5-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "3x > y",
+    "quantityI": "x",
+    "quantityII": "y",
+    "answer": "D",
+    "explanation": "x = 1 och y = 2 är tillåtet, men också x = 2 och y = 1."
+  },
+  {
+    "id": "hp-24a-5-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "2(x − 4) = 1/2",
+    "quantityI": "x",
+    "quantityII": "5",
+    "answer": "B",
+    "explanation": "x − 4 = 1/4, så x = 4,25."
+  },
+  {
+    "id": "hp-24a-5-16",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "f(x) = 4x + 8\ng(x) = 2x + 4\na > 0",
+    "quantityI": "f(a)",
+    "quantityII": "g(2a)",
+    "answer": "A",
+    "explanation": "f(a) = 4a + 8. g(2a) = 4a + 4. Skillnaden är alltid 4."
+  },
+  {
+    "id": "hp-24a-5-17",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "En mätserie består av tio heltal mellan 1 och 50. Mätseriens median är 25.",
+    "quantityI": "Mätseriens median om det största och det minsta mätvärdet tas bort",
+    "quantityII": "25",
+    "answer": "C",
+    "explanation": "Tas ett tal bort i varje ände är de två mittersta kvar. Medianen ändras inte."
+  },
+  {
+    "id": "hp-24a-5-18",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "4 · 10⁻²",
+    "quantityII": "1/400",
+    "answer": "A",
+    "explanation": "I är 4/100, alltså 0,04. II är 0,0025."
+  },
+  {
+    "id": "hp-24a-5-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "−1 < x < 0\n0 < y < 1",
+    "quantityI": "y/x",
+    "quantityII": "x/y",
+    "answer": "D",
+    "explanation": "Båda är negativa. x = −0,5 och y = 0,1 ger −0,2 och −5. Byt storlekarna, så blir det tvärtom."
+  },
+  {
+    "id": "hp-24a-5-21",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "x < 0",
+    "quantityI": "(x + 4)(x − 2)",
+    "quantityII": "(x − 4)(x + 2)",
+    "answer": "B",
+    "explanation": "I är x² + 2x − 8 och II är x² − 2x − 8. När x är negativt är 2x negativt och −2x positivt."
+  },
+  {
+    "id": "hp-24a-5-22",
+    "difficulty": 4,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24a",
+    "delprov": "KVA",
+    "premise": "Priset på en vara stiger med 20 % per år.",
+    "quantityI": "Den tid det tar tills priset har fördubblats",
+    "quantityII": "5 år",
+    "answer": "B",
+    "explanation": "Räkna år för år: 1,2, 1,44, 1,73 och 2,07. Priset har fördubblats redan före det fjärde året."
+  },
+  {
+    "id": "hp-24b-1-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "x/4 + 1/2 = 5/8",
+    "quantityI": "x",
+    "quantityII": "2",
+    "answer": "B",
+    "explanation": "x/4 = 5/8 − 4/8, alltså 1/8. Då är x = 0,5."
+  },
+  {
+    "id": "hp-24b-1-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "0 < x < y",
+    "quantityI": "x + 2y",
+    "quantityII": "2x + y",
+    "answer": "A",
+    "explanation": "Ta bort x + y från båda. Kvar är y i I och x i II, och y är större."
+  },
+  {
+    "id": "hp-24b-1-17",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "Kalle har x kulor och Pelle har y kulor. Olle har inga kulor. Kalle ger hälften av sina kulor till Olle. Pelle ger också hälften av sina kulor till Olle.",
+    "quantityI": "Det sammanlagda antalet kulor som Olle får av Kalle och Pelle",
+    "quantityII": "Medelvärdet av antalet kulor som Kalle och Pelle hade innan de gav kulor till Olle",
+    "answer": "C",
+    "explanation": "Olle får x/2 + y/2. Medelvärdet av x och y är (x + y)/2, alltså samma sak."
+  },
+  {
+    "id": "hp-24b-1-19",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "Linjen L ges av ekvationen y = −x/2 + 4.",
+    "quantityI": "x-koordinaten för den punkt där L skär x-axeln",
+    "quantityII": "y-koordinaten för den punkt där L skär y-axeln",
+    "answer": "A",
+    "explanation": "På x-axeln är y = 0: x/2 = 4 ger x = 8. På y-axeln är x = 0: y = 4."
+  },
+  {
+    "id": "hp-24b-1-20",
+    "difficulty": 5,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "En mätserie består av sex positiva heltal. De fyra största mätvärdena är större än 12. De fyra minsta mätvärdena är mindre än 15.",
+    "quantityI": "Mätseriens median",
+    "quantityII": "13,5",
+    "answer": "D",
+    "explanation": "De två mittersta talen är större än 12 och mindre än 15, alltså 13 eller 14. Medianen kan bli 13, 13,5 eller 14."
+  },
+  {
+    "id": "hp-24b-1-22",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "x/y = −1",
+    "quantityI": "x − y",
+    "quantityII": "0",
+    "answer": "D",
+    "explanation": "x = −y. Med x = 1 blir x − y = 2, med x = −1 blir det −2."
+  },
+  {
+    "id": "hp-24b-4-13",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "1/2 − 1/3",
+    "quantityII": "2/3 − 1/2",
+    "answer": "C",
+    "explanation": "I: 3/6 − 2/6 = 1/6. II: 4/6 − 3/6 = 1/6."
+  },
+  {
+    "id": "hp-24b-4-14",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "Höjden i en triangel med basen 5 cm och arean 20 cm²",
+    "quantityII": "Höjden i en rektangel med basen 2 cm och arean 17 cm²",
+    "answer": "B",
+    "explanation": "Triangeln: 5 · h/2 = 20 ger h = 8 cm. Rektangeln: 17/2 = 8,5 cm."
+  },
+  {
+    "id": "hp-24b-4-15",
+    "difficulty": 2,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "x + 2,8 = 5x − 6",
+    "quantityI": "x",
+    "quantityII": "2",
+    "answer": "A",
+    "explanation": "8,8 = 4x ger x = 2,2."
+  },
+  {
+    "id": "hp-24b-4-16",
+    "difficulty": 1,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "",
+    "quantityI": "125 % av 4",
+    "quantityII": "80 % av 6",
+    "answer": "A",
+    "explanation": "I: 1,25 · 4 = 5. II: 0,8 · 6 = 4,8."
+  },
+  {
+    "id": "hp-24b-4-21",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "Karin kör bil med en hastighet som ligger mellan 80 km/h och 100 km/h.",
+    "quantityI": "Den tid det tar för Karin att köra 120 km",
+    "quantityII": "85 minuter",
+    "answer": "D",
+    "explanation": "Med 80 km/h tar det 90 minuter och med 100 km/h tar det 72 minuter. 85 ligger däremellan."
+  },
+  {
+    "id": "hp-24b-4-22",
+    "difficulty": 3,
+    "tags": [
+      "kva",
+      "prov"
+    ],
+    "since": "2027-01-01",
+    "exam": "24b",
+    "delprov": "KVA",
+    "premise": "Medelvärdet av x och y är lika med 1.\nMedelvärdet av x och 4 är lika med y.",
+    "quantityI": "x",
+    "quantityII": "0",
+    "answer": "C",
+    "explanation": "x + y = 2 och x + 4 = 2y. Byt y mot 2 − x: x + 4 = 4 − 2x, så x = 0."
   }
 ]

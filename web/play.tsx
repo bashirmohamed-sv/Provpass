@@ -13,7 +13,7 @@ import {
   type OrdItem,
   type PlayerState,
 } from '../src/core';
-import { ANSWER_LABELS, autoNextMs, clockText, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../src/game/copy';
+import { ANSWER_LABELS, autoNextMs, clockText, DELPROV_INFO, examLabel, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../src/game/copy';
 import { mascot } from '../src/game/art';
 import { LESSON_TEXT, lessonTip, MEK_CLUES } from '../src/game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../src/game/useSession';
@@ -351,6 +351,7 @@ function FeedbackSheet({ s }: { s: Session }) {
       </div>
       {item.delprov === 'KVA' && <p className="answer-line">Rätt svar: {KVA_OPTIONS[item.answer]}.</p>}
       <p>{item.explanation}</p>
+      {item.exam && <p className="origin" data-testid="origin">{examLabel(item.exam)}</p>}
       <button className="primary" onClick={s.next} data-testid="next" autoFocus>{isLast ? 'Se resultatet' : 'Nästa'}</button>
       <a className="report" href={reportUrl(item.id)} data-testid="report">{REPORT_LABEL}</a>
     </section>

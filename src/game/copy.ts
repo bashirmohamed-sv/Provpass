@@ -304,6 +304,13 @@ export function clockText(remainingMs: number): { over: boolean; time: string; l
 /** Läses upp av skärmläsare när provtakten tar slut. */
 export const OVERTIME_NOTICE = 'Provtakten är slut. Du kan fortfarande svara.';
 
+/** Var frågan kommer ifrån: "13b" blir "Från högskoleprovet hösten 2013". Våren 2021 och 2022 hade två prov (21a1, 21a2). */
+export function examLabel(exam: string): string {
+  return `Från högskoleprovet ${exam[2] === 'b' ? 'hösten' : 'våren'} 20${exam.slice(0, 2)}`;
+}
+/** Frågor utan ursprung är skrivna för Klyftig. */
+export const SOURCE_NOTE = 'En del av frågorna kommer från högskoleproven 2013–2024. Resten är skrivna för Klyftig, och det är alla förklaringar också. Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu.';
+
 export function verdictText(correct: boolean, slow: boolean): string {
   if (!correct) return 'Inte riktigt.';
   return slow ? 'Rätt, men långsamt.' : 'Rätt!';

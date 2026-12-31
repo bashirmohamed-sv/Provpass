@@ -2,6 +2,15 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 31 december 2026 – 1 320 frågor från riktiga högskoleprov
+
+- **Riktiga provfrågor från 2013–2024:** 428 ord, 334 matteproblem, 319 Jämför storlekar och 239 Räcker informationen?. Klyftig har nu över 3 100 frågor.
+- **Facit är det officiella.** Matten är dessutom räknad en gång till, och varje fråga har en egen förklaring som är skriven för Klyftig.
+- **Efter svaret står det vilket prov frågan kommer från**, till exempel "Från högskoleprovet hösten 2016". Det syns också i genomgången.
+- **Texter, engelska, meningar och diagram** är fortfarande skrivna för Klyftig. Provets egna är skyddade.
+- I dagens pass kommer provfrågorna med från den 1 januari. I träningen finns de direkt.
+- **Testa:** träna Matteproblem och Räcker informationen? tills du har fått några frågor med "Från högskoleprovet". Går frågan att läsa på telefonen, och förstår du förklaringen när du svarar fel?
+
 ## 31 december 2026 – Förklaringar som lär ut och en enklare startsida
 
 - **Varje ord har en förklaring som lär ut något:** en exempelmening, ordets ursprung eller en vanlig fälla. Förut upprepade 434 av 556 förklaringar bara svaret. Svarar man rätt hinner man läsa klart innan nästa ord kommer.

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, BackHandler, Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
-import { autoNextMs, DELPROV_INFO, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../../game/copy';
+import { autoNextMs, DELPROV_INFO, examLabel, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../../game/copy';
 import { LESSON_TEXT, lessonTip } from '../../game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
 import { Lesson } from '../components/Lesson';
@@ -200,6 +200,7 @@ function FeedbackSheet({ s }: { s: Session }) {
       {item.delprov === 'KVA' && <Text style={st.answerLine}>Rätt svar: {KVA_OPTIONS[item.answer]}.</Text>}
       <ScrollView style={{ maxHeight: 150 }}>
         <Text style={st.explanation}>{item.explanation}</Text>
+        {item.exam && <Text style={st.origin}>{examLabel(item.exam)}</Text>}
       </ScrollView>
       <PrimaryButton label={isLast ? 'Se resultatet' : 'Nästa'} onPress={s.next} style={{ marginTop: space(3) }} />
       <Pressable onPress={() => { Linking.openURL(reportUrl(item.id)).catch(() => {}); }} style={st.report} accessibilityRole="link">
@@ -265,6 +266,7 @@ const makeStyles = (p: Palette) => ({
   sheet: { backgroundColor: p.surface, borderTopWidth: 3, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, padding: space(5), paddingBottom: space(4), shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 16, shadowOffset: { width: 0, height: -4 }, elevation: 8 },
   verdict: { fontSize: 20, fontWeight: '800' as const },
   answerLine: { fontSize: 15, fontWeight: '700' as const, color: p.ink, marginTop: space(1) },
+  origin: { fontSize: 14, color: p.muted, marginTop: space(1.5) },
   explanation: { fontSize: 15, color: p.ink, lineHeight: 22, marginTop: space(1.5) },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center' as const, padding: space(5) },
   modal: { backgroundColor: p.surface, borderRadius: radius.lg, padding: space(5), gap: space(3) },

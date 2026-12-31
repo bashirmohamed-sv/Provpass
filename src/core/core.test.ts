@@ -533,8 +533,10 @@ test('Matteproblem: minst 130 uppgifter, och de nya har startdatum, nya mallar o
   // Varje fråga finns en gång och har fyra olika alternativ.
   const prompts = new Set<string>();
   for (const m of xyz) {
-    assert.ok(!prompts.has(m.prompt), `${m.id} finns redan`);
-    prompts.add(m.prompt);
+    // Provfrågor kan ha samma inledning ("Vilket svarsalternativ är korrekt?") men andra alternativ.
+    const key = m.exam ? `${m.prompt}|${m.options.join('|')}` : m.prompt;
+    assert.ok(!prompts.has(key), `${m.id} finns redan`);
+    prompts.add(key);
     assert.equal(new Set(m.options).size, 4, m.id);
   }
   // De nya uppgifterna kommer inte med i pussel före sitt startdatum.

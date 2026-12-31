@@ -28,6 +28,8 @@ export interface OrdItem {
    * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
    */
   since?: string;
+  /** Provet frågan kommer från, till exempel 13b (hösten 2013). Saknas för frågor skrivna för Klyftig. */
+  exam?: string;
   delprov: 'ORD';
   /** Ordet som ska förklaras, t.ex. "flegmatisk". */
   word: string;
@@ -58,6 +60,8 @@ export interface KvaItem {
    * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
    */
   since?: string;
+  /** Provet frågan kommer från, till exempel 13b (hösten 2013). Saknas för frågor skrivna för Klyftig. */
+  exam?: string;
   delprov: 'KVA';
   /** Given information, t.ex. "x > 0". Kan vara tom. */
   premise: string;
@@ -110,6 +114,8 @@ export interface McItem {
    * innehåll så att pussel som redan har spelats inte ändras. Saknas = med från början.
    */
   since?: string;
+  /** Provet frågan kommer från, till exempel 13b (hösten 2013). Saknas för frågor skrivna för Klyftig. */
+  exam?: string;
   delprov: McDelprov;
   /** Själva frågan. I MEK markeras luckor med ___. */
   prompt: string;

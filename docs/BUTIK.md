@@ -65,7 +65,7 @@ SCHYSST OCH GRATIS
 • Inga uppgifter samlas in. Allt sparas bara i din telefon.
 • Inga påminnelser och inget tjat. När du är klar för dagen säger appen det.
 
-Alla uppgifter är skrivna för Klyftig. Inga frågor är hämtade från riktiga högskoleprov, och alla diagram bygger på påhittade siffror. Klyftig är inte kopplat till Universitets- och högskolerådet (UHR).
+Över 1 300 av frågorna kommer från högskoleproven 2013–2024 (ord, matteproblem, jämförelser och Räcker informationen?). Resten är skrivna för Klyftig, liksom alla förklaringar. Alla diagram bygger på påhittade siffror. Klyftig är inte kopplat till Universitets- och högskolerådet (UHR).
 ```
 
 ## Nyckelord (App Store)
