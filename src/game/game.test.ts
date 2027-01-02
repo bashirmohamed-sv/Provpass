@@ -1014,11 +1014,11 @@ import { examLabel, SOURCE_NOTE } from './copy';
 test('provfrågor: bara de fyra tillåtna delarna, med prov, startdatum och egen förklaring', () => {
   const real = ALL_ITEMS.filter((i) => i.exam);
   const count = (d: string) => real.filter((i) => i.delprov === d).length;
-  assert.deepEqual([count('ORD'), count('KVA'), count('XYZ'), count('NOG')], [428, 319, 334, 239]);
+  assert.deepEqual([count('ORD'), count('KVA'), count('XYZ'), count('NOG')], [497, 390, 412, 285]);
   // MEK, LÄS, ELF och DTK innehåller skyddat material och får aldrig kopieras.
-  assert.equal(real.length, 1320, 'provfrågor finns bara i ORD, KVA, XYZ och NOG');
+  assert.equal(real.length, 1584, 'provfrågor finns bara i ORD, KVA, XYZ och NOG');
   for (const i of real) {
-    assert.match(i.exam!, /^(1[3-9]|2[0-4])[ab][12]?$/, i.id);
+    assert.match(i.exam!, /^(1[3-9]|2[0-6])[ab][12]?$/, i.id);
     assert.ok(i.id.startsWith(`hp-${i.exam}-`), i.id);
     assert.ok(i.since! >= '2027-01-01', i.id);
     assert.ok(i.explanation.length >= 20 && /[.!?"”)]$/.test(i.explanation), `${i.id}: ${i.explanation}`);
@@ -1026,6 +1026,7 @@ test('provfrågor: bara de fyra tillåtna delarna, med prov, startdatum och egen
     assert.doesNotMatch(JSON.stringify(i), /frac\{|[_^]\{|\^/, i.id);
   }
   assert.equal(examLabel('13b'), 'Från högskoleprovet hösten 2013');
+  assert.equal(examLabel('26b'), 'Från högskoleprovet hösten 2026');
   assert.equal(examLabel('21a2'), 'Från högskoleprovet våren 2021');
   assert.ok(SOURCE_NOTE.includes('inte kopplat till UHR'));
 });

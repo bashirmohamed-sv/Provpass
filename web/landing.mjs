@@ -41,7 +41,7 @@ const FAQ_FUN = [
 ];
 const FAQ_EXAM = [
   ['Vad är högskoleprovet?', 'Ett prov som du kan skriva på våren och på hösten. Ett bra resultat ger dig en extra chans att komma in på universitet och högskola, vid sidan av betygen. Du måste fortfarande vara behörig till utbildningen.'],
-  ['Kommer frågorna från riktiga högskoleprov?', 'Ja, många av dem. Över 1 300 frågor om ord, matte, jämförelser och Räcker informationen? kommer från proven 2013–2024, med officiellt facit. Förklaringarna är skrivna för Klyftig. Texter, engelska och diagram är skrivna för Klyftig, eftersom provets egna texter är skyddade. Hela gamla prov finns gratis på studera.nu, och de är bra att göra inför provdagen.'],
+  ['Kommer frågorna från riktiga högskoleprov?', 'Ja, många av dem. Över {riktiga} frågor om ord, matte, jämförelser och Räcker informationen? kommer från proven 2013–2026, med officiellt facit. Förklaringarna är skrivna för Klyftig. Texter, engelska och diagram är skrivna för Klyftig, eftersom provets egna texter är skyddade. Hela gamla prov finns gratis på studera.nu, och de är bra att göra inför provdagen.'],
   ['Går det på tid?', 'I miniprovet, ja. Annars bara om du vill: slår du på klockan ser du hur lång tid du har per fråga på det riktiga provet.'],
   ['Hur ofta behöver jag träna?', 'Hellre lite varje dag än mycket på en gång. Du väljer själv hur mycket planen ska innehålla, och du kan ändra den när du vill.'],
   ANSWERS.konto, ANSWERS.mobil,
@@ -366,7 +366,7 @@ function examClient(exam) {
 }
 
 /** Provets sida (dist/site/hogskoleprovet.html), dit reklam för högskoleprovet leder. exam: nästa prov ur src/game/exam.ts, eller null. */
-export function examPage({ light, dark, count, art, copy, plan, exam, examDates }) {
+export function examPage({ light, dark, count, real, art, copy, plan, exam, examDates }) {
   const { pic } = drawings(art);
   return `${head({ light, dark, title: 'Plugga till högskoleprovet gratis – Klyftig', about: 'Träna alla åtta delar av högskoleprovet gratis, med förklaringar, miniprov på tid och en plan som passar dig. Inget konto behövs.', url: `${URL}hogskoleprovet` })}
 <body>
@@ -395,10 +395,10 @@ ${SITE_HEADER}
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Alla åtta delar av provet</h2>
-    <p class="intro">Över ${rounded(count)} frågor, varav över 1\u00a0300 från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
+    <p class="intro">Över ${rounded(count)} frågor, varav över ${rounded(real)} från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
     ${partsHtml(EXAM_NAMES)}
   </div></section>
-  ${faqHtml(FAQ_EXAM)}
+  ${faqHtml(FAQ_EXAM.map(([q, a]) => [q, a.replace('{riktiga}', rounded(real))]))}
   <section class="band end"><div class="wrap">
     <h2>Börja i dag</h2>
     <p>Tre snabba val, sedan vet du var du ska börja.</p>

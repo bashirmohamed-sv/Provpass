@@ -86,11 +86,14 @@ const landing = landingPage({
 });
 const SITE_URL = 'https://klyftig.app/';
 const exam = nextExam(buildDate);
-const total = ord.length + content('kva.json').length + content('mc.json').length;
+const all = [...ord, ...content('kva.json'), ...content('mc.json')];
+const total = all.length;
+// Frågor från riktiga prov (fältet exam). Räknas här så att siffran på sidan alltid stämmer.
+const real = all.filter((i) => i.exam).length;
 
 const files = {
   'index.html': landing,
-  'hogskoleprovet.html': examPage({ ...themeVars, count: total, art, copy, plan, exam, examDates: exam && { date: dateText(exam.date, true), signup: signupText(exam) } }),
+  'hogskoleprovet.html': examPage({ ...themeVars, count: total, real, art, copy, plan, exam, examDates: exam && { date: dateText(exam.date, true), signup: signupText(exam) } }),
   'integritet.html': privacyPage(themeVars),
   'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}sitemap.xml\n`,
   'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'hogskoleprovet', 'spela.html', 'integritet.html'].map((p) => `  <url><loc>${SITE_URL}${p}</loc></url>`).join('\n')}\n</urlset>\n`,

@@ -21,7 +21,7 @@ Ett mobilspel som tränar spelaren inför högskoleprovet, fem minuter i taget. 
 | NOG | Räcker informationen? | 190 | Genererade, facit räknas fram genom att alla möjliga värden prövas |
 | DTK | Diagram och tabeller | 38 diagram, tabeller och kartor, 167 frågor | Genererade från data, facit räknas av kod |
 
-1 320 uppgifter kommer från högskoleproven 2013–2024, se `docs/PROVFRAGOR.md`. Resten är skrivna för Klyftig. Alla diagram använder påhittade data.
+1 584 uppgifter kommer från högskoleproven 2013–2026, se `docs/PROVFRAGOR.md`. Resten är skrivna för Klyftig. Alla diagram använder påhittade data.
 
 ## Kom igång (för utvecklare)
 

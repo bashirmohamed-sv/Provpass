@@ -2,6 +2,13 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 2 januari 2027 – Frågor från de fyra senaste högskoleproven
+
+- **264 nya frågor från 2025 och 2026:** 69 ord, 78 matteproblem, 71 Jämför storlekar och 46 Räcker informationen?. Nu finns alla prov från hösten 2013 till hösten 2026 med.
+- **Varje fråga har en egen förklaring** och det officiella facit.
+- I dagens pass kommer de med från den 3 januari. I träningen finns de direkt.
+- **Testa:** träna Matteproblem tills det står "Från högskoleprovet hösten 2026" under en förklaring. Hjälper förklaringen dig när du svarar fel?
+
 ## 2 januari 2027 – Nu går det att logga in och spara
 
 - **Logga in med Google.** Efter ett klart pass frågar Klyftan "Vill du spara det här?". Det går också att trycka på Logga in i menyn.

@@ -1,4 +1,4 @@
-// Riktiga uppgifter från högskoleproven 2013–2024: ord, jämförelser, matteproblem och Räcker informationen?.
+// Riktiga uppgifter från högskoleproven 2013–2026: ord, jämförelser, matteproblem och Räcker informationen?.
 // Studera.nu (UHR) tillåter fri användning av provfrågor utan upphovsskyddat material, se docs/PROVFRAGOR.md.
 // Frågor och facit ligger i hp-source.json. Förklaringar och svårighet är skrivna för Klyftig (hp-*-notes.ts).
 import { readFileSync } from 'node:fs';
@@ -13,6 +13,8 @@ import { HP_XYZ_NOTES } from './hp-xyz-notes';
 
 /** Första dagen då frågorna får komma i dagens pass. */
 export const HP_SINCE = '2027-01-01';
+/** Proven från 2025 och framåt lades in senare. Gamla dagspussel får inte ändras, så varje påfyllning har en egen dag. */
+const SINCE_BY_YEAR: Record<string, string> = { 25: '2027-01-03', 26: '2027-01-03' };
 
 type Raw =
   | { id: string; part: 'ORD'; word: string; options: string[]; answer: number }
@@ -21,7 +23,7 @@ type Raw =
   | { id: string; part: 'NOG'; prompt: string; statements: [string, string]; answer: number };
 
 const SUP: Record<string, string> = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '−': '⁻', '(': '⁽', ')': '⁾', a: 'ᵃ', b: 'ᵇ', k: 'ᵏ', m: 'ᵐ', n: 'ⁿ', x: 'ˣ', y: 'ʸ' };
-const SUB: Record<string, string> = { '1': '₁', '2': '₂' };
+const SUB: Record<string, string> = { '1': '₁', '2': '₂', '3': '₃' };
 const SUPS = Object.values(SUP).join('');
 
 const lift = (text: string, table: Record<string, string>) =>
@@ -71,7 +73,7 @@ export function plain(raw: string): string {
   // Minus: mellanrum mellan två led, inget efter ett tecken.
   s = s.replace(/ *− */g, (m, i: number) => {
     const before = s.slice(0, i);
-    const operand = new RegExp(`(\\d|\\)|[${SUPS}₁₂%]|(^|[^A-Za-zåäöÅÄÖ])([a-zA-Z]|[abckmnpxyz]{2,3})|\\d[a-z]+)$`).test(before);
+    const operand = new RegExp(`(\\d|\\)|[${SUPS}₁₂₃%]|(^|[^A-Za-zåäöÅÄÖ])([a-zA-Z]|[abckmnpxyz]{2,3})|\\d[a-z]+)$`).test(before);
     if (operand) return ' − ';
     return `${m.startsWith(' ') ? ' ' : ''}−`;
   });
@@ -105,7 +107,7 @@ export function hpItems(): HpItems {
       continue;
     }
     const [difficulty, note] = notes;
-    const base = { id: `hp-${q.id}`, difficulty, tags: [q.part.toLowerCase(), 'prov'], since: HP_SINCE, exam: examOf(q.id) };
+    const base = { id: `hp-${q.id}`, difficulty, tags: [q.part.toLowerCase(), 'prov'], since: SINCE_BY_YEAR[q.id.slice(0, 2)] ?? HP_SINCE, exam: examOf(q.id) };
     if (q.part === 'ORD') {
       const word = q.word;
       out.ord.push({ ...base, delprov: 'ORD', word, options: q.options as OrdItem['options'], answer: q.answer, explanation: `${word[0].toUpperCase()}${word.slice(1)} betyder ${q.options[q.answer]}. ${note}` });

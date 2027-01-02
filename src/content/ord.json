@@ -19346,5 +19346,1454 @@
     ],
     "answer": 1,
     "explanation": "Förlora målföret betyder bli stum. Exempel: Av överraskning förlorade hon målföret. Mål betyder här talförmåga, som i målbrott."
+  },
+  {
+    "id": "hp-25a-2-01",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "basal",
+    "options": [
+      "hållbar",
+      "underförstådd",
+      "vardaglig",
+      "grundläggande",
+      "genomtänkt"
+    ],
+    "answer": 3,
+    "explanation": "Basal betyder grundläggande. Av bas, grund. Exempel: Kursen ger basala kunskaper i bokföring."
+  },
+  {
+    "id": "hp-25a-2-02",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "defekt",
+    "options": [
+      "olycka",
+      "brist",
+      "obehag",
+      "tröghet",
+      "misstag"
+    ],
+    "answer": 1,
+    "explanation": "Defekt betyder brist. Exempel: Ett medfött hjärtfel är en defekt. Felet sitter i saken. Ett misstag är något man gör."
+  },
+  {
+    "id": "hp-25a-2-03",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "länsa",
+    "options": [
+      "putsa",
+      "fånga",
+      "lossa",
+      "tömma",
+      "sänka"
+    ],
+    "answer": 3,
+    "explanation": "Länsa betyder tömma. Exempel: De länsade båten med en hink. Tjuvar kan också länsa ett hus. Jämför läns, tom på vatten."
+  },
+  {
+    "id": "hp-25a-2-04",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "gensvar",
+    "options": [
+      "reflektion",
+      "påpekande",
+      "klargörande",
+      "upprepning",
+      "respons"
+    ],
+    "answer": 4,
+    "explanation": "Gensvar betyder respons. Gen betyder åter eller emot, som i gengåva. Exempel: Uppropet fick stort gensvar."
+  },
+  {
+    "id": "hp-25a-2-06",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "eskapader",
+    "options": [
+      "hemligheter",
+      "genvägar",
+      "drömmar",
+      "äventyr",
+      "förklädnader"
+    ],
+    "answer": 3,
+    "explanation": "Eskapader betyder äventyr. Jämför engelskans escape, fly. Exempel: Han skröt om sina eskapader i Paris. Ofta lite vågade äventyr."
+  },
+  {
+    "id": "hp-25a-2-07",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "förfoga över",
+    "options": [
+      "ha",
+      "ge",
+      "byta",
+      "ta",
+      "få"
+    ],
+    "answer": 0,
+    "explanation": "Förfoga över betyder ha. Exempel: Föreningen förfogar över två lokaler. Den har dem och får bestämma över dem."
+  },
+  {
+    "id": "hp-25a-2-08",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "diger",
+    "options": [
+      "härlig",
+      "stor",
+      "underlig",
+      "djup",
+      "smaklig"
+    ],
+    "answer": 1,
+    "explanation": "Diger betyder stor. Exempel: Hon gick igenom en diger lunta papper. Digerdöden var den stora döden."
+  },
+  {
+    "id": "hp-25a-2-10",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "fåfängt",
+    "options": [
+      "energiskt",
+      "sällsynt",
+      "resultatlöst",
+      "försiktigt",
+      "imponerande"
+    ],
+    "answer": 2,
+    "explanation": "Fåfängt betyder resultatlöst. Exempel: De letade fåfängt efter nyckeln. Här betyder det förgäves. Den som är fåfäng bryr sig mycket om sitt utseende, och det är en annan betydelse."
+  },
+  {
+    "id": "hp-25a-4-01",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "olidlig",
+    "options": [
+      "osannolik",
+      "svår att förstå",
+      "oanständig",
+      "bekymmerslös",
+      "omöjlig att uthärda"
+    ],
+    "answer": 4,
+    "explanation": "Olidlig betyder omöjlig att uthärda. Tänk på lida: man orkar inte lida det längre. Exempel: Värmen i tältet var olidlig."
+  },
+  {
+    "id": "hp-25a-4-02",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "återstoden",
+    "options": [
+      "slutet",
+      "resten",
+      "minnet",
+      "svaret",
+      "reprisen"
+    ],
+    "answer": 1,
+    "explanation": "Återstoden betyder resten. Det som återstår. Exempel: Vi åt halva tårtan och frös in återstoden. Slutet är bara den sista biten."
+  },
+  {
+    "id": "hp-25a-4-03",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "klandervärt",
+    "options": [
+      "välgörande",
+      "oskyldigt",
+      "förkastligt",
+      "otänkbart",
+      "förvånande"
+    ],
+    "answer": 2,
+    "explanation": "Klandervärt betyder förkastligt. Klander är kritik, så det är värt kritik. Exempel: Det är klandervärt att lämna en hund i en het bil."
+  },
+  {
+    "id": "hp-25a-4-04",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "intervention",
+    "options": [
+      "avbrott",
+      "stödfunktion",
+      "ingripande",
+      "förmedling",
+      "inaktivitet"
+    ],
+    "answer": 2,
+    "explanation": "Intervention betyder ingripande. Inter är mellan och venire är komma: man kommer emellan. Exempel: FN beslutade om en militär intervention."
+  },
+  {
+    "id": "hp-25a-4-05",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "bistå",
+    "options": [
+      "vakta",
+      "hålla ihop",
+      "närvara",
+      "stanna kvar",
+      "hjälpa"
+    ],
+    "answer": 4,
+    "explanation": "Bistå betyder hjälpa. Man står bi, alltså vid någons sida. Exempel: Advokaten bistod familjen under rättegången. Bistånd är hjälp."
+  },
+  {
+    "id": "hp-25a-4-06",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "parafras",
+    "options": [
+      "omskrivning",
+      "inledning",
+      "förkortning",
+      "överläggning",
+      "utvidgning"
+    ],
+    "answer": 0,
+    "explanation": "Parafras betyder omskrivning. Para är bredvid och fras är uttryck. Exempel: Rubriken är en parafras på ett känt citat. Samma sak sägs med andra ord."
+  },
+  {
+    "id": "hp-25a-4-08",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "hålla till godo med",
+    "options": [
+      "samtycka till",
+      "nöja sig med",
+      "förvänta sig",
+      "roa sig med",
+      "ge tillstånd till"
+    ],
+    "answer": 1,
+    "explanation": "Hålla till godo med betyder nöja sig med. Exempel: Hotellet var fullt, så vi fick hålla till godo med en soffa. Säger man bara håll till godo betyder det varsågod."
+  },
+  {
+    "id": "hp-25a-4-10",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25a",
+    "delprov": "ORD",
+    "word": "fingerad",
+    "options": [
+      "fastställd",
+      "praktisk",
+      "berörd",
+      "påhittad",
+      "reserverad"
+    ],
+    "answer": 3,
+    "explanation": "Fingerad betyder påhittad. Jämför fiktion. Exempel: Personerna i artikeln har fingerade namn. Det har inget med finger att göra."
+  },
+  {
+    "id": "hp-25b-3-01",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "lägga band på sig",
+    "options": [
+      "ändra sig",
+      "behärska sig",
+      "koncentrera sig",
+      "bestämma sig",
+      "förbättra sig"
+    ],
+    "answer": 1,
+    "explanation": "Lägga band på sig betyder behärska sig. Exempel: Han fick lägga band på sig för att inte skrika. Man binder så att säga fast sina känslor."
+  },
+  {
+    "id": "hp-25b-3-02",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "offert",
+    "options": [
+      "faktura",
+      "affärsplan",
+      "beställning",
+      "kostnadsförslag",
+      "orderbekräftelse"
+    ],
+    "answer": 3,
+    "explanation": "Offert betyder kostnadsförslag. Exempel: Begär offert av tre målare innan du väljer. Offerten kommer före köpet och fakturan efter. Jämför engelskans offer."
+  },
+  {
+    "id": "hp-25b-3-04",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "hektar",
+    "options": [
+      "ytmått",
+      "viktenhet",
+      "tyngdpunkt",
+      "längdmått",
+      "volymenhet"
+    ],
+    "answer": 0,
+    "explanation": "Hektar betyder ytmått. Ett hektar är 10 000 kvadratmeter, alltså 100 gånger 100 meter. Hekto betyder hundra, och ett ar är 100 kvadratmeter."
+  },
+  {
+    "id": "hp-25b-3-05",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "sedermera",
+    "options": [
+      "på en gång",
+      "då och då",
+      "när som helst",
+      "så småningom",
+      "för länge sedan"
+    ],
+    "answer": 3,
+    "explanation": "Sedermera betyder så småningom. Exempel: Praktikanten, sedermera chef för hela bolaget, började i receptionen. Tänk på sedan."
+  },
+  {
+    "id": "hp-25b-3-06",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "attribut",
+    "options": [
+      "villkor",
+      "innehåll",
+      "begåvning",
+      "utfyllnad",
+      "kännetecken"
+    ],
+    "answer": 4,
+    "explanation": "Attribut betyder kännetecken. Exempel: Tomten känns igen på sina attribut: röd luva, vitt skägg och säck."
+  },
+  {
+    "id": "hp-25b-3-08",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "maskopi",
+    "options": [
+      "hemligt samförstånd",
+      "oväntat bakslag",
+      "pinsamt misslyckande",
+      "falsk identitet",
+      "underjordisk rörelse"
+    ],
+    "answer": 0,
+    "explanation": "Maskopi betyder hemligt samförstånd. Exempel: Vakten var i maskopi med tjuvarna. Ordet har inget med mask att göra, utan kommer av ett äldre ord för kompanjonskap."
+  },
+  {
+    "id": "hp-25b-3-09",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "perforera",
+    "options": [
+      "snygga till",
+      "visa upp",
+      "sätta fast",
+      "vika ihop",
+      "göra hål i"
+    ],
+    "answer": 4,
+    "explanation": "Perforera betyder göra hål i. Per är genom. Exempel: Pappret är perforerat så att biljetten går lätt att riva av."
+  },
+  {
+    "id": "hp-25b-3-10",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "eterisk",
+    "options": [
+      "giftig",
+      "flyktig",
+      "explosiv",
+      "frätande",
+      "trögflytande"
+    ],
+    "answer": 1,
+    "explanation": "Eterisk betyder flyktig. Eter trodde man förr var det tunna ämnet ovanför luften. Exempel: Eteriska oljor dunstar snabbt och doftar starkt."
+  },
+  {
+    "id": "hp-25b-5-01",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "hereditär",
+    "options": [
+      "smittsam",
+      "ärftlig",
+      "långvarig",
+      "inbillad",
+      "allvarlig"
+    ],
+    "answer": 1,
+    "explanation": "Hereditär betyder ärftlig. Jämför engelskans heir, arvinge. Exempel: Blödarsjuka är en hereditär sjukdom. Den går i släkten men smittar inte."
+  },
+  {
+    "id": "hp-25b-5-02",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "underrätta",
+    "options": [
+      "stötta",
+      "tona ner",
+      "informera",
+      "läxa upp",
+      "förolämpa"
+    ],
+    "answer": 2,
+    "explanation": "Underrätta betyder informera. Exempel: Vi underrättar dig när paketet har kommit. En underrättelse är ett meddelande."
+  },
+  {
+    "id": "hp-25b-5-03",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "huskur",
+    "options": [
+      "fönsternisch",
+      "helrenovering",
+      "spontan hyllning",
+      "invigningsfest",
+      "folklig behandlingsmetod"
+    ],
+    "answer": 4,
+    "explanation": "Huskur betyder folklig behandlingsmetod. Exempel: Mormors huskur mot hosta var honung i varm mjölk. Kur betyder behandling."
+  },
+  {
+    "id": "hp-25b-5-05",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "möda",
+    "options": [
+      "tvång",
+      "stress",
+      "motgång",
+      "tröghet",
+      "ansträngning"
+    ],
+    "answer": 4,
+    "explanation": "Möda betyder ansträngning. Exempel: Med stor möda fick de upp soffan för trappan. Jämför mödosam och uttrycket inte spara någon möda."
+  },
+  {
+    "id": "hp-25b-5-06",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "frekventera",
+    "options": [
+      "besöka ofta",
+      "variera",
+      "justera noga",
+      "gradera",
+      "hålla koll på"
+    ],
+    "answer": 0,
+    "explanation": "Frekventera betyder besöka ofta. Frekvens är hur ofta något händer. Exempel: Kaféet frekventerades av studenter."
+  },
+  {
+    "id": "hp-25b-5-07",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "raffinemang",
+    "options": [
+      "överflöd",
+      "urskiljning",
+      "komplikation",
+      "uppskattning",
+      "förfining"
+    ],
+    "answer": 4,
+    "explanation": "Raffinemang betyder förfining. Exempel: Rätten var enkel men lagad med raffinemang. Ett raffinaderi renar olja eller socker på samma sätt: det gör varan finare."
+  },
+  {
+    "id": "hp-25b-5-08",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "i paritet med",
+    "options": [
+      "med hänsyn till",
+      "samtidigt med",
+      "medskyldig till",
+      "likvärdig med",
+      "med hjälp av"
+    ],
+    "answer": 3,
+    "explanation": "I paritet med betyder likvärdig med. Av latinets par, lika. Exempel: Lönerna ska vara i paritet med dem i grannkommunen."
+  },
+  {
+    "id": "hp-25b-5-09",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "gondol",
+    "options": [
+      "mur",
+      "kärra",
+      "torn",
+      "kruka",
+      "båt"
+    ],
+    "answer": 4,
+    "explanation": "Gondol betyder båt. De smala svarta båtarna i Venedig, som ros med en åra. Korgen under en luftballong kallas också gondol."
+  },
+  {
+    "id": "hp-25b-5-10",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "25b",
+    "delprov": "ORD",
+    "word": "obemedlad",
+    "options": [
+      "hemlös",
+      "fattig",
+      "arbetslös",
+      "ensam",
+      "tanklös"
+    ],
+    "answer": 1,
+    "explanation": "Obemedlad betyder fattig. Medel är pengar, så den obemedlade är utan pengar. Exempel: Stiftelsen hjälpte obemedlade studenter."
+  },
+  {
+    "id": "hp-26a-2-01",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "prognos",
+    "options": [
+      "besked",
+      "utvärdering",
+      "sammanfattning",
+      "förutsägelse",
+      "redovisning"
+    ],
+    "answer": 3,
+    "explanation": "Prognos betyder förutsägelse. Pro är före och gnosis är kunskap: att veta i förväg. Exempel: Prognosen säger regn på lördag."
+  },
+  {
+    "id": "hp-26a-2-02",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "slug",
+    "options": [
+      "ivrig",
+      "otäck",
+      "girig",
+      "envis",
+      "listig"
+    ],
+    "answer": 4,
+    "explanation": "Slug betyder listig. Exempel: Den sluga räven lurade korpen. Ofta lite negativt, som om man inte riktigt kan lita på personen."
+  },
+  {
+    "id": "hp-26a-2-03",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "eftertrakta",
+    "options": [
+      "ta reda på",
+      "följa efter",
+      "härma",
+      "vilja ha",
+      "fundera på"
+    ],
+    "answer": 3,
+    "explanation": "Eftertrakta betyder vilja ha. Exempel: Biljetterna var så eftertraktade att de tog slut på en minut. Trakta efter något betyder att längta efter det."
+  },
+  {
+    "id": "hp-26a-2-04",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "potential",
+    "options": [
+      "stor skicklighet",
+      "inneboende möjligheter",
+      "sannolikt resultat",
+      "betydande framgångar",
+      "starka förhoppningar"
+    ],
+    "answer": 1,
+    "explanation": "Potential betyder inneboende möjligheter. Exempel: Laget har stor potential men har inte vunnit än. Man kan alltså ha potential utan att vara skicklig."
+  },
+  {
+    "id": "hp-26a-2-05",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "utomordentlig",
+    "options": [
+      "märklig",
+      "förhastad",
+      "oavsiktlig",
+      "förträfflig",
+      "noggrann"
+    ],
+    "answer": 3,
+    "explanation": "Utomordentlig betyder förträfflig. Utanför det ordinära, på ett bra sätt. Exempel: Hon gjorde ett utomordentligt arbete."
+  },
+  {
+    "id": "hp-26a-2-06",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "plombering",
+    "options": [
+      "avskärmning",
+      "omledning",
+      "försegling",
+      "urgröpning",
+      "återställning"
+    ],
+    "answer": 2,
+    "explanation": "Plombering betyder försegling. Av latinets plumbum, bly. Förr sattes en blyplomb på dörrar och säckar för att visa att ingen hade öppnat. Tandläkarens plomb täpper också till."
+  },
+  {
+    "id": "hp-26a-2-07",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "miserabel",
+    "options": [
+      "eländig",
+      "vilsen",
+      "bitter",
+      "plågsam",
+      "otrevlig"
+    ],
+    "answer": 0,
+    "explanation": "Miserabel betyder eländig. Exempel: De bodde under miserabla förhållanden. Jämför misär, som är svår fattigdom."
+  },
+  {
+    "id": "hp-26a-2-08",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "fadäs",
+    "options": [
+      "elakt skämt",
+      "kort vistelse",
+      "påminnelse",
+      "oförutsedd utgift",
+      "pinsamt misstag"
+    ],
+    "answer": 4,
+    "explanation": "Fadäs betyder pinsamt misstag. Exempel: Ministern glömde kungens namn, en fadäs som alla skrattade åt. Ordet kommer från franskan."
+  },
+  {
+    "id": "hp-26a-2-09",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "ingalunda",
+    "options": [
+      "inte alls",
+      "i onödan",
+      "undantagsvis",
+      "otillräckligt",
+      "ingenstans"
+    ],
+    "answer": 0,
+    "explanation": "Ingalunda betyder inte alls. Exempel: Det är ingalunda säkert att vi vinner. Det handlar om sätt, inte om plats, så ingenstans är fällan."
+  },
+  {
+    "id": "hp-26a-2-10",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "erinra sig",
+    "options": [
+      "undersöka",
+      "minnas",
+      "lugna sig",
+      "avvakta",
+      "invänta"
+    ],
+    "answer": 1,
+    "explanation": "Erinra sig betyder minnas. Exempel: Jag kan inte erinra mig att vi har träffats. En erinran är en påminnelse."
+  },
+  {
+    "id": "hp-26a-4-01",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "kontentan",
+    "options": [
+      "slutfasen",
+      "höjdpunkten",
+      "första intrycket",
+      "motsvarigheten",
+      "huvudinnehållet"
+    ],
+    "answer": 4,
+    "explanation": "Kontentan betyder huvudinnehållet. Exempel: Kontentan av mötet var att vi måste spara. Jämför engelskans content, innehåll."
+  },
+  {
+    "id": "hp-26a-4-03",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "upprätthålla",
+    "options": [
+      "ge styrka åt",
+      "ta upp någons tid",
+      "ligga till grund för",
+      "bevara på en viss nivå",
+      "visa upp en snygg fasad"
+    ],
+    "answer": 3,
+    "explanation": "Upprätthålla betyder bevara på en viss nivå. Exempel: Polisen ska upprätthålla ordningen. Något hålls kvar så att det inte faller."
+  },
+  {
+    "id": "hp-26a-4-04",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "välvillig",
+    "options": [
+      "fast besluten",
+      "pålitlig",
+      "optimistisk",
+      "följsam",
+      "sympatiskt inställd"
+    ],
+    "answer": 4,
+    "explanation": "Välvillig betyder sympatiskt inställd. Man vill någon väl. Exempel: Kritikern var ovanligt välvillig i sin recension."
+  },
+  {
+    "id": "hp-26a-4-05",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "unikum",
+    "options": [
+      "något som är evigt",
+      "något som är ensamt i sitt slag",
+      "något som är dyrbart",
+      "något som är i ständig förändring",
+      "något som är väl känt"
+    ],
+    "answer": 1,
+    "explanation": "Unikum betyder något som är ensamt i sitt slag. Samma stam som unik. Ett unikum är ofta dyrbart, men det är inte det ordet betyder. Exempel: Frimärket är ett unikum."
+  },
+  {
+    "id": "hp-26a-4-06",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "för egen maskin",
+    "options": [
+      "med kraft",
+      "frivilligt",
+      "utan hjälp",
+      "själviskt",
+      "på rutin"
+    ],
+    "answer": 2,
+    "explanation": "För egen maskin betyder utan hjälp. Exempel: Båten tog sig i hamn för egen maskin. Den behövde alltså inte bogseras."
+  },
+  {
+    "id": "hp-26a-4-07",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "utsikter",
+    "options": [
+      "möjligheter",
+      "upplevelser",
+      "önskemål",
+      "föreställningar",
+      "synpunkter"
+    ],
+    "answer": 0,
+    "explanation": "Utsikter betyder möjligheter. Exempel: Utsikterna att få jobb är goda. Man ser framåt i tiden i stället för ut genom fönstret."
+  },
+  {
+    "id": "hp-26a-4-08",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "kröna",
+    "options": [
+      "besegra",
+      "omforma",
+      "inhägna",
+      "fullända",
+      "överskrida"
+    ],
+    "answer": 3,
+    "explanation": "Kröna betyder fullända. Exempel: Guldet krönte hennes karriär. Kronan sätts på sist och överst, så verket blir färdigt."
+  },
+  {
+    "id": "hp-26a-4-10",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26a",
+    "delprov": "ORD",
+    "word": "hjärtefråga",
+    "options": [
+      "känslig fråga",
+      "angelägen fråga",
+      "evig fråga",
+      "närgången fråga",
+      "spontan fråga"
+    ],
+    "answer": 1,
+    "explanation": "Hjärtefråga betyder angelägen fråga. Exempel: Skolmaten är hennes hjärtefråga i kommunen. Något man brinner för. En fråga som väcker känslor kan man däremot vilja undvika."
+  },
+  {
+    "id": "hp-26b-2-01",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "konstitution",
+    "options": [
+      "riktning",
+      "erfarenhet",
+      "uppbyggnad",
+      "motstånd",
+      "föreställning"
+    ],
+    "answer": 2,
+    "explanation": "Konstitution betyder uppbyggnad. Exempel: Hästen har en kraftig konstitution och blir sällan sjuk. Ordet används också om ett lands grundlagar."
+  },
+  {
+    "id": "hp-26b-2-02",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "givmild",
+    "options": [
+      "generös",
+      "vänlig",
+      "belåten",
+      "fredlig",
+      "omtänksam"
+    ],
+    "answer": 0,
+    "explanation": "Givmild betyder generös. Exempel: Farmor var givmild och bjöd alltid hela gatan på bullar. Man ger gärna, alltså ordagrant mild med att ge."
+  },
+  {
+    "id": "hp-26b-2-03",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "få något om bakfoten",
+    "options": [
+      "glömma något",
+      "förhindra något",
+      "irritera sig på något",
+      "missuppfatta något",
+      "bli försenad av något"
+    ],
+    "answer": 3,
+    "explanation": "Få något om bakfoten betyder missuppfatta något. Exempel: Jag fick det om bakfoten och kom på tisdagen i stället för torsdagen."
+  },
+  {
+    "id": "hp-26b-2-05",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "skavanker",
+    "options": [
+      "klagomål",
+      "obehag",
+      "småsaker",
+      "brister",
+      "oklarheter"
+    ],
+    "answer": 3,
+    "explanation": "Skavanker betyder brister. Exempel: Bilen är billig eftersom den har några skavanker. Det handlar om små fel, inte om småsaker."
+  },
+  {
+    "id": "hp-26b-2-06",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "underfundig",
+    "options": [
+      "försiktig",
+      "strulig",
+      "stillsam",
+      "sällsynt",
+      "finurlig"
+    ],
+    "answer": 4,
+    "explanation": "Underfundig betyder finurlig. Exempel: Hon log åt hans underfundiga svar. Skämtet är klurigt och märks först efter en stund."
+  },
+  {
+    "id": "hp-26b-2-07",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "morän",
+    "options": [
+      "dalgång",
+      "ismassa",
+      "liten sjö",
+      "fjällbäck",
+      "jordart"
+    ],
+    "answer": 4,
+    "explanation": "Morän betyder jordart. Morän är blandningen av grus, sten och lera som inlandsisen lämnade efter sig. Isen själv heter glaciär. Morän täcker det mesta av Sverige."
+  },
+  {
+    "id": "hp-26b-2-08",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "kassera",
+    "options": [
+      "strunta i",
+      "packa ner",
+      "ta ur bruk",
+      "samla ihop",
+      "ta tillvara"
+    ],
+    "answer": 2,
+    "explanation": "Kassera betyder ta ur bruk. Exempel: Skolan fick kassera de gamla datorerna. Det betyder inte att samla in pengar, trots ordet kassa."
+  },
+  {
+    "id": "hp-26b-2-09",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "asketism",
+    "options": [
+      "blygsamhet",
+      "avhållsamhet",
+      "noggrannhet",
+      "finkänslighet",
+      "medmänsklighet"
+    ],
+    "answer": 1,
+    "explanation": "Asketism betyder avhållsamhet. En asket avstår från mat, sömn eller nöjen, ofta av religiösa skäl. Exempel: Munkarna levde i sträng asketism."
+  },
+  {
+    "id": "hp-26b-2-10",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "på pin kiv",
+    "options": [
+      "i hemlighet",
+      "överdrivet exakt",
+      "utan förvarning",
+      "helt hänsynslöst",
+      "bara för att retas"
+    ],
+    "answer": 4,
+    "explanation": "På pin kiv betyder bara för att retas. Exempel: Han parkerade på min plats på pin kiv. Kiv är ett gammalt ord för gräl."
+  },
+  {
+    "id": "hp-26b-5-01",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "partiellt",
+    "options": [
+      "kortvarigt",
+      "rättvist",
+      "gemensamt",
+      "delvis",
+      "osakligt"
+    ],
+    "answer": 3,
+    "explanation": "Partiellt betyder delvis. Av samma stam som part, del. Exempel: Vid en partiell solförmörkelse täcks bara en del av solen."
+  },
+  {
+    "id": "hp-26b-5-02",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "hippocampus",
+    "options": [
+      "hudsjukdom",
+      "djurkyrkogård",
+      "del av hjärnan",
+      "äldre boksamling",
+      "vattenlevande växt"
+    ],
+    "answer": 2,
+    "explanation": "Hippocampus betyder del av hjärnan. Området är viktigt för minnet. Namnet är grekiska för sjöhäst, eftersom formen liknar en sådan."
+  },
+  {
+    "id": "hp-26b-5-03",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "obenägen",
+    "options": [
+      "orädd",
+      "ovillig",
+      "opåverkad",
+      "onödig",
+      "osäker"
+    ],
+    "answer": 1,
+    "explanation": "Obenägen betyder ovillig. Exempel: Styrelsen var obenägen att höja avgiften. Den som är benägen att göra något gör det gärna."
+  },
+  {
+    "id": "hp-26b-5-04",
+    "difficulty": 1,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "skede",
+    "options": [
+      "tillvaro",
+      "tidsperiod",
+      "område",
+      "berättelse",
+      "ordning"
+    ],
+    "answer": 1,
+    "explanation": "Skede betyder tidsperiod. Exempel: I ett tidigt skede av bygget ändrades ritningen. Jämför slutskede."
+  },
+  {
+    "id": "hp-26b-5-06",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "vördnad",
+    "options": [
+      "respekt",
+      "tillit",
+      "ängslan",
+      "stillhet",
+      "ovisshet"
+    ],
+    "answer": 0,
+    "explanation": "Vördnad betyder respekt. Exempel: De talade med vördnad om sin gamla lärare. Djup respekt, ofta för något äldre eller heligt."
+  },
+  {
+    "id": "hp-26b-5-07",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "patogen",
+    "options": [
+      "känslostyrd",
+      "människofientlig",
+      "välutvecklad",
+      "sjukdomsframkallande",
+      "lögnaktig"
+    ],
+    "answer": 3,
+    "explanation": "Patogen betyder sjukdomsframkallande. Grekiskans pathos är lidande och gen betyder som skapar. Exempel: Labbet letade efter patogena bakterier i vattnet."
+  },
+  {
+    "id": "hp-26b-5-08",
+    "difficulty": 2,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "komma i fråga",
+    "options": [
+      "anses olämplig",
+      "be om lov",
+      "kräva uppmärksamhet",
+      "bli kritiserad",
+      "vara tänkbar"
+    ],
+    "answer": 4,
+    "explanation": "Komma i fråga betyder vara tänkbar. Exempel: Tre personer kan komma i fråga för jobbet. Fällan är ifrågasätta, som låter likt men betyder att kritisera."
+  },
+  {
+    "id": "hp-26b-5-09",
+    "difficulty": 3,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "ansenlig",
+    "options": [
+      "utmanande",
+      "förutseende",
+      "motbjudande",
+      "tillmötesgående",
+      "betydande"
+    ],
+    "answer": 4,
+    "explanation": "Ansenlig betyder betydande. Exempel: Hon ärvde en ansenlig summa pengar. Ordet handlar om storlek, inte om utseende."
+  },
+  {
+    "id": "hp-26b-5-10",
+    "difficulty": 4,
+    "tags": [
+      "ord",
+      "prov"
+    ],
+    "since": "2027-01-03",
+    "exam": "26b",
+    "delprov": "ORD",
+    "word": "diarium",
+    "options": [
+      "grafisk figur",
+      "församling",
+      "rutinmässigt ingrepp",
+      "ärenderegister",
+      "avskilt rum"
+    ],
+    "answer": 3,
+    "explanation": "Diarium betyder ärenderegister. Av latinets dies, dag. Exempel: Kommunen skriver in alla inkomna brev i sitt diarium. Jämför engelskans diary."
   }
 ]

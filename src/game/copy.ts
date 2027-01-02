@@ -309,7 +309,7 @@ export function examLabel(exam: string): string {
   return `Från högskoleprovet ${exam[2] === 'b' ? 'hösten' : 'våren'} 20${exam.slice(0, 2)}`;
 }
 /** Frågor utan ursprung är skrivna för Klyftig. */
-export const SOURCE_NOTE = 'En del av frågorna kommer från högskoleproven 2013–2024. Resten är skrivna för Klyftig, och det är alla förklaringar också. Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu.';
+export const SOURCE_NOTE = 'En del av frågorna kommer från högskoleproven 2013–2026. Resten är skrivna för Klyftig, och det är alla förklaringar också. Klyftig är inte kopplat till UHR. Hela gamla prov finns gratis på studera.nu.';
 
 export function verdictText(correct: boolean, slow: boolean): string {
   if (!correct) return 'Inte riktigt.';
