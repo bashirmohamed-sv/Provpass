@@ -10,10 +10,9 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ### Steg 2: januari, det som gör Klyftig till en riktig tjänst (pågår)
 
-Ägaren sa ja den 31 december 2026. Servern, kontona och mätningen är byggda och testade. Vad som är påslaget står i `docs/SERVER.md`.
+Ägaren sa ja den 31 december 2026. Mätningen är på sedan den 31 december och kontona med Google sedan den 2 januari 2027. Vad som är påslaget står i `docs/SERVER.md`.
 
 - **Slå på flytten till Cloudflare.** Väntar på att ägaren kopplar GitHub till Cloudflare. Sedan: gren `publicera`, kontrollera, och låt GitHub Pages bara skicka vidare.
-- **Slå på Google-inloggningen.** Projektet `klyftig` finns i ägarens Google-konto. Väntar på att ägaren godkänner Googles villkor och på klient-id:t. Sedan: `GOOGLE_CLIENT_ID` i `wrangler.jsonc` och på servern, `ACCOUNTS` till true.
 - **Slå på mejlkoden.** Väntar på betalplanen i Cloudflare (5 dollar i månaden). Sedan: `send_email` i `wrangler.jsonc` och `MAIL_CODES` till true i `web/flags.mjs`.
 - **Larm när sidan ligger nere.**
 - **Påminnelser via mejl**, med svar från hej@klyftig.app. Bara för den som har konto och har sagt ja.
@@ -50,7 +49,6 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ## Frågor till ägaren
 
-- **Är Prototypfabriken ett registrerat företag?** Namnet står på integritetssidan sedan den 31 december 2026. Är det registrerat bör organisationsnumret stå där. Är det inte det behövs ägarens eget namn, eftersom lagen kräver en person eller ett företag.
 - **Jurist om provfrågorna.** Frågorna från gamla prov ligger ute nu. Låt gärna en jurist läsa `docs/PROVFRAGOR.md` innan Klyftig börjar tjäna pengar.
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.

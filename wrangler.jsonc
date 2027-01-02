@@ -18,8 +18,9 @@
     // Nyckeln till PostHog går bara att skicka händelser med. Den är gjord för att synas.
     "POSTHOG_KEY": "phc_CVdf4UfxfcUgE3YBfgQtcHLZvv2cRfTj637dhviuHYHf",
     // Högst så många mejlkoder per dygn, som skydd mot att någon kör upp kostnaden.
-    "CODES_PER_DAY": "300"
-    // "GOOGLE_CLIENT_ID": läggs till när Google-inloggningen är skapad.
+    "CODES_PER_DAY": "300",
+    // Klient-id för "Fortsätt med Google". Inte hemligt: det syns i webbläsaren. Klienthemligheten används inte.
+    "GOOGLE_CLIENT_ID": "100025544729-ob98ac3vtbmtjg5o26c7gf723gq4cc71.apps.googleusercontent.com"
   },
   // Slås på när betalplanen är aktiv: "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["hej@klyftig.app"] }],
   "routes": [

@@ -14,13 +14,13 @@
 
 ## Vad är påslaget?
 
-| Del | Läge 31 december 2026 | Slås på så här |
+| Del | Läge 2 januari 2027 | Slås på så här |
 | --- | --- | --- |
 | Mätning och frågan om kakor | På | – |
 | Databas | Finns | – |
-| Google-inloggning | Väntar på ägaren | `GOOGLE_CLIENT_ID` i `wrangler.jsonc` (inte hemligt) |
+| Google-inloggning | På | `GOOGLE_CLIENT_ID` i `wrangler.jsonc` (inte hemligt). Projektet `klyftig` ligger i Google-kontot för Prototypfabriken, är publicerat för alla och tillåter bara `https://klyftig.app`. Ladda inte upp en logotyp där: då kräver Google en granskning. Klienthemligheten används inte |
 | Mejlkod | Domänen är klar att skicka från. Väntar på betalplanen | `send_email` i `wrangler.jsonc`, och `MAIL_CODES` i `web/flags.mjs` så att texterna stämmer |
-| Inloggningen på sidan | Byggd, dold | `ACCOUNTS` i `web/flags.mjs`, när minst ett sätt att logga in fungerar |
+| Inloggningen på sidan | På | `ACCOUNTS` i `web/flags.mjs` |
 | Filerna hos Cloudflare | Väntar på att ägaren kopplar GitHub till Cloudflare | Se "Flytten från GitHub Pages" |
 
 Tills filerna ligger hos Cloudflare hämtar servern dem från GitHub Pages. Koden klarar båda.
@@ -48,6 +48,10 @@ GitHub tillåter inte affärsverksamhet på Pages, så flytten måste vara klar 
 - Ett Google-konto kopplas till ett befintligt konto bara om Google själv äger adressen (Gmail eller Workspace). Annars krävs en mejlkod.
 - Klyftan frågar "Vill du spara det här?" efter ett klart pass den första, tredje, sjunde och tjugonde speldagen (`src/game/account.ts`). "Senare" finns alltid.
 - Vi sparar mejladress, Googles id-nummer och framsteg. Lägg inte till fler uppgifter utan att ändra integritetssidan och fråga ägaren.
+
+## Ansvarig
+
+Prototypfabriken står som ansvarig på integritetssidan. Ägaren, som är jurist, bestämde den 2 januari 2027 att det räcker med det namnet. Skriv inte ut ägarens eget namn på sidan.
 
 ## Mätning och kakor
 

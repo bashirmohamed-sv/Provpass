@@ -2,6 +2,14 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 2 januari 2027 – Nu går det att logga in och spara
+
+- **Logga in med Google.** Efter ett klart pass frågar Klyftan "Vill du spara det här?". Det går också att trycka på Logga in i menyn.
+- **Framstegen följer med** mellan mobil och dator. Spelar man utan nät sparas det när nätet är tillbaka.
+- **Kontot är frivilligt.** "Senare" finns alltid, och allt går att spela utan konto.
+- **Under Mitt konto** går det att hämta sina uppgifter, logga ut och ta bort kontot.
+- **Testa:** logga in på mobilen, spela ett pass och logga sedan in på datorn. Är framstegen desamma? Prova också att ta bort kontot.
+
 ## 31 december 2026 – Prototypfabriken står som ansvarig
 
 - **Integritetssidan** säger nu att Prototypfabriken driver Klyftig och ansvarar för uppgifterna.
