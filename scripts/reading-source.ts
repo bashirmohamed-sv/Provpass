@@ -13,6 +13,11 @@ export interface PassageSource {
   questions: QRow[];
   /** Första pusseldag då texten får komma i dagens pussel (se Item.since). Krävs för nya texter. */
   since?: string;
+  /**
+   * Texter på provets nivå (reading-exam-*.ts): long = lång text med fyra frågor, short = kort text med en
+   * eller två frågor, cloze = lucktext med fem luckor. Saknas = en text för mobilen med tre frågor.
+   */
+  form?: 'long' | 'short' | 'cloze';
 }
 
 export const PASSAGES: PassageSource[] = [

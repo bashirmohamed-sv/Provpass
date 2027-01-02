@@ -3528,6 +3528,1446 @@
     "since": "2026-12-24"
   },
   {
+    "id": "mek-199",
+    "delprov": "MEK",
+    "prompt": "Uppgiften om att staden grundades redan på 1100-talet har upprepats i flera uppslagsverk men får betraktas som ___, eftersom varken skriftliga källor eller utgrävningar tyder på någon bebyggelse före 1300-talet.",
+    "options": [
+      "vedertagen",
+      "tvetydig",
+      "grundlös",
+      "överflödig"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"Eftersom varken … eller\" säger att alla belägg saknas. Då är uppgiften grundlös. Ordet \"men\" utesluter vedertagen, som betyder allmänt godtagen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-200",
+    "delprov": "MEK",
+    "prompt": "Muraren lagade valvet med samma sorts kalkbruk som medeltidens byggare hade använt, eftersom modern cement är så ___ att den hindrar fukten från att vandra ut ur väggen.",
+    "options": [
+      "porös",
+      "mjuk",
+      "tät",
+      "spröd"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Det som hindrar fukt från att komma ut är tätt. Ett poröst material släpper tvärtom igenom fukten.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-201",
+    "delprov": "MEK",
+    "prompt": "Många av de bestämmelser som en gång infördes som tillfälliga undantag har med tiden blivit ___: ingen minns längre varför de kom till, men ingen föreslår heller att de ska avskaffas.",
+    "options": [
+      "kringskurna",
+      "rättsvidriga",
+      "omstridda",
+      "permanenta"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Meningen bygger på en motsats: det som var tillfälligt har blivit permanent. Att ingen vill avskaffa dem talar emot omstridda.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-202",
+    "delprov": "MEK",
+    "prompt": "Trots att författaren själv hävdade att romanen var helt uppdiktad kunde samtidens läsare utan svårighet ___ de verkliga förebilderna bakom bokens personer.",
+    "options": [
+      "imitera",
+      "ifrågasätta",
+      "idealisera",
+      "identifiera"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "\"Trots att\" förbereder en motsats: boken sades vara uppdiktad, men läsarna kände igen verkliga personer, alltså identifierade dem.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-203",
+    "delprov": "MEK",
+    "prompt": "Domaren påpekade att den åtalades tystnad inte fick tolkas som ett ___, eftersom ingen är skyldig att bidra till utredningen om sin egen skuld.",
+    "options": [
+      "klartecken",
+      "erkännande",
+      "förbehåll",
+      "avståndstagande"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Det handlar om skuld. Risken är att tystnaden uppfattas som att personen erkänner.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-204",
+    "delprov": "MEK",
+    "prompt": "Bin som har hittat en riklig födokälla återvänder till kupan och utför en dans, vars riktning och längd ___ de andra arbetarna om var blommorna finns.",
+    "options": [
+      "tillfrågar",
+      "påminner",
+      "upplyser",
+      "övertygar"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "De andra bina vet inte var blommorna finns, så de blir upplysta. Man kan bara påminna om något som redan är känt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-205",
+    "delprov": "MEK",
+    "prompt": "Att tala om en revolution är att ___: tekniken har förfinats under mer än trettio år, och det som nu kallas ett genombrott är bara det senaste steget i en lång kedja.",
+    "options": [
+      "förtala",
+      "överdriva",
+      "föregripa",
+      "underdriva"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Kolonet ger förklaringen: utvecklingen har gått i små steg. Då är ordet revolution en överdrift.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-206",
+    "delprov": "MEK",
+    "prompt": "När en utomstående revisor väl hade granskat räkenskaperna visade det sig att misstankarna var ___, och den avstängde tjänstemannen fick omgående återvända till sitt arbete.",
+    "options": [
+      "gripna ur luften",
+      "toppen av ett isberg",
+      "huvudet på spiken",
+      "värda att ta på allvar"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Att tjänstemannen får komma tillbaka visar att misstankarna var ogrundade. Det uttrycket \"gripen ur luften\" betyder just det. Isberget antyder tvärtom att det finns mer att upptäcka.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-207",
+    "delprov": "MEK",
+    "prompt": "Statsministern avböjde att kommentera förslaget med motiveringen att hon inte ville ___ den utredning som ska vara klar först i höst.",
+    "options": [
+      "förorda",
+      "föregripa",
+      "förvanska",
+      "förhala"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Föregripa betyder att säga eller göra något innan tiden är inne. Ledtråden är \"först i höst\". Förhala betyder dra ut på tiden, och det gör inte en kommentar.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-208",
+    "delprov": "MEK",
+    "prompt": "Kompositörens sena stråkkvartetter möttes länge av ___ och spelades sällan, men i dag räknas de till genrens självklara mästerverk.",
+    "options": [
+      "vördnad",
+      "hänförelse",
+      "tillförsikt",
+      "oförståelse"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Men i dag\" kräver en motsats till mästerverk, och att de sällan spelades pekar åt samma håll. De tre andra orden är positiva.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-209",
+    "delprov": "MEK",
+    "prompt": "Avtalet är formulerat så ___ att båda parter med visst fog kan hävda att de har rätt.",
+    "options": [
+      "utförligt",
+      "tvetydigt",
+      "entydigt",
+      "ensidigt"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Kan båda ha rätt går texten att tolka på två sätt. Den är tvetydig. Entydigt är raka motsatsen: en enda tolkning.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-210",
+    "delprov": "MEK",
+    "prompt": "Kungamakten var i praktiken begränsad: inget beslut av vikt fick fattas utan rådets ___.",
+    "options": [
+      "avsägelse",
+      "samtycke",
+      "misstroende",
+      "företräde"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Makten är begränsad om någon annan måste säga ja. Samtycke betyder medgivande.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-211",
+    "delprov": "MEK",
+    "prompt": "Vargens återkomst har väckt starka känslor, och debatten förs ofta i ett tonläge som gör det svårt för mer ___ röster att göra sig hörda.",
+    "options": [
+      "sansade",
+      "oförsonliga",
+      "hätska",
+      "högljudda"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "I en hätsk debatt är det de lugna som inte hörs. Sansad betyder lugn och förnuftig.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-212",
+    "delprov": "MEK",
+    "prompt": "Läkaren betonade att provsvaret i sig inte bevisade någonting, men att det i kombination med patientens symtom var ett starkt ___ på en bristsjukdom.",
+    "options": [
+      "axiom",
+      "indicium",
+      "interdikt",
+      "incitament"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Ett indicium är ett tecken som pekar mot något utan att vara ett bevis. Incitament betyder drivkraft, interdikt förbud och axiom grundsats.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-213",
+    "delprov": "MEK",
+    "prompt": "Den unga målaren var så ___ av sin lärares stil att kritikerna hade svårt att skilja deras dukar åt.",
+    "options": [
+      "präglad",
+      "oberörd",
+      "avskräckt",
+      "besviken"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Liknar dukarna varandra har läraren satt spår i eleven. Präglad betyder starkt påverkad.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-214",
+    "delprov": "MEK",
+    "prompt": "Skogsbolaget lovade att spara de äldsta tallarna, ett löfte som skulle visa sig vara ___ när virkespriserna steg några år senare.",
+    "options": [
+      "allmänt känt",
+      "svårt att tyda",
+      "föga värt",
+      "väl avvägt"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "\"Skulle visa sig\" varnar för en vändning. När priset steg lockade pengarna mer än löftet, som alltså inte var mycket värt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-215",
+    "delprov": "MEK",
+    "prompt": "Översättaren har valt att låta dialekten i originalet ___ av ett neutralt talspråk, vilket gör boken lättare att läsa men också berövar den en del av dess särart.",
+    "options": [
+      "åtföljas",
+      "förstärkas",
+      "kompletteras",
+      "ersättas"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Boken förlorar en del av sin särart. Det gör den bara om dialekten försvinner, alltså ersätts.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-216",
+    "delprov": "MEK",
+    "prompt": "Metallen har låg densitet och rostar inte; ___ är den dyr att framställa, och därför används den främst där vikten är avgörande.",
+    "options": [
+      "däremot",
+      "dessutom",
+      "följaktligen",
+      "i synnerhet"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Två fördelar följs av en nackdel. Då behövs ett ord för motsats. Dessutom skulle lägga till ännu en fördel.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-217",
+    "delprov": "MEK",
+    "prompt": "Undersökningen omfattade endast män i åldern 20 till 30 år, och resultaten kan ___ inte utan vidare överföras på befolkningen i stort.",
+    "options": [
+      "likväl",
+      "tvärtom",
+      "visserligen",
+      "följaktligen"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Andra ledet är en följd av det första: smalt urval, alltså begränsade slutsatser. Likväl betyder ändå och kräver en motsättning.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-218",
+    "delprov": "MEK",
+    "prompt": "Flera av de arter som i dag betraktas som typiskt svenska är i själva verket ___: kaninen, fasanen och dovhjorten har alla förts hit av människan.",
+    "options": [
+      "utrotningshotade",
+      "fridlysta",
+      "ursprungliga",
+      "inplanterade"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Efter kolonet står förklaringen: människan har fört hit dem. Djur som har flyttats till ett nytt område kallas inplanterade.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-219",
+    "delprov": "MEK",
+    "prompt": "Påståendet att alla svanar är vita kan inte bevisas genom att man räknar vita svanar, men det kan ___ av en enda svart.",
+    "options": [
+      "styrkas",
+      "förutsägas",
+      "vederläggas",
+      "förklaras"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "En enda svart svan visar att påståendet är falskt. Vederlägga betyder motbevisa. Styrka betyder bevisa, alltså tvärtom.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-220",
+    "delprov": "MEK",
+    "prompt": "Lagens regler om uppsägningstid är på den här punkten ___, det vill säga de får inte avtalas bort ens om båda parter är överens.",
+    "options": [
+      "vägledande",
+      "dispositiva",
+      "tvingande",
+      "föråldrade"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "\"Det vill säga\" inleder en definition. Regler som inte kan avtalas bort är tvingande. Dispositiva regler är motsatsen: de gäller bara om parterna inte har bestämt något annat.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-221",
+    "delprov": "MEK",
+    "prompt": "Hennes memoarer är befriande ___: hon skonar varken sina vänner eller sig själv.",
+    "options": [
+      "överslätande",
+      "uppriktiga",
+      "älskvärda",
+      "diskreta"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Den som inte skonar någon säger allt som det är. En diskret eller överslätande författare hade tvärtom hållit tillbaka.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-222",
+    "delprov": "MEK",
+    "prompt": "Den gamla vägen över fjället är under större delen av året ___, och byborna får då ta omvägen via kusten.",
+    "options": [
+      "obebodd",
+      "oumbärlig",
+      "outforskad",
+      "ofarbar"
+    ],
+    "answer": 3,
+    "difficulty": 1,
+    "explanation": "En väg som man inte kan ta sig fram på är ofarbar. Därför behövs omvägen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-223",
+    "delprov": "MEK",
+    "prompt": "Efter flera år av växande underskott insåg styrelsen att besparingar inte längre räckte och att verksamheten måste läggas om i ___.",
+    "options": [
+      "sinom tid",
+      "efterhand",
+      "grunden",
+      "förbigående"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Små besparingar räcker inte, så förändringen måste vara genomgripande. Det heter att lägga om något i grunden.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-224",
+    "delprov": "MEK",
+    "prompt": "Språkforskaren menar att rädslan för engelska lånord är överdriven, eftersom svenskan i alla tider har ___ ord från andra språk och gjort dem till sina egna.",
+    "options": [
+      "utmönstrat",
+      "förväxlat",
+      "uteslutit",
+      "införlivat"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Ord som görs till språkets egna tas in i det. Införliva betyder göra till en del av. Utmönstra betyder sortera bort.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-225",
+    "delprov": "MEK",
+    "prompt": "Revisorn fann inga direkta felaktigheter men ___ att underlagen på flera punkter var bristfälliga.",
+    "options": [
+      "anmärkte",
+      "bestred",
+      "utlovade",
+      "förnekade"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "\"Inga felaktigheter men\" gör att det ändå kommer kritik. Anmärka betyder påpeka ett fel. Bestrida och förneka betyder säga emot.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-226",
+    "delprov": "MEK",
+    "prompt": "Att kalla målningen ett självporträtt är inte helt ___, eftersom konstnären har gett figuren drag som varken hon själv eller någon i hennes omgivning hade.",
+    "options": [
+      "rättvisande",
+      "missvisande",
+      "ovidkommande",
+      "enastående"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Se upp med \"inte helt\". Benämningen stämmer dåligt, alltså är den inte rättvisande. Med missvisande blir meningen den motsatta.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-227",
+    "delprov": "MEK",
+    "prompt": "Bäverns dammar brukar ses som ett hinder för fisken, men ny forskning visar att de snarare är till ___ för många arter, eftersom de skapar lugna vatten där yngel kan växa upp.",
+    "options": [
+      "gagn",
+      "men",
+      "åtlöje",
+      "förfång"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Dammarna hjälper fisken, och gagn betyder nytta. Till men och till förfång är ålderdomliga uttryck för till skada.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-228",
+    "delprov": "MEK",
+    "prompt": "Kommunen kan inte både sänka avgiften och förlänga öppettiderna; förslaget är, med andra ord, ___.",
+    "options": [
+      "omotiverat",
+      "ofinansierat",
+      "oprövat",
+      "opolitiskt"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Lägre avgift ger mindre pengar och längre öppettider kostar mer. \"Med andra ord\" sammanfattar det: pengarna saknas.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-229",
+    "delprov": "MEK",
+    "prompt": "Det första vaccinet utvecklades utan att någon visste vad ett virus var; kunskapen om hur det ___ kom alltså långt efter beviset för att det ___.",
+    "options": [
+      "hjälpte – spreds",
+      "fungerade – hjälpte",
+      "framställdes – uteblev",
+      "spreds – skadade"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Meningen skiljer på två saker: att vaccinet hade effekt och varför det hade effekt. Det senare förstod man först när man visste vad virus är.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-230",
+    "delprov": "MEK",
+    "prompt": "Filosofen var mer intresserad av att ställa frågor än av att ___ dem, och hans böcker slutar ofta i en ___ som många läsare fann frustrerande.",
+    "options": [
+      "bemöta – visshet",
+      "besvara – öppenhet",
+      "undvika – slutsats",
+      "formulera – sammanfattning"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Den som ställer frågor utan att svara lämnar slutet öppet. Visshet och slutsats hade gett läsarna det de saknade.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-231",
+    "delprov": "MEK",
+    "prompt": "Under 1700-talet blev vetenskapen ett sällskapsnöje: i de förnäma salongerna ___ elektriska experiment inför en publik som var mer road än ___.",
+    "options": [
+      "förbjöds – uttråkad",
+      "ifrågasattes – underhållen",
+      "efterlystes – förtjust",
+      "förevisades – insatt"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Ett nöje inför publik är något som visas upp. \"Mer road än\" kräver en motsats: de skrattade mer än de förstod.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-232",
+    "delprov": "MEK",
+    "prompt": "Riksdagens beslut innebar inte att myndigheten ___, utan bara att dess uppgifter ___ på ett annat sätt än tidigare.",
+    "options": [
+      "avskaffades – fördelades",
+      "utvidgades – utökades",
+      "granskades – försummades",
+      "inrättades – upphörde"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "\"Inte … utan bara\" går från något stort till något mindre. Myndigheten finns kvar, men arbetet delas upp annorlunda.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-233",
+    "delprov": "MEK",
+    "prompt": "Kritikern ger romanen ett ___ omdöme: språket är lysande, men intrigen är så ___ att läsaren kan gissa slutet efter halva boken.",
+    "options": [
+      "svalt – oväntad",
+      "översvallande – genomskinlig",
+      "blandat – förutsägbar",
+      "entydigt – invecklad"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Både beröm och kritik ger ett blandat omdöme. Genomskinlig passar i den andra luckan, men översvallande stämmer inte med invändningen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-234",
+    "delprov": "MEK",
+    "prompt": "Att priset på en vara stiger leder normalt till att efterfrågan ___, men för vissa statusvaror kan sambandet vara det ___.",
+    "options": [
+      "minskar – omvända",
+      "avtar – gängse",
+      "ökar – vanliga",
+      "stagnerar – självklara"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "\"Men\" visar att statusvarorna bryter mot regeln. Avtar passar i första luckan, men gängse betyder vanlig och tar bort motsatsen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-235",
+    "delprov": "MEK",
+    "prompt": "Renässansens läkare ___ sig alltjämt på antikens auktoriteter, även när deras egna iakttagelser vid dissektionerna ___ det som stod i böckerna.",
+    "options": [
+      "vilade – upprepade",
+      "förlitade – bekräftade",
+      "grundade – illustrerade",
+      "stödde – motsade"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "\"Även när\" kräver något oväntat: de trodde på böckerna fast de själva såg något annat. Förlitade passar, men bekräftade är inte oväntat.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-236",
+    "delprov": "MEK",
+    "prompt": "Kustbefolkningen hade länge levt på sillen, men när stimmen plötsligt ___ i början av 1800-talet stod många familjer utan ___.",
+    "options": [
+      "upptäcktes – båtar",
+      "uteblev – försörjning",
+      "återkom – inkomst",
+      "ökade – föda"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Man levde på sillen. Försvinner den försvinner inkomsten. De andra alternativen börjar med något som borde ha varit bra för familjerna.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-237",
+    "delprov": "MEK",
+    "prompt": "Försvararen hävdade att polisens protokoll var ___ och att det därför inte kunde läggas till ___ för en fällande dom.",
+    "options": [
+      "detaljerat – hinder",
+      "ofullständigt – grund",
+      "bristfälligt – handlingarna",
+      "undertecknat – last"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Att lägga något till grund för en dom betyder att bygga domen på det. \"Lägga till handlingarna\" är ett annat uttryck och betyder att avsluta ett ärende.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-238",
+    "delprov": "MEK",
+    "prompt": "Ju mer ___ ett yrke blir, desto svårare blir det för utomstående att avgöra om den som utövar det är ___ eller bara säker på sin sak.",
+    "options": [
+      "välbetalt – avlönad",
+      "eftertraktat – ödmjuk",
+      "specialiserat – kunnig",
+      "utbrett – självsäker"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "\"Eller bara säker på sin sak\" söker en motsats: någon som verkligen kan. Och det som är svårt att bedöma utifrån är ett smalt fackområde.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-239",
+    "delprov": "MEK",
+    "prompt": "Arkeologerna tolkade länge gravens svärd som ett tecken på att den döde varit en manlig krigare, men en DNA-analys visade att kvarlevorna ___ en kvinna, vilket tvingade forskarna att ___ sina antaganden.",
+    "options": [
+      "tillhörde – ompröva",
+      "skildrade – försvara",
+      "saknade – stadfästa",
+      "liknade – offentliggöra"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Resultatet gick emot tolkningen, så den måste tänkas om. Ompröva betyder pröva på nytt. Stadfästa betyder bekräfta.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-240",
+    "delprov": "MEK",
+    "prompt": "Poetens tidiga dikter är ___ och svåra att tränga in i, medan de senare ___ sig av ett språk som vem som helst kan ta till sig.",
+    "options": [
+      "snåriga – undandrar",
+      "slutna – avhåller",
+      "lättfattliga – begagnar",
+      "dunkla – betjänar"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Betjäna sig av betyder använda. Det gör begagna sig av också, men lättfattliga dikter är inte svåra att tränga in i. Avhålla sig och undandra sig betyder låta bli.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-241",
+    "delprov": "MEK",
+    "prompt": "Nämnden fann att skylten visserligen var ___ utan tillstånd men att den inte ___ någon skada, och nöjde sig därför med en erinran.",
+    "options": [
+      "beviljad – åtgärdade",
+      "uppsatt – vållade",
+      "godkänd – medförde",
+      "efterfrågad – orsakade"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "\"Visserligen … men\" ställer ett fel mot en ursäkt: skylten var olaglig men ofarlig. Något som är beviljat eller godkänt har ju tillstånd.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-242",
+    "delprov": "MEK",
+    "prompt": "Fåglarnas flyttning styrs inte av en enda faktor utan av ett ___ mellan dagslängd, väder och arv, något som gör det svårt att ___ hur arterna kommer att reagera på ett varmare klimat.",
+    "options": [
+      "avbrott – glömma",
+      "val – förhindra",
+      "avstånd – beräkna",
+      "samspel – förutse"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "\"Inte av en enda faktor utan\" visar att flera saker verkar tillsammans. Beräkna hade passat i andra luckan, men avstånd passar inte i den första.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-243",
+    "delprov": "MEK",
+    "prompt": "Bolaget uppgav att uppsägningarna var ___, men facket menade att de i själva verket var ett sätt att göra sig av med ___ medarbetare.",
+    "options": [
+      "oundvikliga – obekväma",
+      "orättvisa – lojala",
+      "förhastade – nyanställda",
+      "frivilliga – avlidna"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "\"I själva verket\" ställer bolagets förklaring mot den verkliga orsaken. Bolaget säger att det måste, facket att det ville.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-244",
+    "delprov": "MEK",
+    "prompt": "Den som bara läser rubriken får lätt intrycket att forskarna är ___, men längre ned i artikeln framgår det att flera av dem har ___ mot slutsatserna.",
+    "options": [
+      "oense – protesterat",
+      "kritiska – vänt sig",
+      "eniga – reserverat sig",
+      "tveksamma – invänt"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Rubriken och artikeln säger olika saker. Har flera invändningar måste rubriken ge intryck av enighet.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-245",
+    "delprov": "MEK",
+    "prompt": "Skillnaden mellan de två sorterna är så ___ att den bara kan ___ i mikroskop.",
+    "options": [
+      "subtil – påvisas",
+      "grundläggande – förringas",
+      "betydande – uppmätas",
+      "iögonfallande – urskiljas"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Syns skillnaden bara i mikroskop är den mycket liten. Subtil betyder hårfin. Iögonfallande betyder att något syns direkt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-246",
+    "delprov": "MEK",
+    "prompt": "Historikern varnar för att ___ dagens värderingar på det förflutna, eftersom människor då handlade utifrån helt andra ___.",
+    "options": [
+      "tillämpa – förutsättningar",
+      "projicera – efterdyningar",
+      "skylla – ursäkter",
+      "grunda – samtider"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Projicera passar i första luckan, men efterdyningar är det som kommer efteråt, och ingen handlar utifrån det. Bara första alternativet passar på båda ställena.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-247",
+    "delprov": "MEK",
+    "prompt": "Trots att hon hade ___ mandat att fatta beslutet på egen hand valde hon att ___ frågan till stämman.",
+    "options": [
+      "fullständigt – undanhålla",
+      "uttryckligt – hänskjuta",
+      "inget – överlämna",
+      "begränsat – uppskjuta"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Hänskjuta betyder lämna över till någon annan att avgöra. Det är oväntat bara om hon fick bestämma själv. Därför faller inget och begränsat efter \"trots att\".",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-248",
+    "delprov": "MEK",
+    "prompt": "Fyren ___ ursprungligen av en vaktare som bodde på klippan året om, men sedan 1970-talet är den helt ___ och tänds och släcks av en ljussensor.",
+    "options": [
+      "sköttes – automatiserad",
+      "ritades – föråldrad",
+      "avvecklades – obemannad",
+      "bevakades – nedsläckt"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Sensorn gör det vaktaren gjorde förr. Obemannad passar på slutet, men en fyr som avvecklades från början kan inte ha haft en vaktare.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-249",
+    "delprov": "MEK",
+    "prompt": "Politikerns tal var fyllt av löften, men den som lyssnade ___ märkte att inget av dem var ___.",
+    "options": [
+      "kritiskt – uttalat",
+      "andäktigt – tomt",
+      "uppmärksamt – förpliktande",
+      "förstrött – lockande"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Bara den som lyssnar noga märker att löftena inte binder talaren. Förstrött betyder ouppmärksamt.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-250",
+    "delprov": "MEK",
+    "prompt": "När tjälen släpper blir leran åter ___ och kan då lätt ___ längs sluttningen, särskilt efter en vinter med mycket nederbörd.",
+    "options": [
+      "bördig – stelna",
+      "vattenmättad – glida",
+      "stelfrusen – rinna",
+      "genomtorr – kana"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Nederbörden är ledtråden: marken är full av vatten och förlorar sitt fäste. När tjälen släpper är leran inte längre frusen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-251",
+    "delprov": "MEK",
+    "prompt": "Museet har beslutat att ___ föremålen till ursprungslandet, ett beslut som har försvarats av forskare men ___ av dem som befarar att samlingarna ska utarmas.",
+    "options": [
+      "avyttra – välkomnats",
+      "återbörda – hyllats",
+      "återlämna – kritiserats",
+      "låna ut – lovordats"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"Försvarats … men\" kräver en motsats. Återbörda betyder lämna tillbaka och passar, men den som är orolig hyllar inte beslutet.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-252",
+    "delprov": "MEK",
+    "prompt": "Skådespelaren gestaltade rollen med så små ___ att publiken först i sista akten förstod hur ___ figuren egentligen var.",
+    "options": [
+      "anspråk – folkvald",
+      "bokstäver – talför",
+      "medel – olycklig",
+      "kostnader – billig"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Att göra något med små medel betyder att göra det återhållsamt. Därför dröjer det innan publiken ser vad figuren känner.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-253",
+    "delprov": "MEK",
+    "prompt": "Den som lånar ut pengar till låg ränta gör det ofta för att risken är ___; hög avkastning är däremot sällan ___ med trygghet.",
+    "options": [
+      "begränsad – oförenlig",
+      "överhängande – jämförbar",
+      "avsevärd – förknippad",
+      "obetydlig – förenlig"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Låg ränta hör ihop med låg risk och hög avkastning med hög risk. Se upp med \"sällan\": sällan oförenlig skulle betyda att de oftast går ihop.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-254",
+    "delprov": "MEK",
+    "prompt": "Manuskriptet troddes länge ha ___ i branden, men år 1923 påträffades en avskrift, om än ___, i ett klosterbibliotek.",
+    "options": [
+      "gått förlorat – ofullständig",
+      "översatts – komplett",
+      "brunnit upp – fullständig",
+      "bärgats – skadad"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "\"Om än\" betyder \"även om den var\" och inleder en brist. Brunnit upp passar i första luckan, men fullständig är ingen brist.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-255",
+    "delprov": "MEK",
+    "prompt": "Statistiken säger ingenting om orsakerna; att två kurvor ___ varandra är inget bevis för att det ena ___ det andra.",
+    "options": [
+      "följer – framkallar",
+      "motsäger – förtiger",
+      "överlappar – påminner om",
+      "korsar – utesluter"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Det är skillnad på samband och orsak. Framkalla betyder orsaka, och det är det som kurvorna inte kan visa.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-256",
+    "delprov": "MEK",
+    "prompt": "Rådgivaren var känd för sin ___: hon sade aldrig mer än nödvändigt och lät aldrig någon ___ vad de andra klienterna hade berättat.",
+    "options": [
+      "diskretion – ana",
+      "försynthet – undgå",
+      "talförhet – veta",
+      "nyfikenhet – höra"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Diskretion är förmågan att hålla tyst om det känsliga. Försynthet ligger nära, men \"aldrig låta någon undgå\" betyder att alla fick veta.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-257",
+    "delprov": "MEK",
+    "prompt": "Under medeltiden var kryddor så ___ att de ibland användes som betalningsmedel, men när sjövägen till Indien öppnades ___ tillgången, och priserna ___ kraftigt.",
+    "options": [
+      "värdefulla – ökade – sjönk",
+      "eftertraktade – minskade – föll",
+      "sällsynta – förbättrades – fördubblades",
+      "vanliga – stabiliserades – steg"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Följ kedjan: en ny väg ger mer kryddor, och mer kryddor ger lägre priser. Bara ett alternativ håller ihop hela vägen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-258",
+    "delprov": "MEK",
+    "prompt": "Språkets ordförråd förändras ___: nya ord ___ när de behövs, medan andra faller i ___ när det de betecknar försvinner.",
+    "options": [
+      "oupphörligen – tillkommer – glömska",
+      "ständigt – utgår – smaken",
+      "motvilligt – avskaffas – beröm",
+      "sällan – uppstår – bruk"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "\"Medan andra\" ställer det som kommer till mot det som försvinner. Oupphörligen betyder hela tiden. Ord som inte används faller i glömska.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-259",
+    "delprov": "MEK",
+    "prompt": "Statyn ___ en romersk fältherre, men ansiktet är så ___ av väder och vind att forskarna är ___ om vem det är.",
+    "options": [
+      "hyllar – putsat – nyfikna",
+      "föreställer – nött – oense",
+      "avbildar – härdat – överens",
+      "liknar – skyddat – eniga"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Ansiktet går inte att känna igen, eftersom det är slitet. Då är forskarna inte överens.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-260",
+    "delprov": "MEK",
+    "prompt": "Försöket ___ av att deltagarna kände till syftet, vilket gjorde resultaten ___, och forskarna valde därför att ___ det med en ny grupp.",
+    "options": [
+      "stördes – opålitliga – upprepa",
+      "präglades – användbara – jämföra",
+      "underlättades – entydiga – avbryta",
+      "försvårades – övertygande – göra om"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Börja med sista luckan: man gör om ett försök när resultaten inte går att lita på. Försvårades och göra om passar, men inte övertygande.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-261",
+    "delprov": "MEK",
+    "prompt": "Den engelska parken skulle ge intryck av att vara ___, men den skenbara ___ var i själva verket resultatet av noggrann ___.",
+    "options": [
+      "ändlös – trängseln – uppmätning",
+      "bortglömd – prakten – vanskötsel",
+      "orörd – vildheten – planering",
+      "välskött – ordningen – gallring"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "\"Skenbara\" och \"i själva verket\" avslöjar en motsats: det såg vilt ut men var planerat. Ordning genom gallring är ingen motsats.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-262",
+    "delprov": "MEK",
+    "prompt": "Kommissionen ___ i sin rapport att ingen enskild person bar skulden, utan att olyckan var en ___ av flera samverkande ___.",
+    "options": [
+      "befarade – upprinnelse – vittnen",
+      "förnekade – orsak – verkningar",
+      "konstaterade – följd – brister",
+      "utlovade – uppföljning – framsteg"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "En olycka är en följd av något, och det som samverkar till den är brister. Orsak av verkningar vänder på ordningen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-263",
+    "delprov": "MEK",
+    "prompt": "Medan vissa ser den nya tekniken som ett ___ mot yrkets själva kärna, menar andra att den tvärtom ___ utövarna från ___ rutinarbete.",
+    "options": [
+      "bidrag – avlastar – onödigt",
+      "skydd – avskräcker – meningsfullt",
+      "angrepp – berövar – enformigt",
+      "hot – befriar – tidsödande"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Tvärtom\" ställer en negativ syn mot en positiv. Angrepp passar först, men det heter att beröva någon något, inte från något.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-264",
+    "delprov": "MEK",
+    "prompt": "Medeltidens världskartor var sällan tänkta som ___ för resenärer; de ville snarare ___ hur skapelsen var ordnad och ___ därför ofta Jerusalem i mitten.",
+    "options": [
+      "underlag – bestrida – uteslöt",
+      "hinder – fördölja – ritade",
+      "hjälpmedel – åskådliggöra – placerade",
+      "souvenirer – avskaffa – sänkte"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "\"Snarare\" betyder att kartorna hade ett annat syfte: att visa en ordning. Åskådliggöra betyder göra tydligt så att man ser det.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-265",
+    "delprov": "MEK",
+    "prompt": "Tingsrätten ansåg att uppsåt inte var ___ och dömde därför mannen för det ___ brottet vållande till annans död, medan åtalet för dråp ___.",
+    "options": [
+      "bevisat – likartade – verkställdes",
+      "styrkt – lindrigare – ogillades",
+      "uteslutet – grövre – bifölls",
+      "nödvändigt – allvarligare – väcktes"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Utan bevisat uppsåt blir det ett mildare brott, och åtalet för det grövre faller. Ogilla ett åtal betyder att domstolen inte går med på det. Bifalla är motsatsen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-266",
+    "delprov": "MEK",
+    "prompt": "Hennes forskning har fått ett blandat ___: inom ämnet betraktas den som ___, medan grannvetenskaperna knappt har tagit ___ om den.",
+    "options": [
+      "mottagande – banbrytande – notis",
+      "gensvar – obetydlig – intryck",
+      "rykte – föråldrad – ställning",
+      "innehåll – ointressant – beslut"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Ta notis om betyder lägga märke till. Blandat kräver att det ena omdömet är gott och det andra svalt. Ta intryck heter det av något, inte om.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-267",
+    "delprov": "MEK",
+    "prompt": "Trots ___ försök att få bukt med skadedjuren fortsatte skördarna att ___, tills man slutligen insåg att det var odlingsmetoden själv som ___ problemet.",
+    "options": [
+      "halvhjärtade – växa – löste",
+      "enstaka – mogna – dolde",
+      "lyckosamma – öka – skapade",
+      "upprepade – krympa – förvärrade"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Skadedjur gör skördarna mindre, så andra luckan måste handla om att de minskar. Bara krympa gör det. \"Trots\" passar med att man försökte många gånger.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-268",
+    "delprov": "MEK",
+    "prompt": "I sin tidiga produktion ___ hon sig strikt till traditionens regler, men efter åren i Paris fick hon ett allt friare ___ till både form och färg, något som hemmapubliken hade svårt att ___.",
+    "options": [
+      "bekände – bidrag – förneka",
+      "höll – förhållande – acceptera",
+      "vände – tillträde – undvika",
+      "anpassade – motstånd – förkasta"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Från strikt till fritt: \"men\" markerar brottet. Den konservativa hemmapubliken hade svårt att godta det nya.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-269",
+    "delprov": "MEK",
+    "prompt": "Reformen ___ som en förenkling, men i praktiken ___ den antalet blanketter, och handläggningstiderna blev ___.",
+    "options": [
+      "kritiserades – ökade – oförändrade",
+      "avfärdades – halverade – kortare",
+      "beskrevs – begränsade – rimliga",
+      "lanserades – mångdubblade – längre"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Men i praktiken\" visar att löftet inte höll. Fler blanketter ger längre tider.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-270",
+    "delprov": "MEK",
+    "prompt": "Kometen är inte ___ för blotta ögat, men med en ___ kikare kan den anas som en svag fläck strax ovanför horisonten, förutsatt att himlen är ___.",
+    "options": [
+      "synlig – enkel – molnfri",
+      "urskiljbar – trasig – mörk",
+      "farlig – kraftig – stjärnklar",
+      "skymd – vanlig – dimmig"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "För blotta ögat betyder utan hjälpmedel. En enkel kikare räcker, om inga moln är i vägen.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-271",
+    "delprov": "MEK",
+    "prompt": "Ordet \"robot\" ___ från en tjeckisk pjäs från 1920, där de konstgjorda arbetarna till en början ___ sina herrar men till slut gör ___.",
+    "options": [
+      "kommer – lyder – affärer",
+      "härstammar – tjänar – uppror",
+      "avviker – övervakar – intryck",
+      "skiljer sig – hatar – nytta"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Men till slut\" vänder lydnad till motstånd. Pjäsen heter R.U.R. och skrevs av Karel Čapek. Robota är tjeckiska för tvångsarbete.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-272",
+    "delprov": "MEK",
+    "prompt": "Det är en vanlig ___ att alla hajar ständigt måste simma för att inte ___; i själva verket kan flera arter ligga ___ på botten i timmar.",
+    "options": [
+      "missuppfattning – kvävas – stilla",
+      "kunskap – sjunka – gömda",
+      "iakttagelse – drunkna – döda",
+      "erfarenhet – svälta – vakna"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "\"I själva verket\" rättar till något som inte stämmer. Det som rättas är en missuppfattning.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-273",
+    "delprov": "MEK",
+    "prompt": "Bolagets ledning ___ länge att det fanns några problem, men när siffrorna till sist ___ till pressen återstod inget annat än att ___ dem.",
+    "options": [
+      "medgav – spreds – upprepa",
+      "hävdade – lämnades – förneka",
+      "befarade – såldes – överdriva",
+      "förnekade – läckte – erkänna"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Men … återstod inget annat\" betyder att ledningen tvingades byta hållning, från att neka till att erkänna.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-274",
+    "delprov": "MEK",
+    "prompt": "Den svenska allemansrätten är inte närmare ___ i någon enskild lag utan vilar i hög grad på ___, och dess gränser får därför ofta ___ från fall till fall.",
+    "options": [
+      "förbjuden – tystnad – överskridas",
+      "upphävd – okunskap – dölja",
+      "reglerad – sedvana – bedömas",
+      "nämnd – tvång – försvaras"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Sedvana är det man sedan länge brukar göra. Saknas tydliga lagregler måste varje fall bedömas för sig, och det är vad \"från fall till fall\" betyder.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-275",
+    "delprov": "MEK",
+    "prompt": "Resenärernas berättelser om landet var ofta ___ av hörsägen, och först när de kunde ___ mot varandra gick det att skilja iakttagelser från ren ___.",
+    "options": [
+      "befriade – vägas – sanning",
+      "färgade – ställas – fantasi",
+      "fulla – vändas – statistik",
+      "präglade – försonas – erfarenhet"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Hörsägen är det man har hört andra säga. Att ställa berättelser mot varandra betyder jämföra dem, och då avslöjas det som är påhittat.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-276",
+    "delprov": "MEK",
+    "prompt": "Att hjärnan är ___ innebär att förlorade funktioner ibland kan ___ genom att andra områden successivt ___ deras uppgifter.",
+    "options": [
+      "formbar – återvinnas – övertar",
+      "sårbar – försvagas – försummar",
+      "avancerad – förklaras – kartlägger",
+      "symmetrisk – förebyggas – avvisar"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Det förlorade kommer tillbaka när andra delar tar över. Den förmågan kallas också plasticitet, som just betyder formbarhet.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-277",
+    "delprov": "MEK",
+    "prompt": "Regissören har ___ pjäsen till nutid, vilket ger vissa repliker ny ___ men samtidigt gör intrigen mindre ___, eftersom ingen i dag skulle behöva vänta en vecka på ett brev.",
+    "options": [
+      "återfört – glans – orimlig",
+      "förlagt – udd – trovärdig",
+      "knutit – smak – onödig",
+      "begränsat – längd – invecklad"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Brevet förklarar invändningen: handlingen blir svår att tro på i dag. Förlägga en handling till en tid betyder låta den utspela sig då. Udd betyder skärpa.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
+    "id": "mek-278",
+    "delprov": "MEK",
+    "prompt": "Grottmålningarnas ___ är fortfarande okänt: de kan ha haft en religiös funktion, men det går inte heller att ___ att de helt enkelt var ett ___.",
+    "options": [
+      "ursprung – dementera – föremål",
+      "motiv – bevisa – misstag",
+      "syfte – utesluta – tidsfördriv",
+      "budskap – påstå – altare"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Efter kolonet räknas möjliga syften upp. \"Det går inte att utesluta\" betyder att det är möjligt. Motiv kan visserligen betyda syfte, men bevisa att de var ett misstag ger ingen rimlig motsats till religion.",
+    "tags": [
+      "mek"
+    ],
+    "since": "2027-01-03"
+  },
+  {
     "id": "las-001",
     "delprov": "LÄS",
     "prompt": "Vad är textens huvudsakliga budskap?",
@@ -7594,6 +9034,2194 @@
     ],
     "passageId": "las-ankring",
     "since": "2026-12-26"
+  },
+  {
+    "id": "las-109",
+    "delprov": "LÄS",
+    "prompt": "Varför var det enligt texten klokt att låta järnvägstiden följa klockan i Göteborg?",
+    "options": [
+      "Klockorna i Göteborg skiljde sig minst från soltiden i resten av landet.",
+      "Göteborg var den station där de flesta resorna började och slutade.",
+      "Resenärer som gick efter sin lokala tid riskerade inte att missa tåget.",
+      "Stockholmarna hade annars kunnat hävda att deras tid hade fått företräde."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: Göteborg låg längst i väster, så de lokala klockorna gick före järnvägstiden. Då kommer man för tidigt men aldrig för sent. Att ingen stad skulle få företräde gäller den gemensamma tiden 1879, inte järnvägstiden.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-tiden",
+    "long": true,
+    "pace": 264,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-110",
+    "delprov": "LÄS",
+    "prompt": "Vad menar författaren med att tiden blev \"ett avtal\"?",
+    "options": [
+      "Att klockslaget byggde på en överenskommelse och inte på solens läge.",
+      "Att arbetarna fick rätt att förhandla om sina arbetstider.",
+      "Att järnvägsbolagen och staten delade på ansvaret för klockorna.",
+      "Att städerna skrev under ett kontrakt om vilken tid som skulle gälla."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Sjätte stycket: klockan tolv var det ögonblick då \"alla hade kommit överens om att den var tolv\". Ordet avtal är alltså en bild och handlar inte om ett skrivet kontrakt.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-tiden",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-111",
+    "delprov": "LÄS",
+    "prompt": "Hur förhåller sig författaren till tanken att den nya tiden skilde människan från naturen?",
+    "options": [
+      "Den är riktig, och därför borde soltiden ha fått vara kvar.",
+      "Den stämmer för arbetarna men inte för kyrkan och godsägarna.",
+      "Den förenklar saken, eftersom också den gamla tiden styrdes av människor.",
+      "Den är felaktig, eftersom tidens rytm alltid har bestämts av maskiner."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Sjunde stycket: \"Jag tror att det är att göra saken för enkel.\" Skälet är att soltiden krävde kyrkklockor och att kyrkan och godset bestämde över dem. Att maskiner alltid har styrt säger texten inte.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-tiden",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-112",
+    "delprov": "LÄS",
+    "prompt": "Vad vill författaren visa med exemplet om sommartid?",
+    "options": [
+      "Att vi har glömt att tidsordningen är ett beslut som kan ändras.",
+      "Att reformen 1879 mötte lika starkt motstånd som dagens förslag.",
+      "Att dagens politiker saknar den kompromissvilja som fanns förr.",
+      "Att en flytt av klockan skadar människor mer än vi tidigare trott."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Sista stycket: det som gick förlorat var \"insikten att tiden är något vi har bestämt\". Sommartiden påminner oss om det, och därför väcker den känslor.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-tiden",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-113",
+    "delprov": "LÄS",
+    "prompt": "Vad är enligt texten den viktigaste orsaken till att så många resultat inte gick att upprepa?",
+    "options": [
+      "Att forskare medvetet har förfalskat sina siffror.",
+      "Att psykologiska studier är svårare att upprepa än andra.",
+      "Att de nya försöken gjordes med sämre metoder.",
+      "Att forskare belönas för nya och tydliga resultat."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: fusk är \"knappast huvudförklaringen\", utan hederliga människor har arbetat i \"ett system som belönar fel saker\". Nästa stycke förklarar vilka: det nya och tydliga.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-replikering",
+    "long": true,
+    "pace": 256,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-114",
+    "delprov": "LÄS",
+    "prompt": "Vad vill författaren visa med exemplet om de tjugo forskargrupperna?",
+    "options": [
+      "Att ett slumpresultat kan se ut som en upptäckt när de andra försöken inte syns.",
+      "Att tidskrifter granskar misslyckade försök hårdare än lyckade.",
+      "Att forskare som arbetar var för sig oftare gör misstag än de som samarbetar.",
+      "Att det krävs minst tjugo försök innan man kan lita på en ny metod."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Fjärde stycket: en av tjugo grupper får ett bra resultat av ren slump. Publiceras bara den \"ser läsaren ett genombrott där det i själva verket finns nitton misslyckanden\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-replikering",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-115",
+    "delprov": "LÄS",
+    "prompt": "Hur ska bilden av ladugårdsväggen förstås?",
+    "options": [
+      "Forskaren anpassar i efterhand sin metod till det resultat som redan finns.",
+      "Forskaren döljer medvetet de mätningar som inte stöder den egna teorin.",
+      "Forskaren upprepar sitt försök tills resultatet till slut blir det önskade.",
+      "Forskaren mäter så grovt att nästan vilket resultat som helst blir en träff."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Måltavlan målas efter skottet. På samma sätt görs valen \"efter att ha sett siffrorna\", ofta utan att forskaren märker det. Därför är medvetet döljande inte rätt.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-replikering",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-116",
+    "delprov": "LÄS",
+    "prompt": "Hur ser författaren på dem som på grund av krisen inte litar på forskning?",
+    "options": [
+      "De har dragit fel slutsats, eftersom självgranskning är ett skäl till förtroende.",
+      "De har delvis rätt, eftersom forskarna väntade för länge med att erkänna felen.",
+      "De har rätt, eftersom flertalet vetenskapliga resultat har visat sig vara felaktiga.",
+      "De har missförstått krisen, som egentligen bara gällde ett fåtal tidskrifter."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Sista stycket: det är \"en märklig slutsats\". En verksamhet som letar efter sina egna fel förtjänar större förtroende än en som aldrig hittar några.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-replikering",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-117",
+    "delprov": "LÄS",
+    "prompt": "Vad har enligt utredningen ofta varit avgörande när bokbussar har lagts ned?",
+    "options": [
+      "Att hela kostnaden för en ny buss måste betalas på en gång.",
+      "Att invånarna hellre har velat ha en fast filial än en buss.",
+      "Att bussarna har visat sig vara dyrare per besökare än filialerna.",
+      "Att antalet lån på bussarna har minskat under lång tid."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andra stycket: beslutet har styrts av \"när kostnaden uppstår snarare än av hur stor den är\". Per besökare är bussen tvärtom i regel billigare.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-bokbuss",
+    "long": true,
+    "pace": 261,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-118",
+    "delprov": "LÄS",
+    "prompt": "Varför anser utredningen att digitala tjänster inte kan ersätta bussarna?",
+    "options": [
+      "De har gjort att färre personer besöker de fasta biblioteken.",
+      "De används sällan av just de grupper som lånar mest på bussarna.",
+      "De innehåller för få böcker för barn och för äldre läsare.",
+      "De fungerar sämre på platser där det är långt till ett bibliotek."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: barn och äldre är störst bland bussens låntagare och använder digitala lån \"i liten omfattning\". Om utbudet eller tekniken säger texten ingenting.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-bokbuss",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-119",
+    "delprov": "LÄS",
+    "prompt": "Hur karaktäriseras reformen för femton år sedan?",
+    "options": [
+      "Den lyckades föra besluten närmare invånarna men gjorde bussarna betydligt dyrare.",
+      "Den genomfördes för snabbt och fick därför rivas upp efter bara några år.",
+      "Den hade ett bra mål men saknade delar av det som krävdes för att nå det.",
+      "Den var ett misstag från början, eftersom kommunerna aldrig ville ha ansvaret."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Femte stycket: reformen \"hade ett gott syfte\" men motsvarade \"bara till hälften\" förväntningarna, eftersom pengarna inte följde med och samarbetet bröts.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-bokbuss",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-120",
+    "delprov": "LÄS",
+    "prompt": "Vilket av följande är ett av utredningens förslag?",
+    "options": [
+      "Att varje kommun ska vara skyldig att ha en buss.",
+      "Att kommuner lättare ska kunna ha en gemensam buss.",
+      "Att regionerna ska ta tillbaka ansvaret för bussarna.",
+      "Att staten ska betala en del av bussarnas löpande kostnader."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Sjätte stycket: kommuner ska kunna dela på en buss \"genom ett enkelt avtal\". Bidraget får uttryckligen inte gå till driften, och ett krav på buss i alla kommuner har avvisats.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-bokbuss",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-121",
+    "delprov": "LÄS",
+    "prompt": "Varför slutade svansarna enligt författaren att fungera som mått?",
+    "options": [
+      "De gav betalt, och då lönade det sig att skaffa svansar utan att döda råttor.",
+      "De visade bara hur många råttor som hade dött, inte hur många som fanns kvar.",
+      "De lämnades in av så många att myndigheterna inte hade råd att betala.",
+      "De var svårare att räkna än myndigheterna hade föreställt sig från början."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: \"i samma ögonblick som svansen fick ett pris upphörde den att säga något om råttorna\". Som mått hade den annars varit \"ganska gott\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-mattet",
+    "long": true,
+    "pace": 248,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-122",
+    "delprov": "LÄS",
+    "prompt": "Vad anser författaren om de skolor, sjukhus och poliser som nämns i texten?",
+    "options": [
+      "De har missförstått vad de mål som satts upp egentligen går ut på.",
+      "De skulle arbeta bättre om ingen räknade vad de åstadkommer.",
+      "De fuskar med siffrorna och borde bedömas av någon utomstående.",
+      "De gör ungefär det som sättet att bedöma dem uppmuntrar till."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: \"De har fått veta vad som räknas, och de rättar sig efter det.\" Att sluta räkna vill författaren däremot inte, vilket framgår av nästa stycke.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-mattet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-123",
+    "delprov": "LÄS",
+    "prompt": "Vad syftar författaren på med \"en tystnad\"?",
+    "options": [
+      "Att yrkesfolket hade tystnadsplikt om det som hände på arbetet.",
+      "Att allvarliga brister kunde pågå utan att någon upptäckte dem.",
+      "Att lärare och läkare inte vågade kritisera sina chefer.",
+      "Att patienter och elever aldrig klagade på det de var med om."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Femte stycket: elever gick ut utan att kunna läsa och patienter dog i onödan, men \"ingen visste om det, eftersom ingen hade räknat\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-mattet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-124",
+    "delprov": "LÄS",
+    "prompt": "Vad är poängen med jämförelsen med brandvarnaren?",
+    "options": [
+      "Siffror bör användas enbart när det verkligen är fara å färde.",
+      "Siffror bör väcka frågor men inte avgöra belöningar.",
+      "Siffror är bara till nytta om de kontrolleras regelbundet.",
+      "Siffror varnar oftast när det är för sent att göra något."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Sjätte stycket: varnaren säger när man ska \"gå och se efter\", men man ska inte \"betala ut lön efter hur sällan den tjuter\". Då tar någon ur batteriet.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-mattet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-125",
+    "delprov": "LÄS",
+    "prompt": "Hur bedömer författaren Aristoteles slutsats om ålen?",
+    "options": [
+      "Den var fel, eftersom han hade undersökt alltför få ålar.",
+      "Den var fel, men den var rimlig utifrån det som gick att iaktta.",
+      "Den var riktig i sak, men den bevisades först långt senare.",
+      "Den var ogrundad, eftersom han aldrig själv hade sett efter."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: han \"gjorde inget tankefel\" utan litade på sina ögon. Det som saknades var en uppgift som ingen kände till.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-alen",
+    "long": true,
+    "pace": 262,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-126",
+    "delprov": "LÄS",
+    "prompt": "Varför nämner författaren Freuds undersökning?",
+    "options": [
+      "Den visar hur svårlöst gåtan var långt fram i tiden.",
+      "Den visar att Freuds senare teorier byggde på biologi.",
+      "Den visar att studenter ofta fick uppgifter som ingen annan ville ha.",
+      "Den visar hur ålens larv till slut kunde kopplas till ålen."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Stycket börjar \"Frågan levde vidare\", och fyrahundra fiskar gav inget säkert svar. Kopplingen till Freuds senare arbete avfärdar författaren som en god historia.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-alen",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-127",
+    "delprov": "LÄS",
+    "prompt": "Vad menar författaren med att Schmidt \"räknade baklänges\"?",
+    "options": [
+      "Att han började sökandet i Sargassohavet och sedan arbetade sig österut.",
+      "Att han först bestämde sig för ett svar och sedan letade efter stöd för det.",
+      "Att han beräknade ålarnas ålder genom att mäta hur långa de hade hunnit bli.",
+      "Att han drog slutsatsen om lekplatsen utifrån var de minsta larverna fanns."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Femte och sjätte stycket: han såg aldrig någon lek, utan följde larverna till den plats där de var minst och därför yngst.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-alen",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-128",
+    "delprov": "LÄS",
+    "prompt": "Vad har enligt texten gett ålens hemlighet \"en ny innebörd\"?",
+    "options": [
+      "Att forskarna nu har sett hur ålarna leker.",
+      "Att kunskapen nu behövs för att rädda arten.",
+      "Att ålen nu har blivit dyrare att köpa.",
+      "Att man nu vet vad som har gjort ålen sällsynt."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "De två sista styckena: utan att veta hur ålen blir till går den knappast att föda upp. Förr var gåtan \"en kuriositet\", nu är den \"ett hinder\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-alen",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-129",
+    "delprov": "LÄS",
+    "prompt": "Vilken är recensentens samlade bedömning av boken?",
+    "options": [
+      "Den är utmärkt så länge den handlar om äldre arkiv.",
+      "Den är välskriven men saknar egna tankar.",
+      "Den är för teknisk för att intressera vanliga läsare.",
+      "Den blir bättre ju närmare vår egen tid den kommer."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Två tredjedelar prisas, medan den sista tredjedelen om det digitala kritiseras. Rådet att lägga ifrån sig boken efter sidan 190 säger samma sak.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-arkivet",
+    "long": true,
+    "pace": 255,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-130",
+    "delprov": "LÄS",
+    "prompt": "Vad illustrerar akten om pigan i Sundsvall enligt Ekelund?",
+    "options": [
+      "Att man med tålamod kan återskapa det som har försvunnit.",
+      "Att präster ofta hade fel när de bedömde fattiga människor.",
+      "Att äldre arkiv har skötts slarvigare än moderna.",
+      "Att det som bevaras speglar vem som hade makt att besluta."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: beslutet sparades och begäran kastades. \"Den som hade makt lämnade spår.\" Vad pigan sade kan Ekelund däremot inte ta reda på.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-arkivet",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-131",
+    "delprov": "LÄS",
+    "prompt": "Varför anser Ekelund att ett arkiv inte kan liknas vid ett minne?",
+    "options": [
+      "Det som finns i arkivet går aldrig att ändra i efterhand.",
+      "Det som arkivet bevarar har ingen själv varit med om.",
+      "Det som saknas i arkivet har valts bort med avsikt.",
+      "Det som arkivet rymmer är större än vad någon kan minnas."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: \"Ett minne glömmer slumpmässigt … medan ett arkiv glömmer enligt en plan.\"",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-arkivet",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-132",
+    "delprov": "LÄS",
+    "prompt": "Vad kritiserar recensenten genom att skriva att Ekelund, som nyss ägnade fjorton sidor åt en mening, nu gör tvärtom?",
+    "options": [
+      "Att Ekelund har blivit kortfattad för att göra boken lättläst.",
+      "Att Ekelund inte längre ger några exempel från sitt eget arbete.",
+      "Att Ekelund behandlar den digitala frågan alltför ytligt.",
+      "Att Ekelund upprepar det som hon redan har sagt tidigare i boken."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Femte stycket: frågor \"som hade behövt fjorton sidor\" får en enda mening. Det är en kritik av ytlighet, skriven som en elegant omvändning av berömmet.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-arkivet",
+    "long": true,
+    "pace": 91,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-133",
+    "delprov": "LÄS",
+    "prompt": "Vilket var enligt texten huvudskälet till stavningsreformen 1906?",
+    "options": [
+      "Att lärarna själva hade svårt att komma ihåg de gamla reglerna.",
+      "Att lättare stavning skulle spara tid för barn med kort skolgång.",
+      "Att den nya stavningen skulle föra svenskan närmare andra språk.",
+      "Att staten ville stärka sin makt över skolan och litteraturen."
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Första stycket: barn från enkla förhållanden gick få år i skolan, och många av åren gick åt till \"bokstäver som inte hördes\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-spraket",
+    "long": true,
+    "pace": 260,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-134",
+    "delprov": "LÄS",
+    "prompt": "Vad vill författaren säga om Bror Rexeds betydelse för du-reformen?",
+    "options": [
+      "Han fick svenskarna att börja säga du till främlingar.",
+      "Han gav sitt namn åt en förändring som redan pågick.",
+      "Han försökte utan framgång bromsa en ny vana.",
+      "Han var den förste som vågade säga du på en arbetsplats."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Fjärde stycket: förändringen \"var redan i full gång\", och han \"öppnade en dörr som redan stod på glänt\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-spraket",
+    "long": true,
+    "pace": 90,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-135",
+    "delprov": "LÄS",
+    "prompt": "Varför menar författaren att skillnaden mellan de två förändringarna är mindre än den verkar?",
+    "options": [
+      "I båda fallen gällde det hur ord uttalas och inte hur de skrivs.",
+      "I båda fallen hade språket i praktiken redan förändrats.",
+      "I båda fallen dröjde det flera decennier innan folket följde efter.",
+      "I båda fallen var det till slut staten som fattade beslutet."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Femte stycket: uttalet var redan förändrat 1906, och Berg \"lät stavningen hinna i kapp det\". Även han öppnade alltså en dörr på glänt.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-spraket",
+    "long": true,
+    "pace": 90,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-136",
+    "delprov": "LÄS",
+    "prompt": "Vad innebär liknelsen vid trädgårdsmästaren?",
+    "options": [
+      "Att språkvård kan påverka det som redan finns men inte skapa språk på beställning.",
+      "Att språkvård bör överlåtas åt dem som har utbildning i ämnet.",
+      "Att språkvård främst går ut på att ta bort ord som inte längre behövs.",
+      "Att språkvård kräver tålamod, eftersom förändringar tar flera generationer."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Sista stycket: hon kan \"beskära, stödja och ge ljus\" men inte \"rita ett träd och vänta sig att det kommer upp\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-spraket",
+    "long": true,
+    "pace": 90,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-137",
+    "delprov": "LÄS",
+    "prompt": "Hur resonerar författaren om att det saknas källor till försöket?",
+    "options": [
+      "Tystnaden bevisar att försöket är påhittat, eftersom hovet alltid förde anteckningar.",
+      "Tystnaden väger tungt, eftersom försöket borde ha lämnat spår på många platser.",
+      "Tystnaden har liten betydelse, eftersom gamla handlingar så ofta har gått förlorade.",
+      "Tystnaden tyder på att någon medvetet har velat dölja det som hände."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Tredje stycket: att det är tyst på ett ställe betyder ingenting, men på alla \"är svårare att bortse från\". Författaren säger samtidigt uttryckligen att det inte är ett bevis.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-kaffet",
+    "long": true,
+    "pace": 250,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-138",
+    "delprov": "LÄS",
+    "prompt": "Vilket var enligt texten det främsta skälet till att kaffet förbjöds?",
+    "options": [
+      "Kungen ville skydda de inhemska bryggerierna.",
+      "Läkarna hade visat att drycken var skadlig.",
+      "Landet ansågs inte ha råd med importen.",
+      "Kaffehusen sågs som platser för uppror."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Fjärde stycket: kaffet måste \"betalas med silver\" och sågs som slöseri. Läkarnas varningar \"kom väl till pass snarare än att de låg bakom besluten\".",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-kaffet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-139",
+    "delprov": "LÄS",
+    "prompt": "Vad menar författaren med \"ett enda som hörs genom tre väggar\"?",
+    "options": [
+      "Att vittnen till försöket har hindrats från att tala öppet om saken.",
+      "Att tidningar sällan kontrollerar uppgifter som de hämtar ur böcker.",
+      "Att den ursprungliga berättelsen har blivit alltmer förvanskad med tiden.",
+      "Att flera källor bygger på varandra och därför inte stöder varandra."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Sjätte stycket: källorna hänvisar till varandra. Det ser ut som tre vittnen men är ett. Att berättelsen har förändrats på vägen säger texten inte.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-kaffet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-140",
+    "delprov": "LÄS",
+    "prompt": "Vilken inställning har författaren till att historien fortsätter att berättas?",
+    "options": [
+      "Det är likgiltigt, eftersom ingen längre tror på den.",
+      "Det är olyckligt, eftersom den sprider fel kunskap om kaffe.",
+      "Det är harmlöst om det framgår att den inte är belagd.",
+      "Det är nödvändigt, eftersom den säger något sant om sin tid."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Sista stycket: historien är \"utmärkt\" men \"bör berättas som det den är\", med \"det sägs att\". Den ska bara inte användas som bevis.",
+    "tags": [
+      "läs",
+      "prov"
+    ],
+    "passageId": "las-kaffet",
+    "long": true,
+    "pace": 93,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-141",
+    "delprov": "LÄS",
+    "prompt": "Vad hindrade enligt avhandlingen oftast deltagarna från att säga det de hade tänkt på?",
+    "options": [
+      "De var oroliga för vad de andra skulle tycka.",
+      "De hann inte innan samtalet hade bytt ämne.",
+      "De visste inte när de förväntades säga något.",
+      "De ansåg att det som skulle sägas redan var sagt."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: skälet var \"varken blyghet eller rädsla för kritik, utan att tillfället hade försvunnit\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ordet",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-142",
+    "delprov": "LÄS",
+    "prompt": "Varför vill Hallgren göra ett försök med pausernas längd?",
+    "options": [
+      "För att pauserna på de filmade mötena var svåra att mäta.",
+      "För att de undersökta företagen var för få för att ge säkra siffror.",
+      "För att avgöra vad som är orsak och vad som är verkan.",
+      "För att ta reda på hur långa pauser som deltagarna uppskattar."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Fjärde stycket: längre pauser kan göra att fler talar, men det kan också vara så att jämlika grupper väntar längre. Bara ett försök kan \"skilja möjligheterna åt\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-ordet",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-143",
+    "delprov": "LÄS",
+    "prompt": "Vilken kritik riktar författaren mot hur kartan har använts?",
+    "options": [
+      "Den har använts för att få Europa att framstå som viktigare än det är.",
+      "Den har använts så länge att ingen har velat ta fram någon bättre.",
+      "Den har använts i undervisning trots att den var avsedd för något annat.",
+      "Den har använts av sjömän trots att den ger fel bild av avstånden."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: författaren undrar varför \"en karta som var gjord för att navigera\" fick hänga kvar i klassrummen. Att avsikten var att lyfta fram Europa är andra kritikers tolkning, och den avvisar författaren.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kartan",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-144",
+    "delprov": "LÄS",
+    "prompt": "Varför nämner författaren att Grönland \"hade inga beundrare att smickra\"?",
+    "options": [
+      "För att visa att Grönland var okänt när kartan ritades.",
+      "För att visa att andra kartor behandlar Grönland bättre.",
+      "För att visa att kartan är mest missvisande i norr.",
+      "För att visa att förstoringen inte kan förklaras med fördomar."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Grönland är det som förstoras mest. Hade syftet varit att lyfta fram mäktiga länder hade just Grönland inte blivit så stort.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kartan",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-145",
+    "delprov": "LÄS",
+    "prompt": "Varför borde enligt Wald just motorerna förstärkas?",
+    "options": [
+      "De plan som hade träffats i motorerna hade inte återvänt.",
+      "De var den del av planet som fienden siktade mest på.",
+      "De var den minsta delen och krävde därför minst pansar.",
+      "De plan som undersöktes hade fått flest hål i motorerna."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andra stycket: bristen på hål i motorerna visar att en träff där var dödlig. Man hade \"bara undersökt de plan som kom hem\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-halen",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-146",
+    "delprov": "LÄS",
+    "prompt": "Vad vill författaren visa med exemplet om gamla hus?",
+    "options": [
+      "Att vi glömmer hur mycket det kostar att underhålla dem.",
+      "Att kunskapen om hur man bygger har gått förlorad.",
+      "Att gamla hus har förstärkts på samma sätt som planen.",
+      "Att de sämre husen från samma tid redan är borta."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Det är samma tankefel som med planen: vi ser bara det som har klarat sig. \"Det är därför de fortfarande står där\" betyder att de dåliga husen har rivits.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-halen",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-147",
+    "delprov": "LÄS",
+    "prompt": "Vad hindrade enligt författaren 1800-talets forskare från att godta att statyerna hade varit målade?",
+    "options": [
+      "De kopior som tillverkades såg alltför billiga ut.",
+      "De antika texter som nämnde statymålare var ännu okända.",
+      "Det stred mot den bild av antiken som de höll fast vid.",
+      "De få färgspår som fanns kvar kunde tolkas som smuts."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: \"Det var inte bevisen som saknades utan viljan att se dem. Den vita statyn hade blivit ett ideal.\" Smuts och billigt utseende gäller museerna och dagens besökare.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-statyer",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-148",
+    "delprov": "LÄS",
+    "prompt": "Vad vill författaren säga med textens två sista meningar?",
+    "options": [
+      "Att vårt obehag visar vad vi själva har vant oss vid.",
+      "Att antikens människor saknade det vi kallar god smak.",
+      "Att rekonstruktionerna inte visar hur statyerna såg ut.",
+      "Att besökarna bör lära sig mer innan de går på museum."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Reaktionen \"handlar inte om antikens smak\" utan om vår. Att statyerna ser billiga ut är alltså vår vana vid det vita som talar.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-statyer",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-149",
+    "delprov": "LÄS",
+    "prompt": "Vilket är enligt författaren det skäl för preskription som kanske är viktigast?",
+    "options": [
+      "Att domstolar slipper lägga tid på små och gamla skulder.",
+      "Att den som är skyldig pengar ska få en ny chans i livet.",
+      "Att den som har ett krav får anledning att bevaka det.",
+      "Att arvingar inte ska drabbas av skulder som de inte känt till."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: preskriptionen säger till fordringsägaren \"är detta viktigt för dig, så hör av dig\". Arvingarna hör till det andra skälet.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-preskription",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-150",
+    "delprov": "LÄS",
+    "prompt": "Varför har mord undantagits enligt texten?",
+    "options": [
+      "De anhöriga har rätt att själva avgöra när ett ärende ska anses vara avslutat.",
+      "Den som har begått mord har inte handlat i god tro och förtjänar därför inget skydd.",
+      "Bevisen i mordfall förvaras numera så säkert att de aldrig behöver ifrågasättas.",
+      "Behovet av att klara upp brottet har bedömts vara större än behovet av att kunna gå vidare."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Femte stycket: \"intresset av att få veta sanningen\" har ansetts väga tyngre. Ny teknik kan ge gamla bevis nytt värde, men texten säger inte att de är säkra.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-preskription",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-151",
+    "delprov": "LÄS",
+    "prompt": "Vad gick Jevons resonemang ut på?",
+    "options": [
+      "Att kolet skulle räcka längre om det fördelades på fler maskiner.",
+      "Att sparsammare maskiner kan leda till att mer kol används totalt.",
+      "Att ångmaskinerna aldrig skulle kunna bli tillräckligt effektiva.",
+      "Att kolets pris borde höjas för att tillgångarna skulle räcka."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Andra stycket: när maskinen drar mindre blir den billigare att använda, och då används fler maskiner till mer. Prishöjning är författarens egen slutsats, inte Jevons.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-lampan",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-152",
+    "delprov": "LÄS",
+    "prompt": "Hur ser författaren på rekyleffekten i vanliga hushåll?",
+    "options": [
+      "Den minskar vinsten med effektivare teknik men tar sällan bort den.",
+      "Den har överdrivits av dem som vill sälja effektivare produkter.",
+      "Den märks tydligast när det gäller disk och andra dagliga sysslor.",
+      "Den gör att effektivare teknik i hemmet oftast är bortkastad."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Fjärde stycket: hushållen förlorar \"en del av besparingen … men sällan hela\". Disken är exemplet på när rekylen uteblir.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-lampan",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-153",
+    "delprov": "LÄS",
+    "prompt": "Vad vill forskarna förklara med jämförelsen med en skärmsläckare?",
+    "options": [
+      "Varför öronmaskar skyddar hjärnan mot för många intryck.",
+      "Varför öronmaskar kommer när hjärnan har lite att göra.",
+      "Varför öronmaskar består av samma korta bit om och om igen.",
+      "Varför öronmaskar försvinner av sig själva efter en stund."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Tredje stycket: när uppmärksamheten inte behövs \"fyller hjärnan tomrummet\". En skärmsläckare går i gång när datorn inte används.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-oronmask",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-154",
+    "delprov": "LÄS",
+    "prompt": "Varför är det enligt texten svårt att bara låta bli att tänka på låten?",
+    "options": [
+      "Försöket sätter i gång de muskler som man sjunger med.",
+      "Försöket är tröttande och gör hjärnan mer mottaglig.",
+      "Försöket får låten att kännas mer plågsam än den är.",
+      "Försöket kräver i sig att man har låten i tankarna."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Fjärde stycket: \"man måste då hålla reda på vad det är man inte ska tänka på\". Musklerna hör till förklaringen av tuggummit.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-oronmask",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-155",
+    "delprov": "LÄS",
+    "prompt": "Vad är det som författaren ser i nummerlappen?",
+    "options": [
+      "Ett sätt för människor att lära känna varandra.",
+      "Ett bevis på att svenskar gärna följer regler.",
+      "Ett enkelt uttryck för att alla är lika mycket värda.",
+      "Ett exempel på hur krångligt samhället har blivit."
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Andra stycket: lappen säger åt alla \"du är inte viktigare än någon annan, men du är inte heller mindre viktig\".",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kon",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "las-156",
+    "delprov": "LÄS",
+    "prompt": "Hur ska meningen om akuten, skolan och vallokalen förstås?",
+    "options": [
+      "Som en ironisk varning för vart tanken kan leda.",
+      "Som en eftergift åt dem som tycker att köer är slöseri.",
+      "Som ett allvarligt förslag till hur köer kan kortas.",
+      "Som en beskrivning av hur det redan går till på flera håll."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Författaren försvarar kön genom hela texten. När snabbfilen \"utan svårighet\" flyttas till akuten och vallokalen är det för att läsaren ska rygga tillbaka.",
+    "tags": [
+      "läs"
+    ],
+    "passageId": "las-kon",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-109",
+    "delprov": "ELF",
+    "prompt": "What does the writer say about the technical descriptions of lenses?",
+    "options": [
+      "They led many readers to give up on the series.",
+      "They made the rest of the story easier to believe.",
+      "They were taken from Herschel's own publications.",
+      "They were included to amuse those who knew better."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Tredje stycket: de tråkiga detaljerna kom först, och \"Dullness … is the best evidence of honesty\". Det torra fick läsaren att lita på fortsättningen.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-moon",
+    "long": true,
+    "pace": 260,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-110",
+    "delprov": "ELF",
+    "prompt": "What is implied about the rival editor who said that he had got the story from a Scottish journal?",
+    "options": [
+      "He was the only editor who believed the story.",
+      "He had been misled by the people at the Sun.",
+      "He was lying, since the journal no longer existed.",
+      "He wanted to show that the Sun had copied its story."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Fjärde stycket: det var \"quite an achievement since the journal in question had ceased to publish\". Ironin visar att han inte kan ha fått den därifrån.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-moon",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-111",
+    "delprov": "ELF",
+    "prompt": "Why, according to the text, did the Sun depend on stories of this kind?",
+    "options": [
+      "It had lost its subscribers to the older papers.",
+      "It had to attract new buyers every single day.",
+      "It lacked journalists who could write about politics.",
+      "It was too cheap to be taken seriously by merchants."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Fjärde stycket: tidningen levde på att säljas på gatan \"one copy at a time\" och behövde \"a reason to be bought again tomorrow\". Prenumeranter hade de äldre tidningarna.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-moon",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-112",
+    "delprov": "ELF",
+    "prompt": "What is the main point of the final paragraph?",
+    "options": [
+      "Being able to check facts does not mean that people will.",
+      "Historians are wrong to compare 1835 with the present.",
+      "Modern technology has made readers less critical.",
+      "False stories do more harm today than they did in 1835."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Vi kan kontrollera nästan allt, men \"we merely have to want to\", och viljan \"has never been a question of technology\". Jämförelsen med i dag avfärdas inte helt: \"There is something in that.\"",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-moon",
+    "long": true,
+    "pace": 89,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-113",
+    "delprov": "ELF",
+    "prompt": "How does the writer view the pilots' resistance to Warren's invention?",
+    "options": [
+      "It delayed the invention without doing any good.",
+      "It was based on a misunderstanding of the technology.",
+      "It was an excuse for hiding their own mistakes.",
+      "It pointed to a real problem that had to be solved."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Tredje stycket: \"the pilots were not being foolish. They had put their finger on the one thing that could have ruined the whole idea.\"",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-blackbox",
+    "long": true,
+    "pace": 264,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-114",
+    "delprov": "ELF",
+    "prompt": "What made the recordings valuable, apart from the technology itself?",
+    "options": [
+      "The public's right to hear what had been said.",
+      "The fact that crews did not know they were recorded.",
+      "Employers who followed up every single recording.",
+      "Rules that limited what they could be used for."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Fjärde stycket: \"not only a fireproof casing but a set of agreements about who may listen and why\". Arbetsgivare och allmänhet får just inte höra dem fritt.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-blackbox",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-115",
+    "delprov": "ELF",
+    "prompt": "Why is it harder for surgeons than for pilots to learn from mistakes, according to the text?",
+    "options": [
+      "Mistakes in surgery often go unnoticed by others.",
+      "Surgeons are less willing to use checklists than pilots.",
+      "Mistakes in surgery seldom have serious effects.",
+      "Surgeons receive harsher punishments than pilots do."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Femte stycket: patienten var redan sjuk, orsaken är sällan uppenbar och \"the only person who can say for certain that a mistake was made is the one who made it\". Checklistan har tvärtom spridits.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-blackbox",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-116",
+    "delprov": "ELF",
+    "prompt": "What does the writer mean by the last sentence?",
+    "options": [
+      "People who report their mistakes should be punished less than others.",
+      "Looking for someone to blame can prevent us from learning the cause.",
+      "Airlines have paid too little attention to the question of responsibility.",
+      "It is usually impossible to find out what really happened in an accident."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "\"Both\" syftar på \"who did it\" och \"how it happened\". Den som riskerar straff tiger, och då får man aldrig veta hur det gick till.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-blackbox",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-117",
+    "delprov": "ELF",
+    "prompt": "What does the writer say about who pays for free parking?",
+    "options": [
+      "The cost is paid by drivers when they buy a car.",
+      "The cost is so small that nobody really notices it.",
+      "The cost is paid by the city through its taxes.",
+      "The cost is shared by people who do not use it."
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Andra stycket: kostnaden är \"baked into the rent, the price of a hamburger and the cinema ticket\". Även den som åker buss är alltså med och betalar.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-parking",
+    "long": true,
+    "pace": 265,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-118",
+    "delprov": "ELF",
+    "prompt": "What is the point of the comparison with the restaurant?",
+    "options": [
+      "The number of spaces should be decided by those who pay for them.",
+      "The rules led to fewer restaurants in the centres of the cities.",
+      "The need was measured under conditions that made it look too big.",
+      "The planners did not understand how shops and restaurants work."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Tredje stycket: man räknade där parkering var gratis, utan bussar och på årets mest trafikerade dagar. Det är som att mäta aptit när maten är gratis.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-parking",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-119",
+    "delprov": "ELF",
+    "prompt": "Who are the \"people who have already arrived\"?",
+    "options": [
+      "Shop staff who occupy the best spaces all day.",
+      "Customers who have finished their shopping.",
+      "Residents who live in the district themselves.",
+      "Drivers looking for somewhere to leave their car."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Femte stycket: \"drivers circle the block in search of a vacancy\". De är framme vid målet men kan inte ställa bilen någonstans.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-parking",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-120",
+    "delprov": "ELF",
+    "prompt": "What, according to the text, can make people accept parking charges?",
+    "options": [
+      "That the charges are the same all day long.",
+      "That they see the money being used nearby.",
+      "That shopkeepers speak in favour of them.",
+      "That their own employers help to pay them."
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Sjätte stycket: det hjälper när pengarna \"is spent on the street where it is collected\", till exempel på träd och belysning.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-parking",
+    "long": true,
+    "pace": 88,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-121",
+    "delprov": "ELF",
+    "prompt": "Why does the writer mention \"the day after tomorrow\"?",
+    "options": [
+      "To show that lacking a word does not mean lacking an idea.",
+      "To show that some words really cannot be translated.",
+      "To show that English has fewer words than other languages.",
+      "To show that the lists often contain factual mistakes."
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Andra stycket: engelskan saknar ett enda ord för i övermorgon, men \"nobody has suggested that the English are unable to imagine it\".",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-untranslatable",
+    "long": true,
+    "pace": 271,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-122",
+    "delprov": "ELF",
+    "prompt": "What is the writer's \"more serious objection\" to the lists?",
+    "options": [
+      "They are mainly produced in order to sell things to people who like to travel.",
+      "They praise small languages at the expense of those with more speakers.",
+      "They are made by people who have not learned the languages in question.",
+      "They build on a way of thinking that has been used to look down on people."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Tredje stycket: att ordförrådet skulle vara \"a key to its soul\" låter snällt om danskarna, men samma resonemang har använts \"less kindly\" om andra folk.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-untranslatable",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-123",
+    "delprov": "ELF",
+    "prompt": "What is the problem for the translator in the example with the sold house?",
+    "options": [
+      "She has to choose between an intimate and a polite way of speaking.",
+      "She has to guess what the author meant by an unclear expression.",
+      "She has to supply information that the original does not give.",
+      "She has to leave out information that the author thought was important."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Femte stycket: \"the difficulty is not that something is lost. It is that something has to be added.\" Det engelska originalet är inte oklart, det svarar bara inte på frågan.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-untranslatable",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-124",
+    "delprov": "ELF",
+    "prompt": "What does \"the form that you have to fill in\" refer to?",
+    "options": [
+      "What the official rules of a language permit.",
+      "What foreigners find hardest to pronounce correctly.",
+      "What translators must know before they start working.",
+      "What a language obliges its speakers to express."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Bilden knyter an till Jakobsons mening och till stycket före: varje språk har \"a few questions that it insists on having answered\".",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-untranslatable",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-125",
+    "delprov": "ELF",
+    "prompt": "Why did van Meegeren paint a picture under guard?",
+    "options": [
+      "To prove that he had not sold a genuine Vermeer.",
+      "To show that he was a better painter than people thought.",
+      "To replace the painting that had been sold to Göring.",
+      "To earn a milder sentence by helping the investigators."
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Andra stycket: myndigheterna trodde honom inte, så han visade att han kunde måla en \"Vermeer\". Då ändrades åtalet från landsförräderi till förfalskning.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forger",
+    "long": true,
+    "pace": 270,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-126",
+    "delprov": "ELF",
+    "prompt": "Why did Bredius accept the painting, according to the writer?",
+    "options": [
+      "It confirmed something that he already believed.",
+      "It resembled the Vermeers that he knew so well.",
+      "It was of a higher quality than the later forgeries.",
+      "It had passed every test that existed at the time."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Fjärde stycket: Bredius hade länge misstänkt att sådana verk fanns. \"He saw his own theory, in a frame.\" Den liknade just inte de kända tavlorna.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forger",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-127",
+    "delprov": "ELF",
+    "prompt": "What does the writer mean by \"authenticated by its predecessors\"?",
+    "options": [
+      "The experts who approved the first one approved them all.",
+      "The earlier forgeries made the later ones seem genuine.",
+      "The later forgeries were copied from genuine old works.",
+      "The buyers of the first ones recommended them to others."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Femte stycket: den första förfalskningen blev en del av det man visste om Vermeer, och \"the next one could be compared with it\".",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forger",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-128",
+    "delprov": "ELF",
+    "prompt": "Why are forgeries often discovered only after a generation?",
+    "options": [
+      "A later age sees what people at the time took for granted.",
+      "A later age has less money at stake in the paintings.",
+      "A later age takes a greater interest in the lives of artists.",
+      "A later age has access to more reliable technical methods."
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Sjätte stycket: \"the reason is not that the experts get better. It is that they get different blind spots.\" Samtiden lägger inte märke till det moderna.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forger",
+    "long": true,
+    "pace": 86,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-129",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 1?",
+    "options": [
+      "in addition",
+      "for instance",
+      "by contrast",
+      "as a result"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Dagens bro håller i femtio år, romarnas byggnader i två tusen. Mellan dem behövs ett uttryck för motsats.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-concrete",
+    "long": true,
+    "gap": 1,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-130",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 2?",
+    "options": [
+      "do without",
+      "call for",
+      "get rid of",
+      "account for"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Account for\" betyder förklara. Askan förklarade en del, men inte de vita klumparna.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-concrete",
+    "long": true,
+    "gap": 2,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-131",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 3?",
+    "options": [
+      "flaw",
+      "novelty",
+      "secret",
+      "remedy"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "\"Far from being\" betyder att det är tvärtom. Klumparna sågs som slarv, alltså ett fel, men var själva poängen.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-concrete",
+    "long": true,
+    "gap": 3,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-132",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 4?",
+    "options": [
+      "leans",
+      "melts",
+      "boils",
+      "seeps"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"Seep\" betyder sippra in. Vatten som kommer in i en smal spricka gör det långsamt.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-concrete",
+    "long": true,
+    "gap": 4,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-133",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 5?",
+    "options": [
+      "because",
+      "as though",
+      "provided that",
+      "whereas"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Två resultat ställs mot varandra: den ena sprickan slöts, den andra inte. \"Whereas\" betyder medan.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-concrete",
+    "long": true,
+    "gap": 5,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-134",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 1?",
+    "options": [
+      "public",
+      "advance",
+      "theory",
+      "return"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"In practice\" i nästa mening är ledtråden. Motsatsen heter \"in theory\".",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-weekend",
+    "long": true,
+    "gap": 1,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-135",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 2?",
+    "options": [
+      "limited",
+      "deserved",
+      "overwhelming",
+      "instant"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Andra arbetsgivare fick hitta på något annat, alltså fungerade böterna inte så bra. \"Limited success\" betyder begränsad framgång.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-weekend",
+    "long": true,
+    "gap": 2,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-136",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 3?",
+    "options": [
+      "regretting",
+      "hoping",
+      "forgetting",
+      "denying"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "De var för förslaget, och skälet var att de önskade sig något av det: att söndagen skulle bli över till kyrkan.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-weekend",
+    "long": true,
+    "gap": 3,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-137",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 4?",
+    "options": [
+      "allegedly",
+      "briefly",
+      "gradually",
+      "reluctantly"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Utvecklingen går från en eftermiddag till en hel dag under lång tid. Då är \"gradually\", så småningom, det enda som passar.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-weekend",
+    "long": true,
+    "gap": 4,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-138",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 5?",
+    "options": [
+      "reliable",
+      "independent",
+      "religious",
+      "wealthy"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Hela texten handlar om att få arbetarna att komma på måndagen. \"Reliable\" betyder pålitlig. Att de skulle bli religiösa var bara en av gruppernas förhoppning.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-weekend",
+    "long": true,
+    "gap": 5,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-139",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 1?",
+    "options": [
+      "deepens",
+      "improves",
+      "rises",
+      "fades"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Rösten räcker inte långt, till skillnad från visslingen. \"Fade\" betyder dö bort.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-whistle",
+    "long": true,
+    "gap": 1,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-140",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 2?",
+    "options": [
+      "devoted",
+      "accustomed",
+      "reduced",
+      "opposed"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "\"Reduced to\" betyder förenklade till: alla vokaler och konsonanter blir skillnader i tonhöjd och längd. De tre andra orden kan också följas av \"to\", men de betyder motsatta, ägnade och vana.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-whistle",
+    "long": true,
+    "gap": 2,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-141",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 3?",
+    "options": [
+      "compulsory",
+      "theoretical",
+      "foreign",
+      "forgotten"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Beslutet räddade språket, och barnen läser det \"alongside mathematics\". Då är det obligatoriskt.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-whistle",
+    "long": true,
+    "gap": 3,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-142",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 4?",
+    "options": [
+      "worth the cost",
+      "the real thing",
+      "a secret",
+      "easy to learn"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Invändningen är att något har gått förlorat när språket flyttar in i skolan. \"The real thing\" betyder det äkta.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-whistle",
+    "long": true,
+    "gap": 4,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-143",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 5?",
+    "options": [
+      "grateful",
+      "sceptical",
+      "embarrassed",
+      "impatient"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Kolonet leder till en upptäckt som forskarna har kunnat göra tack vare att språket lever. Därför är de tacksamma.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-whistle",
+    "long": true,
+    "gap": 5,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-144",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 1?",
+    "options": [
+      "over",
+      "in",
+      "on hold",
+      "out of date"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "När \"the results are in\" har de kommit. Först då går de att läsa.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forecast",
+    "long": true,
+    "gap": 1,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-145",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 2?",
+    "options": [
+      "prevented",
+      "explained",
+      "followed",
+      "concealed"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Genomsnittet var dåligt, men en grupp var klart bättre. Medelvärdet dolde alltså skillnaderna.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forecast",
+    "long": true,
+    "gap": 2,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-146",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 3?",
+    "options": [
+      "in search of",
+      "rather than",
+      "as well as",
+      "because of"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "De goda prognosmakarna sade hur troligt något var, inte att det var säkert. \"Rather than\" betyder snarare än.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forecast",
+    "long": true,
+    "gap": 3,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-147",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 4?",
+    "options": [
+      "longer",
+      "safer",
+      "worse",
+      "milder"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "\"A less encouraging pattern\" varnar för något negativt: de mest kända hade sämst träffsäkerhet.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forecast",
+    "long": true,
+    "gap": 4,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-148",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 5?",
+    "options": [
+      "educated",
+      "invited",
+      "replaced",
+      "corrected"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Förklaringen vänder på orsaken: tv bjuder in den som låter säker. Sista meningen säger varför \"it depends\" inte duger.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-forecast",
+    "long": true,
+    "gap": 5,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-149",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 1?",
+    "options": [
+      "amusing",
+      "depressing",
+      "confusing",
+      "comforting"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Efter kolonet kommer besökarnas tolkning: kunskap i bojor. Den bilden är dyster.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-chained",
+    "long": true,
+    "gap": 1,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-150",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 2?",
+    "options": [
+      "meant",
+      "feared",
+      "denied",
+      "regretted"
+    ],
+    "answer": 0,
+    "difficulty": 1,
+    "explanation": "Meningen förklarar vad kedjan innebar. \"It meant that\" betyder det innebar att.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-chained",
+    "long": true,
+    "gap": 2,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-151",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 3?",
+    "options": [
+      "printing",
+      "silence",
+      "ignorance",
+      "access"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Kedjan gjorde det möjligt för främlingar att läsa. \"Access\" betyder tillgång, och \"the denial of it\" är motsatsen.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-chained",
+    "long": true,
+    "gap": 3,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-152",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 4?",
+    "options": [
+      "failed",
+      "shone",
+      "returned",
+      "spread"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Man vill bära boken till fönstret när det blir mörkt. Ljuset \"fails\" när det tar slut.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-chained",
+    "long": true,
+    "gap": 4,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-153",
+    "delprov": "ELF",
+    "prompt": "Which alternative best fits gap 5?",
+    "options": [
+      "borrowing",
+      "stealing",
+      "printing",
+      "reading"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "\"Not because people had become more honest\" avslöjar att det handlar om stöld. Billiga böcker lönar det sig inte att stjäla.",
+    "tags": [
+      "elf",
+      "prov"
+    ],
+    "passageId": "elf-chained",
+    "long": true,
+    "gap": 5,
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-154",
+    "delprov": "ELF",
+    "prompt": "What is the writer's main point?",
+    "options": [
+      "Restaurants make more money when tipping is allowed.",
+      "Visitors should learn how tipping works before they travel.",
+      "The restaurant failed to explain why its prices had gone up.",
+      "Customers do not act on the principle that they claim to support."
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Gästerna \"admired the principle\" men gick till restaurangen mittemot, där menyn såg billigare ut. Att de inte hade fått veta tas tillbaka direkt: det stod \"in large letters\".",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-tipping",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-155",
+    "delprov": "ELF",
+    "prompt": "What is the writer's point about the word \"petrichor\"?",
+    "options": [
+      "It has made people notice a smell that they used to dislike.",
+      "It has given people something to say rather than something to feel.",
+      "It has been forgotten by everyone except a small group of experts.",
+      "It has helped scientists to understand where the smell comes from."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Varken doften eller glädjen är ny. \"All that is new is the possibility of mentioning it at dinner\", alltså att man kan prata om den.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-rain",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-156",
+    "delprov": "ELF",
+    "prompt": "What does the last sentence suggest that the writer thinks?",
+    "options": [
+      "That somebody should have explained the painting to the boy.",
+      "That the boy had done nothing that called for an apology.",
+      "That the boy had been in the way of the other visitors.",
+      "That the blue painting did not deserve so much attention."
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "De andra besökarna tittar knappt på tavlorna. Pojken är den ende som verkligen ser, och just då ber någon om ursäkt för honom. Det är det som vakten inte kan släppa.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-guard",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-157",
+    "delprov": "ELF",
+    "prompt": "What advice does the writer give to supporters of the idea?",
+    "options": [
+      "To stop describing the goal as a return to the past.",
+      "To choose one period in history and keep to it.",
+      "To admit that the whole undertaking is useless.",
+      "To let farmers decide how the land should be used."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Det finns inget original, bara ögonblick. Därför bör de tala mindre om \"what is to be brought back\" och mer om det som får börja. Meningslöst är det däremot inte.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-rewilding",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-158",
+    "delprov": "ELF",
+    "prompt": "Why do the researchers doubt that prejudice is the main explanation?",
+    "options": [
+      "The effect disappeared when the listeners heard several different voices.",
+      "The effect appeared only when the statements were hard to understand.",
+      "The effect appeared although the speaker was not the source of the claim.",
+      "The effect appeared among listeners who had foreign accents themselves."
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Lyssnarna fick veta att rösten bara läste upp vad någon annan hade skrivit. Då finns det ingen anledning att misstro talaren, men effekten fanns kvar.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-accent",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-159",
+    "delprov": "ELF",
+    "prompt": "What does the writer mean by the last sentence?",
+    "options": [
+      "The early models were too fragile to be used on real roads.",
+      "The materials that were needed had to be found in nature.",
+      "The conditions in society did not yet call for a bicycle.",
+      "The inventors worked too much indoors to understand traffic."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Hantverkaren hade kunnat göra delarna, men \"what he lacked was a reason\". Utanför fönstret finns de dåliga vägarna och hästarna.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-bicycle",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-160",
+    "delprov": "ELF",
+    "prompt": "What is the writer's attitude towards minutes that leave things out?",
+    "options": [
+      "They make it possible for people to go on working together.",
+      "They show that most committees deal with unimportant things.",
+      "They are harmful, since decisions become difficult to follow.",
+      "They ought to be checked by someone other than the secretary."
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Författaren kallar det \"a public service\". Skälet är att ingen kommitté skulle överleva att läsa exakt vad som sades.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-minutes",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-161",
+    "delprov": "ELF",
+    "prompt": "What does the writer suggest about the letters that have survived from the past?",
+    "options": [
+      "They are better written than most messages today.",
+      "They give a one-sided picture of who lived then.",
+      "They were often destroyed by the writers' families.",
+      "They are too many for historians to read them all."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "De sparades av \"the families of people who had desks\". Tjänsteflickans anteckningar brändes. Det vi har kvar är alltså de välbärgades brev.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-decline",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-162",
+    "delprov": "ELF",
+    "prompt": "Why is it important that the applicants were selected by lot?",
+    "options": [
+      "It makes it possible to say that the dogs caused the change.",
+      "It made sure that those who most needed a dog received one.",
+      "It kept the applicants from knowing what was being studied.",
+      "It shows that the results are valid for people in general."
+    ],
+    "answer": 0,
+    "difficulty": 5,
+    "explanation": "Lotten gör grupperna lika från början. Då kan skillnaden inte bero på att aktiva människor skaffar hund. Om resultaten gäller alla lämnar författarna öppet i sista meningen.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-abstract",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "elf-163",
+    "delprov": "ELF",
+    "prompt": "What is the reviewer's main criticism?",
+    "options": [
+      "The book is written for readers who know a lot already.",
+      "The book is too long, since each story is told twice.",
+      "The book contains too many facts that are incorrect.",
+      "The book lacks an idea that holds the material together."
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "\"A heap of bricks is not a house\": materialet finns, men ingen har byggt något av det. Sista meningen säger samma sak som ett skämt.",
+    "tags": [
+      "elf"
+    ],
+    "passageId": "elf-review",
+    "since": "2027-01-03"
   },
   {
     "id": "xyz-001",
@@ -18961,6 +22589,1014 @@
       "antal"
     ],
     "explanation": "Det gäller Sandby (72), Ljunga (57) och Grytö (66), alltså 3 kommuner. Värdena på kartan anges i procent."
+  },
+  {
+    "id": "dtk-168",
+    "delprov": "DTK",
+    "prompt": "Hur många av de anställda på Hamnen åker buss till jobbet?",
+    "options": [
+      "80",
+      "110",
+      "145",
+      "225"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Bussdelen av stapeln går från 45 till 70 procent, alltså 25 procent. En fjärdedel av 320 är 80. Börja alltid där delen börjar, inte vid noll.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-pendling",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-169",
+    "delprov": "DTK",
+    "prompt": "På vilken arbetsplats finns det flest anställda som cyklar till jobbet?",
+    "options": [
+      "Hamnen",
+      "Skolan",
+      "Banken",
+      "Bruket"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Skolan har den största andelen cyklister, 35 procent, men bara 180 anställda: 63 personer. Banken har 20 procent av 640, alltså 128. Andel och antal är inte samma sak.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-pendling",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-170",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur stor andel av alla anställda på de fem arbetsplatserna åker buss?",
+    "options": [
+      "17 procent",
+      "21 procent",
+      "25 procent",
+      "29 procent"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Räkna om till personer: 40 + 80 + 36 + 320 + 52 = 528 av 1 800, vilket är 29 procent. Medelvärdet av de fem andelarna, 25 procent, blir fel eftersom Banken är så mycket större än de andra.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-pendling",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-171",
+    "delprov": "DTK",
+    "prompt": "Anta att hälften av dem som kör bil till Lagret börjar cykla i stället. Hur stor andel av de anställda på Lagret cyklar då?",
+    "options": [
+      "45 procent",
+      "60 procent",
+      "75 procent",
+      "90 procent"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Hälften av bilåkarna är 30 procent av de anställda. De läggs till de 15 procent som redan cyklar: 45 procent.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-pendling",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-172",
+    "delprov": "DTK",
+    "prompt": "Hur stor var konsumtionen av läsk 2005 jämfört med 1970?",
+    "options": [
+      "Hälften så stor",
+      "Ungefär lika stor",
+      "Dubbelt så stor",
+      "Tre gånger så stor"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Läs av 30 liter år 1970 och 90 liter år 2005. 90 / 30 = 3.",
+    "tags": [
+      "dtk",
+      "jämförelse",
+      "prov"
+    ],
+    "chartId": "dtk-drycker",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-173",
+    "delprov": "DTK",
+    "prompt": "Vilket år var konsumtionen av läsk ungefär lika stor som konsumtionen av mjölk?",
+    "options": [
+      "1995",
+      "2000",
+      "2005",
+      "2010"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Leta efter den punkt där linjerna för läsk och mjölk möts. Det gör de 2005, vid 90 liter. Årtalen står under vartannat streck, så räkna strecken.",
+    "tags": [
+      "dtk",
+      "avläsning",
+      "prov"
+    ],
+    "chartId": "dtk-drycker",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-174",
+    "delprov": "DTK",
+    "prompt": "Vilken dryck hade den största procentuella ökningen mellan 1970 och 2020?",
+    "options": [
+      "Läsk",
+      "Öl",
+      "Vatten",
+      "Vin"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Läsk ökade mest i liter, från 30 till 85, men det är knappt tre gånger så mycket. Vin gick från 5 till 25 liter, alltså fem gånger så mycket. Procent räknas på startvärdet, så en liten start ger stora procenttal.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-drycker",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-175",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur stor var den samlade konsumtionen av de fem dryckerna 1995?",
+    "options": [
+      "150 liter",
+      "190 liter",
+      "230 liter",
+      "270 liter"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Läs av alla fem linjerna vid 1995: mjölk 110, läsk 60, öl 60, vatten 25, vin 15. Summan är 270 liter.",
+    "tags": [
+      "dtk",
+      "summa",
+      "prov"
+    ],
+    "chartId": "dtk-drycker",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-176",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av eleverna som spelade gitarr 2024 var flickor?",
+    "options": [
+      "40 procent",
+      "48 procent",
+      "57 procent",
+      "67 procent"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "90 flickor av 90 + 135 = 225 elever är 40 procent. Delar man med antalet pojkar i stället får man 67 procent, och det är fel nämnare. År 2014 var andelen 30 procent.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-musikskola",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-177",
+    "delprov": "DTK",
+    "prompt": "Vilket instrument förlorade en fjärdedel av sina elever mellan 2014 och 2024?",
+    "options": [
+      "Fiol",
+      "Flöjt",
+      "Saxofon",
+      "Trummor"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Lägg ihop flickor och pojkar. Fiol gick från 120 till 90 elever, en minskning med 30, och 30 av 120 är en fjärdedel. Flöjt förlorade nästan hälften.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-musikskola",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-178",
+    "delprov": "DTK",
+    "prompt": "Vilket instrument hade 2024 både fler än 200 elever och fler flickor än pojkar, samtidigt som andelen flickor var lägre än 2014?",
+    "options": [
+      "Gitarr",
+      "Piano",
+      "Sång",
+      "Trummor"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Pröva ett villkor i taget. Bara piano (240) och gitarr (225) hade fler än 200 elever, och bland gitarristerna var pojkarna fler. För piano sjönk andelen flickor från 60 till 56 procent.",
+    "tags": [
+      "dtk",
+      "villkor",
+      "prov"
+    ],
+    "chartId": "dtk-musikskola",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-179",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många procent fler elever hade skolan 2024 än 2014?",
+    "options": [
+      "9 procent",
+      "14 procent",
+      "20 procent",
+      "27 procent"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Använd raden Alla: 910 elever 2014 och 990 elever 2024. Ökningen är 80, och 80 av 910 är ungefär 9 procent.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-musikskola",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-180",
+    "delprov": "DTK",
+    "prompt": "I vilken kommun är skillnaden mellan den högsta och den lägsta hyran störst?",
+    "options": [
+      "Bro",
+      "Ekerum",
+      "Holm",
+      "Isby"
+    ],
+    "answer": 1,
+    "difficulty": 2,
+    "explanation": "Leta efter den längsta linjen. I Ekerum går den från 6 000 till 12 000 kronor. Isby har höga hyror men en kortare linje.",
+    "tags": [
+      "dtk",
+      "jämförelse",
+      "prov"
+    ],
+    "chartId": "dtk-hyror",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-181",
+    "delprov": "DTK",
+    "prompt": "I hur många av kommunerna är den genomsnittliga hyran lägre än 7 000 kronor och den högsta hyran minst 8 000 kronor?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Fyra kommuner har ett genomsnitt under 7 000 kronor: Almby, Dalsta, Fors och Holm. Av dem når bara Almby och Holm upp till 8 000 kronor.",
+    "tags": [
+      "dtk",
+      "villkor",
+      "prov"
+    ],
+    "chartId": "dtk-hyror",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-182",
+    "delprov": "DTK",
+    "prompt": "Hur mycket mer på ett år betalar den som har den dyraste lägenheten i Isby än den som har den billigaste i Fors?",
+    "options": [
+      "7 000 kronor",
+      "36 000 kronor",
+      "48 000 kronor",
+      "84 000 kronor"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "11 000 − 4 000 = 7 000 kronor i månaden. Diagrammet visar hyran per månad, så skillnaden ska gångras med 12: 84 000 kronor.",
+    "tags": [
+      "dtk",
+      "räkna",
+      "prov"
+    ],
+    "chartId": "dtk-hyror",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-183",
+    "delprov": "DTK",
+    "prompt": "I vilken kommun ligger den genomsnittliga hyran närmast den lägsta hyran?",
+    "options": [
+      "Almby",
+      "Fors",
+      "Granvik",
+      "Holm"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "I Holm är avståndet från den vänstra änden till punkten bara 1 000 kronor. Det tyder på att de flesta lägenheterna där är billiga och att några få dyra drar ut linjen åt höger.",
+    "tags": [
+      "dtk",
+      "jämförelse",
+      "prov"
+    ],
+    "chartId": "dtk-hyror",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-184",
+    "delprov": "DTK",
+    "prompt": "Hur mycket kostade omsorgen 2024?",
+    "options": [
+      "30 miljoner kronor",
+      "120 miljoner kronor",
+      "150 miljoner kronor",
+      "240 miljoner kronor"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Cirkeln ger andelen, 30 procent, och stapeln ger helheten, 800 miljoner kronor. 0,3 · 800 = 240.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-budget",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-185",
+    "delprov": "DTK",
+    "prompt": "Kommunen hade 16 000 invånare 2024. Hur mycket kostade skolan per invånare?",
+    "options": [
+      "2 000 kronor",
+      "12 500 kronor",
+      "20 000 kronor",
+      "50 000 kronor"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Skolan kostade 0,4 · 800 = 320 miljoner kronor. 320 miljoner delat med 16 000 är 20 000 kronor. Glömmer man andelen får man 50 000 kronor.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-budget",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-186",
+    "delprov": "DTK",
+    "prompt": "Anta att kulturen kostade lika många kronor 2016 som 2024. Hur stor andel av kommunens kostnader var det 2016?",
+    "options": [
+      "2 procent",
+      "3 procent",
+      "5 procent",
+      "8 procent"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Kulturen kostade 0,05 · 800 = 40 miljoner kronor. År 2016 var helheten 500 miljoner, och 40 av 500 är 8 procent. Samma summa blir en större andel när helheten är mindre.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-budget",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-187",
+    "delprov": "DTK",
+    "prompt": "Mellan vilka år var den procentuella ökningen av kostnaderna störst?",
+    "options": [
+      "2016 och 2018",
+      "2018 och 2020",
+      "2020 och 2022",
+      "2022 och 2024"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "I kronor var ökningen störst mellan 2020 och 2022 och mellan 2022 och 2024 (80 miljoner). I procent är det i stället de första åren som sticker ut: 70 av 500 är 14 procent, men 80 av 640 är bara 12,5.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-budget",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-188",
+    "delprov": "DTK",
+    "prompt": "Hur stor andel av värmen kom från flis 2015?",
+    "options": [
+      "20 procent",
+      "30 procent",
+      "40 procent",
+      "50 procent"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Flis ligger längst ned och når till 125 GWh. Hela stapeln är 250 GWh. Andelen är alltså hälften. Axeln visar GWh, inte procent, så man måste dela med hela stapeln.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-varmeverk",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-189",
+    "delprov": "DTK",
+    "prompt": "Med hur många procent minskade värmen från olja och torv tillsammans mellan 2005 och 2025?",
+    "options": [
+      "50 procent",
+      "60 procent",
+      "75 procent",
+      "90 procent"
+    ],
+    "answer": 1,
+    "difficulty": 4,
+    "explanation": "Olja och torv är de två översta delarna. År 2005 går de från 100 till 225, alltså 125 GWh. År 2025 går de från 275 till 325, alltså 50 GWh. Minskningen är 75 av 125.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-varmeverk",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-190",
+    "delprov": "DTK",
+    "prompt": "Hur stora var utsläppen av koldioxid per GWh värme 2015?",
+    "options": [
+      "80 ton",
+      "125 ton",
+      "190 ton",
+      "250 ton"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Utsläppen var 20 tusen ton, alltså 20 000 ton, och produktionen 250 GWh. 20 000 / 250 = 80 ton per GWh.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-varmeverk",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-191",
+    "delprov": "DTK",
+    "prompt": "Vilket påstående stämmer med diagrammen?",
+    "options": [
+      "Avfall gav mer värme än flis under hela perioden.",
+      "Värmen från flis fyrdubblades mellan 2005 och 2025.",
+      "Utsläppen halverades mellan 2005 och 2010.",
+      "Den producerade värmen minskade mellan 2010 och 2020."
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Flis gick från 50 till 200 GWh. Avfall var större än flis inget av åren, utsläppen sjönk bara från 42 till 35 tusen ton till 2010, och hela staplarna växte mellan 2010 och 2020.",
+    "tags": [
+      "dtk",
+      "påstående",
+      "prov"
+    ],
+    "chartId": "dtk-varmeverk",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-192",
+    "delprov": "DTK",
+    "prompt": "Hur mycket fick Scenrummet sammanlagt under åren 2020–2024?",
+    "options": [
+      "560 tusen kronor",
+      "620 tusen kronor",
+      "680 tusen kronor",
+      "740 tusen kronor"
+    ],
+    "answer": 3,
+    "difficulty": 2,
+    "explanation": "Läs raden från 2020: 180 + 170 + 190 + 200 = 740. Strecket 2022 betyder att de inte fick något det året, alltså noll.",
+    "tags": [
+      "dtk",
+      "summa",
+      "prov"
+    ],
+    "chartId": "dtk-stipendier",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-193",
+    "delprov": "DTK",
+    "prompt": "Under hur många av åren beviljades högst hälften av det sökta beloppet?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Jämför raderna Beviljat och Sökt år för år. Dubbla det beviljade: blir det mer än det sökta har fonden gett över hälften. Det hände bara 2019 (700 av 1 250) och 2023 (850 av 1 600).",
+    "tags": [
+      "dtk",
+      "antal",
+      "prov"
+    ],
+    "chartId": "dtk-stipendier",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-194",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur stor del av det beviljade beloppet 2021 gick till Körhuset?",
+    "options": [
+      "13 procent",
+      "27 procent",
+      "36 procent",
+      "45 procent"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "200 av 750 är 27 procent. Delar man med det sökta beloppet får man 13 procent, men frågan gäller det beviljade.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-stipendier",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-195",
+    "delprov": "DTK",
+    "prompt": "Vilken av föreningarna har aldrig fått ett lägre belopp än vid sitt föregående stipendium?",
+    "options": [
+      "Bygdespel",
+      "Filmklubben",
+      "Körhuset",
+      "Textilkonst"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "Följ varje rad och hoppa över strecken. Körhuset sänktes 2021, Textilkonst 2020 och 2022, och Filmklubben 2024. Bygdespel låg still 2022 men sjönk aldrig.",
+    "tags": [
+      "dtk",
+      "villkor",
+      "prov"
+    ],
+    "chartId": "dtk-stipendier",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-196",
+    "delprov": "DTK",
+    "prompt": "I vilken bransch byttes en ökning mot en minskning?",
+    "options": [
+      "Bygg",
+      "Fabrik",
+      "Handel",
+      "Skog"
+    ],
+    "answer": 2,
+    "difficulty": 2,
+    "explanation": "Leta efter en grupp där den första stapeln pekar uppåt och den andra nedåt. Fabrik och skog minskade under båda perioderna, och bygg ökade hela tiden, fast mindre.",
+    "tags": [
+      "dtk",
+      "jämförelse",
+      "prov"
+    ],
+    "chartId": "dtk-branscher",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-197",
+    "delprov": "DTK",
+    "prompt": "Hur förändrades det sammanlagda antalet jobb i de sex branscherna 2015–2025?",
+    "options": [
+      "Det minskade med 10 000.",
+      "Det ökade med 10 000.",
+      "Det ökade med 30 000.",
+      "Det ökade med 70 000."
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Lägg ihop ökningarna, 35 + 5 + 30 = 70, och minskningarna, 20 + 15 + 5 = 40. Kvar blir 30 tusen. Räknar man bara staplarna uppåt får man 70 000.",
+    "tags": [
+      "dtk",
+      "summa",
+      "prov"
+    ],
+    "chartId": "dtk-branscher",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-198",
+    "delprov": "DTK",
+    "prompt": "År 2025 fanns det 120 000 jobb i fabrikerna. Hur många fanns det 2005?",
+    "options": [
+      "60 000",
+      "140 000",
+      "160 000",
+      "180 000"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Under de två perioderna försvann 40 + 20 = 60 tusen jobb. Man räknar bakåt, så de ska läggas till: 120 + 60 = 180 tusen.",
+    "tags": [
+      "dtk",
+      "räkna",
+      "prov"
+    ],
+    "chartId": "dtk-branscher",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-199",
+    "delprov": "DTK",
+    "prompt": "I hur många av branscherna var förändringen av antalet jobb bättre 2015–2025 än 2005–2015?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "difficulty": 4,
+    "explanation": "Vård och IT ökade mer. Men också fabrik och skog hör dit: de minskade, fast mindre än förut, och −20 är större än −40. Handel och bygg gick sämre.",
+    "tags": [
+      "dtk",
+      "antal",
+      "prov"
+    ],
+    "chartId": "dtk-branscher",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-200",
+    "delprov": "DTK",
+    "prompt": "I vilken kommun finns det flest laddplatser?",
+    "options": [
+      "Sandö",
+      "Tuna",
+      "Vik",
+      "Åsen"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Gångra antalet per 1 000 invånare med antalet tusen invånare. Tuna: 9 · 30 = 270. Vik: 6 · 40 = 240. Åsen har flest per invånare men bara 90 platser.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-laddning",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-201",
+    "delprov": "DTK",
+    "prompt": "Hur många laddplatser finns det i Ekdal?",
+    "options": [
+      "120",
+      "150",
+      "190",
+      "240"
+    ],
+    "answer": 0,
+    "difficulty": 2,
+    "explanation": "Ekdal har 8 laddplatser per 1 000 invånare och 15 000 invånare. 8 · 15 = 120.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-laddning",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-202",
+    "delprov": "DTK",
+    "prompt": "Vilken kommun gränsar till Vik och har färre än 10 000 invånare och fler än 12 laddplatser per 1 000 invånare?",
+    "options": [
+      "Ekdal",
+      "Sandö",
+      "Tuna",
+      "Åsen"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "Vik gränsar till Sandö, Tuna och Åsen. Sandö och Åsen har färre än 10 000 invånare, men Sandö har precis 12 laddplatser per 1 000 invånare, inte fler.",
+    "tags": [
+      "dtk",
+      "villkor",
+      "prov"
+    ],
+    "chartId": "dtk-laddning",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-203",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många laddplatser per 1 000 invånare finns det i de sex kommunerna tillsammans?",
+    "options": [
+      "7,5",
+      "9,0",
+      "10,5",
+      "12,0"
+    ],
+    "answer": 0,
+    "difficulty": 5,
+    "explanation": "Räkna först ut antalet platser i varje kommun: 80 + 120 + 96 + 270 + 90 + 240 = 896. Dela med 119 tusen invånare: 7,5. Medelvärdet av kartans sex tal är 9, men då får lilla Åsen väga lika tungt som Vik.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-laddning",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-204",
+    "delprov": "DTK",
+    "prompt": "Hur stora var biljettintäkterna 2024?",
+    "options": [
+      "2,8 miljoner kronor",
+      "14 miljoner kronor",
+      "20 miljoner kronor",
+      "28 miljoner kronor"
+    ],
+    "answer": 3,
+    "difficulty": 3,
+    "explanation": "200 000 besök gånger 140 kronor är 28 miljoner kronor. Kontrollera nollorna: 200 000 gånger 100 är 20 miljoner, så svaret måste ligga strax över det.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-bio",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-205",
+    "delprov": "DTK",
+    "prompt": "Vilket år var biljettintäkterna störst?",
+    "options": [
+      "2014",
+      "2016",
+      "2018",
+      "2024"
+    ],
+    "answer": 2,
+    "difficulty": 3,
+    "explanation": "Besök gånger pris ger i miljoner kronor: 25 (2014), 26,4 (2016), 29,9 (2018), 28 (2024). Priset var högst 2024, men de färre besöken vägde tyngre.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-bio",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-206",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många procent färre besök hade biografen 2020 än 2018?",
+    "options": [
+      "38 procent",
+      "62 procent",
+      "74 procent",
+      "86 procent"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Minskningen var 160 av 260 tusen, alltså 62 procent. 38 procent är det som fanns kvar, inte det som försvann.",
+    "tags": [
+      "dtk",
+      "förändring",
+      "prov"
+    ],
+    "chartId": "dtk-bio",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-207",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur många besök hade biografen behövt 2024 för att få lika stora biljettintäkter som 2018?",
+    "options": [
+      "214 000",
+      "238 000",
+      "260 000",
+      "299 000"
+    ],
+    "answer": 0,
+    "difficulty": 5,
+    "explanation": "Intäkterna 2018 var 260 000 · 115 = 29,9 miljoner kronor. Med priset 140 kronor krävs 29,9 miljoner / 140, alltså ungefär 214 000 besök. Det är fler än de 200 000 man hade men färre än 260 000, eftersom biljetterna är dyrare.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-bio",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-208",
+    "delprov": "DTK",
+    "prompt": "Hur många kvinnor i åldern 30–44 år startade men gick inte i mål?",
+    "options": [
+      "5",
+      "15",
+      "30",
+      "95"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "95 procent gick i mål, så 5 procent gjorde det inte. 5 procent av 300 är 15. Tabellen ger procent, inte antal.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-lopp",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-209",
+    "delprov": "DTK",
+    "prompt": "Ungefär hur stor andel av dem som startade var kvinnor?",
+    "options": [
+      "42 procent",
+      "49 procent",
+      "58 procent",
+      "73 procent"
+    ],
+    "answer": 0,
+    "difficulty": 3,
+    "explanation": "200 + 300 + 240 + 60 = 800 kvinnor och 250 + 400 + 350 + 100 = 1 100 män. 800 av 1 900 är 42 procent. 73 procent får den som delar med antalet män.",
+    "tags": [
+      "dtk",
+      "andel",
+      "prov"
+    ],
+    "chartId": "dtk-lopp",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-210",
+    "delprov": "DTK",
+    "prompt": "I vilken åldersgrupp var det flest löpare som inte gick i mål?",
+    "options": [
+      "16–29",
+      "30–44",
+      "45–59",
+      "60+"
+    ],
+    "answer": 0,
+    "difficulty": 4,
+    "explanation": "Räkna ut antalet för kvinnor och män och lägg ihop: 70 i gruppen 16–29, 55 i gruppen 30–44, 59 i gruppen 45–59, 37 i gruppen 60+. Flest startade i gruppen 30–44 och störst andel bröt i gruppen 60+, men flest till antalet var de yngsta.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-lopp",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-211",
+    "delprov": "DTK",
+    "prompt": "Hur många fler män än kvinnor gick i mål?",
+    "options": [
+      "121",
+      "171",
+      "221",
+      "300"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Kvinnor i mål: 180 + 285 + 216 + 48 = 729. Män i mål: 200 + 360 + 315 + 75 = 950. Skillnaden är 221. 300 är skillnaden mellan dem som startade.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-lopp",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-212",
+    "delprov": "DTK",
+    "prompt": "Hur lång tid tar resan från Alby till Centrum med tåg 3?",
+    "options": [
+      "34 minuter",
+      "39 minuter",
+      "43 minuter",
+      "79 minuter"
+    ],
+    "answer": 1,
+    "difficulty": 1,
+    "explanation": "Från 07.42 till 08.00 är det 18 minuter, och sedan 21 minuter till 08.21. De andra tågen tar 34 minuter. Räkna alltid via hel timme, för en timme har 60 minuter och inte 100.",
+    "tags": [
+      "dtk",
+      "räkna",
+      "prov"
+    ],
+    "chartId": "dtk-tidtabell",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-213",
+    "delprov": "DTK",
+    "prompt": "Ragna ska vara på Sjukhuset senast klockan 08.40. När går det sista tåget hon kan ta från Alby?",
+    "options": [
+      "06.42",
+      "07.12",
+      "07.42",
+      "08.12"
+    ],
+    "answer": 1,
+    "difficulty": 3,
+    "explanation": "Bussen ska vara framme senast 08.40, alltså tur 4 som går 08.20. Tåg 3 är i Centrum 08.21 och kommer för sent. Hon måste ta tåg 2, som är framme 07.46, och hinner då med bussen 08.00.",
+    "tags": [
+      "dtk",
+      "villkor",
+      "prov"
+    ],
+    "chartId": "dtk-tidtabell",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-214",
+    "delprov": "DTK",
+    "prompt": "Hur lång tid tar hela resan från Berga till Sjukhuset för den som åker med tåg 4?",
+    "options": [
+      "28 minuter",
+      "34 minuter",
+      "48 minuter",
+      "61 minuter"
+    ],
+    "answer": 2,
+    "difficulty": 4,
+    "explanation": "Tåg 4 går från Berga 08.25 och är i Centrum 08.46. Med fem minuters gång är man vid bussen 08.51 och får ta den som går 09.00. Den är framme 09.13, och från 08.25 till 09.13 är det 48 minuter.",
+    "tags": [
+      "dtk",
+      "räkna",
+      "prov"
+    ],
+    "chartId": "dtk-tidtabell",
+    "since": "2027-01-03"
+  },
+  {
+    "id": "dtk-215",
+    "delprov": "DTK",
+    "prompt": "Hur stor del av hela resan från Alby till Sjukhuset tillbringar den som tar tåg 1 i Centrum?",
+    "options": [
+      "Ungefär en tiondel",
+      "Ungefär en femtedel",
+      "Ungefär en tredjedel",
+      "Ungefär hälften"
+    ],
+    "answer": 2,
+    "difficulty": 5,
+    "explanation": "Tåg 1 är framme 07.16. Efter fem minuters gång är klockan 07.21, och bussen 07.20 har just gått. Nästa går 07.40, så det blir 24 minuter i Centrum. Hela resan tar 71 minuter, från 06.42 till 07.53.",
+    "tags": [
+      "dtk",
+      "kombinera",
+      "prov"
+    ],
+    "chartId": "dtk-tidtabell",
+    "since": "2027-01-03"
   },
   {
     "id": "hp-13b-3-01",

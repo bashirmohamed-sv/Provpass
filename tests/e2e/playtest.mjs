@@ -578,7 +578,7 @@ for (const d of ['KVA', 'DTK', 'LÄS']) {
   await page.waitForTimeout(400); // panelen glider in
   await a11y(`fråga ${d}, dubbel text`);
   await shot(`31-dubbel-text-${d}`);
-  await page.getByText('Avsluta').click();
+  await page.getByTestId('quit').click();
 }
 await page.getByTestId('open-progress').click();
 await a11y('din utveckling, dubbel text');
@@ -592,12 +592,12 @@ await page.reload();
 await page.getByTestId('practice-NOG').click();
 // Spelaren har aldrig svarat på den här sorten: lektionen visas. Avslutar man den räknas inget svar.
 await page.getByTestId('lesson-NOG').waitFor();
-await page.getByText('Avsluta').click();
+await page.getByTestId('quit').click();
 // Ordfrågor har spelaren svarat på förut: ingen lektion och ingen Klyfta över frågan.
 await page.getByTestId('practice-ORD').click();
 await page.getByTestId('word').waitFor();
 check((await page.getByTestId('coach').count()) === 0, 'den som har spelat förut ska inte få hjälpen igen');
-await page.getByText('Avsluta').click();
+await page.getByTestId('quit').click();
 
 // ---- 5b. Rättningar från granskningen 24 december: paus, bakåt, tangentbord, svep, flikar ----
 const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('provpass.player.v1')));
@@ -668,7 +668,7 @@ await page.getByTestId('practice-MEK').click();
 const mekBefore = (await saved()).answered.MEK;
 await answerCurrent(false);
 await advance(false);
-await page.getByText('Avsluta').click();
+await page.getByTestId('quit').click();
 check((await saved()).answered.MEK === mekBefore + 1, 'svar i ett avbrutet pass ska sparas');
 // Tiden tar slut: man får svara ändå, och ett rätt svar blir "rätt men långsamt".
 await page.getByTestId('practice-ORD').click();
@@ -702,7 +702,7 @@ await page.evaluate(() => {
 });
 await page.getByTestId('practice-ORD').click();
 await answerCurrent(true);
-await page.getByText('Avsluta').click();
+await page.getByTestId('quit').click();
 check((await saved()).xp === 777, 'framsteg från en annan flik ska finnas kvar');
 console.log('Paus, bakåt, tangentbord och flikar OK');
 
@@ -906,7 +906,7 @@ check((await pwa.locator('meta[name=description]').getAttribute('content')).leng
 }
 await pwa.screenshot({ path: join(shots, '55-start-dator.png'), fullPage: true });
 await pwa.goto(siteUrl);
-await pwa.locator('.parts a', { hasText: 'Korta texter' }).click();
+await pwa.locator('.parts a', { hasText: 'korta och långa' }).click();
 await pwa.getByTestId('lesson-LÄS').waitFor();
 await pwa.waitForTimeout(600);
 await pwa.screenshot({ path: join(shots, '58-lektion-dator.png') });
@@ -1060,6 +1060,52 @@ for (const size of STORE_SIZES) {
 }
 page = mainPage;
 console.log('Skärmbilder för appbutikerna OK');
+
+// 8. "Som på provet": en lång text, en uppgift med flera diagram och en lucktext, med alla frågor.
+// Mobil i ljust läge och dator i mörkt. Varje uppgift spelas i en ny webbläsare där alla andra redan är sedda.
+{
+  const exam = mc.filter((i) => i.tags.includes('prov'));
+  const groupId = (i) => i.chartId ?? i.passageId;
+  const passagesById = Object.fromEntries(J('passages.json').map((p) => [p.id, p]));
+  for (const [id, view, scheme] of [['las-tiden', [390, 844], 'light'], ['dtk-pendling', [390, 844], 'light'], ['dtk-stipendier', [390, 844], 'light'], ['elf-whistle', [390, 844], 'light'], ['elf-whistle', [1280, 900], 'dark'], ['dtk-varmeverk', [1280, 900], 'dark']]) {
+    const ctx = await browser.newContext({ viewport: { width: view[0], height: view[1] }, deviceScaleFactor: 2, colorScheme: scheme });
+    page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(String(e)));
+    const seen = Object.fromEntries(exam.filter((i) => groupId(i) !== id).map((i) => [i.id, Date.now() - 1000]));
+    await page.addInitScript((lastSeen) => {
+      if (localStorage.getItem('provpass.player.v1')) return;
+      localStorage.setItem('provpass.player.v1', JSON.stringify({ version: 1, answered: { ORD: 9, LÄS: 9, MEK: 9, ELF: 9, XYZ: 9, KVA: 9, NOG: 9, DTK: 9 }, trialDone: true, goal: 'next', lastSeen, playedDays: ['2026-12-01', '2026-12-02'] }));
+    }, seen);
+    await page.goto(`file://${join(root, 'dist', 'provpass.html')}`);
+    await page.getByTestId('start-exam').click();
+    const items = exam.filter((i) => groupId(i) === id);
+    const text = passagesById[id];
+    for (const [n, item] of items.entries()) {
+      await page.getByTestId('mc-prompt').waitFor();
+      check((await page.getByTestId('mc-prompt').innerText()).includes(item.prompt.slice(0, 30)), `${id}: fel fråga ${n + 1}`);
+      if (n === 0) {
+        await a11y(`som på provet, ${id}, ${view[0]} px`);
+        await page.screenshot({ path: join(shots, `80-som-pa-provet-${id}-${view[0]}.png`), fullPage: true });
+        if (text?.long) check((await page.locator('.passage-note').innerText()).includes('Lång text'), 'den långa texten ska säga att den är lång');
+        if (id === 'dtk-pendling') check((await page.getByTestId('chart-part').count()) === 2, 'uppgiften ska ha två diagram');
+        if (id === 'dtk-stipendier') check(await page.getByTestId('wide-table').isVisible(), 'en bred tabell ska säga att den går att dra i sidled');
+      }
+      if (text?.gaps) {
+        check((await page.getByTestId(`gap-${n + 1}`).locator('i').count()) === 1, `${id}: svaret på lucka ${n + 1} syns innan man har svarat`);
+        if (n > 0) check((await page.getByTestId(`gap-${n}`).innerText()).includes(text.gaps[n - 1]), `${id}: lucka ${n} är inte ifylld`);
+      }
+      await page.getByTestId(`opt-${item.answer}`).click();
+      await page.getByTestId('feedback').waitFor();
+      check((await page.getByTestId('feedback').innerText()).includes('Rätt'), `${id}: rätt svar godkändes inte i fråga ${n + 1}`);
+      if (n === 2) await page.screenshot({ path: join(shots, `81-som-pa-provet-svar-${id}-${view[0]}.png`) });
+      await page.getByTestId('next').click();
+    }
+    await page.getByTestId('result').waitFor();
+    await ctx.close();
+  }
+  page = mainPage;
+  console.log('Som på provet OK');
+}
 
 check(lessonsSeen.length > 0, 'lektionerna ska visas av sig själva i dagens pass');
 check(errors.length === 0, 'konsolfel: ' + errors.join(' | '));

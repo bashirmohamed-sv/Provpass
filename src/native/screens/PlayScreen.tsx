@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, BackHandler, Linking, Modal, Pressable, ScrollView, Text, View } from 'react-native';
-import { comboMultiplier, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
+import { comboMultiplier, groupOf, KVA_OPTIONS, type AnswerRecord, type KvaAnswer, type KvaItem, type OrdItem, type PlayerState } from '../../core';
 import { autoNextMs, DELPROV_INFO, examLabel, OVERTIME_NOTICE, pauseText, REPORT_LABEL, reportUrl, verdictText } from '../../game/copy';
 import { LESSON_TEXT, lessonTip } from '../../game/lessons';
 import { useSession, type Session, type SessionOutcome, type SessionProgress, type SessionSource } from '../../game/useSession';
@@ -158,7 +158,7 @@ export function PlayScreen({ source, player, title, onFinish, onQuit, initialRec
           </View>
         </ScrollView>
         {/* Ligger utanför sidans flöde, så att knappen syns medan man läser. */}
-        {'passageId' in s.item && s.item.passageId && !answered && promptAbs > scrollY + viewH - 40 && (
+        {groupOf(s.item) && !answered && promptAbs > scrollY + viewH - 40 && (
           <Pressable onPress={() => scrollRef.current?.scrollTo({ y: Math.max(0, promptAbs - space(2)), animated: true })} style={st.jump} accessibilityRole="button">
             <Text style={st.jumpText}>Till frågan ↓</Text>
           </Pressable>

@@ -2,6 +2,16 @@
 
 Senaste ändringen står överst. Skrivet för den som testar appen, inte för utvecklare.
 
+## 2 januari 2027 – Egna frågor som känns som provet
+
+- **231 nya frågor** i de fyra delar där vi inte får använda UHR:s egna. Uppläggen är desamma som på provet, men varje text, mening och diagram är vårt eget.
+- **Läsförståelse:** åtta långa texter med fyra frågor var, och åtta kortare. Där finns en recension, en utredning, en krönika och populärvetenskap.
+- **Engelska:** fem långa texter, tio korta och fem lucktexter. Lucktexter är nya i Klyftig. Orden fylls i allt eftersom du svarar.
+- **Meningar med luckor:** 80 nya, och 22 av dem har tre luckor.
+- **Diagram:** tolv nya uppgifter, flera med två diagram som måste vägas ihop.
+- **Nytt på startsidan:** raden "Som på provet" ger en hel uppgift i provets längd. Den visas för den som har sagt att den ska skriva provet.
+- **Testa:** tryck på "Som på provet" tre gånger. Du får en lång text, en uppgift med diagram och en engelsk text. Är svaren självklara när du har läst förklaringen?
+
 ## 2 januari 2027 – Frågor från de fyra senaste högskoleproven
 
 - **264 nya frågor från 2025 och 2026:** 69 ord, 78 matteproblem, 71 Jämför storlekar och 46 Räcker informationen?. Nu finns alla prov från hösten 2013 till hösten 2026 med.

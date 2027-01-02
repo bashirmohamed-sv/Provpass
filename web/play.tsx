@@ -287,20 +287,21 @@ function McQuestion({ s, item, feedback }: { feedback: React.ReactNode; s: Sessi
   const labels = item.delprov === 'NOG' ? NOG_OPTIONS : item.options;
   useOptionKeys(s, labels.length);
 
-  // Läsuppgifter: texten ligger i sidan. En knapp hjälper till att hoppa till frågan.
+  // Texten eller diagrammen ligger i sidan. En knapp hjälper till att hoppa till frågan.
+  const source = item.passageId ?? item.chartId;
   const promptRef = useRef<HTMLDivElement>(null);
   const [promptVisible, setPromptVisible] = useState(true);
   useEffect(() => {
-    if (!item.passageId || !promptRef.current || typeof IntersectionObserver === 'undefined') return;
+    if (!source || !promptRef.current || typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver(([e]) => setPromptVisible(e.isIntersecting), { threshold: 0.1 });
     io.observe(promptRef.current);
     return () => io.disconnect();
-  }, [item.passageId]);
+  }, [source]);
 
   return (
     <>
       <p className="instruction">{DELPROV_INFO[item.delprov].how}</p>
-      <Source item={item} />
+      <Source item={item} state={answered ? 'done' : 'open'} />
       <div className="task">
       <div className="mc-prompt" data-testid="mc-prompt" ref={promptRef}>
         <Prompt item={item} fill={answered ? item.options[item.answer] : null} clue={answered ? MEK_CLUES[item.id] : undefined} />
@@ -312,7 +313,7 @@ function McQuestion({ s, item, feedback }: { feedback: React.ReactNode; s: Sessi
       </div>
       {feedback ?? <KeyHint>Du kan också svara med tangenterna A–{LETTERS[labels.length - 1]}.</KeyHint>}
       </div>
-      {item.passageId && !promptVisible && !answered && (
+      {source && !promptVisible && !answered && (
         <button className="jump" onClick={() => promptRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} data-testid="jump-to-question">Till frågan ↓</button>
       )}
     </>

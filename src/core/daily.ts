@@ -108,6 +108,8 @@ export function selectDaily(items: readonly Item[], dayKey: string): Item[] {
   const unitIndex = new Map<string, Unit>();
   for (const item of [...items].sort((a, b) => a.id.localeCompare(b.id))) {
     if (!units.has(item.delprov)) continue;
+    // Långa texter hör till träningen: dagens pass ska ta högst fem minuter.
+    if ('long' in item && item.long) continue;
     const key = groupOf(item) ?? item.id;
     let unit = unitIndex.get(key);
     if (!unit) {

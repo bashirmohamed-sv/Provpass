@@ -84,6 +84,9 @@ test('resultatrubriken säger bara fullträff när allt var rätt', () => {
 });
 
 import mcItems from '../content/mc.json';
+/** Omgången på provets nivå (2027-01-03) ligger sist och har egna tester längre ned. Äldre omgångar granskas utan den. */
+const EXAM_ROUND = '2027-01-03';
+const isOlder = (i: { since?: string }) => (i.since ?? '') < EXAM_ROUND;
 test('diagram: etiketterna under staplar och linjer får plats bredvid varandra', () => {
   // Ungefärlig textbredd i px vid 12 px text (ungefär 0,55 × storleken per tecken i ett vanligt typsnitt).
   const width = (text: string) => text.length * 12 * 0.55;
@@ -167,7 +170,7 @@ for (const [name, palette] of [['ljust', LIGHT], ['mörkt', DARK]] as const) {
 }
 
 test('meningar med luckor: tillräckligt många, med två luckor ibland, utan dubbletter', () => {
-  const mek = ALL_ITEMS.filter((i) => i.delprov === 'MEK') as { prompt: string; options: string[]; since?: string }[];
+  const mek = ALL_ITEMS.filter((i) => i.delprov === 'MEK' && isOlder(i)) as { prompt: string; options: string[]; since?: string }[];
   assert.ok(mek.length >= 198, `bara ${mek.length}`);
   const two = mek.filter((m) => (m.prompt.match(/___/g) ?? []).length === 2);
   assert.ok(two.length >= 54, `bara ${two.length} med två luckor`);
@@ -259,7 +262,7 @@ test('ordfrågor: rätt svar går inte att gissa på längden', () => {
 });
 
 test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
-  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(las.length >= 72, `bara ${las.length}`);
   const perText = new Map<string, number>();
   for (const e of las) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
@@ -278,7 +281,7 @@ test('svenska lästexter: tillräckligt många, tre frågor per text, nya texter
 });
 
 test('svenska lästexter: omgången 2026-12-18 ligger i följd och har 6 texter med 3 frågor', () => {
-  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(las.length >= 90, `bara ${las.length}`);
   assert.ok(new Set(las.map((e) => e.passageId)).size >= 30);
   const fresh = las.filter((e) => e.since === '2026-12-18');
@@ -294,7 +297,7 @@ test('svenska lästexter: omgången 2026-12-18 ligger i följd och har 6 texter 
 });
 
 test('svenska lästexter: omgången 2026-12-26 ligger sist och har 6 texter med 3 frågor', () => {
-  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const las = ALL_ITEMS.filter((i) => i.delprov === 'LÄS' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(las.length >= 108, `bara ${las.length}`);
   assert.ok(new Set(las.map((e) => e.passageId)).size >= 36);
   const fresh = las.filter((e) => e.since === '2026-12-26');
@@ -312,7 +315,7 @@ test('svenska lästexter: omgången 2026-12-26 ligger sist och har 6 texter med 
 });
 
 test('engelska lästexter: tillräckligt många, tre frågor per text, nya texter sist', () => {
-  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(elf.length >= 72, `bara ${elf.length}`);
   const perText = new Map<string, number>();
   for (const e of elf) perText.set(e.passageId!, (perText.get(e.passageId!) ?? 0) + 1);
@@ -331,7 +334,7 @@ test('engelska lästexter: tillräckligt många, tre frågor per text, nya texte
 });
 
 test('engelska lästexter: omgången 2026-12-17 ligger i följd och har 6 texter med 3 frågor', () => {
-  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(elf.length >= 90, `bara ${elf.length}`);
   assert.ok(new Set(elf.map((e) => e.passageId)).size >= 30);
   const fresh = elf.filter((e) => e.since === '2026-12-17');
@@ -347,7 +350,7 @@ test('engelska lästexter: omgången 2026-12-17 ligger i följd och har 6 texter
 });
 
 test('engelska lästexter: omgången 2026-12-25 ligger sist och har 6 texter med 3 frågor', () => {
-  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF') as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
+  const elf = ALL_ITEMS.filter((i) => i.delprov === 'ELF' && isOlder(i)) as { id: string; passageId?: string; options: string[]; answer: number; since?: string }[];
   assert.ok(elf.length >= 108, `bara ${elf.length}`);
   assert.ok(new Set(elf.map((e) => e.passageId)).size >= 36);
   const fresh = elf.filter((e) => e.since === '2026-12-25');
@@ -383,10 +386,12 @@ test('diagram: tredje omgången (2026-12-14) ligger i ordning och har tydliga sk
 });
 
 test('diagram: fjärde omgången (2026-12-22) ligger sist och har de nya frågetyperna', () => {
+  const dtkCharts = new Set((mcItems as { chartId?: string; since?: string }[]).filter((m) => m.chartId && isOlder(m)).map((m) => m.chartId!));
   const all = charts as unknown as { id: string; categories?: string[]; series?: { name: string; values: number[] }[] }[];
+  const old = all.filter((c) => dtkCharts.has(c.id));
   const newIds = ['dtk-atervinning', 'dtk-tidning', 'dtk-mottagning', 'dtk-byggen', 'dtk-museum', 'dtk-elpris', 'dtk-karta-elever', 'dtk-karta-fiber'];
-  assert.deepEqual(all.slice(-newIds.length).map((c) => c.id), newIds);
-  const dtk = (mcItems as { id: string; delprov: string; since?: string; chartId?: string; prompt: string; tags: string[]; options: string[]; answer: number }[]).filter((m) => m.delprov === 'DTK');
+  assert.deepEqual(old.slice(-newIds.length).map((c) => c.id), newIds);
+  const dtk = (mcItems as { id: string; delprov: string; since?: string; chartId?: string; prompt: string; tags: string[]; options: string[]; answer: number }[]).filter((m) => m.delprov === 'DTK' && isOlder(m));
   const fresh = dtk.filter((m) => m.since === '2026-12-22');
   assert.equal(fresh.length, 47);
   assert.ok(dtk.length >= 160);
@@ -515,8 +520,10 @@ test('resultatskärmen säger att ett nytt pussel finns när klockan har passera
 
 test('stapel- och linjediagram har en beskrivning med värden för skärmläsare', () => {
   for (const c of charts as unknown as ChartSpec[]) {
-    if (c.kind === 'table') continue;
-    assert.ok((layoutAny(c as never, LIGHT).description ?? '').length > 20, c.id);
+    for (const part of c.kind === 'multi' ? c.parts : [c]) {
+      if (part.kind === 'table' || part.kind === 'grid') continue;
+      assert.ok((layoutAny(part, LIGHT).description ?? '').length > 20, part.id);
+    }
   }
 });
 
@@ -1082,4 +1089,129 @@ test('webbläsaren inne i andra appar känns igen, men inte vanliga webbläsare'
   assert.ok(isInAppBrowser('Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36'));
   assert.ok(!isInAppBrowser(`${iphone} Version/18.2 Mobile/15E148 Safari/604.1`));
   assert.ok(!isInAppBrowser('Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 Chrome/140.0 Mobile Safari/537.36'));
+});
+
+// ---------- Egna frågor på provets nivå (MEK, LÄS, ELF och DTK, 3 januari 2027) ----------
+import passagesJson from '../content/passages.json';
+import { PACE_SECONDS as PACE, paceMsOf, selectDaily as dailyOf, withinPace as inPace, type McItem as Mc, type Passage as Text, type SingleChart } from '../core';
+import { addDays as plusDays } from '../core/daily';
+import { examPass, mixBatch as mixed } from './practice';
+import { filledGaps, passageParts } from './passage';
+
+const examMc = (ALL_ITEMS as Mc[]).filter((i) => i.since === EXAM_ROUND && !i.exam && ['MEK', 'LÄS', 'ELF', 'DTK'].includes(i.delprov));
+const texts = passagesJson as unknown as Text[];
+
+test('provets nivå: antal, frågor per text och svårighet', () => {
+  const by = (d: string) => examMc.filter((i) => i.delprov === d);
+  assert.deepEqual(['MEK', 'LÄS', 'ELF', 'DTK'].map((d) => by(d).length), [80, 48, 55, 48]);
+  const blanks = [1, 2, 3].map((n) => by('MEK').filter((i) => (i.prompt.match(/___/g) ?? []).length === n).length);
+  assert.ok(blanks.every((n) => n >= 20), `luckor: ${blanks}`);
+  for (const d of ['LÄS', 'ELF', 'DTK']) {
+    const groups = new Map<string, Mc[]>();
+    for (const i of by(d)) groups.set(groupOf(i)!, [...(groups.get(groupOf(i)!) ?? []), i]);
+    for (const [id, items] of groups) {
+      const n = items.length;
+      const text = texts.find((t) => t.id === id);
+      assert.ok(d === 'DTK' ? n === 4 : text!.gaps ? n === 5 : text!.long ? n === 4 : n <= 2, `${id}: ${n} frågor`);
+    }
+    assert.ok(by(d).filter((i) => i.difficulty >= 4).length >= by(d).length * 0.2, `${d}: för få svåra`);
+  }
+  // Rätt svar får inte gå att gissa på längd eller plats.
+  for (const d of ['MEK', 'LÄS', 'ELF', 'DTK']) {
+    const pos = [0, 0, 0, 0];
+    for (const i of by(d)) pos[i.answer]++;
+    assert.ok(Math.max(...pos) <= by(d).length * 0.35 && Math.min(...pos) >= by(d).length * 0.15, `${d}: ${pos}`);
+    if (d === 'DTK') continue;
+    const longest = by(d).filter((i) => i.options.every((o, k) => k === i.answer || o.length <= i.options[i.answer].length)).length;
+    assert.ok(longest <= by(d).length * 0.34, `${d}: längst i ${longest} av ${by(d).length}`);
+  }
+});
+
+test('lucktexter: varje lucka har sin fråga, och besvarade luckor fylls i', () => {
+  const clozes = texts.filter((t) => t.gaps);
+  assert.equal(clozes.length, 5);
+  for (const t of clozes) {
+    const items = examMc.filter((i) => i.passageId === t.id);
+    assert.deepEqual(items.map((i) => i.gap), [1, 2, 3, 4, 5]);
+    assert.deepEqual(items.map((i) => i.options[i.answer]), t.gaps);
+    const show = (i: Mc, state: 'open' | 'done' | 'all') => t.text.split('\n\n').flatMap((para) => passageParts(t, para, i, filledGaps(i, state))).filter((p) => 'gap' in p) as { gap: number; word: string | null; current: boolean }[];
+    assert.deepEqual(show(items[2], 'open').map((p) => p.word), [t.gaps![0], t.gaps![1], null, null, null], 'svaret på frågan får inte synas');
+    assert.deepEqual(show(items[2], 'done').map((p) => p.word !== null), [true, true, true, false, false]);
+    assert.ok(show(items[2], 'all').every((p) => p.word !== null));
+    assert.equal(show(items[2], 'open').filter((p) => p.current).length, 1);
+  }
+  // Vanliga texter ändras inte.
+  const plain = texts.find((t) => !t.gaps)!;
+  const first = (ALL_ITEMS as Mc[]).find((i) => i.passageId === plain.id)!;
+  assert.deepEqual(passageParts(plain, plain.text, first, filledGaps(first, 'open')), [{ text: plain.text }]);
+});
+
+test('långa texter: egen provtakt, och aldrig i dagens pass, miniprovet eller blandade frågor', () => {
+  const long = examMc.filter((i) => i.long);
+  assert.equal(new Set(long.map((i) => i.passageId)).size, 18);
+  for (const t of texts.filter((x) => x.long)) {
+    const items = long.filter((i) => i.passageId === t.id);
+    const total = items.reduce((s, i) => s + paceMsOf(i), 0) / 1000;
+    assert.ok(Math.abs(total - PACE[items[0].delprov] * items.length) <= 4, `${t.id}: ${total} s`);
+    assert.ok(paceMsOf(items[0]) > 2 * paceMsOf(items[1]), 'den första frågan rymmer läsningen');
+    assert.ok(items.slice(1).every((i) => paceMsOf(i) >= 60000));
+    assert.ok(inPace({ delprov: items[0].delprov, timeMs: 180000, paceMs: paceMsOf(items[0]) }) && !inPace({ delprov: items[0].delprov, timeMs: 180000 }));
+  }
+  const ids = new Set(long.map((i) => i.id));
+  for (let n = 0, day = EXAM_ROUND; n < 120; n++, day = plusDays(day, 1)) assert.ok(!dailyOf(ALL_ITEMS, day).some((i) => ids.has(i.id)), day);
+  const NOW = new Date('2027-01-12T10:00:00').getTime();
+  for (let seed = 1; seed < 40; seed++) {
+    assert.ok(!pickMiniprov(parseState(null), seed).some((i) => ids.has(i.id)));
+    assert.ok(!mixed(parseState(null), NOW + seed * 1000).some((i) => ids.has(i.id)));
+  }
+});
+
+test('som på provet: hela uppgifter, alla tre delarna i tur och ordning, och nytt varje gång', () => {
+  const NOW = new Date('2027-01-12T10:00:00').getTime();
+  let p = parseState(null);
+  const seen: string[] = [];
+  const kinds: string[] = [];
+  for (let n = 0; n < 15; n++) {
+    const { kind, items } = examPass(p, NOW + n * 60000);
+    const id = groupOf(items[0])!;
+    assert.ok(items.length >= 4 && items.every((i) => i.delprov === kind && groupOf(i) === id));
+    assert.equal(items.length, ALL_ITEMS.filter((i) => groupOf(i) === id).length, 'alla frågor till texten ska vara med');
+    assert.ok(!seen.includes(id), `${id} kom två gånger`);
+    seen.push(id);
+    kinds.push(kind);
+    for (const i of items) p = answerItem(p, i, true, NOW + n * 60000);
+  }
+  assert.equal(new Set(kinds.slice(0, 3)).size, 3);
+  // Raden finns för den som ska skriva provet, men inte för den som spelar för skoj.
+  const fun = { ...parseState(null), trialDone: true, playedDays: ['2027-01-10', '2027-01-11'] };
+  const keys = (q: typeof fun) => moreRows(q, nextStep(q, NOW), NOW).map((r) => r.key);
+  assert.ok(!keys(fun).includes('exam'));
+  assert.ok(keys(applyPlan(fun, { goal: 'hoj', when: 'next', minutes: 15 })).includes('exam'));
+});
+
+test('nya diagram: allt ryms i bilden och inga texter krockar', () => {
+  const parts = (charts as unknown as ChartSpec[]).flatMap((c): SingleChart[] => (c.kind === 'multi' ? c.parts : [c]));
+  const fresh = parts.filter((c) => c.kind === 'stacked' || c.kind === 'range' || c.kind === 'pie' || ((c.kind === 'bar' || c.kind === 'line') && c.labels === false));
+  assert.ok(fresh.length >= 6);
+  for (const c of fresh) {
+    for (const palette of [LIGHT, DARK]) {
+      const l = layoutAny(c as Parameters<typeof layoutAny>[0], palette);
+      const boxes = l.shapes.filter((s) => s.t === 'text').map((s) => {
+        const t = s as { x: number; y: number; text: string; anchor: string; size: number; bold?: boolean };
+        const w = t.text.length * t.size * (t.bold ? 0.58 : 0.55);
+        const x0 = t.anchor === 'start' ? t.x : t.anchor === 'end' ? t.x - w : t.x - w / 2;
+        return { text: t.text, x0, x1: x0 + w, y0: t.y - t.size * 0.75, y1: t.y };
+      });
+      for (const b of boxes) assert.ok(b.x0 >= -1 && b.x1 <= l.width + 1 && b.y0 >= 0 && b.y1 <= l.height, `${c.id}: "${b.text}" hamnar utanför`);
+      for (let i = 0; i < boxes.length; i++) for (let k = i + 1; k < boxes.length; k++) {
+        const [a, b] = [boxes[i], boxes[k]];
+        assert.ok(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0, `${c.id}: "${a.text}" och "${b.text}" krockar`);
+      }
+    }
+  }
+  // Delarna i ett cirkeldiagram och i staplar i procent blir hundra.
+  for (const c of parts) {
+    if (c.kind === 'pie') assert.equal(c.slices.reduce((s, x) => s + x.value, 0), 100);
+    if (c.kind === 'stacked' && c.unit.startsWith('procent')) c.categories.forEach((_, i) => assert.equal(c.series.reduce((s, x) => s + x.values[i], 0), 100));
+  }
 });

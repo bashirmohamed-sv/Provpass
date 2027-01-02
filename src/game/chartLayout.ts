@@ -1,4 +1,4 @@
-import { mapClass, mapClassLabels, mapRegions, type ChartSpec, type MapSpec } from '../core';
+import { mapClass, mapClassLabels, mapRegions, type ChartSpec, type MapSpec, type XyChart } from '../core';
 import { contrast, DARK, LIGHT, type Palette } from './theme';
 
 // Ritar stapel- och linjediagram som enkla former (rektanglar, linjer, text).
@@ -10,6 +10,8 @@ export type Shape =
   | { t: 'line'; x1: number; y1: number; x2: number; y2: number; stroke: string; width: number; dash?: boolean }
   | { t: 'path'; points: [number, number][]; stroke: string; width: number }
   | { t: 'circle'; cx: number; cy: number; r: number; fill: string }
+  /** Fylld yta, till exempel en tårtbit. */
+  | { t: 'area'; points: [number, number][]; fill: string; stroke: string }
   | { t: 'text'; x: number; y: number; text: string; size: number; fill: string; anchor: 'start' | 'middle' | 'end'; bold?: boolean };
 
 /** Minsta textstorlek i diagram (designregel: minst 12 px). Diagrammet ritas i ungefär naturlig storlek på mobil. */
@@ -39,8 +41,196 @@ export function formatNumber(v: number): string {
   return v < 0 ? '−' + s.slice(1) : s;
 }
 
-export function layoutChart(c: Exclude<ChartSpec, { kind: 'table' }>, palette: Palette = LIGHT, width = 340, height = 260): Layout {
-  return c.kind === 'map' ? layoutMap(c, palette, width, height) : layoutXY(c, palette, width, height);
+/** Diagram som ritas. Tabeller är vanliga tabeller, och 'multi' ritas ett diagram i taget. */
+export type DrawnChart = Exclude<ChartSpec, { kind: 'table' } | { kind: 'grid' } | { kind: 'multi' }>;
+
+export function layoutChart(c: DrawnChart, palette: Palette = LIGHT, width = 340, height = 260): Layout {
+  switch (c.kind) {
+    case 'map': return layoutMap(c, palette, width, height);
+    case 'range': return layoutRange(c, palette, width);
+    case 'pie': return layoutPie(c, palette, width);
+    case 'stacked': return layoutPlain(c, palette, width, 300);
+    default: return c.labels === false ? layoutPlain(c, palette, width, 300) : layoutXY(c, palette, width, height);
+  }
+}
+
+/** En ruta i en tabell: tomt visas som ett streck, klockslag och annan text som den är. */
+export function cellText(v: number | string | null): string {
+  return v === null ? '–' : typeof v === 'string' ? v : groupDigits(v);
+}
+
+/** Ungefärlig bredd på en text i 12 px (0,55 × storleken per tecken). */
+const textWidth = (t: string) => t.length * CHART_FONT * 0.55;
+
+/** Sprider ut etiketter i höjdled så att de inte krockar, utan att byta ordning. */
+function spread(ys: number[], gap: number, lo: number, hi: number): number[] {
+  const order = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y);
+  for (let k = 1; k < order.length; k++) order[k].y = Math.max(order[k].y, order[k - 1].y + gap);
+  const over = order.length ? order[order.length - 1].y - hi : 0;
+  if (over > 0) {
+    order[order.length - 1].y = hi;
+    for (let k = order.length - 2; k >= 0; k--) order[k].y = Math.min(order[k].y, order[k + 1].y - gap);
+  }
+  if (order.length && order[0].y < lo) {
+    order[0].y = lo;
+    for (let k = 1; k < order.length; k++) order[k].y = Math.max(order[k].y, order[k - 1].y + gap);
+  }
+  const out: number[] = [];
+  for (const o of order) out[o.i] = o.y;
+  return out;
+}
+
+// ---------- Diagram som läses av mot linjerna, som på provet ----------
+
+/**
+ * Staplar på varandra, och linjer och staplar utan siffror. Seriernas namn står till höger om den sista
+ * stapeln eller punkten, så att man slipper para ihop färger med en förklaring bredvid.
+ */
+function layoutPlain(c: XyChart, palette: Palette, width: number, height: number): Layout {
+  const shapes: Shape[] = [];
+  const stacked = c.kind === 'stacked';
+  const named = c.kind !== 'bar' && c.series.length > 1;
+  const n = c.categories.length;
+  const sums = c.categories.map((_, i) => c.series.reduce((s, x) => s + x.values[i], 0));
+  const all = stacked ? sums : c.series.flatMap((s) => s.values);
+  const rawMin = Math.min(0, ...all);
+  const rawMax = Math.max(0, ...all);
+  const step = c.step ?? niceStep(rawMax - rawMin || 1);
+  const tick = c.minor ?? step;
+  const min = Math.floor(rawMin / tick) * tick;
+  const max = Math.ceil(rawMax / tick) * tick;
+
+  const left = 38;
+  const right = named ? Math.ceil(Math.max(...c.series.map((s) => textWidth(s.name)))) + 16 : 8;
+  const top = 12;
+  const bottom = 28;
+  const plotW = width - left - right;
+  const plotH = height - top - bottom;
+  const y = (v: number) => top + plotH - ((v - min) / (max - min)) * plotH;
+
+  for (let k = Math.round(min / tick); k * tick <= max + 1e-9; k++) {
+    const v = k * tick;
+    const main = Math.abs(v / step - Math.round(v / step)) < 1e-9;
+    const yy = y(v);
+    shapes.push({ t: 'line', x1: left, y1: yy, x2: width - right, y2: yy, stroke: v === 0 ? palette.muted : palette.line, width: v === 0 ? 1.2 : main ? 1.1 : 0.6 });
+    if (main) shapes.push({ t: 'text', x: left - 5, y: yy + 4, text: formatNumber(v), size: CHART_FONT, fill: palette.muted, anchor: 'end' });
+  }
+
+  const band = plotW / n;
+  const cx = (i: number) => left + band * i + band / 2;
+  // Många år: skriv bara ut vartannat eller vart tredje, räknat från det sista.
+  const every = Math.max(1, Math.ceil((Math.max(...c.categories.map(textWidth)) + 5) / band));
+  c.categories.forEach((cat, i) => {
+    if ((n - 1 - i) % every === 0) shapes.push({ t: 'text', x: cx(i), y: height - 8, text: cat, size: CHART_FONT, fill: palette.ink, anchor: 'middle' });
+    if (every > 1) shapes.push({ t: 'line', x1: cx(i), y1: height - bottom, x2: cx(i), y2: height - bottom + 4, stroke: palette.muted, width: 1 });
+  });
+
+  const ends: number[] = [];
+  if (stacked) {
+    const w = Math.min(band * 0.66, 46);
+    const base = c.categories.map(() => 0);
+    c.series.forEach((s, si) => {
+      s.values.forEach((v, i) => {
+        const y1 = y(base[i] + v);
+        const y0 = y(base[i]);
+        // En tunn springa mellan delarna gör gränsen tydlig även utan färg.
+        if (v > 0) shapes.push({ t: 'rect', x: cx(i) - w / 2, y: y1 + 0.75, w, h: Math.max(1, y0 - y1 - 1.5), fill: palette.series[si], rx: 1 });
+        if (i === n - 1) ends[si] = (y0 + y1) / 2;
+        base[i] += v;
+      });
+    });
+  } else if (c.kind === 'line') {
+    c.series.forEach((s, si) => {
+      const pts = s.values.map((v, i) => [cx(i), y(v)] as [number, number]);
+      shapes.push({ t: 'path', points: pts, stroke: palette.series[si], width: 2.2 });
+      pts.forEach(([px, py]) => shapes.push({ t: 'circle', cx: px, cy: py, r: 2.6, fill: palette.series[si] }));
+      ends[si] = pts[n - 1][1];
+    });
+  } else {
+    const groupW = band * 0.72;
+    const barW = groupW / c.series.length;
+    c.series.forEach((s, si) => s.values.forEach((v, i) => {
+      shapes.push({ t: 'rect', x: cx(i) - groupW / 2 + si * barW + 1, y: y(Math.max(0, v)), w: barW - 2, h: Math.max(1, Math.abs(y(v) - y(0))), fill: palette.series[si] });
+    }));
+  }
+
+  if (named) {
+    const from = stacked ? cx(n - 1) + Math.min(band * 0.66, 46) / 2 + 2 : cx(n - 1) + 4;
+    const x = width - right + 10;
+    const ys = spread(ends, CHART_FONT + 2, top + 4, height - bottom - 2);
+    c.series.forEach((s, si) => {
+      shapes.push({ t: 'line', x1: from, y1: ends[si], x2: x - 3, y2: ys[si], stroke: palette.series[si], width: 1.4 });
+      shapes.push({ t: 'text', x, y: ys[si] + 4, text: s.name, size: CHART_FONT, fill: palette.ink, anchor: 'start', bold: true });
+    });
+  }
+  return {
+    width, height, shapes, description: describe(c),
+    legend: c.series.length > 1 && !named ? c.series.map((s, i) => ({ name: s.name, color: palette.series[i] })) : [],
+  };
+}
+
+/** Lägsta och högsta värdet som en linje och medelvärdet som en punkt, en rad per plats. */
+function layoutRange(c: Extract<ChartSpec, { kind: 'range' }>, palette: Palette, width: number): Layout {
+  const shapes: Shape[] = [];
+  const row = 27;
+  const top = 8;
+  const bottom = 26;
+  const height = top + c.rows.length * row + bottom;
+  const left = Math.ceil(Math.max(...c.rows.map((r) => textWidth(r.label)))) + 12;
+  const min = Math.floor(Math.min(...c.rows.map((r) => r.low)) / c.step) * c.step;
+  const max = Math.ceil(Math.max(...c.rows.map((r) => r.high)) / c.step) * c.step;
+  const right = 22;
+  const x = (v: number) => left + ((v - min) / (max - min)) * (width - left - right);
+  const labels = (max - min) / c.step;
+  const every = Math.max(1, Math.ceil((textWidth(groupDigits(max)) + 6) / ((width - left - right) / labels)));
+  for (let k = 0; k <= labels; k++) {
+    const v = min + k * c.step;
+    shapes.push({ t: 'line', x1: x(v), y1: top, x2: x(v), y2: height - bottom, stroke: palette.line, width: k % every === 0 ? 1.1 : 0.6 });
+    if (k % every === 0) shapes.push({ t: 'text', x: x(v), y: height - 8, text: groupDigits(v), size: CHART_FONT, fill: palette.muted, anchor: 'middle' });
+  }
+  c.rows.forEach((r, i) => {
+    const cy = top + i * row + row / 2;
+    shapes.push({ t: 'text', x: left - 8, y: cy + 4, text: r.label, size: CHART_FONT, fill: palette.ink, anchor: 'end' });
+    shapes.push({ t: 'line', x1: x(r.low), y1: cy, x2: x(r.high), y2: cy, stroke: palette.series[0], width: 3 });
+    for (const v of [r.low, r.high]) shapes.push({ t: 'line', x1: x(v), y1: cy - 6, x2: x(v), y2: cy + 6, stroke: palette.series[0], width: 2.4 });
+    shapes.push({ t: 'circle', cx: x(r.mid), cy, r: 5, fill: palette.series[1] });
+  });
+  const description = c.rows.map((r) => `${r.label}: ${c.names[0].toLowerCase()} ${groupDigits(r.low)}, ${c.names[1].toLowerCase()} ${groupDigits(r.mid)}, ${c.names[2].toLowerCase()} ${groupDigits(r.high)}`).join('. ');
+  return { width, height, shapes, description, legend: [{ name: `${c.names[0]}–${c.names[2].toLowerCase()}`, color: palette.series[0] }, { name: c.names[1], color: palette.series[1] }] };
+}
+
+/** Tal med mellanslag som tusentalsavgränsare: 12 000. */
+export function groupDigits(v: number): string {
+  return formatNumber(v).replace(/\B(?=(\d{3})+$)/g, '\u00a0');
+}
+
+/** Cirkeldiagram med namn och andel bredvid varje bit. */
+function layoutPie(c: Extract<ChartSpec, { kind: 'pie' }>, palette: Palette, width: number): Layout {
+  const shapes: Shape[] = [];
+  const height = 210;
+  const [ox, oy, r] = [width / 2, height / 2, 78];
+  const total = c.slices.reduce((s, x) => s + x.value, 0);
+  const at = (share: number, radius: number): [number, number] => [ox + radius * Math.sin(2 * Math.PI * share), oy - radius * Math.cos(2 * Math.PI * share)];
+  let from = 0;
+  c.slices.forEach((s, i) => {
+    const to = from + s.value / total;
+    const steps = Math.max(2, Math.ceil((to - from) * 120));
+    const arc = Array.from({ length: steps + 1 }, (_, k) => at(from + ((to - from) * k) / steps, r));
+    shapes.push({ t: 'area', points: [[ox, oy], ...arc], fill: palette.series[i], stroke: palette.surface });
+    const mid = (from + to) / 2;
+    const [lx, ly] = at(mid, r + 12);
+    const side = mid < 0.5 ? 'start' : 'end';
+    shapes.push({ t: 'text', x: lx, y: ly + 4, text: `${s.name} ${formatNumber(s.value)} %`, size: CHART_FONT, fill: palette.ink, anchor: side, bold: true });
+    from = to;
+  });
+  return { width, height, shapes, legend: [], description: c.slices.map((s) => `${s.name} ${formatNumber(s.value)} procent`).join(', ') };
+}
+
+/** Samma värden som i diagrammet, för skärmläsare. */
+function describe(c: XyChart): string {
+  return c.series
+    .map((s) => `${c.series.length > 1 ? `${s.name}: ` : ''}${s.values.map((v, i) => `${c.categories[i]} ${formatNumber(v)}`).join(', ')}`)
+    .join('. ');
 }
 
 // ---------- Kartor ----------
@@ -124,7 +314,7 @@ function layoutMap(m: MapSpec, palette: Palette, width: number, height: number):
 
 // ---------- Stapel- och linjediagram ----------
 
-function layoutXY(c: Exclude<ChartSpec, { kind: 'table' } | { kind: 'map' }>, palette: Palette, width: number, height: number): Layout {
+function layoutXY(c: XyChart, palette: Palette, width: number, height: number): Layout {
   const shapes: Shape[] = [];
   const INK = palette.ink;
   const MUTED = palette.muted;
@@ -207,9 +397,6 @@ function layoutXY(c: Exclude<ChartSpec, { kind: 'table' } | { kind: 'map' }>, pa
     }
   }
 
-  // Skärmläsare får samma värden som syns i diagrammet.
-  const description = c.series
-    .map((s) => `${c.series.length > 1 ? `${s.name}: ` : ''}${s.values.map((v, i) => `${c.categories[i]} ${formatNumber(v)}`).join(', ')}`)
-    .join('. ');
+  const description = describe(c);
   return { width, height, shapes, description, legend: c.series.length > 1 ? c.series.map((s, i) => ({ name: s.name, color: SERIES_COLORS[i] })) : [] };
 }

@@ -114,6 +114,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .passage { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; font-size: 1rem; line-height: 1.6; }
 .passage h3 { margin: 0 0 8px; font-size: 1.0625rem; }
 .passage p { margin: 0 0 12px; }
+.passage .passage-note { margin: -4px 0 12px; font-size: 0.875rem; color: var(--muted); }
+/* Luckor i engelska lucktexter. Den lucka frågan gäller har färg och tjock linje, de andra är dämpade. */
+.cloze { white-space: nowrap; border-bottom: 2px solid var(--border); padding: 0 2px; }
+.cloze small { font-size: 0.75rem; font-weight: 800; color: var(--muted); margin-right: 4px; }
+.cloze i { font-style: normal; }
+.cloze.current { border-bottom: 3px solid var(--accent); background: var(--accent-soft); border-radius: 4px 4px 0 0; }
+.cloze.current small { color: var(--accent-text); }
+.cloze.filled { white-space: normal; font-weight: 700; }
 .mc-prompt { margin: 16px 0 10px; font-size: 1.0625rem; line-height: 1.45; scroll-margin-top: 16px; }
 .mc-prompt p { margin: 0; }
 /* Provfrågor kan ha flera rader, till exempel två ekvationer under varandra. */
@@ -133,11 +141,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chart svg { width: 100%; height: auto; display: block; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.8125rem; margin-top: 4px; }
 .legend-row i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--border); margin-right: 5px; vertical-align: -1px; }
+.chart-part + .chart-part { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.part-title { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; margin: 6px 0; font-size: 0.875rem; }
+.part-title span, .chart-note { font-size: 0.75rem; color: var(--muted); }
+.chart-note { margin: 8px 0 0; }
+.chart-note.swipe { font-weight: 700; color: var(--accent-text); font-size: 0.8125rem; }
 .table-wrap { overflow-x: auto; }
+/* Breda tabeller: radens namn ligger kvar när man drar i sidled. */
+.table-wrap.wide th[scope=row], .table-wrap.wide thead th:first-child { position: sticky; left: 0; background: var(--surface); }
 .chart table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 .chart th, .chart td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 .chart th[scope=row], .chart thead th:first-child { text-align: left; }
 .chart thead th { font-size: 0.8125rem; color: var(--muted); }
+.wide th, .wide td { padding: 7px 6px; }
+.wide thead th { white-space: normal; vertical-align: bottom; }
+.wide th[scope=row] { padding-left: 0; }
 
 /* Feedbackpanel */
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-height: 50vh; overflow-y: auto; background: var(--surface); border-top: 4px solid var(--good-fill); border-radius: 22px 22px 0 0; padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(0,0,0,.15); z-index: 6; animation: sheet-in .18s ease-out; }

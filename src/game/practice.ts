@@ -27,6 +27,26 @@ export function missesPass(player: PlayerState): Item[] {
   return out;
 }
 
+/** Delarna i "Som på provet": långa texter, engelska lucktexter och uppgifter med flera diagram. */
+const EXAM_PARTS: readonly Delprov[] = ['LÄS', 'DTK', 'ELF'];
+const isExamLike = (i: Item) => i.tags.includes('prov');
+
+/**
+ * En uppgift i provets längd och svårighet, med alla sina frågor. Den del man har gjort minst av kommer först,
+ * och i den delen det man inte har sett, oavsett spelarens nivå: provet anpassar sig inte heller.
+ */
+export function examPass(player: PlayerState, now: number): { kind: Delprov; items: Item[] } {
+  const rng = createRng(now >>> 0);
+  const parts = EXAM_PARTS.map((kind) => {
+    const groups = new Map<string, Item[]>();
+    for (const i of itemsFor(kind).filter(isExamLike)) groups.set(groupOf(i)!, [...(groups.get(groupOf(i)!) ?? []), i]);
+    const list = shuffle([...groups.values()], rng).map((items) => ({ items, seen: Math.max(...items.map((i) => player.lastSeen[i.id] ?? 0)) }));
+    return { kind, done: list.filter((g) => g.seen > 0).length / list.length, best: list.sort((a, b) => a.seen - b.seen)[0].items };
+  });
+  const { kind, best } = parts.reduce((a, b) => (b.done < a.done ? b : a));
+  return { kind, items: best };
+}
+
 /** En omgång blandade frågor: korta frågor oftast, och en text eller ett diagram i slutet. */
 const MIX: ReadonlyArray<readonly [Delprov, number]> = [['ORD', 3], ['MEK', 2], ['KVA', 2], ['XYZ', 1], ['NOG', 1]];
 const LONG: readonly Delprov[] = ['LÄS', 'DTK', 'ELF'];
@@ -53,7 +73,8 @@ export function mixBatch(player: PlayerState, now: number, used: readonly string
   // Den långa delen som har tränats minst kommer först, så att alla tre kommer med.
   const round = Math.floor(used.length / 9);
   const long = [...LONG].sort((a, b) => player.answered[a] - player.answered[b])[round === 0 ? 0 : Math.floor(rng() * LONG.length)];
-  const pool = itemsFor(long).filter((i) => !seen.has(i.id));
+  // De längsta texterna hör till träningen i en del i taget, inte till blandningen.
+  const pool = itemsFor(long).filter((i) => !seen.has(i.id) && !('long' in i && i.long));
   // Två frågor om samma text räcker: sedan är det dags för något annat.
   return [...shuffle(short, rng), ...selectItems(pool, player, long, now, rng, 1).slice(0, 2)];
 }

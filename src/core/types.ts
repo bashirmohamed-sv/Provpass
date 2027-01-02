@@ -80,17 +80,52 @@ export type McDelprov = 'LÄS' | 'MEK' | 'ELF' | 'XYZ' | 'NOG' | 'DTK';
 export interface Passage {
   id: string;
   title: string;
-  /** Stycken åtskilda av tom rad. */
+  /** Stycken åtskilda av tom rad. Luckor i lucktexter skrivs [[1]], [[2]] … */
   text: string;
   lang: 'sv' | 'en';
+  /** Rätt ord i lucktextens luckor, i ordning. Saknas i vanliga texter. */
+  gaps?: string[];
+  /** Lång text, som på provet. */
+  long?: true;
 }
 
 /** Diagram och tabeller för DTK. Ritas av plattformens egen kod från datan. */
-export type ChartSpec =
-  | { id: string; kind: 'bar'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
-  | { id: string; kind: 'line'; title: string; unit: string; source?: string; categories: string[]; series: { name: string; values: number[] }[] }
+export type ChartSpec = SingleChart | {
+  id: string;
+  /** Flera diagram som ska vägas ihop i samma fråga, som på provet. */
+  kind: 'multi';
+  title: string;
+  unit: string;
+  source?: string;
+  parts: SingleChart[];
+};
+
+export type SingleChart =
+  | XyChart
   | { id: string; kind: 'table'; title: string; unit: string; source?: string; columns: string[]; rows: { label: string; values: number[] }[] }
+  /** Tabell där rutor kan vara tomma (null visas som –) eller innehålla text, till exempel klockslag. */
+  | { id: string; kind: 'grid'; title: string; unit: string; source?: string; columns: string[]; rows: { label: string; values: (number | string | null)[] }[]; note?: string }
+  /** Lägsta värdet, medelvärdet och högsta värdet på en rad per plats. */
+  | { id: string; kind: 'range'; title: string; unit: string; source?: string; step: number; names: [string, string, string]; rows: { label: string; low: number; mid: number; high: number }[] }
+  | { id: string; kind: 'pie'; title: string; unit: string; source?: string; slices: { name: string; value: number }[] }
   | MapSpec;
+
+export interface XyChart {
+  id: string;
+  /** stacked = staplar där serierna ligger ovanpå varandra, den första nederst. */
+  kind: 'bar' | 'line' | 'stacked';
+  title: string;
+  unit: string;
+  source?: string;
+  categories: string[];
+  series: { name: string; values: number[] }[];
+  /** false = inga siffror vid staplarna och punkterna: värdena läses av mot linjerna, som på provet. */
+  labels?: false;
+  /** Avstånd mellan linjerna med siffror. Räknas ut om det saknas. */
+  step?: number;
+  /** Avstånd mellan de tunna linjerna utan siffror. */
+  minor?: number;
+}
 
 /**
  * Påhittad karta. grid är rader med en bokstav per ruta (regionens nyckel), '.' = utanför (hav).
@@ -127,6 +162,12 @@ export interface McItem {
   tags: string[];
   /** LÄS/ELF: texten frågan gäller. */
   passageId?: string;
+  /** LÄS/ELF: textens längd gör att frågan inte ryms i dagens pass och miniprovet. */
+  long?: true;
+  /** ELF: vilken lucka i texten frågan gäller (1, 2 …). */
+  gap?: number;
+  /** Provtakten i sekunder när den skiljer sig från delens (den första frågan till en lång text rymmer läsningen). */
+  pace?: number;
   /** DTK: diagrammet frågan gäller. */
   chartId?: string;
   /** NOG: påståendena (1) och (2). */
@@ -162,6 +203,11 @@ export const PACE_SECONDS: Record<Delprov, number> = {
   DTK: 115, // 12 uppgifter på 23 min
 };
 
+/** Provtakten för en fråga i millisekunder. Första frågan till en lång text rymmer också läsningen. */
+export function paceMsOf(item: Item): number {
+  return (('pace' in item && item.pace) || PACE_SECONDS[item.delprov]) * 1000;
+}
+
 /** Antal uppgifter i ett träningspass (ungefär 5 minuter). */
 export const SESSION_LENGTHS: Record<Delprov, number> = {
   ORD: 10, LÄS: 3, MEK: 8, ELF: 3, XYZ: 6, KVA: 8, NOG: 4, DTK: 3,
@@ -174,6 +220,8 @@ export interface AnswerRecord {
   /** Svarstid i millisekunder. Vid tidsgräns = hela tiden. */
   timeMs: number;
   timedOut: boolean;
+  /** Provtakten i millisekunder när den skiljer sig från delens (Item.pace). */
+  paceMs?: number;
   /** Satt när spelaren tränade utan klocka: svaret räknas då aldrig som långsamt. */
   untimed?: boolean;
   /** Texten i det valda svaret, till genomgången efter passet. Saknas i äldre sparningar. */

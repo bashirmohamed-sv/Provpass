@@ -10,7 +10,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const PARTS = [
   ['Ord och text', [
     ['ORD', 'Ordförståelse', 'Vad betyder ordet?'],
-    ['LAS', 'Läsförståelse', 'Korta texter med frågor.'],
+    ['LAS', 'Läsförståelse', 'Texter med frågor, korta och långa.'],
     ['MEK', 'Meningar med luckor', 'Välj orden som passar.'],
     ['ELF', 'Engelsk läsförståelse', 'Texter på engelska med frågor.'],
   ]],
@@ -41,7 +41,7 @@ const FAQ_FUN = [
 ];
 const FAQ_EXAM = [
   ['Vad är högskoleprovet?', 'Ett prov som du kan skriva på våren och på hösten. Ett bra resultat ger dig en extra chans att komma in på universitet och högskola, vid sidan av betygen. Du måste fortfarande vara behörig till utbildningen.'],
-  ['Kommer frågorna från riktiga högskoleprov?', 'Ja, många av dem. Över {riktiga} frågor om ord, matte, jämförelser och Räcker informationen? kommer från proven 2013–2026, med officiellt facit. Förklaringarna är skrivna för Klyftig. Texter, engelska och diagram är skrivna för Klyftig, eftersom provets egna texter är skyddade. Hela gamla prov finns gratis på studera.nu, och de är bra att göra inför provdagen.'],
+  ['Kommer frågorna från riktiga högskoleprov?', 'Ja, många av dem. Över {riktiga} frågor om ord, matte, jämförelser och Räcker informationen? kommer från proven 2013–2026, med officiellt facit. Förklaringarna är skrivna för Klyftig. Texter, engelska och diagram är skrivna för Klyftig efter provets upplägg, eftersom provets egna texter är skyddade. Hela gamla prov finns gratis på studera.nu, och de är bra att göra inför provdagen.'],
   ['Går det på tid?', 'I miniprovet, ja. Annars bara om du vill: slår du på klockan ser du hur lång tid du har per fråga på det riktiga provet.'],
   ['Hur ofta behöver jag träna?', 'Hellre lite varje dag än mycket på en gång. Du väljer själv hur mycket planen ska innehålla, och du kan ändra den när du vill.'],
   ANSWERS.konto, ANSWERS.mobil,
@@ -137,7 +137,7 @@ section.band{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:0
 .faq h3{margin-bottom:6px}
 .faq p{color:var(--muted);max-width:36em}
 .hp{display:grid;gap:16px;align-items:center;background:var(--surface);border:1.5px solid var(--card-line);border-radius:18px;padding:24px 28px}.hp p{color:var(--muted);max-width:36em}
-.pick{display:grid;gap:10px}.pick h2{font-size:1.375rem;margin:0}.pick a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.pick a:hover{border-color:var(--accent);background:var(--accent-soft)}.pick a span{color:var(--muted);font-size:.9375rem}.pick .skip{display:inline-block;border:0;background:none;padding:8px 0;color:var(--accent-text);font-weight:700;text-decoration:underline}
+.try{margin:22px 0 0}.try a{display:inline-block;padding:10px 0;color:var(--accent-text);font-weight:700}.pick{display:grid;gap:10px}.pick h2{font-size:1.375rem;margin:0}.pick a{display:flex;flex-direction:column;gap:2px;padding:14px 18px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;color:var(--ink);text-decoration:none}.pick a:hover{border-color:var(--accent);background:var(--accent-soft)}.pick a span{color:var(--muted);font-size:.9375rem}.pick .skip{display:inline-block;border:0;background:none;padding:8px 0;color:var(--accent-text);font-weight:700;text-decoration:underline}
 .date{margin-top:14px;font-weight:700}.parts em{font-style:normal;font-weight:700;font-size:.8125rem;color:var(--accent-text)}
 .end{text-align:center}.end p{margin:0 auto 20px;max-width:32em}
 .doc{max-width:40em;padding-top:24px;padding-bottom:64px}.doc h1{font-size:2.25rem}.doc h2{font-size:1.25rem;margin-top:28px}.doc p,.doc li{margin-bottom:10px}.doc a{color:var(--accent-text);font-weight:700}.kakval{font:inherit;font-weight:700;color:var(--accent-text);background:var(--surface);border:1.5px solid var(--accent-text);border-radius:14px;min-height:48px;padding:10px 18px;cursor:pointer}
@@ -397,6 +397,7 @@ ${SITE_HEADER}
     <h2>Alla åtta delar av provet</h2>
     <p class="intro">Över ${rounded(count)} frågor, varav över ${rounded(real)} från riktiga högskoleprov. Första gången du möter en del visar Klyftan hur man gör.</p>
     ${partsHtml(EXAM_NAMES)}
+    <p class="try"><a href="spela.html#provlikt">Prova en uppgift i provets längd</a></p>
   </div></section>
   ${faqHtml(FAQ_EXAM.map(([q, a]) => [q, a.replace('{riktiga}', rounded(real))]))}
   <section class="band end"><div class="wrap">

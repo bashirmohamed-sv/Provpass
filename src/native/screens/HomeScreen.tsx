@@ -27,12 +27,14 @@ import { type FreeActions } from '../components/FreePractice';
 import { Guide, Meter, OrangeStatus, Pic, Squares, useStyles } from '../components/ui';
 import { radius, space, usePalette, type Palette } from '../theme';
 
-export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
+export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMisses, onExam, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
   player: PlayerState;
   onDaily: () => void;
   onTrial: () => void;
   onProgress: () => void;
   onPractice: (d: Delprov) => void;
+  /** En uppgift i provets längd. */
+  onExam: () => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
   /** Gör eller ändra planen. */
@@ -59,6 +61,7 @@ export function HomeScreen({ player, onDaily, onTrial, onPractice, onMix, onMiss
     else if (a === 'daily') onDaily();
     else if (a === 'trial') onTrial();
     else if (a === 'mix') onMix();
+    else if (a === 'exam') onExam();
     else if (a === 'miniprov') onMiniprov();
     else if (a === 'tour') onPlanAction(a);
     else onPractice(a);

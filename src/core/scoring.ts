@@ -7,9 +7,11 @@ export const BASE_POINTS = 100;
 export const MAX_TIME_BONUS = 50;
 export const MAX_COMBO_STEPS = 10;
 
+const paceOf = (r: Pick<AnswerRecord, 'delprov' | 'paceMs'>) => r.paceMs ?? PACE_SECONDS[r.delprov] * 1000;
+
 /** Svarade spelaren inom provtakten? Utan klocka räknas inget svar som långsamt. */
-export function withinPace(record: Pick<AnswerRecord, 'delprov' | 'timeMs' | 'untimed'>): boolean {
-  return !!record.untimed || record.timeMs <= PACE_SECONDS[record.delprov] * 1000;
+export function withinPace(record: Pick<AnswerRecord, 'delprov' | 'timeMs' | 'untimed' | 'paceMs'>): boolean {
+  return !!record.untimed || record.timeMs <= paceOf(record);
 }
 
 /** Kombomultiplikator för Ordblixt: +10 % per rätt svar i rad, högst 2,0. */
@@ -24,7 +26,7 @@ export function comboMultiplier(delprov: Delprov, combo: number): number {
  */
 export function pointsFor(record: AnswerRecord, comboBefore: number): number {
   if (!record.correct) return 0;
-  const pace = PACE_SECONDS[record.delprov] * 1000;
+  const pace = paceOf(record);
   const left = Math.max(0, pace - record.timeMs);
   const timeBonus = Math.round((left / pace) * MAX_TIME_BONUS);
   return Math.round((BASE_POINTS + timeBonus) * comboMultiplier(record.delprov, comboBefore));

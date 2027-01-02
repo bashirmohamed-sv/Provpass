@@ -57,9 +57,9 @@ const onSite = () => document.documentElement.classList.contains('site');
 
 /** Namnet på knappen i det stora steget och i raden är samma, så att testerna hittar den var den än ligger. */
 const STEP_ID: Record<NextStep['key'], string> = { trial: 'trial-start', miniprov: 'open-miniprov', start: 'plan-do-start', daily: 'daily-play', misses: 'start-misses', part: 'next-part', mix: 'start-mix' };
-const ROW_ID = { mix: 'start-mix', misses: 'start-misses', miniprov: 'open-miniprov' } as const;
+const ROW_ID = { mix: 'start-mix', misses: 'start-misses', exam: 'start-exam', miniprov: 'open-miniprov' } as const;
 
-export function Home({ player, account, onDaily, onTrial, onPractice, onMix, onMisses, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
+export function Home({ player, account, onDaily, onTrial, onPractice, onMix, onMisses, onExam, onMiniprov, onProgress, onDismissNotice, onTimed, onPlan, onPlanAction }: {
   player: PlayerState;
   /** Finns bara när inloggningen är påslagen. */
   account?: { loggedIn: boolean; open: () => void };
@@ -69,6 +69,8 @@ export function Home({ player, account, onDaily, onTrial, onPractice, onMix, onM
   onPractice: (d: Delprov) => void;
   onMix: () => void;
   onMisses: () => void;
+  /** En uppgift i provets längd. */
+  onExam: () => void;
   onMiniprov: () => void;
   onDismissNotice: () => void;
   onTimed: (timed: boolean) => void;
@@ -96,6 +98,7 @@ export function Home({ player, account, onDaily, onTrial, onPractice, onMix, onM
     else if (a === 'daily') onDaily();
     else if (a === 'trial') onTrial();
     else if (a === 'mix') onMix();
+    else if (a === 'exam') onExam();
     else if (a === 'miniprov') onMiniprov();
     else if (a === 'tour') onPlanAction(a);
     else onPractice(a);

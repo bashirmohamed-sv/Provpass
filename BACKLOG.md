@@ -22,10 +22,8 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ### Steg 3: februari, provets nivå
 
-- **Svårare frågor.** Mål: minst 25 % med svårighet 4–5 i varje del (i dag 2 av 108 i LÄS, 3 av 108 i ELF och 1 av 198 i MEK).
-- **Längre texter.** LÄS och ELF med 400–1 200 ord, som på provet. MEK med tre luckor och längre meningar.
+- **Svårare frågor.** Mål: minst 25 % med svårighet 4–5 i varje del. Efter omgången den 2 januari 2027: LÄS 19 av 156, ELF 21 av 163, MEK 25 av 278 och DTK 34 av 215. Nästa omgång: texter på 700–900 ord och fler svåra meningar.
 - **Figurer** i Matteproblem och Jämför storlekar, ritade av kod.
-- **DTK med flera diagram** som ska vägas ihop i samma fråga.
 - **Metodrad efter svaret:** "Till nästa gång", ett knep som går att använda på nästa fråga av samma sort. Börja med Matteproblem och Jämför storlekar.
 - **Granskningssida för frågor**, så att någon med högt resultat kan godkänna eller underkänna dem en i taget.
 - **Gör ett gammalt prov:** ett svarshäfte i Klyftig till provhäftet på studera.nu, med officiellt facit och normerad poäng.
@@ -51,6 +49,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 
 ## Frågor till ägaren
 
+- **Låt någon med högt resultat läsa de nya frågorna.** De 231 egna frågorna är skrivna och kontrollerade av samma agent. Börja med meningarna med luckor: där är risken störst att två svar går att försvara.
 - **Testa den nya starten på fem personer** som aldrig har sett sidan. Minst fyra ska svara "träning till högskoleprovet" efter tio sekunder.
 - **Höstens provdatum 2027** läggs in i `src/game/exam.ts` när det är publicerat.
 - **Konton i appbutikerna.** Apple tar ungefär 99 dollar om året, Google 25 dollar en gång. Vill du skapa kontona? Agenten förbereder allt annat men skapar inga konton.
@@ -65,6 +64,7 @@ Planen efter granskningen (28 december 2026). Den ligger också i dokumentet "F�
 - **Prognos för provresultatet (pausad).** Designen vill visa ett uppskattat normerat resultat 0,0–2,0. Det finns i dag inget underlag som kopplar spelets nivåer till riktiga provresultat, så siffran skulle vara gissad och kan vilseleda den som planerar sin ansökan. Förslag: (a) visa i stället något som är sant, till exempel "andel rätt i provtakt de senaste 40 svaren" per provdel, eller (b) samla in frivilliga uppgifter om riktiga provresultat från testare och kalibrera först. Vilket vill du?
 ## Klart
 
+- Egna frågor på provets nivå (2 januari 2027): 231 frågor i MEK, LÄS, ELF och DTK, med långa texter, engelska lucktexter, tre luckor och flera diagram i samma uppgift, och raden "Som på provet". Se `docs/PROVFRAGOR.md`.
 - Servern för konton och mätning (31 december 2026): `server/`, `web/account.tsx`, `web/sync.ts`, `web/measure.mjs`, `src/core/merge.ts`. Testas av `server/account.test.mjs` och `tests/e2e/account.mjs`.
 - Riktiga provfrågor (31 december 2026 och 2 januari 2027): 1 584 frågor från proven 2013–2026 i ORD, XYZ, KVA och NOG, med egna förklaringar och uträkningar (`scripts/hp*.ts`, `scripts/hp-source.json`, `docs/PROVFRAGOR.md`). De har fältet `exam` och `since` 2027-01-01.
 - Steg 1 efter granskningen (31 december 2026): ordförklaringar (`scripts/ord-notes.ts`, bygget stoppar ord som saknar kommentar), uträkningar i NOG (`scripts/nog-how.ts`, räknas om i `game.test.ts`), startsidan med ett nästa steg (`src/game/next.ts`), Klyftans reaktion, rubrik och fliktitel per skärm, layouthopp under 0,1 (testas) och träning som överlever omladdning (`web/resume.ts`, bara webben).

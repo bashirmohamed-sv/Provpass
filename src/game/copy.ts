@@ -10,7 +10,7 @@ import { nextReleaseAt, PACE_SECONDS, puzzleDay, weekday, type Delprov, type Goa
  */
 export const DELPROV_INFO: Record<Delprov, { title: string; how: string; official: string; part: 'Verbal del' | 'Kvantitativ del'; length: string }> = {
   ORD: { title: 'Ordförståelse', how: 'Vad betyder ordet?', official: 'Ordförståelse', part: 'Verbal del', length: '10 ord · cirka 3 min' },
-  LÄS: { title: 'Läsförståelse', how: 'Läs en kort text och svara på frågor om den.', official: 'Svensk läsförståelse', part: 'Verbal del', length: '1 text · cirka 6 min' },
+  LÄS: { title: 'Läsförståelse', how: 'Läs en text och svara på frågor om den.', official: 'Svensk läsförståelse', part: 'Verbal del', length: '1 text · cirka 6 min' },
   MEK: { title: 'Meningar med luckor', how: 'Välj orden som passar bäst i luckorna.', official: 'Meningskomplettering', part: 'Verbal del', length: '8 meningar · cirka 6 min' },
   ELF: { title: 'Engelsk läsförståelse', how: 'Läs en text på engelska och svara på frågor.', official: 'Engelsk läsförståelse', part: 'Verbal del', length: '1 text · cirka 6 min' },
   XYZ: { title: 'Matteproblem', how: 'Räkna ut svaret, utan miniräknare.', official: 'Matematisk problemlösning', part: 'Kvantitativ del', length: '6 tal · cirka 6 min' },
@@ -36,6 +36,7 @@ export const FREE = {
   after: 'Vill du fortsätta?',
   mix: { title: 'Blandade frågor', text: 'Lite av allt, på din nivå. Avsluta när du är nöjd.', button: 'Öva blandat' },
   misses: { title: 'Öva på dina missar', button: 'Ta revansch' },
+  exam: { title: 'Som på provet', text: 'En lång text, en engelsk lucktext eller flera diagram. Ungefär åtta minuter.' },
   more: 'Fortsätt öva',
   home: 'Till startsidan',
 };

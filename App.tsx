@@ -9,7 +9,7 @@ import { applyProgress, finishPass, startDaily } from './src/game/dailyFlow';
 import { answerMiniprov, bestMiniprov, finishMiniprov, miniprovItems, startMiniprov, type MiniprovOutcome } from './src/game/miniprov';
 import { applyPlan, removePlan, type PlanAction } from './src/game/plan';
 import { lessonTip } from './src/game/lessons';
-import { missesPass, mixBatch } from './src/game/practice';
+import { examPass, missesPass, mixBatch } from './src/game/practice';
 import { finishTrial, trialItems } from './src/game/trial';
 import {
   type SessionOutcome,
@@ -121,6 +121,12 @@ export default function App() {
     const items = current.current ? missesPass(current.current) : [];
     if (items.length > 0) go({ name: 'play', source: { kind: 'MISSES', fixed: items }, key: Date.now() });
   }, [go]);
+  /** "Som på provet": en lång text, en lucktext eller flera diagram. */
+  const exam = useCallback(() => {
+    if (!current.current) return;
+    const { kind, items } = examPass(current.current, Date.now());
+    go({ name: 'play', source: { kind, fixed: items }, key: Date.now() });
+  }, [go]);
 
   // Miniprovet sparas i spelaren, så att det finns kvar om appen stängs.
   const miniprov = useCallback(() => {
@@ -160,7 +166,7 @@ export default function App() {
       </View>
     );
   } else if (screen.name === 'home') {
-    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={planSetup} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    content = <HomeScreen player={player} onDaily={daily} onTrial={() => setScreen(trialScreen())} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onExam={exam} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={planSetup} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   } else if (screen.name === 'progress') {
     content = <ProgressScreen player={player} onBack={home} />;
   } else if (screen.name === 'trial-result') {

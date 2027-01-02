@@ -11,7 +11,7 @@ import { answeredOnSite, applySiteAnswers, finishTrial, TRIAL_KEY, trialItems } 
 import { cssVariables, DARK, LIGHT } from '../src/game/theme';
 import { type SessionOutcome, type SessionResult, type SessionSource } from '../src/game/useSession';
 import { finishMiniprov, answerMiniprov, bestMiniprov, miniprovItems, startMiniprov, type MiniprovOutcome } from '../src/game/miniprov';
-import { missesPass, mixBatch } from '../src/game/practice';
+import { examPass, missesPass, mixBatch } from '../src/game/practice';
 import { applyPlan, removePlan, type PlanAction } from '../src/game/plan';
 import { lessonTip } from '../src/game/lessons';
 import { LATER_TIP, shouldAskSave } from '../src/game/account';
@@ -269,6 +269,11 @@ function App() {
     const items = missesPass(current.current);
     if (items.length > 0) go({ name: 'play', source: { kind: 'MISSES', fixed: items }, key: Date.now() });
   }, [go]);
+  /** "Som på provet": en lång text, en lucktext eller flera diagram. */
+  const exam = useCallback(() => {
+    const { kind, items } = examPass(current.current, Date.now());
+    go({ name: 'play', source: { kind, fixed: items }, key: Date.now() });
+  }, [go]);
 
   // Miniprovet sparas i spelaren, så att det finns kvar om sidan laddas om.
   const miniprov = useCallback(() => {
@@ -317,19 +322,20 @@ function App() {
     else ({ miniprov, trial, daily, mix })[a]();
   }, [miniprov, trial, daily, mix]);
 
-  // Länkar från menyn och hemsidan: #dagens, #trana, #ova, #prova, #miniprov, #blandat, #konto, #plan, #plan-ny (målet är valt) och #trana-ORD (börjar träna den delen direkt).
+  // Länkar från menyn och hemsidan: #dagens, #trana, #ova, #prova, #miniprov, #blandat, #provlikt (som på provet), #konto, #plan, #plan-ny (målet är valt) och #trana-ORD (börjar träna den delen direkt).
   const route = useRef(() => {});
   route.current = () => {
     const target = decodeURIComponent(window.location.hash.slice(1));
     const part = PART_LINKS[target];
     const goal = (['ny', 'hoj', 'kolla'] as const).find((g) => target === `plan-${g}`);
-    if (part || goal || ['prova', 'miniprov', 'blandat', 'konto', 'plan'].includes(target)) {
+    if (part || goal || ['prova', 'miniprov', 'blandat', 'provlikt', 'konto', 'plan'].includes(target)) {
       window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
       if (part) practice(part);
       else if (goal || target === 'plan') planSetup(goal);
       else if (target === 'konto') setScreen(accounts ? { name: 'account' } : { name: 'home' });
       else if (target === 'miniprov') miniprov();
       else if (target === 'blandat') mix();
+      else if (target === 'provlikt') exam();
       else if (!current.current.trialDone) trial();
       return;
     }
@@ -366,7 +372,7 @@ function App() {
   ) : null;
 
   if (screen.name === 'home') {
-    return <Home player={player} account={accounts ? { loggedIn: !!user, open: () => setScreen({ name: 'account' }) } : undefined} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={() => planSetup()} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
+    return <Home player={player} account={accounts ? { loggedIn: !!user, open: () => setScreen({ name: 'account' }) } : undefined} onDaily={daily} onTrial={trial} onTimed={(timed) => setPlayer((p) => ({ ...p, timed }))} onPractice={practice} onMix={mix} onMisses={misses} onExam={exam} onMiniprov={miniprov} onProgress={() => setScreen({ name: 'progress' })} onPlan={() => planSetup()} onPlanAction={planAction} onDismissNotice={() => setPlayer((p) => ({ ...p, freezeNotice: null }))} />;
   }
   if (screen.name === 'account') return sync && <AccountScreen sync={sync} user={user} status={status} onHome={home} />;
   if (screen.name === 'progress') return <Progress player={player} onBack={home} />;

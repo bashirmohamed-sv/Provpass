@@ -31,7 +31,7 @@ function Row({ record, item }: { record: AnswerRecord; item: Item }) {
       </summary>
       {open && (
         <div className="review-body">
-          <Source item={item} />
+          <Source item={item} state="all" />
           {item.delprov === 'ORD' ? <p className="review-word">{item.word}</p>
             : item.delprov === 'KVA' ? <Quantities item={item} />
             : <div className="mc-prompt"><Prompt item={item} fill={item.delprov === 'MEK' ? item.options[item.answer] : null} clue={MEK_CLUES[item.id]} /></div>}

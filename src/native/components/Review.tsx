@@ -42,7 +42,7 @@ function Row({ record, item }: { record: AnswerRecord; item: Item }) {
         <View style={{ gap: space(2.5), paddingHorizontal: space(3.5), paddingBottom: space(3.5) }}>
           {item.delprov === 'ORD' ? <Text style={st.word}>{item.word}</Text>
             : item.delprov === 'KVA' ? <Quantities item={item} />
-            : <><Source item={item} /><Prompt item={item} fill={item.delprov === 'MEK' ? item.options[item.answer] : null} clue={MEK_CLUES[item.id]} /></>}
+            : <><Source item={item} state="all" /><Prompt item={item} fill={item.delprov === 'MEK' ? item.options[item.answer] : null} clue={MEK_CLUES[item.id]} /></>}
           {!record.correct && (
             <View style={[st.answer, { backgroundColor: p.badSoft, borderLeftColor: p.bad }]}>
               <Text style={[st.answerLabel, { color: p.bad }]}>{REVIEW.yours}</Text>

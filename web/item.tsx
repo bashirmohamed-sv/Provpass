@@ -2,22 +2,33 @@
 import React from 'react';
 import { groupOf, type Item } from '../src/core';
 import { CHARTS, PASSAGES } from '../src/game/content';
+import { filledGaps, LONG_TEXT_NOTE, passageParts } from '../src/game/passage';
 import { ChartView } from './chart';
 
 const passageOf = (item: Item) => ('passageId' in item && item.passageId ? PASSAGES.get(item.passageId) : undefined);
 export const langOf = (item: Item): string | undefined => passageOf(item)?.lang;
 
-/** Texten eller diagrammet som frågan handlar om. */
-export function Source({ item }: { item: Item }) {
+/** Texten eller diagrammet som frågan handlar om. state styr vilka luckor i en lucktext som är ifyllda. */
+export function Source({ item, state = 'open' }: { item: Item; state?: 'open' | 'done' | 'all' }) {
   const passage = passageOf(item);
   const chart = 'chartId' in item && item.chartId ? CHARTS.get(item.chartId) : undefined;
   if (!passage && !chart) return null;
+  const filled = filledGaps(item, state);
   return (
     <div className="source">
       {passage && (
         <article className="passage" lang={passage.lang} data-testid="passage">
           <h3>{passage.title}</h3>
-          {passage.text.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}
+          {passage.long && <p className="passage-note" lang="sv">{LONG_TEXT_NOTE}</p>}
+          {passage.text.split(/\n\s*\n/).map((para, i) => (
+            <p key={i}>
+              {passageParts(passage, para, item, filled).map((part, k) => 'text' in part ? part.text : (
+                <span key={k} className={`cloze${part.current ? ' current' : ''}${part.word ? ' filled' : ''}`} data-testid={`gap-${part.gap}`}>
+                  <small>{part.gap}</small>{part.word ?? <i aria-label="lucka">{'\u00a0'.repeat(12)}</i>}
+                </span>
+              ))}
+            </p>
+          ))}
         </article>
       )}
       {chart && <ChartView chart={chart} />}

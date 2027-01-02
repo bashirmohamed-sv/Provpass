@@ -1,13 +1,13 @@
 // Startsidans enda stora knapp: vad är bäst att göra nu, och varför? Resten ligger som rader under "Mer träning".
 // Delas av webben och appen, så att båda alltid föreslår samma sak.
 import { puzzleDay, suggestDelprov, type Delprov, type PlayerState } from '../core';
-import { DELPROV_INFO, FREE, isFirstDay, MINIPROV, miniprovLeft, miniprovLength, missesText, TRIAL } from './copy';
+import { DELPROV_INFO, forExam, FREE, isFirstDay, MINIPROV, miniprovLeft, miniprovLength, missesText, TRIAL } from './copy';
 import { bestMiniprov, MINIPROV_COUNT, MINIPROV_MINUTES } from './miniprov';
 import { answeredToday, dailyTarget, planRows, trainText, type PlanAction } from './plan';
 import { missedItems } from './practice';
 import { itemById } from './review';
 
-export type NextAction = PlanAction | 'misses' | Delprov;
+export type NextAction = PlanAction | 'misses' | 'exam' | Delprov;
 export interface NextStep {
   key: 'trial' | 'miniprov' | 'start' | 'daily' | 'misses' | 'part' | 'mix';
   title: string;
@@ -50,7 +50,7 @@ export function nextStep(player: PlayerState, now: number, passLength = 4): Next
 }
 
 export interface MoreRow {
-  key: 'mix' | 'misses' | 'miniprov';
+  key: 'mix' | 'misses' | 'exam' | 'miniprov';
   title: string;
   text: string;
 }
@@ -63,6 +63,8 @@ export function moreRows(player: PlayerState, step: NextStep, now: number): More
   const best = bestMiniprov(player);
   const rows: MoreRow[] = [{ key: 'mix', title: FREE.mix.title, text: FREE.mix.text }];
   if (!firstDay && misses > 0) rows.push({ key: 'misses', title: FREE.misses.title, text: missesText(misses) });
+  // Långa uppgifter är till för den som ska skriva provet. Den som spelar för skoj når dem i träningen.
+  if (!firstDay && (forExam(player.goal) || player.plan)) rows.push({ key: 'exam', title: FREE.exam.title, text: FREE.exam.text });
   if (!firstDay) rows.push({ key: 'miniprov', title: MINIPROV.title, text: `${miniprovLength(MINIPROV_COUNT, MINIPROV_MINUTES)}.${best ? ` Bäst hittills: ${best.correct} av ${best.total}.` : ' Facit när du har lämnat in.'}` });
   return rows.filter((r) => r.key !== step.action);
 }

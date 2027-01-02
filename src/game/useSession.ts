@@ -5,7 +5,7 @@ import {
   fillOrange,
   finishDaily,
   finishSession,
-  PACE_SECONDS,
+  paceMsOf,
   presentOrd,
   selectItems,
   summarize,
@@ -107,7 +107,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
   const [lastChoice, setLastChoice] = useState<Choice | null>(null);
 
   const item = items[index] as Item | undefined;
-  const paceMs = item ? PACE_SECONDS[item.delprov] * 1000 : 0;
+  const paceMs = item ? paceMsOf(item) : 0;
   const [remainingMs, setRemainingMs] = useState(paceMs);
 
   // ORD-alternativen blandas per uppgift; samma ordning används för visning och rättning.
@@ -156,6 +156,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
         // Högst tre gånger provtakten, så att en kvarglömd fråga inte ger en orimlig tid.
         timeMs: Math.max(0, Math.min(now - startedAt.current, paceMs * 3)),
         timedOut: false,
+        ...('pace' in item && item.pace ? { paceMs } : {}),
         ...(timed ? {} : { untimed: true }),
         choice: choiceText(item, choice, presentation?.options),
         at: now,
@@ -197,7 +198,7 @@ export function useSession({ source, player, onFinish, seed: seedOpt, initialRec
     setIndex((i) => i + 1);
     setLastChoice(null);
     setPhase('question');
-    setRemainingMs(PACE_SECONDS[upcoming.delprov] * 1000);
+    setRemainingMs(paceMsOf(upcoming));
     startedAt.current = Date.now();
     answering.current = false;
   }, [phase, index, items, more, finish]);

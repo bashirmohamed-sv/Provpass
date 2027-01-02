@@ -4,16 +4,20 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAUNCH_DAY, addDays, puzzleDay, selectDaily } from '../src/core/daily';
-import { NOG_OPTIONS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
+import { NOG_OPTIONS, PACE_SECONDS, type ChartSpec, type Delprov, type KvaItem, type McDelprov, type McItem, type OrdItem, type Passage } from '../src/core/types';
 import { CHARTS, CHARTS_EXTRA, CHARTS_EXTRA2, CHARTS_EXTRA3, generateDtk, generateDtkExtra, generateDtkExtra2, generateDtkExtra3, generateMapItems, generateMapItemsExtra, generateMapItemsExtra2, generateMapItemsExtra3, MAPS, MAPS_EXTRA, MAPS_EXTRA2, MAPS_EXTRA3 } from './gen-dtk';
+import { CHARTS_EXAM, generateDtkExam } from './gen-dtk-exam';
 import { createRng, shuffle } from './gen-helpers';
 import { generateNog, generateNogExtra, generateNogExtra2, generateNogExtra3 } from './gen-nog';
 import { generateXyz, generateXyzExtra, generateXyzExtra2 } from './gen-xyz';
 import { decide, generateDrafts, generateDraftsExtra, generateDraftsExtra2 } from './kva-templates';
+import { MEK_EXAM_ROWS } from './mek-exam';
 import { MEK_ROWS } from './mek-source';
 import { hpItems } from './hp';
 import { ORD_NOTES } from './ord-notes';
 import { FULL_MEANING, ORD_ROWS } from './ord-source';
+import { ELF_EXAM } from './reading-exam-en';
+import { LAS_EXAM } from './reading-exam-sv';
 import { PASSAGES } from './reading-source';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -72,7 +76,7 @@ function shuffled(correct: string, distractors: string[], seed: number) {
 }
 
 const mekPrompts = new Set<string>();
-MEK_ROWS.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation, since], i) => {
+[...MEK_ROWS, ...MEK_EXAM_ROWS].forEach(([prompt, correct, d1, d2, d3, difficulty, explanation, since], i) => {
   if (mekPrompts.has(prompt)) fail(`MEK ${i + 1}: meningen finns redan`);
   mekPrompts.add(prompt);
   const blanks = (prompt.match(/___/g) ?? []).length;
@@ -83,17 +87,37 @@ MEK_ROWS.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation, since],
   addMc('MEK', { prompt, ...shuffled(correct, [d1, d2, d3], 1000 + i), difficulty, explanation, tags: ['mek'], ...(since ? { since } : {}) });
 });
 
+/** Antal frågor och ord per sorts text. Utan form: texterna som skrevs för mobilen. */
+const TEXT_RULES = {
+  mobile: { questions: [3, 3], words: [120, 320] },
+  long: { questions: [4, 4], words: [480, 1000] },
+  short: { questions: [1, 2], words: [95, 340] },
+  cloze: { questions: [5, 5], words: [170, 300] },
+} as const;
+
 const passages: Passage[] = [];
-PASSAGES.forEach((p, pi) => {
-  passages.push({ id: p.id, title: p.title, text: p.text, lang: p.lang });
+// Nya texter läggs sist, så att äldre frågors id:n och blandningen av deras svar inte ändras.
+[...PASSAGES, ...LAS_EXAM, ...ELF_EXAM].forEach((p, pi) => {
+  const cloze = p.form === 'cloze';
+  const long = p.form === 'long' || cloze;
+  passages.push({ id: p.id, title: p.title, text: p.text, lang: p.lang, ...(cloze ? { gaps: p.questions.map((row) => row[1]) } : {}), ...(p.form === 'long' ? { long: true as const } : {}) });
   const delprov: McDelprov = p.lang === 'sv' ? 'LÄS' : 'ELF';
   if (!p.id.startsWith(p.lang === 'sv' ? 'las-' : 'elf-')) fail(`${p.id}: id ska börja med ${p.lang === 'sv' ? 'las-' : 'elf-'}`);
   if (passages.filter((q) => q.id === p.id).length > 1) fail(`${p.id}: två texter har samma id`);
-  if (p.questions.length !== 3) fail(`${p.id}: ${p.questions.length} frågor, ska vara 3`);
+  const rule = TEXT_RULES[p.form ?? 'mobile'];
+  const count = p.questions.length;
+  if (count < rule.questions[0] || count > rule.questions[1]) fail(`${p.id}: ${count} frågor, ska vara ${rule.questions.join('–')}`);
   const words = p.text.split(/\s+/).length;
-  if (words < 120 || words > 320) fail(`${p.id}: texten har ${words} ord (ska vara 120–320 för mobil)`);
+  if (words < rule.words[0] || words > rule.words[1]) fail(`${p.id}: texten har ${words} ord (ska vara ${rule.words.join('–')})`);
+  const marks = [...p.text.matchAll(/\[\[(\d+)\]\]/g)].map((m) => Number(m[1]));
+  if (marks.join() !== (cloze ? p.questions.map((_, i) => i + 1).join() : '')) fail(`${p.id}: luckorna i texten (${marks.join()}) stämmer inte med frågorna`);
+  // Lång text: läsningen (ungefär 200 ord i minuten) ryms i den första frågans tid, och hela texten följer provtakten.
+  const read = Math.round(words * 0.3);
+  const each = Math.round((PACE_SECONDS[delprov] * count - read) / count);
   p.questions.forEach(([prompt, correct, d1, d2, d3, difficulty, explanation], qi) => {
-    addMc(delprov, { prompt, ...shuffled(correct, [d1, d2, d3], 2000 + pi * 10 + qi), difficulty, explanation, tags: [delprov.toLowerCase()], passageId: p.id, ...(p.since ? { since: p.since } : {}) });
+    addMc(delprov, { prompt, ...shuffled(correct, [d1, d2, d3], 2000 + pi * 10 + qi), difficulty, explanation, tags: [delprov.toLowerCase(), ...(long ? ['prov'] : [])], passageId: p.id,
+      ...(long ? { long: true as const } : {}), ...(p.form === 'long' ? { pace: qi === 0 ? read + each : each } : {}), ...(cloze ? { gap: qi + 1 } : {}),
+      ...(p.since ? { since: p.since } : {}) });
   });
 });
 
@@ -112,10 +136,10 @@ for (const d of [...generateNog(), ...generateNogExtra(), ...generateNogExtra2()
   addMc('NOG', item);
 }
 
-const charts: ChartSpec[] = [...CHARTS, ...MAPS, ...CHARTS_EXTRA, ...MAPS_EXTRA, ...CHARTS_EXTRA2, ...MAPS_EXTRA2, ...CHARTS_EXTRA3, ...MAPS_EXTRA3];
+const charts: ChartSpec[] = [...CHARTS, ...MAPS, ...CHARTS_EXTRA, ...MAPS_EXTRA, ...CHARTS_EXTRA2, ...MAPS_EXTRA2, ...CHARTS_EXTRA3, ...MAPS_EXTRA3, ...CHARTS_EXAM];
 if (new Set(charts.map((c) => c.id)).size !== charts.length) fail('DTK: två diagram har samma id');
 // Kartorna och de nya diagrammen läggs sist så att de äldre uppgifternas id:n inte ändras.
-for (const d of [...generateDtk(), ...generateMapItems(), ...generateDtkExtra(), ...generateMapItemsExtra(), ...generateDtkExtra2(), ...generateMapItemsExtra2(), ...generateDtkExtra3(), ...generateMapItemsExtra3()]) {
+for (const d of [...generateDtk(), ...generateMapItems(), ...generateDtkExtra(), ...generateMapItemsExtra(), ...generateDtkExtra2(), ...generateMapItemsExtra2(), ...generateDtkExtra3(), ...generateMapItemsExtra3(), ...generateDtkExam()]) {
   if (!d.check()) fail(`DTK: kontrollen misslyckades för "${d.prompt}"`);
   const { check: _c, ...item } = d;
   addMc('DTK', item);
@@ -155,7 +179,7 @@ for (const m of mc) {
 }
 
 // ---------- Mängdkrav ----------
-const MIN: Record<Delprov, number> = { ORD: 980, KVA: 600, MEK: 190, LÄS: 106, ELF: 106, XYZ: 520, NOG: 420, DTK: 160 };
+const MIN: Record<Delprov, number> = { ORD: 980, KVA: 600, MEK: 270, LÄS: 150, ELF: 155, XYZ: 520, NOG: 420, DTK: 210 };
 const counts: Record<string, number> = { ORD: ord.length, KVA: kva.length };
 for (const m of mc) counts[m.delprov] = (counts[m.delprov] ?? 0) + 1;
 for (const [d, min] of Object.entries(MIN)) if ((counts[d] ?? 0) < min) fail(`För få ${d}-uppgifter: ${counts[d] ?? 0} (minst ${min})`);

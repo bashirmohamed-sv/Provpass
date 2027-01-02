@@ -40,7 +40,8 @@ export interface Palette {
   onTrialButton: string;
   /** Tomma klyftor i apelsinen. */
   slice: string;
-  series: [string, string, string];
+  /** Färgerna på serier i diagram, i fast ordning. De två sista används bara i diagram där namnet står bredvid. */
+  series: [string, string, string, string, string];
 }
 
 export const LIGHT: Palette = {
@@ -75,7 +76,7 @@ export const LIGHT: Palette = {
   trialButton: '#FFFFFF',
   onTrialButton: '#A84A00',
   slice: '#F0DDBD',
-  series: ['#2B55E0', '#C2410C', '#15803D'],
+  series: ['#2B55E0', '#C2410C', '#15803D', '#B0267F', '#0E8AA8'],
 };
 
 /** Mörkt läge: plommonlila kväll med lysande apelsin. Lila gör att figuren och knapparna syns tydligt utan att allt blir brunt. */
@@ -111,13 +112,14 @@ export const DARK: Palette = {
   trialButton: '#FF9B3D',
   onTrialButton: '#2A1436',
   slice: '#4A3C6B',
-  series: ['#8FA8FF', '#FF9F5F', '#5FD39A'],
+  series: ['#8FA8FF', '#FF9F5F', '#5FD39A', '#D65DB1', '#7FE3F5'],
 };
 
 type Key = Exclude<keyof Palette, 'series'>;
+type SeriesKey = `series${0 | 1 | 2 | 3 | 4}`;
 
 /** Färgpar som måste uppfylla kontrastkraven: [förgrund, bakgrund, minsta kontrast]. */
-export const CONTRAST_PAIRS: Array<[Key | `series${0 | 1 | 2}`, Key, number]> = [
+export const CONTRAST_PAIRS: Array<[Key | SeriesKey, Key, number]> = [
   ['ink', 'bg', 4.5], ['ink', 'surface', 4.5], ['muted', 'bg', 4.5], ['muted', 'surface', 4.5],
   ['accentText', 'bg', 4.5], ['accentText', 'surface', 4.5], ['accentText', 'accentSoft', 4.5],
   ['onAccent', 'accent', 4.5], ['onAccentMuted', 'accent', 4.5],
@@ -127,11 +129,11 @@ export const CONTRAST_PAIRS: Array<[Key | `series${0 | 1 | 2}`, Key, number]> = 
   ['playButton', 'accent', 3], ['trialButton', 'trial', 3],
   ['border', 'surface', 3], ['goodFill', 'bg', 3], ['slow', 'bg', 3], ['miss', 'bg', 3],
   ['warn', 'track', 3], ['star', 'bg', 3], ['onAccent', 'goodFill', 3],
-  ['series0', 'surface', 4.5], ['series1', 'surface', 4.5], ['series2', 'surface', 4.5],
+  ['series0', 'surface', 4.5], ['series1', 'surface', 4.5], ['series2', 'surface', 4.5], ['series3', 'surface', 3], ['series4', 'surface', 3],
 ];
 
-export function colorOf(p: Palette, key: Key | `series${0 | 1 | 2}`): string {
-  if (key.startsWith('series')) return p.series[Number(key.slice(6)) as 0 | 1 | 2];
+export function colorOf(p: Palette, key: Key | SeriesKey): string {
+  if (key.startsWith('series')) return p.series[Number(key.slice(6)) as 0 | 1 | 2 | 3 | 4];
   return p[key as Key];
 }
 

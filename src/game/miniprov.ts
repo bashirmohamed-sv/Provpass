@@ -24,11 +24,13 @@ export function pickMiniprov(player: PlayerState, seed: number): Item[] {
   const rank = <T,>(list: T[], seen: (x: T) => number) => shuffle(list, rng).sort((a, b) => seen(a) - seen(b));
   const out: Item[] = [];
   for (const d of [...VERBAL, ...KVANT]) {
-    const own = itemsFor(d);
+    // Långa texter och lucktexter ryms inte i provtakten för två frågor.
+    const own = itemsFor(d).filter((i) => !('long' in i && i.long));
     if (own.some((i) => groupOf(i))) {
       const groups = new Map<string, Item[]>();
       for (const i of own) groups.set(groupOf(i)!, [...(groups.get(groupOf(i)!) ?? []), i]);
-      const best = rank([...groups.values()], (g) => Math.max(...g.map((i) => player.lastSeen[i.id] ?? 0)))[0];
+      // Texter med en enda fråga hör till träningen: här ska två frågor handla om samma text.
+      const best = rank([...groups.values()].filter((g) => g.length >= MINIPROV_PER_PART), (g) => Math.max(...g.map((i) => player.lastSeen[i.id] ?? 0)))[0];
       out.push(...best.slice(0, MINIPROV_PER_PART));
     } else {
       const ranked = rank([...own], (i) => player.lastSeen[i.id] ?? 0);
