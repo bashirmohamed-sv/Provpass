@@ -469,7 +469,7 @@ ${ACCOUNTS ? '    <li><b>Google</b> används bara om du ser eller använder inlo
   <p>När du trycker på Dela öppnas telefonens eller datorns vanliga delningsmeny. Det du delar skickas av den app du väljer, inte av Klyftig.</p>
   <h2>Kontakt</h2>
   <p><b>Prototypfabriken</b> driver Klyftig och ansvarar för uppgifterna. Mejla <a href="mailto:hej@klyftig.app">hej@klyftig.app</a> om du har frågor eller har hittat ett fel. Skriver du till oss använder vi din adress och ditt mejl bara för att svara dig.</p>
-  <p class="small">Senast ändrad 31 december 2026.</p>
+  <p class="small">Senast ändrad 2 januari 2027.</p>
 </main>
 ${FOOTER}
 <script>${SITE_SCRIPT}</script>
